@@ -64,13 +64,10 @@ moduleCard = window.moduleCard = function(d){
    (Specific enough to beat js/cm-know-tools.js's three-in-a-row rule for .mc-n3.) */
 const line = "#9CA3B8";
 const st = document.createElement("style"); st.id = "cm-day-card-format"; st.textContent = `
-html body .dash-main .module-card.mc-clean.mc-dcf.mc-dcf .mc-grid.mc-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
-html body .dash-main .module-card.mc-clean.mc-dcf.mc-dcf .mc-grid.mc-grid > button.module-start-btn{grid-column:1 / -1 !important;}
 html body .dash-main .module-card.mc-clean.mc-dcf.mc-dcf .mc-grid.mc-grid > button.cm-dcf-score{grid-column:1 / 2 !important;border-right:1px solid ${line} !important;}
 html body .dash-main .module-card.mc-clean.mc-dcf.mc-dcf .mc-grid.mc-grid > button.cm-dcf-retake{grid-column:2 / 3 !important;border-right:0 !important;}
 html body .dash-main .module-card.mc-clean.mc-dcf.mc-dcf .mc-grid.mc-grid > button.cm-dcf-video{grid-column:1 / -1 !important;border-right:0 !important;border-top:1px solid ${line} !important;
   font-size:16px !important;font-weight:800 !important;padding:13px 10px !important;letter-spacing:.01em;color:#1E2340 !important;}
-html body .dash-main .module-card.mc-clean.mc-dcf.mc-dcf .mc-grid.mc-grid > button.cm-dcf-video:not(.cm-dv-locked):not(.cm-dcf-soon){background:#FFF4E8 !important;box-shadow:inset 4px 0 0 #DB8437 !important;}
 html body .dash-main .module-card.mc-clean.mc-dcf.mc-dcf .mc-grid.mc-grid > button.cm-dcf-video:not(.cm-dv-locked):not(.cm-dcf-soon):hover{background:#1E2340 !important;color:#fff !important;}
 html body .dash-main .module-card.mc-clean.mc-dcf.mc-dcf .mc-grid.mc-grid > button.cm-dcf-off{color:#5A6078 !important;background:#F7F8FB !important;cursor:help;}
 @media(max-width:1600px){ html body .dash-main .module-card.mc-clean.mc-dcf.mc-dcf .mc-grid.mc-grid > button.cm-dcf-video{font-size:15px !important;padding:11px 8px !important;} }

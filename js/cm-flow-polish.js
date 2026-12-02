@@ -6,9 +6,6 @@
 "use strict";
 if(typeof document === "undefined" || document.getElementById("cm-flow-polish")) return;
 const css = `
-html body .dash-main .module-card.mc-clean.mc-clean .module-head{border-top:0 !important;border-bottom:0 !important;}
-html body .dash-main .module-card.mc-clean.mc-clean .mc-grid.mc-grid{border-top:0 !important;}
-html body .dash-main .module-card.mc-clean.mc-clean .mc-grid.mc-grid > button, html body .dash-main .module-card.mc-clean.mc-clean .mc-grid.mc-grid > .btn{border-top:0 !important;border-right:0 !important;border-left:0 !important;border-bottom:0 !important;box-shadow:none !important;}
 html body .dash-main .module-card.mc-clean.mc-clean .mc-grid.mc-grid > button + button{margin-top:0;}
 `;
 const add = () => { if(document.getElementById("cm-flow-polish")) return;
