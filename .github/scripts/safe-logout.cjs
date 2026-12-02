@@ -52,7 +52,9 @@ const PORTAL = 'https://cm-training-activity.pages.dev/';
     const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 } });
     const page = await ctx.newPage();
     page.on('pageerror', e => fail(`page error: ${e.message}`));
-    await ctx.route(PORTAL + '**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>Portal</title><p>LSH Training Portal</p>' }));
+    await ctx.route(PORTAL + '**', (r) => r.request().url().endsWith('/lsh-refresh.js')
+        ? r.fulfill({ contentType: 'text/javascript', body: '' })   // (the Portal's 🔄 refresh script, which every course page loads: still a script)
+        : r.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>Portal</title><p>LSH Training Portal</p>' }));
     const api = (p, body) => page.evaluate(async ([p, body]) => (await fetch(p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })).json(), [p, body]);
     const approve = async () => { const k = 'trainee:' + await page.evaluate(() => state.traineeId); const r = await api('/api/storage/get', { key: k }); const rec = JSON.parse(r.value || '{}'); rec.approved = true; await api('/api/storage/set', { key: k, value: JSON.stringify(rec) }); };
     const serverGet = async (k) => { const r = await api('/api/storage/get', { key: k }); return r && r.value ? JSON.parse(r.value) : null; };
