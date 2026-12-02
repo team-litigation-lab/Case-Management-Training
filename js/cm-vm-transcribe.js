@@ -39,10 +39,9 @@ if(typeof window.renderLessonCard === "function"){
     // 📂 Your Case no longer assumes the message is taken down: the trainee does it here
     const yc = task.querySelector(".cfx-yc-t");
     if(yc) yc.innerHTML = yc.innerHTML.replace(/Assuming ([^<.]*?)voicemail is transcribed(?: and|,)\s*/i, (m, who) => `<b class="vmt-do">Listen to ${who}voicemail and take it down in the 🎧 Listening Check.</b> Then, assuming `);
-    foot.querySelectorAll(":scope > .cfx-tools-menu, :scope > .cfx-grade-go").forEach(n => n.remove());
-    foot.insertAdjacentHTML("beforeend", checked(b.id)
-      ? `<button type="button" class="btn vmt-go" onclick="cmCaseFlow.mode('${E(b.id)}','check')" title="Your notes are checked: now your work on the file is checked">📤 Submit →</button>`
-      : `<button type="button" class="btn vmt-go" onclick="cmCaseFlow.listen('${E(b.id)}')" title="Play the voicemail and take it down: your notes are graded">🎧 Take it down: Listening Check</button>`);
+    foot.querySelectorAll(":scope > .cfx-tools-menu").forEach(n => n.remove());
+    // (once the notes are checked, the work is handed in from CaseWorX's 📤 Submit for grading: js/cm-cms-submit.js)
+    if(!checked(b.id)) foot.insertAdjacentHTML("beforeend", `<button type="button" class="btn vmt-go" onclick="cmCaseFlow.listen('${E(b.id)}')" title="Play the voicemail and take it down: your notes are graded">🎧 Take it down: Listening Check</button>`);
     return t.innerHTML;
   };
 }

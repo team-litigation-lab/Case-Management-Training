@@ -110,15 +110,11 @@ css.textContent = `
 .cfx-task1 .cfx-task-foot .cfx-docs-pop{position:absolute;z-index:6;bottom:calc(100% + 12px);left:0;width:min(680px,80vw);max-height:52vh;overflow:auto;background:#fff;border:2px solid #C9D3EA;border-radius:14px;padding:12px 14px;box-shadow:0 12px 28px rgba(14,18,40,.22);font-size:16px;}
 .cfx-task1 .cfx-task-foot .cfx-docs.cfx-flash summary{animation:cfxFlash 1.2s ease-out;}
 body .cfx .cfx-task1 .cfx-docs-pop button,body .cfx .cfx-task1 .cfx-docs-pop a,body .cfx .cfx-task1 .cfx-docs-pop select{font-size:16px !important;font-weight:700 !important;}
-.cfx-task1 .cfx-grade-go{margin-left:auto;background:#DB8437 !important;color:#fff !important;border:0 !important;font:800 18px/1.2 var(--font-ui) !important;padding:11px 22px !important;border-radius:12px !important;min-height:0 !important;height:auto !important;box-shadow:0 4px 12px rgba(219,132,55,.35);}
-.cfx-task1 .cfx-grade-go:hover,.cfx-task1 .cfx-grade-go:focus-visible{background:#1E2340 !important;outline:none;}
 /* the one slide: 📂 Your Case in a line or two, and the bar's three buttons (Launch, 🧰 Tools ▾, Submit) */
 .cfx-task1 .cfx-yc{display:flex;gap:12px;align-items:baseline;margin:0;padding:10px 16px;background:#1E2340;border-left:8px solid #DB8437;border-radius:12px;text-align:left;}
 .cfx-task1 .cfx-yc-k{flex:none;font:800 16px/1.3 var(--font-ui);color:#1E2340;background:#DB8437;border-radius:999px;padding:3px 12px;white-space:nowrap;}
 .cfx-task1 .cfx-yc-t{font:700 clamp(18px,2.4vh,21px)/1.38 var(--font-ui);color:#fff;}
 .cfx-task1 .cfx-yc mark.cfx-hl{background:none;color:#FFC98F;padding:0;font-weight:800;}
-.cfx-task1 .cfx-yc .cfx-vm-link{font:800 inherit;font-weight:800;color:#FFC98F;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap;}   /* 🎧 Listen, in the sentence (js/cm-case-flow.js) */
-.cfx-task1 .cfx-yc .cfx-vm-link:hover,.cfx-task1 .cfx-yc .cfx-vm-link:focus-visible{color:#fff;outline:2px solid #DB8437;outline-offset:2px;border-radius:4px;}
 .cfx-task1 .cfx-tools-pop .cfx-of-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#FFF6EC;}
 .cfx-task1 .cfx-tools-pop .cfx-of-row .cfx-of{font:800 16px/1.3 var(--font-ui);color:#A4470F;}
 .cfx-task1 .cfx-tools-menu{position:relative;}

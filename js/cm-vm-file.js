@@ -1,7 +1,7 @@
 /* 🎧 THE VOICEMAIL AS A TRANSCRIPTION ACTIVITY, FILED TO THE CMS AND THE BACKUP DRIVE (every voicemail Skill Activity)
    A voicemail activity's Your Task had two ways into the same 🎧 Listening Check: a "🎧 Listen to the voicemail" link in
    📂 Your Case and the "🎧 Take it down: Listening Check" button (js/cm-vm-transcribe.js). Now:
-   · one button, 🎧 Transcription Activity (the link in Your Case is gone; its sentence says the same);
+   · one button, 🎧 Transcription Activity (Your Case draws no link of its own: js/cm-case-flow.js; its sentence says the same);
    · once the notes are checked, the check goes on to what a Case Manager does with a message taken down: 📄 the
      transcription becomes a document (a PDF: the caller, the date, each question and what the trainee wrote), named the
      firm's way and 📤 filed in the CMS under Case Files, which keeps it on the Backup Drive too (01 Intake & Retainer),
@@ -29,7 +29,6 @@ if(typeof window.renderLessonCard === "function"){
     const html = __card.apply(this, arguments);
     const b = l && l.cf && l.cf.block; if(!b || b.kind !== "activity" || !vmOf(b.id)) return html;
     const t = document.createElement("template"); t.innerHTML = String(html);
-    t.content.querySelectorAll(".cfx-yc .cfx-vm-link").forEach(n => n.remove());
     t.content.querySelectorAll(".cfx-yc .vmt-do").forEach(n => { n.innerHTML = n.innerHTML.replace(/the 🎧 Listening Check/, "the 🎧 Transcription Activity"); });
     t.content.querySelectorAll(".cfx-task-foot .vmt-go").forEach(n => { if(/listen\(/.test(n.getAttribute("onclick") || "")) n.textContent = "🎧 Transcription Activity"; });
     return t.innerHTML;

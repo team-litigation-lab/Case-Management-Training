@@ -953,14 +953,13 @@ function slideBody(view, l, d){
         + (docLine(b.id) ? `<details class="cfx-docs"><summary>📁 Source Files (${n} Document${n === 1 ? "" : "s"})</summary><div class="cfx-docs-pop">${docLine(b.id)}${window.cmDocFiling ? cmDocFiling.panel(b.id) : ""}</div></details>` : "");
       // 🎧 an activity worked from a voicemail: Listen is on the slide itself, in Your Case (a link in the sentence, so the bar
       // keeps its three buttons), not only under 🧰 Tools
-      const vm = SIM.events[b.id], vmLink = vm && vm.channel === "voicemail" && vm.spoken && vm.listen ? ` <a class="cfx-vm-link" role="button" tabindex="0" data-vm-listen="${b.id}" onclick="cmCaseFlow.listen('${b.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" title="Play the voicemail from ${E(vm.from || "the caller")}">🎧 Listen to the voicemail</a>` : "";
+      const vmLink = "";   // (🎧 the voicemail opens from its one button, 🎧 Transcription Activity: js/cm-vm-transcribe.js, js/cm-vm-file.js)
       const sit = c.situation || vmLink ? `<p class="cfx-yc"><b class="cfx-yc-k">📂 Your Case</b><span class="cfx-yc-t">${c.situation ? hl(c.situation) : ""}${vmLink}</span></p>` : "";
       // (the lesson it practices, with its 💡 Tip (js/cm-lesson-tips.js), heads the menu: the bar keeps its three buttons)
       const menu = (ofLine ? `<div class="cfx-call cfx-svb cfx-of-row">${ofLine}</div>` : "") + tools + plainBox(b);
       return `<div class="cfx-task cfx-task1">${sit}
         <ol class="cfx-points cfx-steps${c.steps.length > 4 ? " cfx-steps-long" : ""}">${c.steps.map(x => `<li><span>${hl(x)}</span></li>`).join("")}</ol>
-        <div class="cfx-task-foot">${window.CMSbTask ? CMSbTask.launch(b.id) : ""}${menu ? `<details class="cfx-tools-menu" data-tools="${b.id}"${TOOLS_OPEN[b.id] ? " open" : ""} ontoggle="cmCaseFlow.toolsOpen('${b.id}',this.open)"><summary>🧰 Tools ▾</summary><div class="cfx-task-acts cfx-tools-pop">${menu}</div></details>` : ""}
-          <button type="button" class="btn cfx-grade-go" onclick="cmCaseFlow.mode('${b.id}','check')" title="Hand in what you did: it is scored and you see what to improve">Submit →</button></div></div>`; }
+        <div class="cfx-task-foot">${window.CMSbTask ? CMSbTask.launch(b.id) : ""}${menu ? `<details class="cfx-tools-menu" data-tools="${b.id}"${TOOLS_OPEN[b.id] ? " open" : ""} ontoggle="cmCaseFlow.toolsOpen('${b.id}',this.open)"><summary>🧰 Tools ▾</summary><div class="cfx-task-acts cfx-tools-pop">${menu}</div></details>` : ""}</div></div>`; }
     case "check":   // 🤖 the grader (js/cm-ai-grader.js) in place of the old self-tick list, then the reference of the work
       return modeBack(b, "check") + (window.CMAIGrader ? CMAIGrader.view(b.id) : `<p class="cf-note">Loading…</p>`) + workLog(b, !!(window.CMAIGrader && CMAIGrader.showing && CMAIGrader.showing(b.id)));
     case "questions": case "questions2": {   // each question with its answer box; answers save as they're typed
@@ -2777,7 +2776,6 @@ function extraPractice(d){
       <div class="cfx-body"><div class="cfx-sheet">
         <p class="cfx-ex-lead">Today's practical was your companion case. These ${acts.length} Skill Activities take John Doe's file through today's lessons, in the same order: work each one after the build: they are also on your 🧪 Practice page.</p>
         <ol class="cfx-ex-list">${acts.map(x => `<li><button type="button" onclick="cmCaseFlow.labGo(${d.id},${x.i})"><span>${E(x.l.h.split(" ")[0])}</span>${E(x.l.cf.block.title)}</button></li>`).join("")}</ol>
-        <div class="cfx-ex-go"><button type="button" class="btn btn-primary" onclick="cmCaseFlow.toReady(${d.id})">⏭ On to 🎯 Ready for the Knowledge Check?</button></div>
       </div></div>
     </div>`;
 }
@@ -2845,19 +2843,6 @@ window.cmCaseFlow.labGate = function(dayId, qi, oi, btn){
     gate.classList.add("passed");
     const done = gate.querySelector(".cfx-ready-done"); if(done) done.hidden = false;
   }
-};
-/* ⏭ on Day 5's Extra Practice: past John Doe's extra activities to the day's last slide, the Ready check
-   (whose own button opens the Knowledge Check); in Presenter view the slides window follows */
-window.cmCaseFlow.toReady = function(dayId){
-  const d = cfDay(dayId), slides = d && typeof buildDaySlides === "function" ? buildDaySlides(d) : [];
-  const idx = slides.findIndex(sl => sl.type === "readyCheck"); if(idx < 0) return;
-  if(state.presenting && typeof presenterJump === "function") return presenterJump(idx);
-  if(!isTrainer()){   // going past the extra activities is reaching the Ready check: Previous and the slide picker still open them
-    state.maxSlideReached = Math.max(state.maxSlideReached || 0, idx);
-    state.slideProgress = state.slideProgress || {}; state.slideProgress[d.id] = Math.max(state.slideProgress[d.id] || 0, idx);
-    if(typeof storeSet === "function") storeSet("slide-progress", state.slideProgress);
-  }
-  if(typeof goToSlide === "function") goToSlide(idx);
 };
 window.cmCaseFlow.labGo = function(dayId, li){
   const d = cfDay(dayId), slides = d && typeof buildDaySlides === "function" ? buildDaySlides(d) : [];
@@ -6005,7 +5990,6 @@ document.head.appendChild(st);
 .cfx-ex-list{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
 .cfx-ex-list button{width:100%;text-align:left;display:flex;gap:10px;align-items:baseline;border:1.5px solid #DDE1EA;background:#fff;border-radius:10px;padding:8px 14px;font:700 18px/1.35 'Inter',sans-serif;color:#1E2340;cursor:pointer;}
 .cfx-ex-list button:hover{border-color:#DB8437;} .cfx-ex-list button span{font:700 15px 'IBM Plex Mono',monospace;color:#A4470F;flex:0 0 auto;}
-.cfx-ex-go{display:flex;justify-content:flex-end;} .cfx-ex-go .btn{font-size:17px;padding:12px 22px;}
 @media(max-width:900px){ .cfx-bd-case{grid-template-columns:1fr;grid-template-areas:'k' 'h' 'p' 'dl' 'b';} .cfx-bd-steps,.cfx-ex-list{grid-template-columns:minmax(0,1fr);} }
 @media(max-width:760px){ .cfx-bd-steps li{grid-template-columns:minmax(0,1fr);gap:4px;padding:9px 12px;} .cfx-bd-steps .cfx-bd-t{flex-direction:row;align-items:baseline;gap:8px;} .cfx-bd-steps li .cm-cg-btn{max-width:100%;white-space:normal;} }   /* a phone: each step's time over its text, not beside it */`;
   document.head.appendChild(st);

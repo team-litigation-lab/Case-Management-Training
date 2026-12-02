@@ -31,8 +31,6 @@ window.renderLessonCard = function(l){
   card.appendChild(steps);
   // the 🧰 Tools menu: off the bar, kept hidden on the slide for 📖 Reference
   const menu = foot.querySelector(":scope > .cfx-tools-menu"), pop = menu && menu.querySelector(".cfx-tools-pop");
-  const of = pop && pop.querySelector(".cfx-of"), ofText = of ? of.textContent.trim() : "";
-  card.insertAdjacentHTML("beforeend", `<p class="cfx-brief-of">${ofText ? `<span>${E(ofText)}</span>` : ""}<span class="cfx-brief-ref">💡 Tips, 📁 Source Files and this task's tools: <b>📖 Reference</b>, top right</span></p>`);
   if(menu){
     menu.remove();
     if(pop && pop.children.length){
@@ -67,8 +65,6 @@ const css = document.createElement("style"); css.id = "cm-task-card"; css.textCo
 .cfx-task1 .cfx-brief > .cfx-yc{border-radius:0 !important;margin:0 !important;}
 .cfx-task1 .cfx-brief-k{margin:4px 18px 0;font:800 16px/1.2 var(--font-ui,'Inter',sans-serif);letter-spacing:.06em;text-transform:uppercase;color:#A4470F;}
 .cfx-task1 .cfx-brief > ol.cfx-steps{margin:0 !important;padding:0 18px !important;gap:4px !important;}
-.cfx-task1 .cfx-brief-of{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin:2px 18px 0;padding-top:8px;border-top:1.5px dashed #E3E6EF;font:700 16px/1.3 var(--font-ui,'Inter',sans-serif);color:#4A5070;}
-.cfx-task1 .cfx-brief-of > span:first-child:not(.cfx-brief-ref){font-weight:800;color:#A4470F;}
 .cfx-task1 .cfx-brief-ref b{color:#1E2340;}
 .cfx-task1 .cfx-task-foot{justify-content:space-between;}
 @media (max-height:900px){ .cfx-task1 .cfx-brief{gap:2px;padding-bottom:6px;} .cfx-task1 .cfx-brief > .cfx-yc{padding-top:6px !important;padding-bottom:6px !important;} .cfx-task1 .cfx-brief-k{margin-top:2px;} .cfx-task1 .cfx-brief > ol.cfx-steps{gap:0 !important;} .cfx-task1 .cfx-brief-of{margin-top:0;padding-top:4px;} }
