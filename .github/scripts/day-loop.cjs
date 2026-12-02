@@ -13,7 +13,7 @@
 //   · every activity that is not the day's Skill Building is a side exercise: "side": true in its copy, a situation that
 //     opens with its assumption ("Assuming …"), two or three steps; in the 🧪 Practice Lab its Your Task says SKILL
 //     ACTIVITY on its top line, the Skill Building's THE DAY'S SKILL BUILDING; the Practice Lab slide lists exactly the side exercises
-//     and its ⏭ goes to the Ready check;
+//     and has no ⏭ of its own (the owner: the deck's Next → goes on to the Ready check);
 //   · the Skill Building's Your Task in the 🧪 Practice Lab has 🚀 Launch LSH CaseWorX & Google Drive and ends in Submit;
 //   · the Case Profile slide's button opens the Case Profile (Day 1 on 👋 Meet John Doe, later on 📅 The Case So Far) and
 //     the Action Plan slide's opens My Notes & Action Plan; "← Back to Case Flow Day N" returns to the slide;
@@ -209,7 +209,7 @@ const BASE = process.argv[2] || 'http://localhost:8787/';
       if (sideK >= 0 && (w = await lab(sideK, 'side exercise'))) { if (!/SKILL ACTIVITY/.test(norm((w.querySelector('.topic-separator') || {}).textContent))) out.push(`${L}: a side exercise's top line should say SKILL ACTIVITY`);
         if (norm((w.querySelector('.cfx-what-k') || {}).textContent) !== 'Skill Activity') out.push(`${L}: a side exercise's band should say Skill Activity (${norm((w.querySelector('.cfx-what-k') || {}).textContent)})`); }
       home();
-      // the Practice Lab slide of side exercises, and its ⏭
+      // the Practice Lab slide of side exercises (no ⏭ of its own: Next → goes on)
       const kl = deck.findIndex((sl, k) => steps[k] === 'side' && sl.type !== 'topic');
       if (kl >= 0) {
         w = await show(kl);
@@ -222,9 +222,7 @@ const BASE = process.argv[2] || 'http://localhost:8787/';
           if (!new RegExp('Work all ' + sideActs.length).test(norm(w.textContent))) out.push(`${L}: the Practice Lab slide should say to work all ${sideActs.length}`);
           if (tiny(w).length) out.push(`${L}: type under 16px on the Practice Lab slide: ${tiny(w).join(' | ')}`);
         }
-        const skip = [...w.querySelectorAll('button')].find(b => /Ready for the Knowledge Check/.test(b.textContent));
-        if (!skip) out.push(`${L}: the side exercises' slide has no ⏭ to the Ready check`);
-        else { skip.click(); await sleep(60); if (state.lessonSlide !== deck.length - 1) out.push(`${L}: ⏭ should go to the Ready check (slide ${deck.length}); it went to ${state.lessonSlide + 1}`); }
+        if ([...w.querySelectorAll('button')].some(b => /Ready for the Knowledge Check/.test(b.textContent))) out.push(`${L}: the side exercises' slide should have no ⏭ On to the Ready check (removed: Next → goes there)`);
       }
       if (!d.cf.build) { state.cfPxDay = n; goto('practice'); await sleep(40);
         const tiles = [...document.querySelectorAll('.cf-px-tile')], mainT = tiles.filter(t => /🎯 Skill Building/.test(t.textContent)), sideT = tiles.filter(t => /Skill activity/.test(t.textContent)), reqT = tiles.filter(t => /📁 Required: Backup File Maintenance/.test(t.textContent));

@@ -135,18 +135,11 @@ main:has(.kt-page){max-width:min(2200px, 97vw) !important;padding:18px 20px 24px
 /* Contrast on the dashboard: the day cards and the scores band were 30–60% glass over the photo, so
    their grey labels washed out. They take a near-solid sheet and the full ink; the photo still shows
    around them. (Prefixed html body to sit above js/lsh-card-frame.js, which loads after this file.) */
-html body .dash-main .module-card.mc-clean{background:rgba(255,255,255,.93) !important;}
-html body .dash-main .module-card.mc-clean .module-head{background:#F4F5F9 !important;}
-html body .dash-main .module-card.mc-clean .mh-title{color:#141A2E !important;font-size:15.5px !important;}
-html body .dash-main .module-card.mc-clean .module-theme{color:#141A2E !important;}
 html body .dash-main .module-card.mc-clean .mc-progress{color:#2A3048 !important;font-size:13px !important;font-weight:600;}
 html body .dash-main .module-card.mc-clean .mc-progress b{color:#141A2E !important;}
-html body .dash-main .module-card.mc-clean .mc-grid > .module-start-btn{background:#E9EBF2 !important;color:#141A2E !important;}
 html body .dash-main .module-card.mc-clean .mc-grid > .module-start-btn:not(:disabled):hover,html body .dash-main .module-card.mc-clean:hover .mc-grid > .module-start-btn:not(:disabled){background:#353B57 !important;color:#fff !important;}
 html body .dash-main .module-card.mc-clean .mc-grid > button:not(.module-start-btn){background:#fff !important;color:#2A3048 !important;font-weight:700 !important;}
 html body .dash-main .module-card.mc-clean .mc-grid > button:not(.module-start-btn):not(:disabled):hover{background:#F3F4F8 !important;color:#141A2E !important;}
-html body .dash-main .module-card.mc-clean .mc-grid > button:disabled,html body .dash-main .module-card.mc-clean .mc-grid > .module-start-btn:disabled{opacity:1 !important;background:#F7F8FB !important;color:#5A6078 !important;}
-html body .dash-main .module-card.mc-clean .mc-grid .module-topics-btn span{color:#4A5070 !important;}
 html body .dash-main > .dash-side{background:rgba(255,255,255,.92) !important;border-color:#D6DAE5 !important;}
 html body .dash-main > .dash-side .card{background:#fff !important;border-color:#D6DAE5 !important;}
 html body .dash-main > .dash-side .tfb-dash{background:#FFF4E6 !important;border-color:#F0C9A3 !important;}
@@ -154,10 +147,7 @@ html body .dash-main > .dash-side .stat .num{color:#141A2E !important;}
 html body .dash-main > .dash-side .stat .lbl,html body .dash-main > .dash-side .card .sub,html body .dash-main > .dash-side .stat .lbl span{color:#2A3048 !important;}
 /* one footer on every day card: a passed day's three small buttons (Topics, Review Score, Retake) share one row,
    like the two (Topics, Finish Training) on the others, so the Review rows line up */
-html body .dash-main .module-card.mc-clean .mc-grid.mc-n3{grid-template-columns:repeat(3,minmax(0,1fr));}
 html body .dash-main .module-card.mc-clean .mc-grid.mc-n3 > .module-start-btn{grid-column:1 / -1;}
-html body .dash-main .module-card.mc-clean .mc-grid.mc-n3 > button:not(.module-start-btn){grid-column:span 1 !important;}
-html body .dash-main .module-card.mc-clean .mc-grid.mc-n3 > button:not(.module-start-btn):not(:last-child){border-right:1px solid #9CA3B8 !important;}
 html body .dash-main .module-card.mc-clean .mc-progress-empty{visibility:hidden;}
 @media(min-width:761px){
   html body .dash-side-inner > .card.stat{padding:8px 12px;}

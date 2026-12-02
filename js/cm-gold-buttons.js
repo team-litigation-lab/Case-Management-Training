@@ -58,8 +58,6 @@ html body .cfx-aud-go{${gold(1)}box-shadow:0 10px 22px -12px ${GLOW} !important;
 /* Skill Building: 🤖 Grade my work, ▶ Launch (hover), the voicemail's Transcribe, the companion case's grade button */
 html body .aig .aig-go{${gold(1)}}
 html body .aig .aig-go:hover:not([disabled]),html body .aig .aig-go:focus-visible{${goldHover(1)}}
-html body .cfx-task1 .cfx-grade-go{${gold(1)}box-shadow:0 4px 12px ${GLOW} !important;}
-html body .cfx-task1 .cfx-grade-go:hover,html body .cfx-task1 .cfx-grade-go:focus-visible{${goldHover(1)}}
 html body .cfx-task1 .cfx-launch:hover,html body .cfx-task1 .cfx-launch:focus-visible{${gold(1)}}
 html body .cfx-task .cfx-task-foot .vmt-go{${gold(1)}}
 html body .cfx-task .cfx-task-foot .vmt-go:hover{${goldHover(1)}}
@@ -68,7 +66,7 @@ html body .cbg-ribbon .cbg-go:hover,html body .cbg-ribbon .cbg-go:focus-visible{
 html body .ctt-go{${gold()}}
 html body .ctt-go:hover{${goldHover()}}
 /* the navy "Open the Case Profile / Action Plan / side exercise" buttons keep navy, their orange sheen turns gold */
-html body .cpx-s-go .cpx-s-btn::before,html body .cfx-ex-go .btn.btn-primary::before{background:linear-gradient(90deg,#f5c451 0%,#fde7b0 45%,#fff 100%);}
+html body .cpx-s-go .cpx-s-btn::before{background:linear-gradient(90deg,#f5c451 0%,#fde7b0 45%,#fff 100%);}
 /* players: the Case Debrief's and the day video's controls light up gold on hover */
 html body .cdb-x:hover,html body .cdb-x:focus-visible,html body button.cdb-ctl:not(:disabled):hover,html body button.cdb-ctl:not(:disabled):focus-visible{${gold()}border-color:${EDGE};}
 html body .cm-dv-x:hover,html body .cm-dv-x:focus-visible,html body button.cm-dv-ctl:not(:disabled):hover,html body button.cm-dv-ctl:not(:disabled):focus-visible{${gold()}border-color:${EDGE};}

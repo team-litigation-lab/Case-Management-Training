@@ -2,14 +2,15 @@
    A Skill Activity's Your Task ended in Submit →, which turned the slide into its 🤖 AI Grader. The owner: Submit belongs
    in the activity itself, not on the deck. The work is done in LSH CaseWorX, which 🚀 Launch opens in the course's tool
    window beside the slide (js/cm-skillbuilders.js openTool: #cm-toolframe, a frame of the CMS). So:
-   · the slide shows no Submit (the bar keeps 🚀 Launch; a voicemail activity keeps 🎧 Take it down: Listening Check);
+   · the task shows no Submit: js/cm-case-flow.js draws none (the bar keeps 🚀 Launch; a voicemail activity keeps
+     🎧 Transcription Activity until its notes are checked, js/cm-vm-transcribe.js);
    · the tool window's own bar, over CaseWorX, shows 📤 Submit for grading while it holds the CaseWorX that an activity's
      🚀 Launch opened. It hands that activity's work in: the slide beside it turns into the activity's 🤖 AI Grader
      (cmCaseFlow.mode(id, "check"), as Submit → did), and the window goes side by side so both are on screen;
    · CaseWorX itself is not changed: many modules open it, and outside a CM Training activity (another tool, CaseWorX
      opened from the 🧰 Tools menu, or another course) there is no Submit;
    · a voicemail activity (js/cm-vm-transcribe.js) hands in once its Listening Check is checked, as before.
-   Wraps window.renderLessonCard (after js/cm-vm-transcribe.js), cmCaseFlow.tool and window.openTool. */
+   Wraps cmCaseFlow.tool and window.openTool. */
 (function(){
 "use strict";
 if(typeof window === "undefined" || typeof document === "undefined" || !window.cmCaseFlow) return;
@@ -17,17 +18,7 @@ const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;
 const say = m => { if(typeof toast === "function") toast(m); };
 let forBlock = null, viaActivity = false;
 
-/* the slide: no Submit */
-if(typeof window.renderLessonCard === "function"){
-  const __card = window.renderLessonCard;
-  window.renderLessonCard = function(l){
-    const html = __card.apply(this, arguments);
-    const b = l && l.cf && l.cf.block; if(!b || b.kind !== "activity" || String(html).indexOf("cfx-task-foot") < 0) return html;
-    const t = document.createElement("template"); t.innerHTML = String(html);
-    t.content.querySelectorAll(".cfx-task-foot .cfx-grade-go, .cfx-task-foot .vmt-go[onclick*=\"'check'\"]").forEach(n => n.remove());
-    return t.innerHTML;
-  };
-}
+/* (the task itself has no Submit: js/cm-case-flow.js and js/cm-vm-transcribe.js draw none) */
 
 /* which activity opened CaseWorX */
 const __tool = cmCaseFlow.tool;

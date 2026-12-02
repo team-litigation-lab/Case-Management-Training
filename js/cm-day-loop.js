@@ -226,7 +226,6 @@ function sideLab(d){
         <p class="dl-side-lead">Each one starts from an assumption (“Assuming …”): log one entry in the CMS. Work all ${acts.length}, in order.</p>
         <ol class="cfx-lab-list cfx-lab-of">${acts.map(([l, li], k) => { const b = l.cf.block, of = l.cf.of, ref = of ? `Practices: ${of.h.split(" ")[0]} ${cut(of.cf.block.title, 40)}` : "";
           return `<li><button type="button" onclick="cmCaseFlow.labGo(${d.id},${li})" title="${E(b.title)}: go to this side exercise"><span class="n">${k + 1}</span><span class="tt"><span class="t">${E(cut(b.title, 54))}</span>${ref ? `<span class="of">${E(ref)}</span>` : ""}</span></button></li>`; }).join("")}</ol>
-        <div class="cfx-ex-go dl-side-go"><button type="button" class="btn btn-primary" onclick="cmCaseFlow.toReady(${d.id})">⏭ On to 🎯 Ready for the Knowledge Check?</button></div>
       </div></div>
     </div>`;
 }
@@ -342,13 +341,9 @@ html body .cfx.dl-drive .cfx-what-k.cfx-what-k.cfx-what-k{color:#fff !important;
 .dl-think-t summary::-webkit-details-marker{display:none;}
 .dl-think-t[open] span{position:absolute;z-index:5;left:0;top:calc(100% + 4px);width:min(420px,70vw);padding:8px 10px;border-radius:8px;background:#fff;border:2px solid #1E2340;box-shadow:0 6px 18px rgba(30,35,64,.2);font-weight:700;}
 .dl-side-lead{margin:0 0 10px;font:700 17px/1.4 var(--font-ui,'Inter',sans-serif);color:#2B3147;}
-.dl-side-go{margin-top:14px !important;justify-content:center !important;}
 /* ⏭ On to 🎯 Ready for the Knowledge Check?: centred under the activities, in the deck's navy button with orange-to-white grid lines */
-.cfx-ex-go .btn.btn-primary{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#2A3160 0%,#1E2340 55%,#161A33 100%) !important;border:2px solid #DB8437 !important;color:#fff !important;font-weight:800 !important;box-shadow:0 10px 22px -12px rgba(30,35,64,.8) !important;}
-.cfx-ex-go .btn.btn-primary::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55;background:linear-gradient(90deg,#DB8437 0%,#F3B77F 45%,#fff 100%);
   -webkit-mask:repeating-linear-gradient(90deg,#000 0 1px,transparent 1px 18px),repeating-linear-gradient(0deg,#000 0 1px,transparent 1px 18px);
   mask:repeating-linear-gradient(90deg,#000 0 1px,transparent 1px 18px),repeating-linear-gradient(0deg,#000 0 1px,transparent 1px 18px);}
-.cfx-ex-go .btn.btn-primary:hover{background:linear-gradient(135deg,#353D75 0%,#262C52 55%,#1E2340 100%) !important;}
 `;
   document.head.appendChild(st);
 }
