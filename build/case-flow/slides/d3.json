@@ -69,13 +69,13 @@
   },
   "d3m1-a1": {
     "image": "checklist-qa",
-    "situation": "File date 07/20/2026. The pre-demand audit (Specials, wages, gap record) is **yours to re-check**. Atty. Thorne approved $10,000 limits, a Limited Release, Smith's affidavit, 30 days from receipt. The draft awaits **you**.",
+    "situation": "It is 07/20/2026. Atty. Thorne approved the terms: **$10,000 limits**, a Limited Release, Smith's affidavit and 30 days from receipt. The draft demand and the pre-demand audit wait for **your final check**.",
     "steps": [
-      "Download the documents from 📁 Source Files. Re-check the bills, wages and Gap Record against the file yourself, then check the draft against the Big Four.",
-      "Put the packet in this order: demand letter, exhibit index, then Exhibits A–J, **liability first** (A–D), then records and bills, MRI, Causation Letter, wages, Gap Record, Dec Page.",
-      "Merge everything into one searchable PDF (run OCR), add a bookmark for each section, and Bates-number every page once.",
-      "Name the file the firm's way, ending in _DRAFT, and file it in CMS → Doc Hub so it reaches folder 05 Insurance.",
-      "After Atty. Thorne signs, email it to Dana Whitfield, log each fix as a CMS task, and set the deadline from her **written acknowledgement**."
+      "Download the case documents from 📁 Source Files. Re-check the Specials ledger bill by bill, the employer-verified wages and the Gap Record against the documents behind them.",
+      "Audit the draft demand against **the Big Four** and the Final Scrub. Log each problem you find as a dated, assigned task in the CMS instead of fixing it silently.",
+      "Put the packet in this order: demand letter, exhibit index, then Exhibits A–J with **liability first** (A–D), then records and bills, MRI, Causation Letter, wages, Gap Record, Dec Page.",
+      "Merge it into one searchable PDF (run OCR), bookmark each section and Bates-number every page once. Name it the firm's way, ending in _DRAFT, and file it in CMS → Doc Hub.",
+      "After Atty. Thorne signs, email it to Dana Whitfield from the Email Workspace and ask her to confirm receipt. Docket the deadline from **her written acknowledgement**."
     ],
     "deliver": "An audited, emailed demand with **written acknowledgement** and its deadline docketed",
     "purpose": "Keystone's 30 days run from receipt: **without proof, no deadline** to hold",
@@ -254,11 +254,11 @@
   },
   "d3m2-a1": {
     "image": "phone-call",
-    "situation": "Assuming Dana Whitfield has **offered $3,500** citing the gap and a degenerative MRI, and Atty. Thorne's authority is no counter, the offer needs logging.",
+    "situation": "Assuming Dana Whitfield has **offered $3,500** citing the gap and a degenerative MRI, and Atty. Thorne's written authority allows no counter-offer, you log the offer and draft the reply.",
     "side": true,
     "steps": [
-      "In CMS → Notes → Case Notes, log her offer in her exact words, and tell **Atty. Thorne** the same day.",
-      "In the Email Workspace, draft the 08/06/2026 reply for his approval, answering the gap with facts from the records. Make no counter-offer."
+      "In CMS → Notes → Case Notes, log the 08/05/2026 offer and her reasons in **her exact words**, then report it to Atty. Thorne the same day.",
+      "In the Email Workspace, draft the 08/06/2026 written reply for Atty. Thorne's approval. Answer the gap only with dated facts from the records, and **make no counter-offer**."
     ],
     "deliver": "A logged offer, **a same-day report**, a drafted rebuttal",
     "purpose": "A careless word on this call **cracks the demand** before 08/21/2026",
@@ -316,11 +316,11 @@
   },
   "d3m2-rel": {
     "image": "release-signature",
-    "situation": "Assuming Keystone's **Release of All Claims** has arrived for John Doe's signature, its clauses need checking against the approved terms.",
+    "situation": "Assuming Keystone's **Release of All Claims** has arrived for John Doe's signature, check every clause against the approved terms: a Limited Release of Robert Smith and Keystone only.",
     "side": true,
     "steps": [
-      "In CMS → Doc Hub → Case Files, replace the catch-all insurers clause, reserve **the UM claims**, and flag anything else for Atty. Thorne.",
-      "Email your review to Atty. Thorne for approval. Send nothing to John Doe."
+      "In CMS → Doc Hub → Case Files, go through the release clause by clause: replace the catch-all insurers clause, reserve **the UM claims**, and flag anything else for Atty. Thorne.",
+      "Email your review to Atty. Thorne from the Email Workspace for his written approval. **Send nothing to John Doe**, and route any request to sign the standard form first to him."
     ],
     "deliver": "An audited release sent **for Atty. Thorne's approval**",
     "purpose": "One unread line would **cost John Doe $30,000** of UM",
@@ -463,11 +463,11 @@
   },
   "d3m3-a1": {
     "image": "documents-audit",
-    "situation": "Assuming Peach State **asserts $1,860.00** and Atty. Thorne has signed off on the one-third reduction, the lien needs recording.",
+    "situation": "Assuming Peach State **asserts $1,860.00** and Atty. Thorne has signed off on the one-third reduction, you record the lien and clear every other possible lien holder.",
     "side": true,
     "steps": [
-      "In CMS → Settlement (BI/UM) → Medical Liens / Payoffs, show the math, **$1,860.00 – $620.00 = $1,240.00**, and mark every other possible lien holder as checked: none.",
-      "Log the 10/09/2026 acceptance only after Peach State confirms it in writing."
+      "In CMS → Settlement (BI/UM) → Medical Liens / Payoffs, show the math, **$1,860.00 – $620.00 = $1,240.00**, and record every other possible lien holder as a verified none, with its source.",
+      "Log the 10/09/2026 acceptance only once Peach State confirms it in writing, and attach that confirmation and **Atty. Thorne's approval** to the lien."
     ],
     "deliver": "$1,240.00 recorded **once confirmed in writing**",
     "purpose": "Every lien dollar left unproved comes out of **John Doe's net**",
@@ -579,11 +579,11 @@
   },
   "d3m3-a2": {
     "image": "negotiation",
-    "situation": "Assuming Riverton's ledger is corrected to **$6,105.00** and its billing manager agreed to $4,580.00 in a signed Payoff Letter, the Net Sheet needs updating.",
+    "situation": "Assuming Riverton's ledger is corrected to **$6,105.00** and its billing manager agreed to $4,580.00 in a signed Payoff Letter, you update the lien and the Net Sheet.",
     "side": true,
     "steps": [
-      "In CMS → Settlement (BI/UM) → Medical Liens / Payoffs, enter $4,580.00 and name the **signed Payoff Letter** as its source.",
-      "Log the call and the letter in CMS → Doc Hub, then recalculate the Net Sheet."
+      "In CMS → Settlement (BI/UM) → Medical Liens / Payoffs, enter $4,580.00 and name the **signed Payoff Letter** as its source, never the phone call.",
+      "Log the call and the letter in CMS → Doc Hub, then recalculate the Net Sheet and confirm that John Doe's **net is $20,359.92**."
     ],
     "deliver": "**A signed $4,580.00 Payoff Letter** logged, the Net Sheet recomputed",
     "purpose": "Without a signed Payoff Letter, **balance billing can follow** John Doe",
@@ -639,13 +639,13 @@
   },
   "d3m4-a1": {
     "image": "money-ledger",
-    "situation": "File date 10/13/2026. **$40,000.00 is received** in two streams; Peach State accepted $1,240.00 and Riverton $4,580.00; costs are $486.75. The final Net Sheet needs finishing before John Doe signs.",
+    "situation": "It is 10/13/2026. **$40,000.00 is in trust** from three checks. Peach State accepted $1,240.00, Riverton Spine & Rehab $4,580.00, and costs are $486.75. Finish the final Net Sheet before John Doe signs.",
     "steps": [
-      "On the Net Sheet's Recovery Ledger, enter each check **in its own stream**: Stream 1 is the $10,000 BI, Stream 2 the $30,000 UM. Apply the 33⅓% fee.",
-      "Split the costs and liens 25% to Stream 1 and 75% to Stream 2. Work out Stream 1's share first; Stream 2 gets what is left.",
-      "In the Lien Tracker, log each lien's amounts and payoff status. Make both tabs match the **BI/UM Master Financial Ledger** and the Trust Ledger.",
-      "Flag the future ESIs (possible repeat injections) to Atty. Thorne, then send him the Net Sheet to approve before John Doe signs.",
-      "At the disbursement gate, check each condition against its document. Then queue one **Trust Ledger** line for each Net Sheet line, for Atty. Thorne."
+      "In CMS → Settlement (BI/UM) → Medical Liens / Payoffs, fill in the Lien Tracker: each lien's asserted, audited and reduced figure from **the Payoff Letters**, and its payoff status.",
+      "On the Net Sheet's Recovery Ledger, enter each check **in its own stream**: Stream 1 is Keystone's $10,000 BI, Stream 2 the $30,000 UM. Take the 33⅓% fee from each stream.",
+      "Split the costs and both liens 25% to Stream 1 and 75% to Stream 2. Work out Stream 1's share first; Stream 2 gets **what is left**.",
+      "Make both tabs tie to the BI/UM Master Financial Ledger and the Trust Ledger. Flag the possible future ESIs to **Atty. Thorne** and send him the Net Sheet before John Doe signs.",
+      "At the disbursement gate, check each condition against its document. Then queue one Trust Ledger line for each Net Sheet line, for **Atty. Thorne's approval**."
     ],
     "deliver": "A two-tab Net Sheet reaching **$20,359.92 both ways**",
     "purpose": "John Doe signs on this Net Sheet: **one wrong cent** misstates his net",
@@ -718,11 +718,11 @@
   },
   "d3m4-pal": {
     "image": "escalation-alert",
-    "situation": "Assuming Vance & Kettering's **charging lien notice** for $6,666.67 has arrived and Atty. Thorne has ordered a hold, the file needs securing.",
+    "situation": "Assuming Vance & Kettering's **charging lien notice** for $6,666.67 has arrived and Atty. Thorne has ordered a hold, you log the notice and secure the money.",
     "side": true,
     "steps": [
-      "In CMS → Notes → Case Notes, log the notice and route it to Atty. Thorne. Send nothing to Vance & Kettering.",
-      "In CMS → Settlement (BI/UM) → Check Received / Disbursed, hold **$6,666.67** as Atty. Thorne instructed."
+      "In CMS → Notes → Case Notes, log the notice the day it arrives and route it to Atty. Thorne the same day. **Send nothing to Vance & Kettering**.",
+      "In CMS → Settlement (BI/UM) → Check Received / Disbursed, place a hold on **the disputed $6,666.67** as Atty. Thorne instructed, so none of it is paid out."
     ],
     "deliver": "The notice logged and **$6,666.67 held**",
     "purpose": "The disbursement waits on **a dispute only counsel resolves**",
@@ -814,11 +814,11 @@
   },
   "d3m2-bins": {
     "image": "money-ledger",
-    "situation": "Assuming Keystone **tendered the $10,000 BI limits** today and the liens are still unreduced, Atty. Thorne needs Stream 1's Net Sheet.",
+    "situation": "Assuming Keystone **tendered the $10,000 BI limits** today and the liens are still unreduced, Atty. Thorne needs Stream 1's Net Sheet before he reviews the tender with John Doe.",
     "side": true,
     "steps": [
-      "In the LSH Net Sheet, enter the $10,000.00 gross, 33⅓% fee, receipted costs and both liens. Label the 25% figure **a projection**.",
-      "In CMS → Tasks → + Add Task, send it to Atty. Thorne and flag that the money stays in trust."
+      "In the LSH Net Sheet, enter the $10,000.00 gross as tendered, the 33⅓% fee, the receipted costs and both liens as they stand today. Label the 25% figure **a projection**.",
+      "In CMS → Tasks → + Add Task, send the sheet to Atty. Thorne and flag, as a fact, that **the BI money stays in trust** until the liens resolve."
     ],
     "deliver": "A Stream 1 Net Sheet, **the projection labelled**, routed",
     "purpose": "Alone, the BI money **nets John Doe $0.00**; Atty. Thorne must see why",

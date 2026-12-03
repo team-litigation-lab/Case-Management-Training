@@ -28,11 +28,11 @@
   },
   "d5m1-a1": {
     "image": "data-entry",
-    "situation": "Assuming the **15 RFAs** have no row in the Discovery & Filing Tracker and their 01/04/2027 Certificate of Service sits unlogged, the log needs fixing.",
+    "situation": "Assuming the **15 RFAs** have no row in the Discovery & Filing Tracker and their 01/04/2027 Certificate of Service sits unlogged, you repair the log and report the miss.",
     "side": true,
     "steps": [
-      "In CMS → Litigation → Discovery & Filing Tracker, add the RFA row with a **deemed-admission flag**, and log the dated Certificate of Service.",
-      "In CMS → Tasks → + Add Task, tell Atty. Thorne today about anything that was missed. Never back-date an entry."
+      "In CMS → Litigation → Discovery & Filing Tracker, add the RFA row with a **deemed-admission flag**, then log the Certificate of Service dated 01/04/2027 that proves John Doe responded.",
+      "In CMS → Tasks → + Add Task, tell Atty. Thorne today what was missed. Log each late entry as a miss, and **never back-date it**."
     ],
     "deliver": "**A corrected, source-linked log**, misses reported the same day",
     "purpose": "A missed RFA deadline can mean **deemed admissions** against John Doe",
@@ -184,11 +184,11 @@
   },
   "d5m3-a1": {
     "image": "client-call",
-    "situation": "Assuming John Doe has **a new number** and his video deposition is 02/18/2027, the prep logistics and his questions need logging.",
+    "situation": "Assuming John Doe has **a new number** and his video deposition is 02/18/2027, you log the prep logistics and route the questions he asks you.",
     "side": true,
     "steps": [
-      "In CMS → Tasks, log his new number, the **02/16/2027 test call** and the 10:00 a.m. deposition at Riverton Court Reporting.",
-      "Send each question he asked to Atty. Thorne, in his own words. Answer none, and give him no script."
+      "In CMS → Tasks, log his new number, the **02/16/2027 test call** and the 10:00 a.m. videoconference deposition with Riverton Court Reporting.",
+      "Send each question he asked to Atty. Thorne in John's own words. Answer none of them yourself, and give him **no script** or suggested wording."
     ],
     "deliver": "Logistics logged and **his questions routed** in his words",
     "purpose": "A calm, prepared John gives **shorter, more accurate answers** on 02/18/2027",
@@ -338,11 +338,11 @@
   },
   "d5m4-a2": {
     "image": "email-outreach",
-    "situation": "Assuming Robert Smith's new address is **confirmed on two sources**, his service and the answer date need logging.",
+    "situation": "Assuming Robert Smith's new address is **confirmed on two sources**, you log his service and the date his answer is due.",
     "side": true,
     "steps": [
-      "In CMS → Notes → Case Notes, log service at 4410 Quarry Ridge Ct, Millbrook. Then add **the answer date** in CMS → Calendar.",
-      "In CMS → Notes → Case Notes, explain why a Skip-Trace on John Doe isn't justified yet: its gate is not met."
+      "In CMS → Notes → Case Notes, log service on 10/14/2026 at 4410 Quarry Ridge Ct, Millbrook. Then add **the answer date** in CMS → Calendar.",
+      "In CMS → Notes → Case Notes, explain why a Skip-Trace on John Doe isn't justified yet, testing **Day 1's three criteria** one by one."
     ],
     "deliver": "A service record through **the answer date**",
     "purpose": "An unserved defendant stalls the case; **an unreachable client** imperils his deposition",
@@ -523,11 +523,12 @@
   },
   "d5-drive": {
     "image": "checklist-qa",
-    "situation": "07/30/2027, 3:00 p.m. The award is **disbursed**, and the file waits on **Atty. Thorne's sign-off**.",
+    "situation": "It is 07/30/2027, 3:00 p.m. The award is **disbursed**, and the file closes only on **Atty. Thorne's sign-off**.",
     "steps": [
-      "File the litigation and ADR papers in the CMS so they reach **09 Litigation & ADR**.",
-      "Run ✓ Check my drive. Confirm the drive holds every document filed in the CMS, across all nine folders.",
-      "In Case Notes, write the closing checklist for Atty. Thorne to sign off. Do not move the folder in your training drive."
+      "In CMS → Doc Hub, file each litigation and ADR paper from 📁 Source Files, so its backup copy lands in **09 Litigation & ADR**.",
+      "Open 📂 My Backup Drive and run ✓ Check my drive. Confirm the drive holds every document filed in the CMS, across **all nine folders**.",
+      "In your Backup Drive, make sure every superseded version is labeled and **no draft is unlabeled**.",
+      "In CMS → Notes → Case Notes, write the closing checklist for Atty. Thorne's sign-off. **Do not move the folder** in your training drive."
     ],
     "deliver": "A complete, checked backup **ready to close**",
     "purpose": "Years later, **anyone can find any page**",

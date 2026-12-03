@@ -482,7 +482,7 @@ window.CM_CF_SCRIPTS = {
  },
  "d2m2-a1": {
   "task": {
-   "say": "• Skill activity, a few minutes: two steps, one entry logged; the assumption it starts from is on the next slide\n• Step 1: In CMS › Liens › Outstanding Case Liens, record Riverton's LOP, signed by John Doe and Atty. Thorne. Email it with the HIPAA authorization\n• And send it with the HIPAA authorization from the Email Workspace\n• Step 2: In CMS › Notes › Case Notes, note that Summit Imaging declined the LOP and Harbor Point MedPay pays instead. Calendar the rental's end, 03/19/2026"
+   "say": "• Skill activity, a few minutes: two steps, one entry logged; the assumption it starts from is on the next slide\n• Step 1: In CMS › Liens › Outstanding Case Liens, record Riverton's LOP, signed by John Doe and Atty. Thorne. Email it with the HIPAA authorization\n• And send it with the HIPAA authorization from the Email Workspace\n• Step 2: In CMS › Notes › Case Notes, log the declined Summit Imaging LOP request; Harbor Point MedPay pays. Calendar the rental's end, 03/19/2026"
   },
   "case": {
    "say": "• Assuming Riverton Spine & Rehab is out of network for Peach State and Atty. Thorne has approved its LOP, the LOP now needs sending and logging\n• Everything before that is taken as done: nobody rebuilds the file to get here\n• What they hand in: One counsel-approved LOP sent, one declined, both logged"
