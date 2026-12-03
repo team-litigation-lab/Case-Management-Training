@@ -5457,13 +5457,18 @@ function roadmapGo(dayId, slide){
   if(slide === "kc"){   // a Learning Check: the day's Knowledge Check
     if(state.presenting && typeof presenterEnd === "function") presenterEnd(true);
     if(!(state.view === "day" && state.dayId === dayId)) goto("day", dayId);
-    setTimeout(() => goToKnowledgeCheckWithInterstitial(), 0);
+    setTimeout(() => { state.slidePages = 1; state.slidePage = 0; goToKnowledgeCheckWithInterstitial(); }, 0);   // (a slide split into pages: the check, not its next page)
     return;
   }
   if(state.view === "day" && state.dayId === dayId){
     if(slide == null) return;
     state.dayViewMode = "slides";
     if(state.presenting && typeof presenterJump === "function") presenterJump(slide); else goToSlide(slide);
+    return;
+  }
+  if(state.presenting && typeof presenterJump === "function"){   // another day in Presenter view: the presentation goes on, on that day's slide (goto would end it)
+    state.view = "day"; state.dayId = dayId; state.dayViewMode = "slides"; state.maxSlideReached = 9999;
+    presenterJump(slide == null ? 0 : slide); render();
     return;
   }
   goto("day", dayId);

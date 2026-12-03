@@ -256,7 +256,7 @@ None.
 | `vm-answer-keys.cjs` | voicemail answer keys grade a correct answer right: the number as heard, a "no" not taken for a "yes", audit kinds |
 | `worker-guards.cjs` | Worker guards (a renewal stays on the trainee's own record, a trainee's review is the auto-review, certificates are their own, a bad body is a 400) |
 
-## Browser checks (93)
+## Browser checks (94)
 
 | Check | What it covers |
 |---|---|
@@ -329,6 +329,7 @@ None.
 | `requests.cjs` | Server requests (sparing, batched, none in the background) |
 | `restore-fail.cjs` | ☁ A saved copy this device couldn't read is never saved over: two failed reads, a read slower than the 4-second save, an answer with no value or no data at sign-in on a new computer, or a reload or a second tab while it is unread, leave the server's notes, Net Sheet and filing as they were, the trainee is told nothing is saved until it loads (Try again), and once a read succeeds the saved work is restored and saving starts again |
 | `ring-inject.cjs` | The trainer's injected call rings every trainee; answered or missed, it counts under Case Calls |
+| `roadmap-presenter.cjs` | 🗺 Roadmap in 🖥 Presenter view: a topic on another day opens its slide and the presentation goes on (the slides window follows) |
 | `roadmap.cjs` | 🗺 Roadmap lists every day and its topics (in place of the day cards' ☰ Topics), Part 2 as the daily loop's steps in order, numbered as shown, and opens a reached topic |
 | `run-now.cjs` | ⚡ Run now: every manual trigger a trainer has sits in one menu on the Admin header and the 🏅 Scorecard banner; each item calls the same function as its own button, says what came back (the AI check's error too), fits at 1366×768 and is never shown to a trainee |
 | `safe-logout.cjs` | Logging out never loses work: a failed save keeps the device's data (backed up, uploaded to orphan:<id>:<ms>), a confirmed save clears every personal key, a merged account is sent back to the Portal unwiped |
