@@ -45,6 +45,7 @@ export const BUILD = [
 // Scripts under build/ that write files but are not rebuilt here, and why (merge-main-generated.mjs checks this list).
 export const NOT_REBUILT = {
   'build/case-flow/terms.cjs': 'rewrites the sources themselves; run by build.cjs',
+  'build/script-cache.cjs': 'writes v/ (not committed, .gitignore) at every deploy: wrangler.json build.command',
   'build/case-flow/slides/assemble.cjs': 'run by build.cjs',
   'build/case-flow/scripts/assemble.cjs': 'run by build.cjs',
   'build/case-flow/sim/assemble.cjs': 'run by build.cjs',

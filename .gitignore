@@ -4,3 +4,5 @@ http:/
 https:/
 __pycache__/
 node_modules/
+# ⚡ the scripts, copied under their fingerprints by build/script-cache.cjs on every deploy; not committed
+/v/

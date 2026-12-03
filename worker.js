@@ -341,7 +341,25 @@ async function stampAssets(env, request, html) {
     } catch (e) { v = ""; }
     known.set(f, v || deploy.replace(/[^A-Za-z0-9]/g, "").slice(0, 16) || "dev");
   }));
-  return html.replace(LOCAL_ASSET, (all, pre, q, f) => `${pre}${f}?v=${known.get(f)}${q}`);
+  // ⚡ a script build/script-cache.cjs copied to /v/<fingerprint>/ loads from there, which browsers keep for a year (_headers)
+  const cached = await scriptCache(env, request, deploy);
+  return html.replace(LOCAL_ASSET, (all, pre, q, f) => {
+    const rel = f.replace(/^\//, ""), v = cached[rel];
+    return v ? `${pre}/v/${v}/${rel}?v=${v}${q}` : `${pre}${f}?v=${known.get(f)}${q}`;
+  });
+}
+// v/manifest.json ({"js/<name>.js": "<fingerprint>"}), written by build/script-cache.cjs at every deploy; {} without it
+const SCRIPT_CACHE = new Map();
+async function scriptCache(env, request, deploy) {
+  if (deploy !== "dev" && SCRIPT_CACHE.has(deploy)) return SCRIPT_CACHE.get(deploy);
+  let m = {};
+  try {
+    const r = await env.ASSETS.fetch(new Request(new URL("/v/manifest.json", request.url)));
+    if (r.ok) { const j = await r.json(); if (j && typeof j === "object") m = j; }
+  } catch (e) { m = {}; }
+  if (SCRIPT_CACHE.size > 4) SCRIPT_CACHE.clear();
+  SCRIPT_CACHE.set(deploy, m);
+  return m;
 }
 
 /* ---------- trainee IDs (must match the portal's generateTraineeId) ---------- */
