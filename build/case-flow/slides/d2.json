@@ -89,12 +89,12 @@
   },
   "d2m1-a1": {
     "image": "email-outreach",
-    "situation": "Assuming claims are open with Keystone (BI and PD), Harbor Point (Host UM, PIP) and Cardinal State, **no adjuster assigned**, **five letters** must go out on 02/17/2026.",
+    "situation": "Assuming claims are open with Keystone (BI and PD), Harbor Point (Host UM, PIP) and Cardinal State (no adjuster assigned yet), **five letters** must go out today, 02/17/2026.",
     "side": true,
     "steps": [
-      "In CMS → Insurance, fill in each layer's claim number, adjuster and limit, noting **where each limit came from**. Keep limits preliminary.",
-      "In CMS → Doc Hub → Others, draft three letters of representation and **two notices**, one for each carrier.",
-      "After Atty. Thorne signs, send each one, calendar a check that it arrived, and update each layer's status as replies come in."
+      "In CMS → Insurance, fill in each layer's claim number, adjuster and limit from the claim calls, noting **where each limit came from**. Keep the projection marked preliminary.",
+      "In CMS → Doc Hub → Others, draft three letters of representation, to Keystone, Harbor Point and Cardinal State, and **two notices**, to Bluewater and Peach State.",
+      "After Atty. Thorne signs, send each one by the carrier's preferred method and calendar a check that it arrived. As replies come in, update **each layer's status** in CMS → Insurance."
     ],
     "deliver": "Five letters **signed, sent and logged**, each correctly addressed, follow-ups calendared",
     "purpose": "One wrong letter risks **the UM coverage** or hands Keystone his private details",
@@ -237,11 +237,11 @@
   },
   "d2m2-a1": {
     "image": "medical-visit",
-    "situation": "Assuming Riverton Spine & Rehab is **out of network** for Peach State and Atty. Thorne has approved its LOP, the LOP now needs sending and logging.",
+    "situation": "Assuming Riverton Spine & Rehab is out of network for Peach State and Atty. Thorne has approved its Letter of Protection (LOP), you now **send it and log it**.",
     "side": true,
     "steps": [
-      "In CMS → Liens → Outstanding Case Liens, record Riverton's LOP, signed by John Doe and Atty. Thorne. Email it with the **HIPAA authorization**.",
-      "In CMS → Notes → Case Notes, note that Summit Imaging declined the LOP and Harbor Point MedPay pays instead. Calendar the rental's end, 03/19/2026."
+      "In CMS → Liens → Outstanding Case Liens, record Riverton's LOP, signed by John Doe and Atty. Thorne. Then, from the Email Workspace, send it with the **HIPAA authorization** attached.",
+      "In CMS → Notes → Case Notes, note that you declined Summit Imaging's LOP request, naming **Harbor Point MedPay** as the payer. Then put the rental's end date, 03/19/2026, on the CMS Calendar."
     ],
     "deliver": "One **counsel-approved LOP** sent, one declined, both logged",
     "purpose": "A needless LOP makes **a bill MedPay would pay** a lien on his recovery",
@@ -321,11 +321,11 @@
   },
   "d2m2-a2": {
     "image": "phone-call",
-    "situation": "Assuming the No Contact Protocol has been maxed and John Doe **calls back on 04/17**, his re-engagement now needs logging before the letter's date.",
+    "situation": "Assuming the No Contact Protocol has been maxed and John Doe **calls you back on 04/17**, log his call and restore the file before the Final Warning Letter's **04/20 response date**.",
     "side": true,
     "steps": [
-      "In CMS → Notes → Case Notes, log the call using **his own words**. Add no diagnosis and no advice.",
-      "In CMS → Calendar, book his 04/21 and 04/23 visits. Then set the file back to active in CMS → Case Status."
+      "In CMS → Notes → Case Notes, file a privileged GIRP note of the call, quoting **his own words**. Add no label, no diagnosis and no advice.",
+      "In CMS → Calendar, book his 04/21 and 04/23 visits. Then, in CMS → Case Status, set the file back to active and **clear the Drop Warning**."
     ],
     "deliver": "His words logged, visits booked, **the file restored**",
     "purpose": "**Silence is a symptom**: find the cause before anyone calls it non-compliance",
@@ -445,11 +445,11 @@
   },
   "d2m3-a1": {
     "image": "client-call",
-    "situation": "Assuming John Doe has agreed to a **recorded call** about why he waited 14 days, his four reasons now need capturing in his own words.",
+    "situation": "Assuming John Doe has agreed to a recorded call about why he waited 14 days to treat, you now capture **his four reasons** in his own words.",
     "side": true,
     "steps": [
-      "Take the recorded call below. Say the date, get his consent, ask open questions only, and read his answers back to him.",
-      "File a privileged GIRP note in CMS → Notes → Case Notes **the same day**, plus a dated task for each supporting document."
+      "Take the recorded call below. Open with the date and his consent, ask **open questions only**, never suggest a reason, and read his answers back to him.",
+      "File a privileged GIRP note in CMS → Notes → Case Notes **the same day**, then add a dated task in CMS → Tasks for each document that backs up his account."
     ],
     "deliver": "**All four reasons** in his words, the GIRP note filed",
     "purpose": "A suggested reason proves nothing: **only his own words**, backed by documents, hold up",
@@ -662,11 +662,11 @@
   },
   "d2m4-a2": {
     "image": "strategy-session",
-    "situation": "Assuming Atty. Thorne has decided on a **time-limited BI demand**, served 07/20/2026, his strategy decisions now need recording on the file.",
+    "situation": "Assuming Atty. Thorne has decided on a **time-limited BI demand**, to be served 07/20/2026, you now record **each decision he made** and turn each into a task.",
     "side": true,
     "steps": [
-      "In CMS → Notes → Case Notes, write down each decision, the date it was made, and that **Atty. Thorne made it**.",
-      "In CMS → Tasks, add one task with an owner for each decision. Do not suggest any demand amount."
+      "In CMS → Notes → Case Notes, record each decision from the session, the date it was made, and that **Atty. Thorne made it**, in his words where he gave a reason.",
+      "In CMS → Tasks, add one task for each decision, with an owner and a date. **Propose no demand amount**; that is Atty. Thorne's call."
     ],
     "deliver": "A dated decision record, **attributed to Atty. Thorne**, tasked",
     "purpose": "The demand follows this session: **an unrecorded decision** leaves the file adrift",
@@ -978,12 +978,13 @@
   },
   "d2-drive": {
     "image": "medical-visit",
-    "situation": "04/24/2026, 3:30 p.m. Four **treatment documents** are filed in the CMS, and a **bill sits in the records folder**.",
+    "situation": "04/24/2026, 3:30 p.m. Four **treatment documents** are on John Doe's file, and a colleague saved the Summit Imaging bill in **the records folder** of your Drive.",
     "steps": [
-      "Open 📁 Source Files and file each of the four documents in the CMS. Each copy then lands in **its folder on your Drive**.",
-      "In Google Drive, find the Summit Imaging bill in 03 Medical Records. Move it to 04 Bills & Invoices and rename it the firm's way.",
-      "Open 📂 My Backup Drive and run ✓ Check my drive.",
-      "In CMS → Notes → Case Notes, write two sentences: what goes in each folder, and why a bill in the records folder hurts the damages claim."
+      "Open 📁 Source Files and file in the CMS any of the four treatment documents not filed yet, so each copy lands in **its folder on your Drive**.",
+      "In Google Drive, open 03 Medical Records and find the Summit Imaging bill your colleague saved there. **Move it, don't copy it**, into 04 Bills & Invoices.",
+      "Still in Google Drive, rename that bill by the **firm's naming convention**, because your colleague saved it under a name of their own.",
+      "Open 📂 My Backup Drive and run **✓ Check my drive**, which should report that no folder is missing.",
+      "In CMS → Notes → Case Notes, write two sentences: what belongs in the records folder and what in the bills folder, and why a **bill among the records** hurts the damages claim."
     ],
     "deliver": "Records and bills **each in their own folder**, checked",
     "purpose": "The Specials audit reads **the bills folder only**",

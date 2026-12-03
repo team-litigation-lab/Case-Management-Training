@@ -353,14 +353,14 @@ window.CM_CF_SLIDES = {
  },
  "d1m1-open": {
   "image": "data-entry",
-  "situation": "02/09/2026. The raw file is in and a colleague keyed **a draft intake record** into the CMS. Atty. Thorne wants the matter **active today**.",
+  "situation": "02/09/2026. John Doe's raw file is in, and a colleague has keyed **a draft intake record** into the CMS. Atty. Thorne wants the matter **active today**.",
   "steps": [
-   "Open 🗂 LSH CaseWorX. In New Case, run the **Conflict Check** on every party's full legal name before you do anything else.",
-   "Check each draft field against the documents: date of loss, names, roles, John Doe's seat, date of birth, report number.",
-   "Fix each mistake you find. In Case Notes, say which document shows the right answer. Never change a field without a note.",
-   "Put the SOL, **02/06/2028**, on the CMS Calendar with reminders. Then list all six people and their roles under Parties.",
-   "In CMS → Insurance, enter the three layers in order. Anything not known yet, write down and follow up. **Never guess.**",
-   "Log the retainer and HIPAA authorization, file each intake document, and send Atty. Thorne a note of what you fixed."
+   "Open 🗂 LSH CaseWorX and go to New Case. Before you do anything else, run the **Conflict Check** on every party's full legal name and record the result.",
+   "Compare the draft record, **field by field**, with the intake documents and the Police Report: date of loss, names and roles, where John Doe sat, date of birth, report number.",
+   "Fix every mistake you find, and in CMS → Notes → Case Notes, name the document that shows the right answer. **Never change a field silently.**",
+   "On the CMS Calendar, enter the SOL deadline, **02/06/2028**, with reminders. Under Parties Involved, list all six people with their roles, then log the retainer and HIPAA authorization.",
+   "In CMS → Insurance, enter the three layers in order. Record anything not known yet as a gap with a calendared follow-up, mark the projection preliminary, and **never guess a limit**.",
+   "In CMS → Doc Hub, file each intake document under its category, named the firm's way. Then, in Case Notes, tell Atty. Thorne **what you corrected**."
   ],
   "deliver": "An active matter, **every field verified**, corrections noted to Atty. Thorne",
   "purpose": "A file opened wrong stays wrong: **every later step** trusts this record",
@@ -381,13 +381,14 @@ window.CM_CF_SLIDES = {
  },
  "d1m1-drive": {
   "image": "documents-audit",
-  "situation": "02/09/2026, 4:30 p.m. John Doe's matter is **active in the CMS**, and nothing is on **the firm's backup drive** yet.",
+  "situation": "02/09/2026, 4:30 p.m. John Doe's matter is **active in the CMS**, but nothing is on **the firm's backup drive** yet. Today you build it to the firm standard.",
   "steps": [
-   "Open 📁 Case Backup Files. If your Drive isn't linked yet, paste your folder's link in the **Backup Drive panel**.",
-   "In Google Drive, make the folder 01 Clients. Inside it, make Doe-John, and inside Doe-John, make the nine numbered folders.",
-   "Beside 01 Clients, add 02 Firm Administration with its two folders, then 03 Templates and 04 Closed Files. Copy every name exactly.",
-   "In 📂 My Backup Drive, submit your folders, fix anything it flags, and run **✓ Check my drive** until nothing is missing.",
-   "In CMS → Notes → Case Notes, write which folder the retainer, the Police Report and the HIPAA authorization each belong in, and why."
+   "Open 📁 Case Backup Files. If your Google Drive isn't linked yet, share your folder as Editor and paste its link in the **Backup Drive panel**.",
+   "In Google Drive, make a folder named 01 Clients. Inside it, make the client folder **Doe-John**, last name first.",
+   "Inside Doe-John, make the nine numbered folders, from 01 Intake & Retainer to 09 Litigation & ADR, named and ordered **exactly as the standard** has them.",
+   "Beside 01 Clients, add **02 Firm Administration** with its two folders, 01 Policies & SOPs and 02 Compliance & CLE, then 03 Templates and 04 Closed Files.",
+   "In 📂 My Backup Drive, submit your folders for grading, fix anything it flags, and run **✓ Check my drive** until nothing is missing.",
+   "In CMS → Notes → Case Notes, write which folder the signed retainer, the Police Report and the HIPAA authorization each belong in, and **why each goes there**."
   ],
   "deliver": "A linked drive **built to standard**, confirmed by a clean check",
   "purpose": "A covering Case Manager must **find any document in seconds**",
@@ -803,11 +804,11 @@ window.CM_CF_SLIDES = {
  },
  "d1m3-a1": {
   "image": "client-call",
-  "situation": "Assuming John Doe's voicemail is transcribed and **Keystone has asked to record him**, the firm's instruction and his first visit now need logging.",
+  "situation": "Assuming John Doe's voicemail is transcribed and **Keystone has asked to record him**, your job now is to stop that contact in writing and line up his first visit.",
   "side": true,
   "steps": [
-   "In the Email Workspace, tell Dana Whitfield the firm represents John Doe: no direct contact, and any Recorded Statement goes **through the firm**.",
-   "Log that email in CMS → Notes → Case Notes. In CMS → Tasks, add a dated task to book his Riverton Urgent Care visit."
+   "In the Email Workspace, tell Dana Whitfield at Keystone that the firm represents John Doe and all contact, including any Recorded Statement request, goes **through the firm**. Say nothing about his injuries.",
+   "Log that email in CMS → Notes → Case Notes. Then, in CMS → Tasks, add a task **with a date** to book his first visit at Riverton Urgent Care."
   ],
   "deliver": "Keystone told in writing, **every contact logged**, the first visit tasked",
   "purpose": "The other side **has already called him**: today's plan stops the next call",
@@ -1762,12 +1763,12 @@ window.CM_CF_SLIDES = {
  },
  "d1m4-a2": {
   "image": "cms-screen",
-  "situation": "Assuming the set-up is in, the **$40,000 stack verified** and the first treatment records on file, Atty. Thorne now needs the Case Plan.",
+  "situation": "Assuming the set-up is in, the **$40,000 stack verified** and the first treatment records on file, Atty. Thorne is now waiting on **your Case Plan**.",
   "side": true,
   "steps": [
-   "In the Action Plan Editor, list the three insurance layers in order and mark the total as a **preliminary** projection.",
-   "Top of the risks band: the Treatment Gap in days, from the records. Under it, John Doe's 03/04 account, its documents marked requested.",
-   "Put the SOL filing deadline on the CMS Calendar, then send the plan to Atty. Thorne."
+   "In the Action Plan Editor, list the three insurance layers in order, BI, then Host UM, then Relative UM, and mark the total as a **preliminary projection**.",
+   "At the top of the risks band, enter the Treatment Gap **counted from the records**. Below it, add John Doe's account from the 03/04 call, with each supporting document marked requested.",
+   "Put the SOL filing deadline on the CMS Calendar, then route the finished Case Plan to **Atty. Thorne** for review."
   ],
   "deliver": "A Case Plan **routed to Atty. Thorne**, the filing window docketed",
   "purpose": "This plan is **the gate**: the Treatment Phase doesn't begin until it's routed",
@@ -1964,12 +1965,12 @@ window.CM_CF_SLIDES = {
  },
  "d2m1-a1": {
   "image": "email-outreach",
-  "situation": "Assuming claims are open with Keystone (BI and PD), Harbor Point (Host UM, PIP) and Cardinal State, **no adjuster assigned**, **five letters** must go out on 02/17/2026.",
+  "situation": "Assuming claims are open with Keystone (BI and PD), Harbor Point (Host UM, PIP) and Cardinal State (no adjuster assigned yet), **five letters** must go out today, 02/17/2026.",
   "side": true,
   "steps": [
-   "In CMS → Insurance, fill in each layer's claim number, adjuster and limit, noting **where each limit came from**. Keep limits preliminary.",
-   "In CMS → Doc Hub → Others, draft three letters of representation and **two notices**, one for each carrier.",
-   "After Atty. Thorne signs, send each one, calendar a check that it arrived, and update each layer's status as replies come in."
+   "In CMS → Insurance, fill in each layer's claim number, adjuster and limit from the claim calls, noting **where each limit came from**. Keep the projection marked preliminary.",
+   "In CMS → Doc Hub → Others, draft three letters of representation, to Keystone, Harbor Point and Cardinal State, and **two notices**, to Bluewater and Peach State.",
+   "After Atty. Thorne signs, send each one by the carrier's preferred method and calendar a check that it arrived. As replies come in, update **each layer's status** in CMS → Insurance."
   ],
   "deliver": "Five letters **signed, sent and logged**, each correctly addressed, follow-ups calendared",
   "purpose": "One wrong letter risks **the UM coverage** or hands Keystone his private details",
@@ -2773,11 +2774,11 @@ window.CM_CF_SLIDES = {
  },
  "d2m2-a1": {
   "image": "medical-visit",
-  "situation": "Assuming Riverton Spine & Rehab is **out of network** for Peach State and Atty. Thorne has approved its LOP, the LOP now needs sending and logging.",
+  "situation": "Assuming Riverton Spine & Rehab is out of network for Peach State and Atty. Thorne has approved its Letter of Protection (LOP), you now **send it and log it**.",
   "side": true,
   "steps": [
-   "In CMS → Liens → Outstanding Case Liens, record Riverton's LOP, signed by John Doe and Atty. Thorne. Email it with the **HIPAA authorization**.",
-   "In CMS → Notes → Case Notes, note that Summit Imaging declined the LOP and Harbor Point MedPay pays instead. Calendar the rental's end, 03/19/2026."
+   "In CMS → Liens → Outstanding Case Liens, record Riverton's LOP, signed by John Doe and Atty. Thorne. Then, from the Email Workspace, send it with the **HIPAA authorization** attached.",
+   "In CMS → Notes → Case Notes, note that you declined Summit Imaging's LOP request, naming **Harbor Point MedPay** as the payer. Then put the rental's end date, 03/19/2026, on the CMS Calendar."
   ],
   "deliver": "One **counsel-approved LOP** sent, one declined, both logged",
   "purpose": "A needless LOP makes **a bill MedPay would pay** a lien on his recovery",
@@ -3185,11 +3186,11 @@ window.CM_CF_SLIDES = {
  },
  "d2m2-a2": {
   "image": "phone-call",
-  "situation": "Assuming the No Contact Protocol has been maxed and John Doe **calls back on 04/17**, his re-engagement now needs logging before the letter's date.",
+  "situation": "Assuming the No Contact Protocol has been maxed and John Doe **calls you back on 04/17**, log his call and restore the file before the Final Warning Letter's **04/20 response date**.",
   "side": true,
   "steps": [
-   "In CMS → Notes → Case Notes, log the call using **his own words**. Add no diagnosis and no advice.",
-   "In CMS → Calendar, book his 04/21 and 04/23 visits. Then set the file back to active in CMS → Case Status."
+   "In CMS → Notes → Case Notes, file a privileged GIRP note of the call, quoting **his own words**. Add no label, no diagnosis and no advice.",
+   "In CMS → Calendar, book his 04/21 and 04/23 visits. Then, in CMS → Case Status, set the file back to active and **clear the Drop Warning**."
   ],
   "deliver": "His words logged, visits booked, **the file restored**",
   "purpose": "**Silence is a symptom**: find the cause before anyone calls it non-compliance",
@@ -3473,12 +3474,13 @@ window.CM_CF_SLIDES = {
  },
  "d2-drive": {
   "image": "medical-visit",
-  "situation": "04/24/2026, 3:30 p.m. Four **treatment documents** are filed in the CMS, and a **bill sits in the records folder**.",
+  "situation": "04/24/2026, 3:30 p.m. Four **treatment documents** are on John Doe's file, and a colleague saved the Summit Imaging bill in **the records folder** of your Drive.",
   "steps": [
-   "Open 📁 Source Files and file each of the four documents in the CMS. Each copy then lands in **its folder on your Drive**.",
-   "In Google Drive, find the Summit Imaging bill in 03 Medical Records. Move it to 04 Bills & Invoices and rename it the firm's way.",
-   "Open 📂 My Backup Drive and run ✓ Check my drive.",
-   "In CMS → Notes → Case Notes, write two sentences: what goes in each folder, and why a bill in the records folder hurts the damages claim."
+   "Open 📁 Source Files and file in the CMS any of the four treatment documents not filed yet, so each copy lands in **its folder on your Drive**.",
+   "In Google Drive, open 03 Medical Records and find the Summit Imaging bill your colleague saved there. **Move it, don't copy it**, into 04 Bills & Invoices.",
+   "Still in Google Drive, rename that bill by the **firm's naming convention**, because your colleague saved it under a name of their own.",
+   "Open 📂 My Backup Drive and run **✓ Check my drive**, which should report that no folder is missing.",
+   "In CMS → Notes → Case Notes, write two sentences: what belongs in the records folder and what in the bills folder, and why a **bill among the records** hurts the damages claim."
   ],
   "deliver": "Records and bills **each in their own folder**, checked",
   "purpose": "The Specials audit reads **the bills folder only**",
@@ -3638,11 +3640,11 @@ window.CM_CF_SLIDES = {
  },
  "d2m3-a1": {
   "image": "client-call",
-  "situation": "Assuming John Doe has agreed to a **recorded call** about why he waited 14 days, his four reasons now need capturing in his own words.",
+  "situation": "Assuming John Doe has agreed to a recorded call about why he waited 14 days to treat, you now capture **his four reasons** in his own words.",
   "side": true,
   "steps": [
-   "Take the recorded call below. Say the date, get his consent, ask open questions only, and read his answers back to him.",
-   "File a privileged GIRP note in CMS → Notes → Case Notes **the same day**, plus a dated task for each supporting document."
+   "Take the recorded call below. Open with the date and his consent, ask **open questions only**, never suggest a reason, and read his answers back to him.",
+   "File a privileged GIRP note in CMS → Notes → Case Notes **the same day**, then add a dated task in CMS → Tasks for each document that backs up his account."
   ],
   "deliver": "**All four reasons** in his words, the GIRP note filed",
   "purpose": "A suggested reason proves nothing: **only his own words**, backed by documents, hold up",
@@ -4196,11 +4198,11 @@ window.CM_CF_SLIDES = {
  },
  "d2m4-a2": {
   "image": "strategy-session",
-  "situation": "Assuming Atty. Thorne has decided on a **time-limited BI demand**, served 07/20/2026, his strategy decisions now need recording on the file.",
+  "situation": "Assuming Atty. Thorne has decided on a **time-limited BI demand**, to be served 07/20/2026, you now record **each decision he made** and turn each into a task.",
   "side": true,
   "steps": [
-   "In CMS → Notes → Case Notes, write down each decision, the date it was made, and that **Atty. Thorne made it**.",
-   "In CMS → Tasks, add one task with an owner for each decision. Do not suggest any demand amount."
+   "In CMS → Notes → Case Notes, record each decision from the session, the date it was made, and that **Atty. Thorne made it**, in his words where he gave a reason.",
+   "In CMS → Tasks, add one task for each decision, with an owner and a date. **Propose no demand amount**; that is Atty. Thorne's call."
   ],
   "deliver": "A dated decision record, **attributed to Atty. Thorne**, tasked",
   "purpose": "The demand follows this session: **an unrecorded decision** leaves the file adrift",
@@ -4399,13 +4401,13 @@ window.CM_CF_SLIDES = {
  },
  "d3m1-a1": {
   "image": "checklist-qa",
-  "situation": "File date 07/20/2026. The pre-demand audit (Specials, wages, gap record) is **yours to re-check**. Atty. Thorne approved $10,000 limits, a Limited Release, Smith's affidavit, 30 days from receipt. The draft awaits **you**.",
+  "situation": "It is 07/20/2026. Atty. Thorne approved the terms: **$10,000 limits**, a Limited Release, Smith's affidavit and 30 days from receipt. The draft demand and the pre-demand audit wait for **your final check**.",
   "steps": [
-   "Download the documents from 📁 Source Files. Re-check the bills, wages and Gap Record against the file yourself, then check the draft against the Big Four.",
-   "Put the packet in this order: demand letter, exhibit index, then Exhibits A–J, **liability first** (A–D), then records and bills, MRI, Causation Letter, wages, Gap Record, Dec Page.",
-   "Merge everything into one searchable PDF (run OCR), add a bookmark for each section, and Bates-number every page once.",
-   "Name the file the firm's way, ending in _DRAFT, and file it in CMS → Doc Hub so it reaches folder 05 Insurance.",
-   "After Atty. Thorne signs, email it to Dana Whitfield, log each fix as a CMS task, and set the deadline from her **written acknowledgement**."
+   "Download the case documents from 📁 Source Files. Re-check the Specials ledger bill by bill, the employer-verified wages and the Gap Record against the documents behind them.",
+   "Audit the draft demand against **the Big Four** and the Final Scrub. Log each problem you find as a dated, assigned task in the CMS instead of fixing it silently.",
+   "Put the packet in this order: demand letter, exhibit index, then Exhibits A–J with **liability first** (A–D), then records and bills, MRI, Causation Letter, wages, Gap Record, Dec Page.",
+   "Merge it into one searchable PDF (run OCR), bookmark each section and Bates-number every page once. Name it the firm's way, ending in _DRAFT, and file it in CMS → Doc Hub.",
+   "After Atty. Thorne signs, email it to Dana Whitfield from the Email Workspace and ask her to confirm receipt. Docket the deadline from **her written acknowledgement**."
   ],
   "deliver": "An audited, emailed demand with **written acknowledgement** and its deadline docketed",
   "purpose": "Keystone's 30 days run from receipt: **without proof, no deadline** to hold",
@@ -4866,11 +4868,11 @@ window.CM_CF_SLIDES = {
  },
  "d3m2-a1": {
   "image": "phone-call",
-  "situation": "Assuming Dana Whitfield has **offered $3,500** citing the gap and a degenerative MRI, and Atty. Thorne's authority is no counter, the offer needs logging.",
+  "situation": "Assuming Dana Whitfield has **offered $3,500** citing the gap and a degenerative MRI, and Atty. Thorne's written authority allows no counter-offer, you log the offer and draft the reply.",
   "side": true,
   "steps": [
-   "In CMS → Notes → Case Notes, log her offer in her exact words, and tell **Atty. Thorne** the same day.",
-   "In the Email Workspace, draft the 08/06/2026 reply for his approval, answering the gap with facts from the records. Make no counter-offer."
+   "In CMS → Notes → Case Notes, log the 08/05/2026 offer and her reasons in **her exact words**, then report it to Atty. Thorne the same day.",
+   "In the Email Workspace, draft the 08/06/2026 written reply for Atty. Thorne's approval. Answer the gap only with dated facts from the records, and **make no counter-offer**."
   ],
   "deliver": "A logged offer, **a same-day report**, a drafted rebuttal",
   "purpose": "A careless word on this call **cracks the demand** before 08/21/2026",
@@ -4890,11 +4892,11 @@ window.CM_CF_SLIDES = {
  },
  "d3m2-bins": {
   "image": "money-ledger",
-  "situation": "Assuming Keystone **tendered the $10,000 BI limits** today and the liens are still unreduced, Atty. Thorne needs Stream 1's Net Sheet.",
+  "situation": "Assuming Keystone **tendered the $10,000 BI limits** today and the liens are still unreduced, Atty. Thorne needs Stream 1's Net Sheet before he reviews the tender with John Doe.",
   "side": true,
   "steps": [
-   "In the LSH Net Sheet, enter the $10,000.00 gross, 33⅓% fee, receipted costs and both liens. Label the 25% figure **a projection**.",
-   "In CMS → Tasks → + Add Task, send it to Atty. Thorne and flag that the money stays in trust."
+   "In the LSH Net Sheet, enter the $10,000.00 gross as tendered, the 33⅓% fee, the receipted costs and both liens as they stand today. Label the 25% figure **a projection**.",
+   "In CMS → Tasks → + Add Task, send the sheet to Atty. Thorne and flag, as a fact, that **the BI money stays in trust** until the liens resolve."
   ],
   "deliver": "A Stream 1 Net Sheet, **the projection labelled**, routed",
   "purpose": "Alone, the BI money **nets John Doe $0.00**; Atty. Thorne must see why",
@@ -5000,11 +5002,11 @@ window.CM_CF_SLIDES = {
  },
  "d3m2-rel": {
   "image": "release-signature",
-  "situation": "Assuming Keystone's **Release of All Claims** has arrived for John Doe's signature, its clauses need checking against the approved terms.",
+  "situation": "Assuming Keystone's **Release of All Claims** has arrived for John Doe's signature, check every clause against the approved terms: a Limited Release of Robert Smith and Keystone only.",
   "side": true,
   "steps": [
-   "In CMS → Doc Hub → Case Files, replace the catch-all insurers clause, reserve **the UM claims**, and flag anything else for Atty. Thorne.",
-   "Email your review to Atty. Thorne for approval. Send nothing to John Doe."
+   "In CMS → Doc Hub → Case Files, go through the release clause by clause: replace the catch-all insurers clause, reserve **the UM claims**, and flag anything else for Atty. Thorne.",
+   "Email your review to Atty. Thorne from the Email Workspace for his written approval. **Send nothing to John Doe**, and route any request to sign the standard form first to him."
   ],
   "deliver": "An audited release sent **for Atty. Thorne's approval**",
   "purpose": "One unread line would **cost John Doe $30,000** of UM",
@@ -5313,11 +5315,11 @@ window.CM_CF_SLIDES = {
  },
  "d3m3-a1": {
   "image": "documents-audit",
-  "situation": "Assuming Peach State **asserts $1,860.00** and Atty. Thorne has signed off on the one-third reduction, the lien needs recording.",
+  "situation": "Assuming Peach State **asserts $1,860.00** and Atty. Thorne has signed off on the one-third reduction, you record the lien and clear every other possible lien holder.",
   "side": true,
   "steps": [
-   "In CMS → Settlement (BI/UM) → Medical Liens / Payoffs, show the math, **$1,860.00 – $620.00 = $1,240.00**, and mark every other possible lien holder as checked: none.",
-   "Log the 10/09/2026 acceptance only after Peach State confirms it in writing."
+   "In CMS → Settlement (BI/UM) → Medical Liens / Payoffs, show the math, **$1,860.00 – $620.00 = $1,240.00**, and record every other possible lien holder as a verified none, with its source.",
+   "Log the 10/09/2026 acceptance only once Peach State confirms it in writing, and attach that confirmation and **Atty. Thorne's approval** to the lien."
   ],
   "deliver": "$1,240.00 recorded **once confirmed in writing**",
   "purpose": "Every lien dollar left unproved comes out of **John Doe's net**",
@@ -5552,11 +5554,11 @@ window.CM_CF_SLIDES = {
  },
  "d3m3-a2": {
   "image": "negotiation",
-  "situation": "Assuming Riverton's ledger is corrected to **$6,105.00** and its billing manager agreed to $4,580.00 in a signed Payoff Letter, the Net Sheet needs updating.",
+  "situation": "Assuming Riverton's ledger is corrected to **$6,105.00** and its billing manager agreed to $4,580.00 in a signed Payoff Letter, you update the lien and the Net Sheet.",
   "side": true,
   "steps": [
-   "In CMS → Settlement (BI/UM) → Medical Liens / Payoffs, enter $4,580.00 and name the **signed Payoff Letter** as its source.",
-   "Log the call and the letter in CMS → Doc Hub, then recalculate the Net Sheet."
+   "In CMS → Settlement (BI/UM) → Medical Liens / Payoffs, enter $4,580.00 and name the **signed Payoff Letter** as its source, never the phone call.",
+   "Log the call and the letter in CMS → Doc Hub, then recalculate the Net Sheet and confirm that John Doe's **net is $20,359.92**."
   ],
   "deliver": "**A signed $4,580.00 Payoff Letter** logged, the Net Sheet recomputed",
   "purpose": "Without a signed Payoff Letter, **balance billing can follow** John Doe",
@@ -5686,13 +5688,13 @@ window.CM_CF_SLIDES = {
  },
  "d3m4-a1": {
   "image": "money-ledger",
-  "situation": "File date 10/13/2026. **$40,000.00 is received** in two streams; Peach State accepted $1,240.00 and Riverton $4,580.00; costs are $486.75. The final Net Sheet needs finishing before John Doe signs.",
+  "situation": "It is 10/13/2026. **$40,000.00 is in trust** from three checks. Peach State accepted $1,240.00, Riverton Spine & Rehab $4,580.00, and costs are $486.75. Finish the final Net Sheet before John Doe signs.",
   "steps": [
-   "On the Net Sheet's Recovery Ledger, enter each check **in its own stream**: Stream 1 is the $10,000 BI, Stream 2 the $30,000 UM. Apply the 33⅓% fee.",
-   "Split the costs and liens 25% to Stream 1 and 75% to Stream 2. Work out Stream 1's share first; Stream 2 gets what is left.",
-   "In the Lien Tracker, log each lien's amounts and payoff status. Make both tabs match the **BI/UM Master Financial Ledger** and the Trust Ledger.",
-   "Flag the future ESIs (possible repeat injections) to Atty. Thorne, then send him the Net Sheet to approve before John Doe signs.",
-   "At the disbursement gate, check each condition against its document. Then queue one **Trust Ledger** line for each Net Sheet line, for Atty. Thorne."
+   "In CMS → Settlement (BI/UM) → Medical Liens / Payoffs, fill in the Lien Tracker: each lien's asserted, audited and reduced figure from **the Payoff Letters**, and its payoff status.",
+   "On the Net Sheet's Recovery Ledger, enter each check **in its own stream**: Stream 1 is Keystone's $10,000 BI, Stream 2 the $30,000 UM. Take the 33⅓% fee from each stream.",
+   "Split the costs and both liens 25% to Stream 1 and 75% to Stream 2. Work out Stream 1's share first; Stream 2 gets **what is left**.",
+   "Make both tabs tie to the BI/UM Master Financial Ledger and the Trust Ledger. Flag the possible future ESIs to **Atty. Thorne** and send him the Net Sheet before John Doe signs.",
+   "At the disbursement gate, check each condition against its document. Then queue one Trust Ledger line for each Net Sheet line, for **Atty. Thorne's approval**."
   ],
   "deliver": "A two-tab Net Sheet reaching **$20,359.92 both ways**",
   "purpose": "John Doe signs on this Net Sheet: **one wrong cent** misstates his net",
@@ -5959,11 +5961,11 @@ window.CM_CF_SLIDES = {
  },
  "d3m4-pal": {
   "image": "escalation-alert",
-  "situation": "Assuming Vance & Kettering's **charging lien notice** for $6,666.67 has arrived and Atty. Thorne has ordered a hold, the file needs securing.",
+  "situation": "Assuming Vance & Kettering's **charging lien notice** for $6,666.67 has arrived and Atty. Thorne has ordered a hold, you log the notice and secure the money.",
   "side": true,
   "steps": [
-   "In CMS → Notes → Case Notes, log the notice and route it to Atty. Thorne. Send nothing to Vance & Kettering.",
-   "In CMS → Settlement (BI/UM) → Check Received / Disbursed, hold **$6,666.67** as Atty. Thorne instructed."
+   "In CMS → Notes → Case Notes, log the notice the day it arrives and route it to Atty. Thorne the same day. **Send nothing to Vance & Kettering**.",
+   "In CMS → Settlement (BI/UM) → Check Received / Disbursed, place a hold on **the disputed $6,666.67** as Atty. Thorne instructed, so none of it is paid out."
   ],
   "deliver": "The notice logged and **$6,666.67 held**",
   "purpose": "The disbursement waits on **a dispute only counsel resolves**",
@@ -6007,12 +6009,12 @@ window.CM_CF_SLIDES = {
  },
  "d4-drive": {
   "image": "escalation-alert",
-  "situation": "10/23/2026, 2:00 p.m. Track A has disbursed, the liens are closed, and **a lien folder has been deleted**.",
+  "situation": "It is 10/23/2026, 2:00 p.m. Track A has disbursed, the liens are closed, and for today's drill **a lien folder is deleted** from your backup.",
   "steps": [
-   "In Google Drive, delete 06 Liens & Reimbursement from Doe-John (it is a drill). Run ✓ Check my drive and read what it finds.",
-   "Press 🔁 Put the missing folders back, then check again until **nothing is missing**.",
-   "File today's lien papers in the CMS so they reach 06, and the cost ledger and closing letter so they reach 07.",
-   "In CMS → Notes → Case Notes, write what was lost, how you found it and what you put back."
+   "In Google Drive, delete 06 Liens & Reimbursement from your Doe-John folder (it is a drill). Open 📂 My Backup Drive, run ✓ Check my drive and read **what it reports missing**.",
+   "Press 🔁 Put the missing folders back, then run ✓ Check my drive again until **nothing is missing**.",
+   "In CMS → Doc Hub, file today's five lien papers so they reach 06, and the cost ledger and closing letter so they reach **07 Wages & Costs**.",
+   "In CMS → Notes → Case Notes, write which folder was missing, how you found it, what you put back and **what is now on the drive**."
   ],
   "deliver": "A restored folder and **every lien paper backed up**",
   "purpose": "A copy filed into a **deleted folder is lost**",
@@ -6420,11 +6422,11 @@ window.CM_CF_SLIDES = {
  },
  "d4m2-a1": {
   "image": "calendar-gap",
-  "situation": "Assuming the Scheduling Order in No. 26-CV-04417 was entered 12/10/2026 and **15 RFAs** were mailed 12/01/2026, the calendar needs two fixes.",
+  "situation": "Assuming the Scheduling Order in No. 26-CV-04417 was entered 12/10/2026 and **15 RFAs** were served by mail on 12/01/2026, the calendar has two fixes to make.",
   "side": true,
   "steps": [
-   "In CMS → Calendar, change the response deadline to **01/04/2027 (Mon)**: 30 days plus 3 for mailing, moved to the next business day.",
-   "Add the RFA entry, marked “deemed admitted if unanswered”, and tell Atty. Thorne about the change in Case Notes."
+   "In CMS → Calendar, change the discovery response deadline to **01/04/2027 (Mon)**: 30 days plus 3 for mailing, moved to the next business day.",
+   "Add the RFA entry, marked “deemed admitted if unanswered”, beside it. Log both fixes in CMS → Notes → Case Notes and **route them to Atty. Thorne**."
   ],
   "deliver": "A corrected calendar and **the RFA entry** logged",
   "purpose": "One mis-counted day can **deem 15 RFAs admitted** or end the claim",
@@ -6751,11 +6753,11 @@ window.CM_CF_SLIDES = {
  },
  "d4m2-arbcal": {
   "image": "clock-deadline",
-  "situation": "Assuming Laura Whitcomb's letter sets the hearing for **06/22/2027 at 9:00 a.m.**, with exhibits due 20 days before and the brief 10, the dates must be logged.",
+  "situation": "Assuming Laura Whitcomb's letter sets the hearing for **06/22/2027 at 9:00 a.m.**, with exhibits due 20 days before and the brief 10, every date that hangs off it goes on the calendar.",
   "side": true,
   "steps": [
-   "In the CMS Calendar, add the hearing, exhibits due 06/02/2027, the brief due 06/11/2027 and records requests out by **05/03/2027**.",
-   "Send the $900.00 fee share to accounting as a case cost. Ask Atty. Thorne in writing which old court dates to keep."
+   "In the CMS Calendar, add the hearing, exhibits due 06/02/2027, the brief due 06/11/2027 and records requests out by **05/03/2027**, each with its trigger and rule.",
+   "Send the $900.00 fee share to accounting as a case cost. Then ask Atty. Thorne in writing which old court dates to keep, and **delete nothing** until he answers."
   ],
   "deliver": "A letter-anchored calendar, **every date with its rule**, questions to Atty. Thorne",
   "purpose": "Every arbitration task counts back from **one hearing date**",
@@ -6776,11 +6778,11 @@ window.CM_CF_SLIDES = {
  },
  "d4m2-a3": {
   "image": "documents-audit",
-  "situation": "Assuming Harbor Point offers **$8,000 of $20,000**, Cardinal State $6,000 of $10,000, and neither will move, the impasse needs routing.",
+  "situation": "Assuming Harbor Point offers **$8,000 of $20,000**, Cardinal State $6,000 of $10,000, and neither will move, you take the impasse to Atty. Thorne.",
   "side": true,
   "steps": [
-   "In CMS → Notes → Case Notes, write an impasse memo to Atty. Thorne that quotes each layer's dispute clause **word for word**.",
-   "Ask him in writing which route to take and by when. Put nothing on the calendar until he answers."
+   "In CMS → Notes → Case Notes, write an impasse memo to Atty. Thorne: each offer against its limit, and each layer's dispute clause quoted **word for word**, or marked outstanding.",
+   "Ask him in writing which route each layer takes, by what deadline, and whether to hear both together. **Docket nothing** until he answers."
   ],
   "deliver": "An impasse memo **routed to Atty. Thorne**, nothing docketed",
   "purpose": "Two UM layers, two clauses: **a misread route** sends the claim the wrong way",
@@ -6935,12 +6937,12 @@ window.CM_CF_SLIDES = {
  },
  "d4m3-a1": {
   "image": "money-ledger",
-  "situation": "It is 03/04/2027 and the mediation is **not yet calendared**. The draft carries Riverton Spine & Rehab at **$6,290.00** and Crescent's $3,400.00 as open. Riverton's certified ledger is outstanding.",
+  "situation": "It is 03/04/2027 and the mediation is **not yet calendared**. The draft binder carries Riverton Spine & Rehab at **$6,290.00** and Crescent's $3,400.00 as open, and Riverton's certified ledger is outstanding.",
   "steps": [
-   "Build the six sections from the master index, starting with the 07/20/2026 demand. Give each document **one exhibit number** and Bates range.",
-   "Match every defense in the answer to the exhibit that answers it. Rebuild the ledger from the certified bills to $42,984.00.",
-   "In CMS → Calendar, add the mediation from the verified notice: the session, the exchange and internal dates, the report and the fee. **Check each for conflicts.**",
-   "Add the Negotiation Log, a draft release and the consent requests, then send the binder to Atty. Thorne."
+   "In CMS → Doc Hub → Litigation Documents, build the six sections from the master index, starting with the 07/20/2026 demand. Give each document **one exhibit number** and Bates range.",
+   "Match every defense in the answer to the exhibit that answers it. Rebuild the ledger from the certified bills to **$42,984.00**, checking each balance against what PIP and Peach State paid.",
+   "In CMS → Calendar, add the mediation from the verified notice, then the exchange and internal dates, the mediator's report and the fee as a case cost. **Check each for conflicts.**",
+   "Add the Negotiation Log, a draft Limited Release and the UM consent requests. Then route the binder and your audit memo to **Atty. Thorne** before delivery."
   ],
   "deliver": "Indexed, searchable binder, **an audited ledger**, to Atty. Thorne by the exchange date",
   "purpose": "Keystone won't put a real number up **while the ledger is unverified**",
@@ -7527,11 +7529,11 @@ window.CM_CF_SLIDES = {
  },
  "d4m4-a2": {
   "image": "clock-deadline",
-  "situation": "Assuming **five problems** threaten the 06/02/2027 exhibit exchange and Atty. Thorne must decide three of them, one report needs sending.",
+  "situation": "Assuming **five problems** threaten the 06/02/2027 exhibit exchange and Atty. Thorne must decide three of them, you send him one report that he can act on.",
   "side": true,
   "steps": [
-   "In CMS → Notes → Case Notes, write one bottleneck report: the nearest hard date first, and **one clear ask** for each item.",
-   "Send it with CMS → Tasks → + Add Task, and set the date of the 48-hour audit."
+   "In CMS → Notes → Case Notes, write one bottleneck report on the items he must decide, nearest hard date first, with five fields and **one clear ask** for each.",
+   "Send it with CMS → Tasks → + Add Task to Atty. Thorne, then set the date of **the 48-hour audit** before the exhibit exchange."
   ],
   "deliver": "**One five-field report**, sent 05/24/2027",
   "purpose": "Five problems converge on **the 06/02/2027 exchange**, and none can wait",
@@ -7659,11 +7661,11 @@ window.CM_CF_SLIDES = {
  },
  "d5m1-a1": {
   "image": "data-entry",
-  "situation": "Assuming the **15 RFAs** have no row in the Discovery & Filing Tracker and their 01/04/2027 Certificate of Service sits unlogged, the log needs fixing.",
+  "situation": "Assuming the **15 RFAs** have no row in the Discovery & Filing Tracker and their 01/04/2027 Certificate of Service sits unlogged, you repair the log and report the miss.",
   "side": true,
   "steps": [
-   "In CMS → Litigation → Discovery & Filing Tracker, add the RFA row with a **deemed-admission flag**, and log the dated Certificate of Service.",
-   "In CMS → Tasks → + Add Task, tell Atty. Thorne today about anything that was missed. Never back-date an entry."
+   "In CMS → Litigation → Discovery & Filing Tracker, add the RFA row with a **deemed-admission flag**, then log the Certificate of Service dated 01/04/2027 that proves John Doe responded.",
+   "In CMS → Tasks → + Add Task, tell Atty. Thorne today what was missed. Log each late entry as a miss, and **never back-date it**."
   ],
   "deliver": "**A corrected, source-linked log**, misses reported the same day",
   "purpose": "A missed RFA deadline can mean **deemed admissions** against John Doe",
@@ -8052,11 +8054,11 @@ window.CM_CF_SLIDES = {
  },
  "d5m3-a1": {
   "image": "client-call",
-  "situation": "Assuming John Doe has **a new number** and his video deposition is 02/18/2027, the prep logistics and his questions need logging.",
+  "situation": "Assuming John Doe has **a new number** and his video deposition is 02/18/2027, you log the prep logistics and route the questions he asks you.",
   "side": true,
   "steps": [
-   "In CMS → Tasks, log his new number, the **02/16/2027 test call** and the 10:00 a.m. deposition at Riverton Court Reporting.",
-   "Send each question he asked to Atty. Thorne, in his own words. Answer none, and give him no script."
+   "In CMS → Tasks, log his new number, the **02/16/2027 test call** and the 10:00 a.m. videoconference deposition with Riverton Court Reporting.",
+   "Send each question he asked to Atty. Thorne in John's own words. Answer none of them yourself, and give him **no script** or suggested wording."
   ],
   "deliver": "Logistics logged and **his questions routed** in his words",
   "purpose": "A calm, prepared John gives **shorter, more accurate answers** on 02/18/2027",
@@ -8416,11 +8418,11 @@ window.CM_CF_SLIDES = {
  },
  "d5m4-a2": {
   "image": "email-outreach",
-  "situation": "Assuming Robert Smith's new address is **confirmed on two sources**, his service and the answer date need logging.",
+  "situation": "Assuming Robert Smith's new address is **confirmed on two sources**, you log his service and the date his answer is due.",
   "side": true,
   "steps": [
-   "In CMS → Notes → Case Notes, log service at 4410 Quarry Ridge Ct, Millbrook. Then add **the answer date** in CMS → Calendar.",
-   "In CMS → Notes → Case Notes, explain why a Skip-Trace on John Doe isn't justified yet: its gate is not met."
+   "In CMS → Notes → Case Notes, log service on 10/14/2026 at 4410 Quarry Ridge Ct, Millbrook. Then add **the answer date** in CMS → Calendar.",
+   "In CMS → Notes → Case Notes, explain why a Skip-Trace on John Doe isn't justified yet, testing **Day 1's three criteria** one by one."
   ],
   "deliver": "A service record through **the answer date**",
   "purpose": "An unserved defendant stalls the case; **an unreachable client** imperils his deposition",
@@ -8569,11 +8571,12 @@ window.CM_CF_SLIDES = {
  },
  "d5-drive": {
   "image": "checklist-qa",
-  "situation": "07/30/2027, 3:00 p.m. The award is **disbursed**, and the file waits on **Atty. Thorne's sign-off**.",
+  "situation": "It is 07/30/2027, 3:00 p.m. The award is **disbursed**, and the file closes only on **Atty. Thorne's sign-off**.",
   "steps": [
-   "File the litigation and ADR papers in the CMS so they reach **09 Litigation & ADR**.",
-   "Run ✓ Check my drive. Confirm the drive holds every document filed in the CMS, across all nine folders.",
-   "In Case Notes, write the closing checklist for Atty. Thorne to sign off. Do not move the folder in your training drive."
+   "In CMS → Doc Hub, file each litigation and ADR paper from 📁 Source Files, so its backup copy lands in **09 Litigation & ADR**.",
+   "Open 📂 My Backup Drive and run ✓ Check my drive. Confirm the drive holds every document filed in the CMS, across **all nine folders**.",
+   "In your Backup Drive, make sure every superseded version is labeled and **no draft is unlabeled**.",
+   "In CMS → Notes → Case Notes, write the closing checklist for Atty. Thorne's sign-off. **Do not move the folder** in your training drive."
   ],
   "deliver": "A complete, checked backup **ready to close**",
   "purpose": "Years later, **anyone can find any page**",
