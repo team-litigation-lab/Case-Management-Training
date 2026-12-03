@@ -68,13 +68,13 @@ const fbRecOf = r => { const x = extraOf(r) || {}; return x.fbRec || {days: x.fb
 /* ---------- redrawing: the one 🏅 Scorecard page (js/cm-scorecard.js), read again in the background ---------- */
 const onPage = () => (state.view === "admin" && ["scorecards", "audit", "batchsheet", "rankings"].includes(state.adminTab || "scorecards")) || state.view === "scorecard";
 function repaint(){
-  if(!onPage() || (typeof isTyping === "function" && isTyping())) return;
+  if(!onPage() || (typeof isTyping === "function" && isTyping()) || unsaved()) return;
   if(window.cmScorecard && cmScorecard.invalidate) cmScorecard.invalidate();
   if(typeof render === "function") render();
 }
 // refreshed automatically, as the 📋 Batch Sheet was: the Scorecard reads every trainee again in the background once a minute
 // (it redraws only when something changed, keeping what the trainer has open)
-setInterval(() => { try{ if(typeof state === "object" && state.isAdmin && state.view === "admin" && onPage() && !(typeof isTyping === "function" && isTyping()) && window.cmScorecard && cmScorecard.reload) cmScorecard.reload(); }catch(e){} }, 60000);
+setInterval(() => { try{ if(typeof state === "object" && state.isAdmin && state.view === "admin" && onPage() && !(typeof isTyping === "function" && isTyping()) && !unsaved() && window.cmScorecard && cmScorecard.reload) cmScorecard.reload(); }catch(e){} }, 60000);
 // the duplicate accounts are on the Trainee Audit: redraw whichever page shows them
 const redraw = () => { if(state.view === "admin" && typeof render === "function") render(); };
 function scoreOf(r){ try{ return window.cmScorecard.compute(ctxFor(r)); }catch(e){ return null; } }
@@ -573,9 +573,9 @@ function scoresSheet(rows){
    exercises) with its score, 🧾 why this score, ⭐ what was done great, ❌ what was wrong, 💡 what could have been done better and
    🚩 any red flag: the graders' own words (dayParts), laid out by fbCols */
 function practOf(r, d, cx){
-  return dayParts(r, d).filter(x => PRACT.has(x.grp))
-    .concat(cx.filter(i => Number(i.day) === Number(d.cf.n)).map(i => ({grp: "cx", name: `🔎 ${clip(i.name, 90)}`, pct: num(i.pct), status: "Case exercise", why: String(i.note || "").replace(/^Day \d+ · /, ""), best: [], improve: []})));
+  return dayParts(r, d).filter(x => PRACT.has(x.grp)).concat(cxRows(cx, d));
 }
+const cxRows = (cx, d) => cx.filter(i => Number(i.day) === Number(d.cf.n)).map(i => ({grp: "cx", name: `🔎 ${clip(i.name, 90)}`, pct: num(i.pct), status: "Case exercise", why: String(i.note || "").replace(/^Day \d+ · /, ""), best: [], improve: []}));
 function cxOf(r){ try{ const s = ((window.cmScorecard || {}).sources || []).find(x => x.id === "cx"); return s ? (s.items(ctxFor(r)) || []).filter(i => i && i.pct != null) : []; }catch(e){ return []; } }
 const said = (xs, none) => xs && xs.length ? xs.map(x => E(String(x).replace(/\s+$/, ""))).join(" · ") : `<i>${none}</i>`;
 /* the grader's "to improve" notes split in two: the finding (before its →) and the fix (after it); a note that is only advice
@@ -652,6 +652,49 @@ function feedbackHtml(x, top){
         ${xs.length ? `<div class="bs-fb-wrap"><table class="bs-fb-t"><thead><tr><th>Activity</th><th>Score</th><th>🧾 Why this score</th><th>⭐ What you did great</th><th>❌ What was wrong</th><th>💡 What could have been done better</th><th>🚩 Red flag</th></tr></thead>
           <tbody>${xs.map(fbRowHtml).join("")}</tbody></table></div>` : `<p class="bs-none">No practical activity on this day yet.</p>`}</details>`; }).join("")}</section>`;
 }
+/* 📅 a day's graded work in the trainee's card, as the EA/PA course's scorecard shows it (its "Why this score" table, the full
+   width under its day): every graded piece of the day (dayParts, and the day's case exercises), its score, 🧾 why this score ·
+   ⭐ what you did great · ❌ what was wrong (with any 🚩 red flag, and why it is one) · 💡 what could have been done better, and
+   under each piece the trainer's 💬 feedback on it: feedback:<id>.pieces["<day>|<piece>"] = {text, at}, the trainer's to write
+   (a trainee's own write to feedback:<id> only ever changes its days, worker.js), the trainee's to read on their card. */
+const FBS = new Map();   // trainee id → the feedback record the card was drawn from (a save updates it, so a redraw keeps it)
+function dayWhyHtml(x, d, me){
+  const r = recOf(x); if(!r || !d || !d.cf) return "";
+  const xs = dayParts(r, d).concat(cxRows(cxOf(r), d)); if(!xs.length) return "";
+  const fb = ctxFor(r).fb || {days: {}}; FBS.set(String(r.id), fb);
+  const pieces = fb.pieces || {}, trainer = !me && state.isAdmin && !state.adminPreview, first = String(nameOf(r) || "").split(" ")[0] || "the trainee";
+  const fbRow = y => { const k = `${d.cf.n}|${y.name}`, f = pieces[k], t = f && f.text ? String(f.text) : "";
+    if(!trainer) return t ? `<tr class="bs-pfb-row"><td colspan="6"><div class="bs-pfb bs-pfb-read"><b>💬 From your trainer</b><p>${E(t)}</p>${f.at ? `<small>${E(dTime(f.at))}</small>` : ""}</div></td></tr>` : "";
+    return `<tr class="bs-pfb-row"><td colspan="6"><div class="bs-pfb" data-id="${E(r.id)}" data-k="${E(k)}"><b>💬 Your feedback to ${E(first)}</b>
+      <textarea rows="2" data-orig="${E(t)}" placeholder="What they did well and what to work on (the trainee sees this on their Scorecard)">${E(t)}</textarea>
+      <span class="bs-pfb-go"><button type="button" onclick="cmBatchSheet.saveFb(this)">💾 Save feedback</button><small class="bs-pfb-st">${f && f.at ? `Saved ${E(dTime(f.at))}` : ""}</small></span></div></td></tr>`; };
+  const row = y => { const c = fbCols(y), cms = /CMS case file/i.test(y.name || "");
+    const flags = c.flags.length ? c.flags.map(f => `<p class="bs-wflag bs-flag"><b>🚩 ${E(f.why)}</b><q>${E(f.quote)}</q></p>`).join("") : "";
+    return `<tr class="bs-fb-it"><th scope="row" class="bs-fb-act"><span class="bs-fb-n">${E(y.name)}</span>${y.status ? `<small>${E(y.status)}</small>` : ""}</th>
+    <td class="bs-fb-sc"><b class="${pillTone(y.pct)}">${y.pct != null ? y.pct + "%" : "—"}</b></td>
+    <td class="bs-why">${lis(c.why, "—")}</td><td class="bs-best">${lis(c.great, c.none.great)}</td>
+    <td class="bs-imp">${c.wrong.length || !flags ? lis(c.wrong, c.none.wrong) : ""}${flags}${cms ? `<p class="bs-fb-see">📋 Every missing item is listed in the 🗂 CMS Case File table, under “What the file is missing”.</p>` : ""}</td>
+    <td class="bs-better">${lis(c.better, c.none.better)}</td></tr>${fbRow(y)}`; };
+  return `<div class="bs-fb-wrap bs-why-wrap"><table class="bs-fb-t bs-why-t"><thead><tr><th>Activity</th><th>Score</th><th>🧾 Why this score</th><th>⭐ What you did great</th><th>❌ What was wrong</th><th>💡 What could have been done better</th></tr></thead>
+    <tbody>${xs.map(row).join("")}</tbody></table></div>`;
+}
+// 💾 the trainer's feedback on one piece: read the record fresh, set (or clear) the piece's words, write it back
+async function saveFb(btn){
+  const box = btn && btn.closest(".bs-pfb"); if(!box) return;
+  const id = box.dataset.id, k = box.dataset.k, ta = box.querySelector("textarea"), st = box.querySelector(".bs-pfb-st"), text = String(ta.value || "").trim();
+  btn.disabled = true; if(st) st.textContent = "Saving…";
+  try{
+    const key = "feedback:" + id, cur = (await sharedGet(key)) || {days: {}};
+    cur.pieces = Object.assign({}, cur.pieces || {});
+    if(text) cur.pieces[k] = {text, at: new Date().toISOString()}; else delete cur.pieces[k];
+    const ok = await sharedSet(key, cur); if(ok === false) throw new Error("not saved");
+    const fb = FBS.get(String(id)); if(fb) fb.pieces = cur.pieces;
+    ta.dataset.orig = text; if(st) st.textContent = text ? "Saved just now" : "Cleared";
+  }catch(e){ if(st) st.textContent = "Not saved: try again"; }
+  btn.disabled = false;
+}
+// words typed in a feedback box and not saved yet: a background redraw waits for them
+const unsaved = () => [...document.querySelectorAll(".bs-pfb textarea")].some(t => t.value !== (t.dataset.orig || ""));
 function feedbackTable(recs){
   const rows = []; recs.forEach(r => { const cx = cxOf(r); cfDaysL().forEach(d => practOf(r, d, cx).forEach(y => { const c = fbCols(y), j = (xs, none) => xs.length ? xs.join(" · ") : none;
     rows.push([nameOf(r), dayLabel(d), y.name, y.status || "", pct(y.pct), j(c.why, "—"), j(c.great, c.none.great), j(c.wrong, c.none.wrong), j(c.better, c.none.better), c.flags.map(f => `${f.why} (“${f.quote}”)`).join(" · ")].map(v => ({v}))); })); });
@@ -696,7 +739,7 @@ function snapshot(x){
 }
 window.cmBatchSheet = {
   _askAiAgain: () => { aiAsked = false; },   // (checks: the quiet AI check is asked once a page; this lets a check ask again)
-  scoresSheet, feedbackHtml, csvTables, download, recOf, eventsOf, snapshot,
+  scoresSheet, feedbackHtml, dayWhyHtml, saveFb, unsaved, csvTables, download, recOf, eventsOf, snapshot,
   fbOpen(k, open){ B.fbOpen[k] = !!open; },
   // 👥 duplicate accounts: drawn on 🛡 Admin Master Control → 👥 Trainee Audit (js/cm-audit-table.js)
   dupHtml, dupKeep(key, id){ B.dupKeep = B.dupKeep || {}; B.dupKeep[key] = id; redraw(); },
@@ -822,6 +865,17 @@ css.textContent = `
 .bs-fb-t td.bs-fb-sc{white-space:nowrap;text-align:center;width:72px;} .bs-fb-t td.bs-fb-sc b{display:inline-block;min-width:48px;padding:3px 10px;border-radius:999px;background:#F1F3F4;font:800 14px Arial,sans-serif;}
 .bs-fb-t td.bs-fb-sc b.gs-hi{background:#E6F4EA;color:#0B5D1E;} .bs-fb-t td.bs-fb-sc b.gs-mid{background:#FFF4E0;color:#7A4B00;} .bs-fb-t td.bs-fb-sc b.gs-lo{background:#FCE8E6;color:#A50E0E;}
 .bs-fb-see{margin:6px 0 0;font:700 13.5px Arial,sans-serif;color:#46508A;}
+/* the day's "Why this score" table in the trainee's card, and the trainer's 💬 feedback under each piece */
+.bs-why-wrap{border:1px solid #D6DAE5;border-radius:8px;margin:4px 0 2px;} .bs-why-t{min-width:960px;table-layout:fixed;}
+.bs-why-t thead th:nth-child(1){width:17%;} .bs-why-t thead th:nth-child(2){width:84px;} .bs-why-t thead th{white-space:normal;}
+.bs-why-t .bs-wflag{margin:4px 0 0;} .bs-why-t .bs-wflag b{display:block;color:#A50E0E;} .bs-why-t .bs-wflag q{display:block;color:#5F6368;font-style:italic;}
+.bs-pfb-row > td{background:#FBFCFE;padding:6px 10px 10px !important;border-top:0 !important;}
+.bs-pfb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px;border:1px dashed #E3B98A;border-radius:8px;background:#FFFBF5;}
+.bs-pfb > b{font:800 14px Arial,sans-serif;color:#8E3A0B;white-space:nowrap;}
+.bs-pfb textarea{flex:1 1 360px;min-height:38px;padding:6px 8px;border:1px solid #C9CEDC;border-radius:6px;font:600 14px/1.4 Arial,sans-serif;color:#141A2E;resize:vertical;}
+.bs-pfb-go{display:flex;align-items:center;gap:8px;} .bs-pfb-go button{padding:6px 12px;border:0;border-radius:6px;background:#1E2340;color:#fff;font:800 13.5px Arial,sans-serif;cursor:pointer;} .bs-pfb-go button:disabled{opacity:.6;}
+.bs-pfb-st{font:700 13px Arial,sans-serif;color:#5F6368;}
+.bs-pfb-read{display:block;border-style:solid;border-color:#F0D2B4;} .bs-pfb-read p{margin:3px 0 0;font:600 15px/1.45 Arial,sans-serif;color:#141A2E;white-space:pre-wrap;} .bs-pfb-read small{font:700 12.5px Arial,sans-serif;color:#5F6368;}
 /* the Day % cell: the score, then the day's slides and work as a small table */
 .scx-card td.bs-dc .bs-dc-t{display:grid;grid-template-columns:auto 1fr;margin-top:4px;font:700 13.5px/1.3 Arial,sans-serif;border:1px solid rgba(46,52,80,.16);border-radius:6px;overflow:hidden;background:rgba(255,255,255,.55);}
 .scx-card td.bs-dc .bs-dc-r{display:contents;}

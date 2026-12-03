@@ -149,15 +149,15 @@ const tag = String(Date.now()).slice(-6).replace(/\d/g, d => 'abcdefghij'[d]);
     const one = await page.evaluate(() => document.querySelectorAll('.bs-pt').length);
     if (one !== 1) fail(`🔎 one trainee should show one card: ${one}`);
     // the Scorecards hero names the trainee in a dropdown of names: every trainee shown, this one selected; choosing a name opens that card
-    const whoPick = await page.evaluate((id) => { const sel = document.querySelector('.scx-banner .scx-who-row .bs-pt-who select');
+    const whoPick = await page.evaluate((id) => { const sel = document.querySelector('.scx-banner .scx-tpick .bs-pt-who select');
         return sel ? { picked: sel.value, names: [...sel.options].map(o => o.textContent), ids: [...sel.options].map(o => o.value), size: parseFloat(getComputedStyle(sel).fontSize) } : null; }, id);
-    if (!whoPick) fail('the Scorecards hero should name the trainee shown in a dropdown of names (.scx-who-row .bs-pt-who select)');
+    if (!whoPick) fail('the Scorecards hero should name the trainee shown in a dropdown of names (.scx-tpick .bs-pt-who select)');
     else {
         if (whoPick.picked !== id || !whoPick.names.some(n => /Cara Card/.test(n))) fail(`the hero's dropdown should have this trainee selected and listed: ${JSON.stringify(whoPick).slice(0, 300)}`);
-        if (whoPick.size < 20) fail(`the name in the hero's dropdown should stay large (${whoPick.size}px)`);
+        if (whoPick.size < 16) fail(`the name in the hero's dropdown (beside Batch, as the EA/PA course's) should be at least 16px (${whoPick.size}px)`);
         const other = whoPick.ids.find(v => v && v !== id);
         if (other) {
-            await page.selectOption('.scx-banner .scx-who-row .bs-pt-who select', other); await page.waitForTimeout(400);
+            await page.selectOption('.scx-banner .scx-tpick .bs-pt-who select', other); await page.waitForTimeout(400);
             const now = await page.evaluate(() => [...document.querySelectorAll('.bs-pt')].map(c => c.dataset.id));
             if (now.length !== 1 || now[0] !== other) fail(`choosing a name in the hero should open that trainee's card by itself: ${JSON.stringify(now)}`);
             await page.evaluate((id) => cmScorecard.only(id), id); await page.waitForTimeout(300);
