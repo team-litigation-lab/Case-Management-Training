@@ -143,7 +143,8 @@ const T = (d, h = 10) => `2026-09-${String(d).padStart(2, '0')}T${String(h).padS
     const has2 = (t) => /Knowledge Check 85%/.test(day2(t));
     let cardB = await card(B);
     if (!/Knowledge Check/.test(cardB)) fail(`Anne's card should show her Knowledge Checks: ${cardB.slice(0, 400)}`);
-    if (/Knowledge Check/.test(day2(cardB))) fail(`before the merge Anne's card should have no Day ${n2} Knowledge Check`);
+    // (the day's table lists "✍️ Knowledge Check · Not taken" for a day without one: a score is what must not be there)
+    if (/Knowledge Check \d+%|Knowledge Check\s+(Passed|Not passed yet)/.test(day2(cardB))) fail(`before the merge Anne's card should have no Day ${n2} Knowledge Check`);
 
     // 5. the confirmed merge
     await repair();
