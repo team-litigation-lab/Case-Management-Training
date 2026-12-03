@@ -907,7 +907,7 @@ body:has(#cmDriveHost) #toast{z-index:9600;}   /* what is said while the panel i
 .drv-nc-lab{margin-top:8px;display:grid;gap:3px;font:700 14px/1.4 'Inter',sans-serif;}
 .drv-nc-lab span{display:block;}
 .drv-nc-lab code{color:#B9610F;}
-.drv-nc-w{margin:8px 0 0!important;font:700 14px/1.45 'Inter',sans-serif!important;color:#1E2340!important;max-width:none!important;}
+.drv-nc-w{margin:8px 0 0!important;font:700 16px/1.45 'Inter',sans-serif!important;color:#1E2340!important;max-width:none!important;}
 .drv-nc-w b{color:#B9610F;}
 .drv-nc.drv-nc-c{padding:8px 12px;}
 .drv-nc.drv-nc-c .drv-nc-ex > span{flex:0 1 auto;}
