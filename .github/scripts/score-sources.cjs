@@ -162,7 +162,7 @@ const pctOf = (t) => { const m = /(\d+)%/.exec(String(t || '')); return m ? +m[1
     await page.evaluate((id) => cmScorecard.only(id), id); await page.waitForTimeout(500);
     const detail = await page.evaluate((d) => { const c = document.querySelector('.cmsh-screen #bs-fb-' + d); if (!c) return null;
         return [...c.querySelectorAll('details.bs-fb-day')].map(day => [(day.querySelector('summary b') || {}).textContent || '', [...day.querySelectorAll('.bs-fb-it')].map(it => [(it.querySelector('.bs-fb-n') || {}).textContent || '', (it.querySelector('.bs-fb-sc b') || {}).textContent || ''])]); }, dom);
-    if (!detail) fail('the trainee\'s card has no 💬 Feedback on Practical Activities');
+    if (!detail) fail('the trainee\'s card has no day-by-day "what makes up this score"');
     else {
         const ITEM = { sa: /^🧪 /, ap: /^📝 Action Plan/, bd: /^📂 Backup/ };
         for (const n of [1, 2]) { const its = (detail.find(([h]) => h === `Day ${n}`) || [])[1] || [];

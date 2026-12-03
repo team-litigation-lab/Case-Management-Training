@@ -47,7 +47,7 @@ const KEEP = 'ann-roster--b111326', OLD = 'ann-roster--b111326x';
         cmScorecard.batch(typeof batchShow === 'function' ? (batchShow('B111326') || 'B111326') : 'B111326'); await new Promise(r => setTimeout(r, 600));
         const rows = [...document.querySelectorAll('.cmsh-screen #scx-scores tbody tr')].map(tr => (tr.querySelector('td') || {}).textContent || '').filter(Boolean);
         // one trainee's card at a time: the trainees it can show are the hero's names (and the card shown is one of them)
-        const cards = [...document.querySelectorAll('.cmsh-screen .scx-who-row .bs-pt-who select option')].map(x => x.value);
+        const cards = [...document.querySelectorAll('.cmsh-screen .scx-tpick .bs-pt-who select option')].map(x => x.value);
         const shown = [...document.querySelectorAll('.cmsh-screen .bs-pt')].map(x => x.dataset.id);
         const hs = [...document.querySelectorAll('.cmsh-screen #scx-scores .gs-head th')].map(t => t.textContent.trim()), bi = hs.indexOf('📂 Backup Drive %');
         const annTr = [...document.querySelectorAll('.cmsh-screen #scx-scores tbody tr')].find(x => (x.querySelector('td') || {}).textContent === 'Ann Roster');

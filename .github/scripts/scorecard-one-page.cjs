@@ -4,7 +4,7 @@
 // feedbackHtml and csvTables. Three trainees' records are put on the server (one with graded work, one with a little, one
 // with nothing), and the page is read as the trainer sees it:
 //   1. Admin lands on 🏅 Scorecard → 🏅 Scorecards; the page has exactly two parts, in order: the 🏅 Scores table, then the
-//      cards (each with 💬 Feedback on Practical Activities); no other table (Knowledge Checks, Grading systems, Lessons,
+//      cards (each day with its "what makes up this score": every graded piece, why, great, wrong, better); no other table (Knowledge Checks, Grading systems, Lessons,
 //      Recent progress, Score Card, Detailed Scores) and no 📋 Batch Sheet tab;
 //   2. 🏅 Scores: Day 1 … Day 5 and every kind of work as columns; each row's Overall is cmScorecard.overall of that trainee's
 //      records; sorted by the Overall, nothing scored last; Registered is "date · batch"; a day's cell holds its score, its
@@ -59,13 +59,13 @@ const BATCH = 'B111526', ANN = 'ann-one--b111526', BEN = 'ben-one--b111526', CY 
         const parts = card ? [...card.children].map(c => c.id || c.className) : [];
         const heads = [...s.querySelectorAll('h3')].filter(h => !h.closest('.bs-pt')).map(h => h.textContent.trim());
         const tabs = [...s.querySelectorAll('.cmsh-row .admin-tab-btn')].map(b => b.textContent.trim());
-        const fbs = [...s.querySelectorAll('.bs-pt')].map(c => !!c.querySelector('.bs-fb'));
+        const fbs = [...s.querySelectorAll('.bs-pt')].map(c => !!c.querySelector('details.bs-fb-day'));
         return { tab: state.adminTab, parts, heads, tabs, fbs, text: s.innerText };
     });
     if (L.tab !== 'scorecards') fail(`Admin should land on 🏅 Scorecards: ${L.tab}`);
     if (JSON.stringify(L.parts) !== JSON.stringify(['scx-scores', 'bs-pts scx-pad'])) fail(`the page should be exactly two parts, 🏅 Scores then the cards: ${JSON.stringify(L.parts)}`);
     if (L.heads.length !== 1 || !/^🏅 Scores/.test(L.heads[0])) fail(`no table but 🏅 Scores on the page: ${JSON.stringify(L.heads)}`);
-    if (!L.fbs.length || L.fbs.some(x => !x)) fail(`every card should carry its 💬 Feedback on Practical Activities: ${JSON.stringify(L.fbs)}`);
+    if (!L.fbs.length || L.fbs.some(x => !x)) fail(`every card should carry each day's "what makes up this score": ${JSON.stringify(L.fbs)}`);
     if (L.tabs.some(x => /Batch Sheet/.test(x))) fail(`the 📋 Batch Sheet tab should be gone: ${JSON.stringify(L.tabs)}`);
     if (/Grading systems: every record|Recent progress|Detailed Scores|More detail|📚 Lessons/.test(L.text)) fail('the page still shows a table folded into 🏅 Scores (Grading systems, Recent progress, Detailed Scores, Lessons, More detail)');
 
@@ -121,8 +121,9 @@ const BATCH = 'B111526', ANN = 'ann-one--b111526', BEN = 'ben-one--b111526', CY 
     const dom = ANN.replace(/[^A-Za-z0-9_-]/g, '_');
     const F0 = await page.evaluate((d) => { const f = document.querySelector('.cmsh-screen #bs-fb-' + d); return f ? [...f.querySelectorAll('details.bs-fb-day')].map(x => [(x.querySelector('summary b') || {}).textContent, x.open]) : null; }, dom);
     if (!F0 || F0.map(x => x[0]).join() !== 'Day 1,Day 2,Day 3,Day 4,Day 5') fail(`the feedback should have Day 1 … Day 5: ${JSON.stringify(F0)}`);
-    else if (F0.some(x => x[1])) fail('the feedback\'s days should start shut');
-    await page.click(`.cmsh-screen #bs-fb-${dom} details.bs-fb-day[data-day="1"] > summary`).catch(() => fail('Day 1 of the feedback could not be opened'));
+    // (as the EA/PA course's scorecard: a day with a score opens by itself, one without starts shut)
+    else if (!F0[0][1] || F0.slice(2).some(x => x[1])) fail(`Day 1 (scored) should start open and the days without a score shut: ${JSON.stringify(F0)}`);
+    if (F0 && !F0[0][1]) await page.click(`.cmsh-screen #bs-fb-${dom} details.bs-fb-day[data-day="1"] > summary`).catch(() => fail('Day 1 of the feedback could not be opened'));
     await page.waitForTimeout(200);
     const F1 = await page.evaluate((d) => { const x = document.querySelector('.cmsh-screen #bs-fb-' + d + ' details.bs-fb-day[data-day="1"]'); if (!x) return null;
         const it = [...x.querySelectorAll('.bs-fb-it')].find(i => /🧪/.test(i.querySelector('.bs-fb-n').textContent)); const t = (c) => it && it.querySelector(c) ? it.querySelector(c).innerText.replace(/\s+/g, ' ').trim() : '';
@@ -131,8 +132,8 @@ const BATCH = 'B111526', ANN = 'ann-one--b111526', BEN = 'ben-one--b111526', CY 
     if (!F1 || !F1.open) fail('Day 1 of the feedback did not open');
     else {
         const it = F1.it;
-        // (one table a day, the standard "why this score" columns: Activity · Score · 🧾 why · ⭐ great · ❌ wrong · 💡 better · 🚩 red flag)
-        if (F1.head.join('|') !== 'Activity|Score|🧾 Why this score|⭐ What you did great|❌ What was wrong|💡 What could have been done better|🚩 Red flag') fail(`the day's feedback table has the wrong columns: ${F1.head.join(' | ')}`);
+        // (one table a day, the EA/PA course's "why this score" columns: Activity · Score · 🧾 why · ⭐ great · ❌ wrong (with any 🚩 red flag) · 💡 better)
+        if (F1.head.join('|') !== 'Activity|Score|🧾 Why this score|⭐ What you did great|❌ What was wrong|💡 What could have been done better') fail(`the day's feedback table has the wrong columns: ${F1.head.join(' | ')}`);
         if (!it.includes(seed.act) || F1.sc !== '72%') fail(`Day 1 should list the graded activity with its score: "${it}" (${F1.sc})`);
         if (!/Logged every channel with its time stamp/.test(F1.best)) fail(`the activity should say what they did well: "${F1.best}"`);
         if (!/The callback window was not set/.test(F1.imp) || !/Put the callback on the calendar/.test(F1.imp)) fail(`the activity should say what was wrong: "${F1.imp}"`);

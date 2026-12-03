@@ -603,7 +603,7 @@ function gateWhy(x, k){
 }
 /* 🎯 Focus on, as a table: every safety-gate breach first, then the scores below the pass mark (lowest first), one row each:
    the item, its day, the dimension (or "safety gate"), its score and what to do about it. In a trainer's view of a card it is
-   the first thing in 💬 Feedback on Practical Activities (js/cm-batch-sheet.js feedbackHtml), not a box of its own. */
+   the first thing on the card, under its name (each piece's own why, great, wrong and better are under its day). */
 function focusHtml(m){
   const P = MODEL.PASS, clip = (t, n) => (t = String(t || "").replace(/\s+/g, " ").trim()).length > n ? t.slice(0, n - 1) + "…" : t;
   const dimOf = id => MODEL.DIMS.find(k => k.id === id);
@@ -643,7 +643,8 @@ function dayLine(x, c){
     I ? v("📝 Action Plan", I.ap) : "", I ? v("📂 Backup Drive", I.bd) : "", x.comp ? `✅ Daily compliance <b>${x.comp.pct}%</b>` : ""].filter(Boolean);
   return `<div class="bs-pt-line">${bits.join(" · ")}</div>`;
 }
-function daysTable(m, c){
+const DAYOPEN = new Map();   // a day's "what makes up this score" the reader opened or closed
+function daysTable(m, c, r, me){
   const rows = m.days.map(x => {
     const parts = [];
     if(x.comp) x.comp.parts.forEach(p => parts.push({group: "✅ Daily compliance", groupV: x.comp.pct + "%", top: true, name: p.label, v: p.v ? "Done" : "Not yet", tone: p.v ? "gs-hi" : "gs-lo"}));
@@ -654,9 +655,14 @@ function daysTable(m, c){
       parts.push({group: "⛔ Safety gate: critical items", top: true, crit: true, name: cr.name, v: cr.met ? "Met" : "Breach", tone: cr.met ? "gs-hi" : "gs-lo",
         text: cr.met ? cr.note : [String(cr.note || "").replace(/^Breach:\s*/, "What happened: "), k.why ? "Why it's a safety gate: " + k.why : "", k.better ? "What you could have done better: " + k.better : ""].filter(Boolean).join(" ")}); });
     const label = `${E(dayName(x.d))}<small class="bs-pt-mult">× ${mx(x.mult)} complexity${x.provisional ? " · provisional: not every dimension has evidence yet" : ""}</small>`;
-    const pt = partsTable(parts);
-    return `<tr><td class="bs-pt-m">${label}</td><td class="bs-pt-v ${MODEL.mtone(x.S)}">${x.S == null ? "—" : x.S + "%"}</td><td class="bs-pt-f">${x.S == null && !pt ? `<span class="bs-none">Nothing scored on this day yet.</span>` : dayLine(x, c)}${pt ? `<details class="bs-pt-parts"><summary>▸ What makes up this score</summary>${pt}</details>` : ""}</td></tr>`; }).join("");
-  return `<table class="bs-pt-t bs-pt-s-days"><colgroup><col class="bs-pt-c1"><col class="bs-pt-c2"><col></colgroup><tbody>
+    const pt = partsTable(parts), why = r && window.cmBatchSheet && cmBatchSheet.dayWhyHtml ? cmBatchSheet.dayWhyHtml(r, x.d, me) : "";
+    // the day's graded work under it, the full width of the card (the EA/PA course's "Why this score"): open by itself once
+    // the day has a score, a reader's open or close kept through a redraw; the 100-point model's own split of the day after it
+    const k = (r ? r.id : "me") + "|" + x.d.id, open = DAYOPEN.has(k) ? DAYOPEN.get(k) : x.S != null;
+    const under = why || pt ? `<tr class="bs-day-why"><td colspan="3"><details class="bs-pt-parts bs-fb-day" data-day="${x.d.cf.n}"${open ? " open" : ""} ontoggle="cmScorecard.dayToggled('${E(k)}',this.open)"><summary>▸ <b>Day ${x.d.cf.n}</b>: what makes up this score</summary>
+      ${why}${pt ? `<details class="bs-pt-model"><summary>▸ By dimension: the 100-point model for Day ${x.d.cf.n}</summary>${pt}</details>` : ""}</details></td></tr>` : "";
+    return `<tr><td class="bs-pt-m">${label}</td><td class="bs-pt-v ${MODEL.mtone(x.S)}">${x.S == null ? "—" : x.S + "%"}</td><td class="bs-pt-f">${x.S == null && !pt && !why ? `<span class="bs-none">Nothing scored on this day yet.</span>` : dayLine(x, c)}</td></tr>${under}`; }).join("");
+  return `<table class="bs-pt-t bs-pt-s-days"${r ? ` id="bs-fb-${domId(r.id)}"` : ""}><colgroup><col class="bs-pt-c1"><col class="bs-pt-c2"><col></colgroup><tbody>
     <tr class="bs-pt-sec"><th colspan="3">📅 Day scores</th></tr>
     <tr><td class="bs-pt-m">Overall</td><td class="bs-pt-v ${MODEL.mtone(m.final)}">${mpct(m.final)}</td><td class="bs-pt-f">${m.scored.length ? `The ${m.scored.length} scored day${m.scored.length === 1 ? "" : "s"}, weighted by complexity` : "No day scored yet"}${m.comp != null ? ` · Daily compliance ${m.comp}% over ${m.compDays} day${m.compDays === 1 ? "" : "s"} reached` : ""}</td></tr>
     ${rows}</tbody></table>`;
@@ -689,15 +695,14 @@ function cardHtml(r, me){
     comp: m.comp == null ? "No day reached yet" : `Daily compliance (a sub-score, not the Overall): the average of ${m.compDays} day${m.compDays === 1 ? "" : "s"}' deliverables done (Knowledge Check passed, the Backup Drive graded) = ${m.comp}%`};
   const pills = [["Overall", m.overall, why.overall], ["Daily compliance", m.comp, why.comp]];
   const rtone = m.status === "pass" ? "gs-hi" : m.status === "pending" ? "gs-mid" : m.status === "none" ? "" : "gs-lo";
-  const inFb = !me && !!(window.cmBatchSheet && cmBatchSheet.feedbackHtml);   // a trainer's view: 🎯 Focus on opens 💬 Feedback on Practical Activities
   return `<div class="bs-pt${!me && ALL.pick === r.id ? " bs-pt-on" : ""}" id="bs-pt-${domId(r.id)}" data-id="${E(r.id)}">
     <div class="bs-pt-h"><b class="bs-pt-name">${E(r.name)}</b>${!me && r.batch ? `<i>${E(batchOf(r.batch))}</i>` : ""}
       ${pills.map(([l, v, f]) => `<span class="bs-pt-k ${MODEL.mtone(v)}" title="${E(f)}">${E(l)} <b>${mpct(v)}</b></span>`).join("")}
       <span class="bs-pt-k bs-pt-r ${rtone}" title="Pass = Final ≥ ${MODEL.PASS}% and the safety gate at 100%">${m.tier ? E(m.tier.label) + " · " : ""}<b>${E(MODEL.STATUS[m.status])}</b></span></div>
-    ${inFb ? "" : focusHtml(m)}
-    <div class="bs-pt-wrap">${daysTable(m, r.c)}${!me && window.cmCompliance ? cmCompliance.html(r) : ""}${!me && window.cmSendProgress ? cmSendProgress.cardHtml(r) : ""}${inFb ? cmBatchSheet.feedbackHtml(r, focusHtml(m)) : ""}
+    ${focusHtml(m)}
+    <div class="bs-pt-wrap">${daysTable(m, r.c, r, me)}${window.cmRubric ? profileTable(r.sc) : ""}${!me && window.cmCompliance ? cmCompliance.html(r) : ""}${!me && window.cmSendProgress ? cmSendProgress.cardHtml(r) : ""}
       <details class="bs-pt-src bs-pt-how"><summary>▸ How this is scored (the 100-point model, the CMS case file, every graded item)</summary>
-        ${modelTable(m)}${window.cmCmsFile ? cmCmsFile.html(cmCmsFile.compute(r.c), me) : ""}${window.cmRubric ? profileTable(r.sc) : ""}
+        ${modelTable(m)}${window.cmCmsFile ? cmCmsFile.html(cmCmsFile.compute(r.c), me) : ""}
         ${sheetHtml(Object.assign(detailSheet(r.sc, me ? "" : r.name), {id: "detail-" + domId(r.id)}))}
         <p class="sc-how">${E(HOW_MODEL)}</p></details>
     </div></div>`;
@@ -841,7 +846,7 @@ async function loadAll(){
 function redrawPage(){
   const onPage = state.view === "scorecard" || (state.view === "admin" && (!state.adminTab || ["scorecards", "audit", "batchsheet"].includes(state.adminTab)))
     || !!document.querySelector(".scx-page");
-  if(onPage && typeof render === "function" && !(typeof isTyping === "function" && isTyping())){
+  if(onPage && typeof render === "function" && !(typeof isTyping === "function" && isTyping()) && !(window.cmBatchSheet && cmBatchSheet.unsaved && cmBatchSheet.unsaved())){
     const open = [...document.querySelectorAll(".scx-page details[open] > summary")].map(s => s.textContent);
     render();
     if(open.length) document.querySelectorAll(".scx-page details > summary").forEach(s => { if(open.includes(s.textContent)) s.parentElement.open = true; });
@@ -858,8 +863,9 @@ function renderAll(){
   const rows = shownRows(), passed = rows.filter(r => r.m.pass).length;
   // one trainee at a time: the one picked in the hero (or a 🏅 Scores row), else the first trainee shown
   const on = rows.find(r => r.id === ALL.only) || rows.find(r => r.id === ALL.pick) || rows[0] || null, cards = on ? [on] : [];
-  const who = on ? `<span class="scx-who">${whoPick(on)}${on.batch ? `<i>${E(batchOf(on.batch))}</i>` : ""}</span>` : "";
-  return `<div class="scx-page scx-wide">${sheetTop("Scorecards", ALL.batch ? `Batch <b>${E(ALL.batch)}</b>` : "All batches", `<label class="scx-bpick">Batch <select onchange="cmScorecard.batch(this.value)"><option value="">All batches</option>${batches.map(b => `<option ${b === ALL.batch ? "selected" : ""}>${E(b)}</option>`).join("")}</select></label><button onclick="cmScorecard.csv()">⬇ Download</button><button onclick="cmScorecard.csv(true)" title="Only the 🏅 Scores table">⬇ Scores only</button><button onclick="cmScorecard.refresh()">↻ Refresh</button>${window.cmRunNow ? cmRunNow.html("banner") : ""}`, `<span>${rows.length} trainee${rows.length === 1 ? "" : "s"}</span><span>${passed} passing</span>`, who ? `<div class="scx-who-row">${who}</div>` : "")}
+  // (as the EA/PA course's Scorecards: Batch, then Trainee, then the buttons, in one row)
+  const who = on ? `<label class="scx-bpick scx-tpick">Trainee ${whoPick(on)}</label>` : "";
+  return `<div class="scx-page scx-wide">${sheetTop("Scorecards", ALL.batch ? `Batch <b>${E(ALL.batch)}</b>` : "All batches", `<label class="scx-bpick">Batch <select onchange="cmScorecard.batch(this.value)"><option value="">All batches</option>${batches.map(b => `<option ${b === ALL.batch ? "selected" : ""}>${E(b)}</option>`).join("")}</select></label>${who}<button onclick="cmScorecard.csv()">⬇ Download</button><button onclick="cmScorecard.csv(true)" title="Only the 🏅 Scores table">⬇ Scores only</button><button onclick="cmScorecard.refresh()">↻ Refresh</button>${window.cmRunNow ? cmRunNow.html("banner") : ""}`, `<span>${rows.length} trainee${rows.length === 1 ? "" : "s"}</span><span>${passed} passing</span>`, "")}
     <div class="card gs-card scx-card">
     ${sheetHtml(scoresSheet(rows, false))}
     ${cards.length ? `<div class="bs-pts scx-pad">${cards.map(r => cardHtml(r, false)).join("")}</div>` : ""}</div></div>`;
@@ -892,6 +898,7 @@ window.cmScorecard = {
   // something the cards read changed (e.g. the Drive reports came in): read again in the background, keeping the cards
   // on screen until the fresh ones come (clearing them blanked the trainer's page mid-read)
   invalidate(){ if(ALL.rows) ALL.at = 0; else ALL.rows = null; },
+  dayToggled(k, open){ DAYOPEN.set(k, !!open); },
   reload: () => loadAll(),   // the background reload, now (the once-a-minute one)
   rows: () => ALL.rows || [], shown: () => shownRows(),   // the trainees read, and the ones the batch picked shows (js/cm-send-progress.js)
   // a row of 🏅 Scores: that trainee's card (shown if only another one was), scrolled to
@@ -942,6 +949,10 @@ css.textContent = `
 .scx-banner .gs-menu button:hover{background:#EEF1F8;}
 .scx-bpick{display:inline-flex;align-items:center;gap:6px;font:800 15px Arial,sans-serif;color:#fff;margin-right:6px;}
 .scx-bpick select{font:800 15px Arial,sans-serif;padding:5px 9px;border:2px solid #fff;border-radius:7px;background:#E8EDFB;color:#1E2340;}
+.scx-tpick .bs-pt-who select{font:800 16px Arial,sans-serif;padding:5px 9px;border:2px solid #fff;border-radius:7px;background:#E8EDFB;color:#1E2340;max-width:min(320px,70vw);}
+/* a day's "what makes up this score": the full width under its day */
+.bs-day-why > td{padding:4px 10px 12px !important;background:#FBFCFE;} .bs-day-why .bs-pt-parts > summary{font:800 14.5px Arial,sans-serif;color:#8E3A0B;cursor:pointer;padding:4px 0;} .bs-day-why .bs-pt-parts > summary b{font:inherit;color:inherit;}
+.bs-day-why summary{list-style:none;} .bs-day-why summary::-webkit-details-marker{display:none;} .bs-day-why .bs-pt-model{margin-top:8px;} .bs-day-why .bs-pt-model > summary{font:700 13.5px Arial,sans-serif;color:#46508A;cursor:pointer;}
 .gs-card.scx-card{padding:0;overflow:hidden;font-family:Arial,'Roboto',sans-serif;background:#fff;border:1px solid #E1E3E1;border-radius:12px;}
 .scx-card .bs-sec{padding:14px 14px 6px;border-top:1px solid #E1E3E1;} .scx-card .bs-sec:first-child{border-top:0;}
 .scx-card .bs-h{margin:0 0 2px;font:800 21px Arial,sans-serif;color:#141A2E;} .scx-card .bs-h span{font:400 13px Arial,sans-serif;color:#5F6368;margin-left:6px;}

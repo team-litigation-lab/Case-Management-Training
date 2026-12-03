@@ -165,7 +165,7 @@ None.
 
 `/api/account-merge` · `/api/ai` · `/api/ai-check` · `/api/auth/admin` · `/api/auth/portal` · `/api/auth/refresh` · `/api/auth/status` · `/api/auth/tool-ticket` · `/api/auth/trainee` · `/api/checkin` · `/api/claude` · `/api/drive` · `/api/kc-reset` · `/api/kc-restore` · `/api/ranking` · `/api/share/get` · `/api/storage/delete` · `/api/storage/get` · `/api/storage/get-many` · `/api/storage/list` · `/api/storage/set` · `/api/version` · `/blueprint.pdf` · `/report.html` · `/version`
 
-## Node checks (86)
+## Node checks (87)
 
 | Check | What it covers |
 |---|---|
@@ -209,6 +209,7 @@ None.
 | `drive-work-fair-grades.mjs` | A Backup Drive grade is the one the trainee earned: a cleared trainer override leaves the Scorecard's copy (and the trainer's page), every tab of a Google Sheet is read, a full stop or comma after a title doesn't stop a match, and half points aren't rounded up row by row |
 | `drive-work-sequence.cjs` | ✍ Where your written work goes names only activities still on the days, and work for a merged activity is graded as its main's |
 | `drive-work.cjs` | The trainee's written work on the Backup Drive is AI-graded nightly against its activity's rubric, and a trainer's override wins (in-memory Drive, stubbed AI) |
+| `feedback-pieces-guard.cjs` | 💬 A trainer's feedback on a graded piece (feedback:<id>.pieces) is the trainer's: the trainee reads it, and their own save of feedback:<id> never changes it |
 | `feedback-red-flags.mjs` | the feedback table's 🚩 red flags name the real risks (a wrong Case ID, legal advice, a disclosure, a date not set, a document not filed), quote the finding, skip a note saying it didn't happen, and split "to improve" from "what could have been done better" |
 | `full-name-cert.cjs` | 🎓 The registered full name: a Portal sign-in whose full name is now just the first + last name clears the old fullName, and a trainee's own certificate record is issued in the name the certificate shows (as a trainer's issue is) |
 | `index-grade-keep.cjs` | Grades in index.html land where they belong: a Knowledge Check keeps the day's random-task scores, a JSON grade with a note after it still parses, a Case Flow call is logged on its own day, a task graded across its expiry isn't also missed, and deleting calendar blocks doesn't resolve conflicts |
@@ -256,7 +257,7 @@ None.
 | `vm-answer-keys.cjs` | voicemail answer keys grade a correct answer right: the number as heard, a "no" not taken for a "yes", audit kinds |
 | `worker-guards.cjs` | Worker guards (a renewal stays on the trainee's own record, a trainee's review is the auto-review, certificates are their own, a bad body is a 400) |
 
-## Browser checks (94)
+## Browser checks (95)
 
 | Check | What it covers |
 |---|---|
@@ -339,6 +340,7 @@ None.
 | `scorecard-card.cjs` | The Scorecard as the trainee card (the 100-point model, its day multipliers, pass at 80% with the safety gate; the trainee's own card, one trainee's card at a time for the trainer, picked in the hero, the CSV) |
 | `scorecard-new-trainees.cjs` | 🏅 Scorecards picks up every new trainee and every new batch by itself: each approved trainee once, in their batch, while the page is open, whatever else is in the store |
 | `scorecard-one-page.cjs` | The 🏅 Scorecard is one page in two parts: one 🏅 Scores table (all five days, one Overall from cmScorecard, the Lessons, Knowledge Checks and Recent progress folded into its cells) and each trainee's card with their feedback on practical activities per day; ⬇ Download starts with that table |
+| `scorecard-piece-feedback.cjs` | 🏅 Scorecard card in the EA/PA layout: each day's "what makes up this score" table under it, a trainer's 💬 feedback on each piece saved to feedback:<id> and read by the trainee |
 | `scoring-rubric.cjs` | 📐 The Feedback Rubric, the CMS Case File grade, graded transcription and every simulator on the scorecard (the composer's rubric counts once sent; the Scorecard's ⬇ Download carries every system) |
 | `send-progress.cjs` | 📤 Send progress: the trainer sends a trainee their progress with a note from the 🏅 Scorecard card (or the 📤 on their row), the trainee finds it new in 📒 My Progress Log and opens it, and the trainer's card then reads "Read <date>" |
 | `slide-places.cjs` | A saved place follows its slide (On the Job and Milestone Steps are gone, Why It Matters opens The Theory, and a day is now all its lessons and then one Practice Lab, and six Day 1 lessons are drawn from the deck pages, and Meet Your Case left Day 1 for the Case Profile: a place saved in any older deck lands on the same slide of the same block, or on its lesson's deck page, never past the end; and since layout 7, a place is saved by slide key and follows its slide through any deck change) |
