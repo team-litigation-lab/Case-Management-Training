@@ -34,14 +34,14 @@
   },
   "d1m1-open": {
     "image": "data-entry",
-    "situation": "02/09/2026. The raw file is in and a colleague keyed **a draft intake record** into the CMS. Atty. Thorne wants the matter **active today**.",
+    "situation": "02/09/2026. John Doe's raw file is in, and a colleague has keyed **a draft intake record** into the CMS. Atty. Thorne wants the matter **active today**.",
     "steps": [
-      "Open 🗂 LSH CaseWorX. In New Case, run the **Conflict Check** on every party's full legal name before you do anything else.",
-      "Check each draft field against the documents: date of loss, names, roles, John Doe's seat, date of birth, report number.",
-      "Fix each mistake you find. In Case Notes, say which document shows the right answer. Never change a field without a note.",
-      "Put the SOL, **02/06/2028**, on the CMS Calendar with reminders. Then list all six people and their roles under Parties.",
-      "In CMS → Insurance, enter the three layers in order. Anything not known yet, write down and follow up. **Never guess.**",
-      "Log the retainer and HIPAA authorization, file each intake document, and send Atty. Thorne a note of what you fixed."
+      "Open 🗂 LSH CaseWorX and go to New Case. Before you do anything else, run the **Conflict Check** on every party's full legal name and record the result.",
+      "Compare the draft record, **field by field**, with the intake documents and the Police Report: date of loss, names and roles, where John Doe sat, date of birth, report number.",
+      "Fix every mistake you find, and in CMS → Notes → Case Notes, name the document that shows the right answer. **Never change a field silently.**",
+      "On the CMS Calendar, enter the SOL deadline, **02/06/2028**, with reminders. Under Parties Involved, list all six people with their roles, then log the retainer and HIPAA authorization.",
+      "In CMS → Insurance, enter the three layers in order. Record anything not known yet as a gap with a calendared follow-up, mark the projection preliminary, and **never guess a limit**.",
+      "In CMS → Doc Hub, file each intake document under its category, named the firm's way. Then, in Case Notes, tell Atty. Thorne **what you corrected**."
     ],
     "deliver": "An active matter, **every field verified**, corrections noted to Atty. Thorne",
     "purpose": "A file opened wrong stays wrong: **every later step** trusts this record",
@@ -62,13 +62,14 @@
   },
   "d1m1-drive": {
     "image": "documents-audit",
-    "situation": "02/09/2026, 4:30 p.m. John Doe's matter is **active in the CMS**, and nothing is on **the firm's backup drive** yet.",
+    "situation": "02/09/2026, 4:30 p.m. John Doe's matter is **active in the CMS**, but nothing is on **the firm's backup drive** yet. Today you build it to the firm standard.",
     "steps": [
-      "Open 📁 Case Backup Files. If your Drive isn't linked yet, paste your folder's link in the **Backup Drive panel**.",
-      "In Google Drive, make the folder 01 Clients. Inside it, make Doe-John, and inside Doe-John, make the nine numbered folders.",
-      "Beside 01 Clients, add 02 Firm Administration with its two folders, then 03 Templates and 04 Closed Files. Copy every name exactly.",
-      "In 📂 My Backup Drive, submit your folders, fix anything it flags, and run **✓ Check my drive** until nothing is missing.",
-      "In CMS → Notes → Case Notes, write which folder the retainer, the Police Report and the HIPAA authorization each belong in, and why."
+      "Open 📁 Case Backup Files. If your Google Drive isn't linked yet, share your folder as Editor and paste its link in the **Backup Drive panel**.",
+      "In Google Drive, make a folder named 01 Clients. Inside it, make the client folder **Doe-John**, last name first.",
+      "Inside Doe-John, make the nine numbered folders, from 01 Intake & Retainer to 09 Litigation & ADR, named and ordered **exactly as the standard** has them.",
+      "Beside 01 Clients, add **02 Firm Administration** with its two folders, 01 Policies & SOPs and 02 Compliance & CLE, then 03 Templates and 04 Closed Files.",
+      "In 📂 My Backup Drive, submit your folders for grading, fix anything it flags, and run **✓ Check my drive** until nothing is missing.",
+      "In CMS → Notes → Case Notes, write which folder the signed retainer, the Police Report and the HIPAA authorization each belong in, and **why each goes there**."
     ],
     "deliver": "A linked drive **built to standard**, confirmed by a clean check",
     "purpose": "A covering Case Manager must **find any document in seconds**",
@@ -404,11 +405,11 @@
   },
   "d1m3-a1": {
     "image": "client-call",
-    "situation": "Assuming John Doe's voicemail is transcribed and **Keystone has asked to record him**, the firm's instruction and his first visit now need logging.",
+    "situation": "Assuming John Doe's voicemail is transcribed and **Keystone has asked to record him**, your job now is to stop that contact in writing and line up his first visit.",
     "side": true,
     "steps": [
-      "In the Email Workspace, tell Dana Whitfield the firm represents John Doe: no direct contact, and any Recorded Statement goes **through the firm**.",
-      "Log that email in CMS → Notes → Case Notes. In CMS → Tasks, add a dated task to book his Riverton Urgent Care visit."
+      "In the Email Workspace, tell Dana Whitfield at Keystone that the firm represents John Doe and all contact, including any Recorded Statement request, goes **through the firm**. Say nothing about his injuries.",
+      "Log that email in CMS → Notes → Case Notes. Then, in CMS → Tasks, add a task **with a date** to book his first visit at Riverton Urgent Care."
     ],
     "deliver": "Keystone told in writing, **every contact logged**, the first visit tasked",
     "purpose": "The other side **has already called him**: today's plan stops the next call",
@@ -595,12 +596,12 @@
   },
   "d1m4-a2": {
     "image": "cms-screen",
-    "situation": "Assuming the set-up is in, the **$40,000 stack verified** and the first treatment records on file, Atty. Thorne now needs the Case Plan.",
+    "situation": "Assuming the set-up is in, the **$40,000 stack verified** and the first treatment records on file, Atty. Thorne is now waiting on **your Case Plan**.",
     "side": true,
     "steps": [
-      "In the Action Plan Editor, list the three insurance layers in order and mark the total as a **preliminary** projection.",
-      "Top of the risks band: the Treatment Gap in days, from the records. Under it, John Doe's 03/04 account, its documents marked requested.",
-      "Put the SOL filing deadline on the CMS Calendar, then send the plan to Atty. Thorne."
+      "In the Action Plan Editor, list the three insurance layers in order, BI, then Host UM, then Relative UM, and mark the total as a **preliminary projection**.",
+      "At the top of the risks band, enter the Treatment Gap **counted from the records**. Below it, add John Doe's account from the 03/04 call, with each supporting document marked requested.",
+      "Put the SOL filing deadline on the CMS Calendar, then route the finished Case Plan to **Atty. Thorne** for review."
     ],
     "deliver": "A Case Plan **routed to Atty. Thorne**, the filing window docketed",
     "purpose": "This plan is **the gate**: the Treatment Phase doesn't begin until it's routed",
