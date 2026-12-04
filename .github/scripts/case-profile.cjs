@@ -1,16 +1,18 @@
-// @check browser — The Case Profile (was 📁 Case File): "John Doe VS Robert Smith", a header card, 👋 Meet John Doe on the profile and not in the lesson deck, and Day 1's slide that opens it with a way back
+// @check browser — The Case Profile (was 📁 Case File): "John Doe VS Robert Smith", a header card, Meet John Doe (the dossier's Read This First tab) on the profile and not in the lesson deck, and Day 1's slide that opens it with a way back
 // The owner's requirements, checked in a real browser:
 //   · the case title reads exactly "John Doe VS Robert Smith" (CM_CASE_FLOW.case.style) and no "Doe v. (Robert) Smith"
 //     is left in what the course shows: the case data, the slides, the trainer scripts, the simulation, and the pages;
 //   · the page and its top-bar tab are "Case Profile" (not "Case File"); its header card shows the client, the case
 //     title, the date of loss, the claim and the coverage;
-//   · 👋 Meet John Doe is the profile's first tab, the one a trainee lands on: the collision, the client, the team, who
-//     pays in order, the critical fact and the UPL line, with no answer a trainee is meant to find in the documents
-//     (where John Doe sat); the page fits one screen on a laptop and a large screen, every tab, trainee and trainer;
+//   · Meet John Doe, the dossier's first tab "Read This First" (js/cm-case-profile.js), is the one a trainee lands on:
+//     the collision, the client, the team, who pays in order, the critical fact and the UPL line, with no answer a
+//     trainee is meant to find in the documents (where John Doe sat); every tab, trainee and trainer, shows its card
+//     whole (no box scrolling inside it), and on a large screen the page fits one screen (on a laptop the dossier's
+//     hero and two rows of tabs leave too little room: there the page may scroll, as the owner asked);
 //   · Meet John Doe is not in the lesson deck: no block d1m1-case, no lesson titled Meet Your Case / Meet John Doe;
 //     Day 1 opens its lessons with Case Management Fundamentals, and its one Meet John Doe slide sits right after the
 //     last lesson, before the Practice Lab; its button "Open the Case Profile: Meet John Doe" opens the profile on
-//     Meet John Doe, and "← Back to Case Flow Day 1" brings the trainee back to that slide.
+//     Read This First, and "← Back to Case Flow Day 1" brings the trainee back to that slide.
 // Usage: node .github/scripts/case-profile.cjs [baseUrl]   (with .github/scripts/server.mjs running; needs playwright)
 const { chromium } = require('playwright');
 const signIn = require('./sign-in.cjs');
@@ -72,7 +74,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
             await sleep(500);
             const opened = await page.evaluate(() => ({ view: state.view, tab: (document.querySelector('.cf-file-tab.on') || {}).textContent || '', meet: !!document.querySelector('.cpx-meet'),
                 pill: (() => { const p = document.getElementById('cf-return'); return p && !p.hidden ? p.textContent : ''; })() }));
-            check(opened.view === 'clientprofile' && opened.meet && /Meet John Doe/.test(opened.tab), `the button opens the Case Profile on 👋 Meet John Doe (view ${opened.view}, tab "${opened.tab.trim()}")`);
+            check(opened.view === 'clientprofile' && opened.meet && /Read This First/.test(opened.tab), `the button opens the Case Profile on Meet John Doe (Read This First) (view ${opened.view}, tab "${opened.tab.trim()}")`);
             check(/Back to Case Flow Day 1/.test(opened.pill), `with "← Back to Case Flow Day 1" on the page ("${opened.pill}")`);
             await page.evaluate(() => cmCaseFlow.back()); await sleep(500);
             const backAt = await page.evaluate(() => ({ view: state.view, at: state.lessonSlide, type: (buildDaySlides(DAYS.find(x => x.id === state.dayId))[state.lessonSlide] || {}).type }));
@@ -81,7 +83,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
         // the page: a trainee, then a trainer
         for (const role of ['trainee', 'trainer']) {
-            const r = await page.evaluate(async (role) => {
+            const r = await page.evaluate(async ([role, whole]) => {
                 state.isAdmin = role === 'trainer'; state.adminPreview = false; state.cfFileTab = null; state.cfReturn = null;
                 goto('clientprofile'); await new Promise(r => setTimeout(r, 500));
                 const main = document.querySelector('#app > main'), hero = document.querySelector('.cf-file-hero');
@@ -89,25 +91,36 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
                 const out = { first: tabs[0] ? tabs[0].textContent.trim() : '', on: (document.querySelector('.cf-file-tab.on') || {}).textContent || '',
                     h1: hero ? (hero.querySelector('h1') || {}).textContent || '' : '', head: hero ? hero.innerText : '', switch: (document.querySelector('.cf-file-switch .on') || {}).textContent || '',
                     bar: [...document.querySelectorAll('button')].filter(b => /goto\('clientprofile'\)/.test(b.getAttribute('onclick') || '') && b.offsetParent).map(b => b.textContent.trim()),
-                    eyebrow: typeof PAGE_EYEBROWS !== 'undefined' ? PAGE_EYEBROWS.clientprofile : '', meet: (document.querySelector('.cpx-meet') || {}).innerText || '', over: [] };
+                    eyebrow: typeof PAGE_EYEBROWS !== 'undefined' ? PAGE_EYEBROWS.clientprofile : '', meet: (document.querySelector('.cpx-meet') || {}).innerText || '', over: [],
+                    labels: tabs.filter(b => !b.classList.contains('key')).map(b => b.textContent.trim()),
+                    chips: (() => { const c = [...document.querySelectorAll('.cpx-facts > div')], f = document.querySelector('.cpx-facts');
+                        return { sum: c.reduce((a, x) => a + x.scrollWidth, 0) + 6 * Math.max(0, c.length - 1), room: f ? f.parentElement.clientWidth : 0, rows: new Set(c.map(x => Math.round(x.getBoundingClientRect().top))).size }; })() };
+                state.cfFileTab = 'now'; render(); await new Promise(r => setTimeout(r, 300));
+                out.soFar = !!document.querySelector('.cpx-snap .cpx-sofar') && /So Far/.test((document.querySelector('.cpx-snap .cpx-sofar h3') || {}).textContent || '');
                 for (const b of tabs) { b.click(); await new Promise(r => setTimeout(r, 300));
                     const w = document.documentElement.scrollHeight - innerHeight, y = main.scrollHeight - main.clientHeight, t = document.querySelector('.cpx-tab, .cf-file-cols');
                     const inner = t ? t.scrollHeight - t.clientHeight : 0;
-                    if (w > 2 || y > 2 || inner > 2) out.over.push(`${b.textContent.trim()} (window+${w}, body+${y}, tab+${inner}${t && t.style.fontSize ? " at " + t.style.fontSize : ""})`); }
+                    if ((whole && (w > 2 || y > 2)) || inner > 2) out.over.push(`${b.textContent.trim()} (window+${w}, body+${y}, tab+${inner}${t && t.style.fontSize ? " at " + t.style.fontSize : ""})`); }
                 return out;
-            }, role);
+            }, [role, H >= 1000]);
             const L = `${W}x${H} ${role}:`;
-            check(/Meet John Doe/.test(r.first) && /Meet John Doe/.test(r.on), `${L} 👋 Meet John Doe is the first tab and the one the page opens on ("${r.first}", on "${r.on.trim()}")`);
+            check(/Read This First/.test(r.first) && /Read This First/.test(r.on) && /Meet John Doe/.test(r.meet), `${L} Meet John Doe (Read This First) is the first tab and the one the page opens on ("${r.first}", on "${r.on.trim()}")`);
             check(r.h1.includes(TITLE), `${L} the page's title is the case title ("${r.h1.trim()}")`);
             check(/Your Client/i.test(r.head) && /John Doe/.test(r.head) && /Date of loss/i.test(r.head) && /Coverage/i.test(r.head) && /\$40,000/.test(r.head) && /Claim/i.test(r.head), `${L} the header card shows the client, the date of loss, the claim and the coverage`);
             check(/Case Profile/.test(r.switch) && r.eyebrow === 'Case Profile' && r.bar.length > 0 && r.bar.every(t => /Case Profile/.test(t) && !/Case File/.test(t)), `${L} it is called "Case Profile", not "Case File" (switch "${r.switch}", eyebrow "${r.eyebrow}", top bar ${JSON.stringify(r.bar)})`);
             if (role === 'trainee') {
                 const want = [/7:10 a\.m\./, /Maple Hollow Rd & Birch Ave/, /Atty\. Elijah Thorne/, /BI · \$10,000/i, /HOST UM · \$20,000/i, /REL UM · \$10,000/i, /Treatment Gap/, /UPL/];
                 const missing = want.filter(re => !re.test(r.meet)).map(String);
+                // the dossier: its twelve tabs in their two rows, 📅 So Far inside Case Snapshot, the header's chips on one line
+                const DOSSIER = ['Read This First', 'Case Snapshot', 'Non-Negotiables & Deadlines', 'Why This Case Is Complex', 'Parties & Counsel Directory', 'Standing Case Instructions',
+                    'Liability & Facts Summary', 'Injuries & Treatment Timeline', 'Insurance & Coverage Limits', 'Damages & Liens Breakdown', 'Key Documents & Evidence', "Quick Reference: Do's and Don'ts"];
+                check(JSON.stringify(r.labels) === JSON.stringify(DOSSIER), `${L} the dossier's twelve tabs, in order (${r.labels.join(' | ')})`);
+                check(r.soFar, `${L} 📅 So Far is a section of Case Snapshot, where every link to So Far lands`);
+                check(r.chips.rows === 1 && r.chips.sum <= r.chips.room, `${L} the header's fact chips sit on one line, each whole (${r.chips.sum}px of ${r.chips.room}px, ${r.chips.rows} line(s))`);
                 check(!missing.length, `${L} Meet John Doe carries the case's facts${missing.length ? '; missing ' + missing.join(', ') : ''}`);
                 check(!/front[- ]seat passenger|front passenger|passenger seat/i.test(r.meet), `${L} and never says where John Doe sat (the trainee finds it in the Police Report)`);
             }
-            check(!r.over.length, `${L} every tab fits one screen${r.over.length ? ': ' + r.over.join('; ') : ''}`);
+            check(!r.over.length, `${L} every tab ${H >= 1000 ? 'fits one screen' : 'shows its card whole'}${r.over.length ? ': ' + r.over.join('; ') : ''}`);
         }
         await page.close();
     }

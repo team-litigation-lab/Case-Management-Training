@@ -1,6 +1,8 @@
 // @check browser — The Case Profile, was the Case File (the facts are the trainer's; the page fits one screen, trainee and trainer)
 // The Case Profile page (the Case File, renamed): the facts are the trainer's, and the page fits one screen. A trainee
-// gets the tabs that are everyone's (👋 Meet John Doe, 🗺 File Map and 📅 The Case So Far, js/cm-case-profile.js) and no key tab.
+// gets the tabs that are everyone's (the twelve of the Case Profile dossier, js/cm-case-profile.js, 📅 So Far inside Case
+// Snapshot) and no key tab. On a laptop the dossier's hero and two rows of tabs leave its card too little room, so there the
+// page may scroll under a dossier tab (the owner's call), but never a box inside the card; the key tabs still fit one screen.
 //
 // The fact cards are the answer key — the audited specials, the fork, Track A's net sheet, how the suit
 // ends — so a trainee never sees them: they build the file from the documents and their own work, and see
@@ -41,21 +43,22 @@ const check = (ok, m) => { console.log((ok ? 'PASS ' : 'FAIL ') + m); if (!ok) f
         await sleep(400);
         const t = await page.evaluate(() => {
             const main = document.querySelector('#app > main');
-            return { text: document.body.innerText, tabs: document.querySelectorAll('.cf-file-tab.key').length, own: document.querySelectorAll('.cf-file-tab:not(.key)').length,
+            const card = document.querySelector('.cpx-tab');
+            return { inner: card ? card.scrollHeight - card.clientHeight : 0, text: document.body.innerText, tabs: document.querySelectorAll('.cf-file-tab.key').length, own: document.querySelectorAll('.cf-file-tab:not(.key)').length,
                 cards: document.querySelectorAll('.cf-file-sec').length,
                 window: document.documentElement.scrollHeight - innerHeight, body: main.scrollHeight - main.clientHeight };
         });
         check(t.cards === 0 && t.tabs === 0 && t.own >= 2, `${W}x${H} a trainee gets no fact cards and no key tabs (cards ${t.cards}, key tabs ${t.tabs}; their own tabs, Meet John Doe, File Map and The Case So Far: ${t.own})`);
         const leaked = ANSWERS.filter(re => re.test(t.text)).map(String);
         check(!leaked.length, `${W}x${H} and none of the answers are on the page${leaked.length ? ': ' + leaked.join(', ') : ''}`);
-        check(t.window <= 2 && t.body <= 2, `${W}x${H} the trainee's Case Profile fits one screen (window+${t.window}, body+${t.body})`);
+        check(H < 1000 ? t.inner <= 2 : t.window <= 2 && t.body <= 2 && t.inner <= 2, `${W}x${H} the trainee's Case Profile ${H < 1000 ? 'shows its card whole' : 'fits one screen'} (window+${t.window}, body+${t.body}, card+${t.inner})`);
 
         // the trainer
         await page.evaluate(() => { state.isAdmin = true; render(); }); await sleep(400);
         const tabs = await page.evaluate(() => Array.from(document.querySelectorAll('.cf-file-tab')).map(b => b.textContent.trim()));
         check(tabs.length >= 6, `${W}x${H} a trainer gets the case in tabs: ${tabs.join(' · ')}`);
         check(await page.evaluate(() => { const k = Array.from(document.querySelectorAll('.cf-file-tab.key')); return k.length >= 5 && k.every(b => /trainer only/i.test(b.title)); }), `${W}x${H} and they are marked as the trainer's (dashed, "trainer only")`);
-        const over = await page.evaluate(async () => {
+        const over = await page.evaluate(async (laptop) => {
             const bad = [];
             for (const b of Array.from(document.querySelectorAll('.cf-file-tab'))) {
                 const label = b.textContent.trim();
@@ -67,11 +70,11 @@ const check = (ok, m) => { console.log((ok ? 'PASS ' : 'FAIL ') + m); if (!ok) f
                 const main = document.querySelector('#app > main');
                 const w = document.documentElement.scrollHeight - innerHeight, y = main.scrollHeight - main.clientHeight;
                 const cols = document.querySelector('.cf-file-cols');
-                const inner = cols ? cols.scrollHeight - cols.clientHeight : 0;
-                if (w > 2 || y > 2 || inner > 2) bad.push(`${label} (window+${w}, body+${y}, facts+${inner})`);
+                const card = document.querySelector('.cpx-tab'), inner = cols ? cols.scrollHeight - cols.clientHeight : card ? card.scrollHeight - card.clientHeight : 0;
+                if (((w > 2 || y > 2) && !(laptop && card)) || inner > 2) bad.push(`${label} (window+${w}, body+${y}, facts+${inner})`);
             }
             return bad;
-        });
+        }, H < 1000);
         check(!over.length, `${W}x${H} every tab fits one screen${over.length ? ': ' + over.join('; ') : ''}`);
         await page.close();
     }
