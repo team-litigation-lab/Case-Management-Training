@@ -116,6 +116,16 @@ html body .cf-file-hero .cpx-facts dt{font-size:10px !important;white-space:nowr
 @media(max-width:1099px){ html body .cf-file-hero .cpx-facts dd{white-space:normal;} }
 @media(max-width:700px){ html body .cf-file-head::before{flex-basis:56px;width:56px;height:56px;font-size:28px;} }
 
+/* ---------- the dossier as one deck, as on EA PA's Client Profile: the hero, the tab buttons and the open card sit inside
+   one light frame (the page's own sentence under the hero gives way: Read This First says it) */
+html body .cf-file-page{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);border-radius:18px;
+  padding:6px;box-shadow:0 10px 30px rgba(26,34,56,.10);backdrop-filter:blur(2px);}
+html body .cf-file-page > .cf-file-hero{margin:0 0 6px !important;}
+html body .cf-file-hero > .cf-note{display:none !important;}
+html body .cf-file-page .cf-file-tabs{margin:0 0 6px !important;gap:6px !important;}
+html body .cf-file-page .cf-file-tabs > button{min-height:36px !important;}
+html body .cf-file-page .cpx-tab{margin:0 !important;}
+
 /* ---------- dossier tabs: a full-width grid, 10px tabs, the active one navy with a pin */
 html body .cf-file-tabs{display:grid !important;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:14px 0;}
 /* the Case Profile · Documents switch rides in the hero's top-right corner, out of the tab grid */

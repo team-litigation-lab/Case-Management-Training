@@ -4203,7 +4203,7 @@ function caseFlowProfile(){
         <div class="cf-file-who"><p class="eyebrow">Case Profile</p><h1>📇 ${E(c.style)}</h1>
           ${ext.head ? ext.head() : `<div class="cf-client"><span class="cf-client-k">📌 Your Client</span><b>${E(c.client.name)}</b><span>Matter ${E(c.no)} · Lead Counsel ${E(c.counsel)}</span></div>`}</div>
       </div>
-      <p class="cf-note">${isTrainer() ? `The whole file, as you know it: the key tabs are the answers, and trainees never see them.${DATES ? ` 📅 Case year ${E(DATES.year)} (collision ${E(DATES.dol())}); each trainee keeps the year they started on.${DATES.preview ? ` <b>Preview of ${E(DATES.year)}</b>: <a href="?caseYear=off">end it</a>.` : ""}` : ""}` : "Meet John Doe first, then follow your case in 📅 So Far. The file itself is in 📁 Case Documents, and the case you build is in 🗂 LSH CaseWorX."}</p>${dolNote()}</section>
+      <p class="cf-note">${isTrainer() ? `The whole file, as you know it: the key tabs are the answers, and trainees never see them.${DATES ? ` 📅 Case year ${E(DATES.year)} (collision ${E(DATES.dol())}); each trainee keeps the year they started on.${DATES.preview ? ` <b>Preview of ${E(DATES.year)}</b>: <a href="?caseYear=off">end it</a>.` : ""}` : ""}` : "Read This First, then follow your case in Case Snapshot → 📅 So Far. The file itself is in 📁 Case Documents, and the case you build is in 🗂 LSH CaseWorX."}</p>${dolNote()}</section>
     ${fileTabs(shown, pos)}
 </div>`;
 }
@@ -4212,7 +4212,8 @@ function caseFlowProfile(){
    are the trainer's and are marked as such. */
 function fileTabs(shown, pos){
   const own = (window.cmCaseFlow.profileExt || {}).tabs || [], mine = t => t.id === "now" || own.includes(t);
-  const tabs = own.concat(CF_FILE_TABS.filter(t => t.id === "now" || shown.some(x => (x.group || "file") === t.id)));
+  // (an own tab with a built-in tab's id takes its place: js/cm-case-profile.js's Case Snapshot is 📅 So Far, "now")
+  const tabs = own.concat(CF_FILE_TABS.filter(t => !own.some(o => o.id === t.id) && (t.id === "now" || shown.some(x => (x.group || "file") === t.id))));
   const cur = tabs.some(t => t.id === state.cfFileTab) ? state.cfFileTab : tabs[0].id, ownCur = own.find(t => t.id === cur);
   const secs = shown.filter(x => (x.group || "file") === cur);
   // the file's tabs (the trainer's) and, on the same line, the Case File | Documents switch
@@ -4220,7 +4221,7 @@ function fileTabs(shown, pos){
       ${tabs.length > 1 ? tabs.map(t => `<button type="button" role="tab" aria-selected="${t.id === cur}" title="${E(t.title)}${mine(t) ? "" : " — trainer only: trainees never see this tab"}" class="cf-file-tab${t.id === cur ? " on" : ""}${mine(t) ? "" : " key"}" onclick="cmCaseFlow.fileTab('${t.id}')">${E(t.label)}</button>`).join("") : ""}
       <div class="lsh-subtabs cf-docs-switch cf-file-switch"><button type="button" class="on" aria-selected="true">Case Profile</button><button type="button" onclick="goto('casedocs')">📁 Documents</button></div></div>`;
   return `<div class="cf-file-facts">${strip}
-    ${ownCur ? ownCur.html() : cur === "now" ? caseTimeline(pos) : `<div class="cf-file-cols">${secs.map(x => `<div class="cf-file-sec"><h3>${E(x.title)}</h3><ul>${x.items.map(i => `<li>${E(i)}</li>`).join("")}</ul></div>`).join("")}</div>`}</div>`;
+    ${ownCur ? ownCur.html({soFar: () => caseTimeline(pos)}) : cur === "now" ? caseTimeline(pos) : `<div class="cf-file-cols">${secs.map(x => `<div class="cf-file-sec"><h3>${E(x.title)}</h3><ul>${x.items.map(i => `<li>${E(i)}</li>`).join("")}</ul></div>`).join("")}</div>`}</div>`;
 }
 /* the file's text at the largest size that still fits the screen (15px down to 11px) */
 function fitFileCols(again){
