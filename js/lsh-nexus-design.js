@@ -8,7 +8,8 @@
      • Colors   Deep Midnight Navy #1A2238 / #1E2742 (bars, heroes, active tabs), Slate Navy #253052 / #2B3654
                 (sub-banners, hovers), white cards, canvas #F4F6F9; LSH burnt orange #D97724; gold #E8B84B and the
                 gold gradient (active nav tab, Start / Next CTAs).
-     • Type     Plus Jakarta Sans for the interface and the reading copy; Merriweather 700 for the flagship headers
+     • Type     League Spartan in the lesson content (the slides, their header and dock, the Practice Lab pages);
+                Plus Jakarta Sans for the rest of the interface and its reading copy; Merriweather 700 for the flagship headers
                 only (the module hero title, the Case / Client Profile name, a dossier section heading, the
                 Knowledge Check title, the Batch Sheet and Scorecard headers). Tabular numbers on counters.
      • Radii    14px outer cards, 12px lesson / directory cards, 10px dossier tabs and portrait frames, 8px inner
@@ -24,12 +25,13 @@
 if(document.getElementById("lshNexusDesign")) return;
 var link = document.createElement("link");
 link.rel = "stylesheet"; link.id = "lshNexusFonts";
-link.href = "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:wght@700;900&display=swap";
+link.href = "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:wght@700;900&family=League+Spartan:wght@400;500;600;700;800;900&display=swap";
 document.head.appendChild(link);
 
 // id-level weight, more than a course's own "everything in one family" rule, without !important wars on specificity
 var X = ":not(#lshNx):not(.lshNx1):not(.lshNx2):not(.lshNx3):not(.lshNx4)";
 var SANS = "'Plus Jakarta Sans','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif";
+var LESSON = "'League Spartan',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif";
 var SERIF = "'Merriweather',Georgia,'Times New Roman',serif";
 // the flagship headers that take the serif
 var SERIF_SEL = [
@@ -41,7 +43,7 @@ var SERIF_SEL = [
   ".scx-banner h2", ".ft-banner h2", ".bs-head h2", ".bs-title" // Scorecard / Batch Sheet header
 ];
 // twice the weight: above the "everything in Plus Jakarta Sans" rule below, which carries X once
-function scoped(list){ return list.map(function(s){ return "html body " + s + X + X; }).join(",\n"); }
+function scoped(list){ return list.map(function(s){ return "html body " + s + X + X + X; }).join(",\n"); }
 
 var css = `
 :root{
@@ -58,6 +60,8 @@ var css = `
 
 /* ---------- type: Plus Jakarta Sans everywhere a course had its own family; Merriweather on the flagship headers */
 html body${X}, html body :not(code):not(pre):not(kbd):not(samp):not(.cert-sig):not(.wd-page):not(.wd-page *)${X}{font-family:${SANS} !important;}
+/* the lesson content keeps the course's standard lesson face, League Spartan: the slides, their header and dock, and the 🧪 Practice Lab pages they open */
+html body .lesson-stage${X}${X}, html body .lesson-stage :not(code):not(pre):not(kbd):not(samp)${X}${X}{font-family:${LESSON} !important;}
 ${scoped(SERIF_SEL)}{font-family:${SERIF} !important;letter-spacing:0 !important;}
 html body{background-color:var(--lshx-canvas);}
 html body .slide-nav .step-pick, html body .slide-nav [class*="step"], html body .rmx-dn, html body .rmx-kick,
@@ -144,9 +148,6 @@ html body .lesson-stage .slide-nav .btn-ghost{border-radius:var(--lshx-r-pill) !
 html body .lesson-stage .slide-nav .cfx-next-up, html body .lesson-stage .slide-nav [class*="next-up"]{background:var(--lshx-navy) !important;border-radius:var(--lshx-r-pill) !important;}
 html body .lesson-stage .slide-nav [class*="next-up"] b, html body .lesson-stage .slide-nav [class*="next-up"] small{color:var(--lshx-gold) !important;}
 
-/* slide copy: Plus Jakarta Sans runs wider than the deck's old face; a hair tighter, so a full slide still fits at full size (≥16px) */
-html body .lesson-slide .cfx p, html body .lesson-slide .cfx li{letter-spacing:-.01em;}
-html body .cfx-sheet:has(> .cfx-bd)${X}{padding-top:14px !important;padding-bottom:14px !important;}
 
 /* ---------- Knowledge Check: the serif title with its writing hand */
 html body .cf-kc-head b${X}{font-size:24px !important;color:var(--lshx-navy) !important;}
