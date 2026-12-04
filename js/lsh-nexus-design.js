@@ -144,6 +144,10 @@ html body .lesson-stage .slide-nav .btn-ghost{border-radius:var(--lshx-r-pill) !
 html body .lesson-stage .slide-nav .cfx-next-up, html body .lesson-stage .slide-nav [class*="next-up"]{background:var(--lshx-navy) !important;border-radius:var(--lshx-r-pill) !important;}
 html body .lesson-stage .slide-nav [class*="next-up"] b, html body .lesson-stage .slide-nav [class*="next-up"] small{color:var(--lshx-gold) !important;}
 
+/* slide copy: Plus Jakarta Sans runs wider than the deck's old face; a hair tighter, so a full slide still fits at full size (≥16px) */
+html body .lesson-slide .cfx p, html body .lesson-slide .cfx li{letter-spacing:-.01em;}
+html body .cfx-sheet:has(> .cfx-bd)${X}{padding-top:14px !important;padding-bottom:14px !important;}
+
 /* ---------- Knowledge Check: the serif title with its writing hand */
 html body .cf-kc-head b${X}{font-size:24px !important;color:var(--lshx-navy) !important;}
 html body .cf-kc-head b::before{content:"✍️ ";}
