@@ -129,7 +129,13 @@ html body .cf-file-cols li{color:var(--lshx-copy) !important;}
 html body .cf-file-page:has(.cf-file-cols) .cf-file-hero .lshx-sub, html body .cf-file-page:has(.cf-file-cols) .cf-file-hero .lshx-epi{display:none !important;}
 html body .cf-file-page:has(.cf-file-cols) .cf-file-hero{padding:10px 18px !important;}
 html body .cf-file-page:has(.cf-file-cols) .cf-file-head::before{flex-basis:52px;width:52px;height:52px;font-size:26px;}
-html body .cf-file-page:has(.cf-file-cols) .cf-file-tabs > button{min-height:30px !important;padding:4px 8px !important;}
+html body .cf-file-page:has(.cf-file-cols) .cf-file-tabs > button{min-height:28px !important;padding:4px 8px !important;}
+html body .cf-file-page:has(.cf-file-cols){padding:4px !important;}
+html body .cf-file-page:has(.cf-file-cols) .cf-file-hero{padding:6px 16px !important;margin-bottom:4px !important;}
+html body .cf-file-page:has(.cf-file-cols) .cf-file-who h1${X}{font-size:22px !important;margin:0 !important;}
+html body .cf-file-page:has(.cf-file-cols) .cf-file-head::before{flex-basis:44px;width:44px;height:44px;font-size:22px;}
+html body .cf-file-page:has(.cf-file-cols) .cf-file-tabs{gap:4px !important;margin-bottom:4px !important;}
+html body .cf-file-page:has(.cf-file-cols) .cf-file-tabs > .cf-file-switch{top:10px;}
 html body .cf-file-page > .cf-file-hero{margin:0 0 6px !important;}
 html body .cf-file-hero > .cf-note{display:none !important;}
 html body .cf-file-page .cf-file-tabs{margin:0 0 6px !important;gap:6px !important;}
