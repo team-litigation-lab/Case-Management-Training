@@ -4229,7 +4229,9 @@ function fitFileCols(again){
   // and once more after the page around it has settled (the one-screen fit sizes it a frame later)
   if(!again){ requestAnimationFrame(() => fitFileCols(true)); clearTimeout(state.cfFileFitLate); state.cfFileFitLate = setTimeout(() => fitFileCols(true), 180); }
   let f = 15; c.style.fontSize = f + "px";
-  while(c.scrollHeight > c.clientHeight + 1 && f > 11){ f -= 0.5; c.style.fontSize = f + "px"; }
+  // a column that runs past the card's right edge is cut off as surely as one that runs past its foot
+  const over = () => c.scrollHeight > c.clientHeight + 1 || c.scrollWidth > c.clientWidth + 1;
+  while(over() && f > 11){ f -= 0.5; c.style.fontSize = f + "px"; }
 }
 window.addEventListener("resize", () => { clearTimeout(state.cfFileFitT); state.cfFileFitT = setTimeout(() => { try{ fitFileCols(true); }catch(e){} }, 120); });
 window.cmCaseFlow.fileTab = function(id){ state.cfFileTab = id; if(typeof render === "function") render(); };
