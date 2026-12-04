@@ -118,8 +118,18 @@ html body .cf-file-hero .cpx-facts dt{font-size:10px !important;white-space:nowr
 
 /* ---------- the dossier as one deck, as on EA PA's Client Profile: the hero, the tab buttons and the open card sit inside
    one light frame (the page's own sentence under the hero gives way: Read This First says it) */
-html body .cf-file-page{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);border-radius:18px;
-  padding:6px;box-shadow:0 10px 30px rgba(26,34,56,.10);backdrop-filter:blur(2px);}
+html body .cf-file-page{background:var(--lshx-canvas);border:1px solid var(--lshx-line);border-radius:18px;
+  padding:6px;box-shadow:0 10px 30px rgba(26,34,56,.12);}
+/* solid cards: the open dossier card and the trainer's key facts read on white, nothing showing through */
+html body .cf-file-page .cpx-tab, html body .cf-file-page .cf-file-cols{background:#FFFFFF !important;border:1px solid var(--lshx-line) !important;
+  border-top:3px solid var(--lshx-gold) !important;border-radius:var(--lshx-r-outer) !important;box-shadow:var(--lshx-shadow) !important;}
+html body .cf-file-cols .cf-file-sec h3{color:var(--lshx-navy) !important;}
+html body .cf-file-cols li{color:var(--lshx-copy) !important;}
+/* the trainer's key tabs fill one screen: the hero gives back its subtitle and posture lines and a smaller emblem */
+html body .cf-file-page:has(.cf-file-cols) .cf-file-hero .lshx-sub, html body .cf-file-page:has(.cf-file-cols) .cf-file-hero .lshx-epi{display:none !important;}
+html body .cf-file-page:has(.cf-file-cols) .cf-file-hero{padding:10px 18px !important;}
+html body .cf-file-page:has(.cf-file-cols) .cf-file-head::before{flex-basis:52px;width:52px;height:52px;font-size:26px;}
+html body .cf-file-page:has(.cf-file-cols) .cf-file-tabs > button{min-height:30px !important;padding:4px 8px !important;}
 html body .cf-file-page > .cf-file-hero{margin:0 0 6px !important;}
 html body .cf-file-hero > .cf-note{display:none !important;}
 html body .cf-file-page .cf-file-tabs{margin:0 0 6px !important;gap:6px !important;}
