@@ -16,7 +16,7 @@
      carries The Case So Far timeline as its "📅 So Far" section, so every link to So Far (state.cfFileTab = "now",
      js/cm-day-loop.js) lands there. Why This Case Is Complex (id "map") carries the old 🗺 File Map: the file's life
      across the five days and the strategy against its coverage (the two introduction slides that sat after Meet Your Case);
-   · on Day 1, one slide right after the last lesson (type "meetJohnDoe") that sends the trainee to Read This First,
+   · on Day 1, one slide before the lessons (type "meetJohnDoe"; js/cm-day-loop.js puts it there) that sends the trainee to Read This First,
      with "← Back to Case Flow Day 1" to come back to the slide (state.cfReturn, as every page a slide opens).
    Nothing here gives away a day's answers: where John Doe sat, who ran the stop, who was cited, the gap's dates and
    length, what a lien comes down to and what the case settles for are for the trainee to find in the documents or to
@@ -349,7 +349,7 @@ function meetSlide(d){
       <div class="cfx-deck-head"><h2 class="cfx-deck-title">👋 Meet John Doe</h2></div>
       <div class="cfx-ribbon"><span>First, before the lessons: meet your client on his Case Profile</span></div>
       <div class="cfx-body"><div class="cfx-sheet">
-        <p class="cpx-s-lead">Before today's lessons, meet your client, <b>${E(c.client.name)}</b>, on his Case Profile: <b>${E(c.style)}</b>. Every lesson today works his file; after them, today's Skill Building, his Intake, opens it in the CMS.</p>
+        <p class="cpx-s-lead">Before jumping into today's lessons, meet your client, <b>${E(c.client.name)}</b>, over on his Case Profile (<b>${E(c.style)}</b>). Everything you learn today will build on his file, and by the end—during today's Skill Building—you'll actually open his Intake inside the CMS.</p>
         <ul class="cpx-s-list">
           <li><span aria-hidden="true">🚗</span>What happened, and where to check it</li>
           <li><span aria-hidden="true">🧱</span>Who pays, and in what order: ${money(c.total)}</li>
@@ -373,10 +373,10 @@ if(typeof presenterCues === "function"){   // Presenter view: what to do on the 
   presenterCues = function(d, slide){
     if(!(slide && slide.type === TYPE && d && d.cf)) return __cues.apply(this, arguments);
     return `<h3>Meet John Doe</h3><div class="pn"><div class="script-block"><div class="script-head"><span>🗒 Talking points</span></div>
-      <p class="script-say script-pt">• The lessons are done: now meet the client, on his Case Profile, not on a slide</p>
+      <p class="script-say script-pt">• Before the lessons: meet the client, on his Case Profile, not on a slide</p>
       <p class="script-say script-pt">• Open 📇 Case Profile → Read This First on the shared screen and walk it: the collision, the team, who pays in order, the critical fact</p>
       <p class="script-say script-pt">• Say the stack out loud in order, twice: BI, Host UM, Relative UM</p>
-      <p class="script-say script-pt">• Where he sat, who ran the stop and the gap's dates: they find them in the documents, at the Intake (the next slide, today's Skill Building)</p>
+      <p class="script-say script-pt">• Where he sat, who ran the stop and the gap's dates: they find them in the documents, at the Intake (today's Skill Building, after the lessons)</p>
       <p class="script-say script-ask">Which fact on his profile would you want confirmed by a document before your first call, and why?</p></div></div>`;
   };
 }
