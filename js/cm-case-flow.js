@@ -1295,9 +1295,9 @@ function agendaNotes(d){
   const q = (d.quiz || []).length, next = cfDayByN(n + 1);
   const lectures = parts.map(p => `${p.title}, about ${p.lecture} minutes`);
   const say = [w.open || `Welcome, everyone. Let's pick John Doe's file up where we left it.`,
-    `Here's how today runs, and it's all on the slide, in two parts. You've met all of this before, so it's a refresher. Part one is the lessons, all of them together, about ${sc.lessonMin} minutes: ${andList(lectures)}.`
+    `Here's how today runs, and it's all on the slide, in two parts. You've met all of this before, so it's a refresher. Part one ${sc.loop ? `starts with your client: John Doe's Case Profile${n === 1 ? ", where you meet him" : ", to see what changed on his file"}. Then come the lessons` : "is the lessons"}, all of them together, about ${sc.lessonMin} minutes: ${andList(lectures)}.`
       + (sc.acts ? " We'll take a ten-minute break when the lessons are done." : ""),
-    sc.loop ? `Part two is the loop we run every day. First John Doe's Case Profile${n === 1 ? ", where you meet him" : ", to see what changed on his file"}, then ${sc.build ? `the big one: ${sc.build} minutes building your companion case, start to finish, the way you worked John Doe's file` : `today's one Skill Building${n === 1 ? ", his Intake: opening his file in the CMS" : ""}, about ${sc.act} minutes on his file, submitted and graded, with ${sc.brainstorm} minutes after it to brainstorm what the file showed us`}.${sc.drive ? ` Then Backup File Maintenance, about ${sc.drive} minutes: it's required every day, your Backup Drive brought up to the firm's standard and graded from the Drive itself.` : ""} Then you ${n === 5 ? "close out" : "update"} your Action Plan, about ${sc.plan} minutes.${sc.sides ? ` After that there are ${sc.sides} short side exercises${sc.side ? `, in about ${sc.side} minutes` : ""}, and every one counts: each one is an assumption and an entry to log in the CMS.` : ""}` : "",
+    sc.loop ? `Part two is the loop we run every day: ${sc.build ? `the big one: ${sc.build} minutes building your companion case, start to finish, the way you worked John Doe's file` : `today's one Skill Building${n === 1 ? ", his Intake: opening his file in the CMS" : ""}, about ${sc.act} minutes on his file, submitted and graded, with ${sc.brainstorm} minutes after it to brainstorm what the file showed us`}.${sc.drive ? ` Then Backup File Maintenance, about ${sc.drive} minutes: it's required every day, your Backup Drive brought up to the firm's standard and graded from the Drive itself.` : ""} Then you ${n === 5 ? "close out" : "update"} your Action Plan, about ${sc.plan} minutes.${sc.sides ? ` After that there are ${sc.sides} short side exercises${sc.side ? `, in about ${sc.side} minutes` : ""}, and every one counts: each one is an assumption and an entry to log in the CMS.` : ""}` : "",
     sc.loop ? "" : sc.build ? `Part two is the big one: ${sc.build} minutes building your companion case, start to finish, the way you worked John Doe's file.` : "",
     sc.acts && !sc.loop ? `Part two is the Practice Lab, all ${sc.acts} Skill Activities in one place, in the same order as the lessons: you do each one on John Doe's file, in the CMS and the tools, about ${sc.act} minutes an activity, and each one names the lesson it practices. After each group we take ${sc.brainstorm} minutes to brainstorm what the file just showed us.` : "",
     `We finish with the Knowledge Check, ${q} question${q === 1 ? "" : "s"} in about ${sc.kc} minutes, and you need 70% ${next || n < 5 ? `to open Day ${n + 1}` : "to finish the Case Flow"}.`,
@@ -3059,7 +3059,7 @@ if(typeof window.sopRunOfShow === "function"){
       `Admin → <b>Trainee Audit</b>: approve anyone new and check everyone has Case Flow Day ${n} open (yesterday's Knowledge Check submitted).`,
       `Open Case Flow Day ${n} → slides → <b>🖥 Presenter view</b>, allow pop-ups, and in Google Meet share <b>“LSH Slides — share this window”</b>. Every slide has its read-aloud script in the console.`,
       `Keep John Doe's 📇 Case Profile and the CMS open in another tab: the room will ask where things are on the file.`]});
-    add(5, {title: "Welcome and the Training Agenda", do: [`Put the Training Agenda slide up: it lists today's two parts in order, Part 1 the Lessons (all of them, section by section) and Part 2 ${sc.loop ? `the Daily Loop: ${n === 1 ? "👋 Meet John Doe" : "📇 the Case Profile"} → 🎯 ${sc.build ? "the Full Application Practice (the companion case)" : `today's Skill Building${n === 1 ? ", the Intake" : ""}`}${sc.drive ? " → 📁 Backup File Maintenance (required)" : ""} → 📝 the Action Plan${sc.sides ? `, then ${sc.sides} side exercises` : ""}` : sc.build ? "the Full Application Practice" : "the Practice Lab (all of the day's Skill Activities)"}, then the Knowledge Check.`, n > 1 ? `Recap yesterday in a minute: where John Doe's file stood when we stopped, and the one thing most people found hard (check the Knowledge Check scores).` : `Introduce the file: John Doe VS Robert Smith, Atty. Elijah Thorne's case, the one file the whole week works.`],
+    add(5, {title: "Welcome and the Training Agenda", do: [`Put the Training Agenda slide up: it lists today's two parts in order, Part 1 ${sc.loop ? `${n === 1 ? "👋 Meet John Doe" : "📇 the Case Profile"} first, then the Lessons` : "the Lessons"} (all of them, section by section) and Part 2 ${sc.loop ? `the Daily Loop: 🎯 ${sc.build ? "the Full Application Practice (the companion case)" : `today's Skill Building${n === 1 ? ", the Intake" : ""}`}${sc.drive ? " → 📁 Backup File Maintenance (required)" : ""} → 📝 the Action Plan${sc.sides ? `, then ${sc.sides} side exercises` : ""}` : sc.build ? "the Full Application Practice" : "the Practice Lab (all of the day's Skill Activities)"}, then the Knowledge Check.`, n > 1 ? `Recap yesterday in a minute: where John Doe's file stood when we stopped, and the one thing most people found hard (check the Knowledge Check scores).` : `Introduce the file: John Doe VS Robert Smith, Atty. Elijah Thorne's case, the one file the whole week works.`],
       say: n === 1 ? `“Welcome, everyone. For the next five days you're the Case Manager on one real-looking file, John Doe VS Robert Smith. Today we work through ${andList(titles)}. By the end of the day you'll ${firstAim(d)}, and you'll have done it on the file yourselves.”`
         : `“Morning, everyone. Let's pick John Doe's file up where we left it. Today it's ${andList(titles)}. By the time we finish you'll ${firstAim(d)}.”`,
       watch: "Anyone who hasn't opened today's day yet: ask them to open it now so they can follow along."});
@@ -3068,6 +3068,11 @@ if(typeof window.sopRunOfShow === "function"){
     // after each; then the Knowledge Check
     const parts = sc.parts, labs = sc.labs.filter(p => p.acts.length && !p.drive);   // (the Backup File Maintenance: its own step, after the build)
     let spare = sc.buffer;
+    // the daily loop (js/cm-day-loop.js): the Case Profile opens the day, before the lessons; after them the Skill Building, the Action Plan and the side exercises
+    if(sc.loop) add(sc.profile, {title: n === 1 ? "👋 Meet John Doe: the Case Profile" : "📇 Case Profile Check-In", do: [
+      n === 1 ? `The slide after the Training Agenda, before the lessons, sends everyone to 📇 Case Profile → 👋 Meet John Doe. Walk it on the shared screen: the collision, who pays and in what order, the critical fact. Then into the lessons; the Intake, today's Skill Building, comes after them.`
+        : `The check-in slide, before the lessons, lists what changed on the file since yesterday; open 📇 Case Profile → 📅 The Case So Far on the shared screen for a minute, then go into today's lessons.`],
+      say: n === 1 ? `“Before we get into today's lessons, meet your client: not on a slide, on his Case Profile.”` : `“Before the lessons, look at where John Doe's file stands today.”`});
     parts.forEach((p, i) => {
       if(p.topics.length) add(p.lecture, {title: `Lessons ${i + 1} of ${parts.length}: ${E(p.title)}`, do: [
         `${p.topics.length} topic${p.topics.length > 1 ? "s" : ""}, ${p.lecture} minutes in all (${p.topics.map(l => `${(sc.minsOf && sc.minsOf.get(l)) || sc.per} min`).join(", ")}): ${p.topics.map(l => `<b>${E(titleCase(l.cf.block.title))}</b>`).join(" · ")}.`,
@@ -3076,12 +3081,7 @@ if(typeof window.sopRunOfShow === "function"){
         say: `“Now we're into ${p.title}. Keep John Doe's file in your head the whole way through: ${sc.loop ? "in today's Skill Building you'll do this on it" : "in the Practice Lab you'll do this on it"}.”`,
         watch: "Silence usually means it's too abstract: bring it back to John Doe's file and ask what they'd do next on it."});
     });
-    if(parts.length) add(10, {brk: true, title: "Break", do: [`Ten minutes, between the lessons and ${sc.loop ? (n === 1 ? "👋 Meet John Doe on the Case Profile" : "the 📇 Case Profile check-in") : sc.build ? "the build" : "the Practice Lab"}. Tell the room the exact time you'll restart.`], say: `“That's every lesson for today. Let's take ten. When we're back it's all hands-on: ${sc.loop ? `John Doe's Case Profile, then ${sc.build ? "you build your companion case" : "today's Skill Building, on his file"}` : sc.build ? "you build your companion case" : "the Practice Lab, on John Doe's file"}.”`});
-    // the daily loop (js/cm-day-loop.js): the Case Profile first, then the Skill Building, then the Action Plan and the side exercises
-    if(sc.loop) add(sc.profile, {title: n === 1 ? "👋 Meet John Doe: the Case Profile" : "📇 Case Profile Check-In", do: [
-      n === 1 ? `The slide after the last lesson sends everyone to 📇 Case Profile → 👋 Meet John Doe. Walk it on the shared screen: the collision, who pays and in what order, the critical fact. The Intake is the next slide: today's Skill Building.`
-        : `The check-in slide lists what changed on the file since yesterday; open 📇 Case Profile → 📅 The Case So Far on the shared screen for a minute, then go straight into the Skill Building.`],
-      say: n === 1 ? `“The lessons are done. Now meet your client: not on a slide, on his Case Profile.”` : `“Before we work the file, look at where it stands today.”`});
+    if(parts.length) add(10, {brk: true, title: "Break", do: [`Ten minutes, between the lessons and ${sc.loop ? (sc.build ? "the build" : "today's Skill Building") : sc.build ? "the build" : "the Practice Lab"}. Tell the room the exact time you'll restart.`], say: `“That's every lesson for today. Let's take ten. When we're back it's all hands-on: ${sc.loop ? (sc.build ? "you build your companion case" : "today's Skill Building, on John Doe's file") : sc.build ? "you build your companion case" : "the Practice Lab, on John Doe's file"}.”`});
     labs.forEach((p, i) => {
       {
         const calls = p.acts.map(l => SIM.calls[l.cf.block.id]).filter(Boolean);
@@ -3252,24 +3252,24 @@ if(typeof window.buildDayScriptLines === "function"){
       });
       lines.push("---");
     };
-    // the daily loop (js/cm-day-loop.js): the notes in the deck's order: the lessons → the Case Profile → the one Skill
+    // the daily loop (js/cm-day-loop.js): the notes in the deck's order: the Case Profile → the lessons → the one Skill
     // Building (Day 5, the build) → Update Your Action Plan → the side exercises
     const sch = daySchedule(d);
     if(sch.loop && window.cmDayLoop){
       const n = d.cf.n, mid = window.cmDayLoop.mainId(d), all = d.lessons.map((l, i) => [l, i]);
+      const profile = dayScript(d, "profile");
+      if(n === 1 && !profile) lines.push("## Meet John Doe (the Case Profile)", "SLIDE: MEET JOHN DOE",
+        "• Before the lessons: meet the client, on his Case Profile, not on a slide",
+        "• Open 📇 Case Profile → 👋 Meet John Doe on the shared screen and walk it: the collision, the team, who pays in order, the critical fact",
+        "• Say the stack out loud in order, twice: BI, Host UM, Relative UM",
+        "• Where he sat, who ran the stop and the gap's dates: they find them in the documents, at the Intake (today's Skill Building, after the lessons)",
+        "ASK: Which fact on his profile would you want confirmed by a document before your first call, and why?", "---");
+      else if(profile) lines.push(n === 1 ? "## Meet John Doe (the Case Profile)" : "## Case Profile Check-In", ...dayScriptLines(profile, n === 1 ? "Meet John Doe" : "Case Profile Check-In"), "---");
       d.cf.phases.forEach(ph => {
         const ls = all.filter(([l]) => l.cf.phase === ph && l.cf.block.kind === "lesson"); if(!ls.length) return;
         lines.push(`## ${ph.lead === "Case Phase" ? `Case Phase ${ph.n}` : ph.lead}: ${ph.title}`);
         ls.forEach(([l, i]) => block(l, i));
       });
-      const profile = dayScript(d, "profile");
-      if(n === 1 && !profile) lines.push("## Meet John Doe (the Case Profile)", "SLIDE: MEET JOHN DOE",
-        "• The lessons are done: now meet the client, on his Case Profile, not on a slide",
-        "• Open 📇 Case Profile → 👋 Meet John Doe on the shared screen and walk it: the collision, the team, who pays in order, the critical fact",
-        "• Say the stack out loud in order, twice: BI, Host UM, Relative UM",
-        "• Where he sat, who ran the stop and the gap's dates: they find them in the documents, at the Intake (the next slide, today's Skill Building)",
-        "ASK: Which fact on his profile would you want confirmed by a document before your first call, and why?", "---");
-      else if(profile) lines.push(n === 1 ? "## Meet John Doe (the Case Profile)" : "## Case Profile Check-In", ...dayScriptLines(profile, n === 1 ? "Meet John Doe" : "Case Profile Check-In"), "---");
       if(d.cf.build) [["build", "Full Application Practice: Build Your Companion Case"], ["build2", "Full Application Practice: the Second Half"]].forEach(([k, t]) => { const x = dayScript(d, k); if(x) lines.push(`## ${t}`, ...dayScriptLines(x, t), "---"); });
       all.filter(([l]) => l.cf.block.kind === "activity" && l.cf.block.id === mid).forEach(([l, i]) => { lines.push("## Skill Building"); block(l, i); });
       const drv = window.cmDayLoop.driveId ? window.cmDayLoop.driveId(d) : "";
@@ -3447,7 +3447,8 @@ function cfResult(d){
   const {lastScore, lastCorrect, lastTotal, lastPassed} = state;
   const msg = lastPassed ? `That's a wrap on Case Flow Day ${d.cf.n}. Well done.` : "Not at 70% yet, and that's okay. Read why each missed answer is right in the review below, then retake when you're ready.";
   const history = (state.progress[d.id] && state.progress[d.id].history) || [];
-  const next = d.cf.n < MODULES.length ? (dayUnlocked(cfIdOf(d.cf.n + 1)) ? `<button class="btn btn-primary" onclick="goToNextDay(${d.id})">Continue to Case Flow Day ${d.cf.n + 1} →</button>` : "")
+  // the End of Module ends on Return to Progress: no "Continue to Case Flow Day" button; the trainee goes on from the dashboard
+  const next = d.cf.n < MODULES.length ? ""
     : (lastPassed ? `<button class="btn btn-primary" onclick="cmCaseFlow.finish()">🎓 Finish Training</button>` : "");   // the last day: the Congratulations slide
   return `<div class="card quiz-result cf-kc-result">
       <p class="cf-kcr-eyebrow">End of Module · Case Flow Day ${d.cf.n} · ${E(String(d.title).replace(/^Case Flow Day \d+ · /, ""))}</p>
