@@ -54,20 +54,33 @@ function roleOf(d, li){
   if(L.driveId && L.driveId(d) === id) return "📁 Backup File Maintenance · required";
   return "";
 }
+/* what kind of activity it is, the same everywhere it is shown (js/cm-practice-id.js colours it): 🎯 the day's Skill
+   Building, 📁 the required Backup File Maintenance, or 🧪 a Skill Activity (counted among the day's Skill Activities) */
+function kindOf(d, li){
+  const acts = actsOf(d), k = acts.findIndex(x => x[0] === li), r = roleOf(d, li);
+  const sides = acts.filter(([j]) => !roleOf(d, j)), s = sides.findIndex(x => x[0] === li);
+  const kind = r ? (r.indexOf("🎯") === 0 ? "skill" : "drive") : "side";
+  const label = kind === "skill" ? "🎯 Skill Building" : kind === "drive" ? "📁 Required: Backup File Maintenance" : `🧪 Skill Activity ${s + 1} of ${sides.length}`;
+  return {kind, label, n: k + 1, of: acts.length};
+}
+/* the scenario in a few whole sentences (a cut mid-sentence read as a lost line) */
+const sentences = (t, n) => { const all = String(t || "").replace(/\*\*/g, "").replace(/\s+/g, " ").trim().match(/[^.!?]+(?:[.!?]+["”’)]*|$)\s*/g) || [];
+  let out = "", w = 0; for(const x of all){ const c = x.trim().split(" ").length; if(out && w + c > n) break; out += x; w += c; }
+  return w > n + 8 ? words(out, n) : out.trim(); };
 function cardHtml(d, sl, idx){
   const li = sl.lessonIndex, l = d.lessons[li], b = l.cf.block, acts = actsOf(d), k = acts.findIndex(x => x[0] === li);
   const of = l.cf.of && l.cf.of.h ? l.cf.of : null;
-  const role = roleOf(d, li) || `🧪 Skill Activity ${k + 1} of ${acts.length}`, st = doneOf(b.id);
-  const list = acts.map(([j], n) => { const bb = blockOf(d, j), s = doneOf(bb.id);
-    return `<li class="${j === li ? "on" : ""}${s ? " done" : ""}"><span>${s ? "✓" : n + 1}</span>${E(words(String(title(d.lessons[j])).replace(/^\d+\.\d+\s+/, ""), 9))}</li>`; }).join("");
+  const kd = kindOf(d, li), role = kd.label, st = doneOf(b.id);
+  const list = acts.map(([j], n) => { const bb = blockOf(d, j), s = doneOf(bb.id), kj = kindOf(d, j).kind;
+    return `<li class="${j === li ? "on" : ""}${s ? " done" : ""}" data-kind="${kj}"><span>${s ? "✓" : n + 1}</span>${E(String(title(d.lessons[j])).replace(/^\d+\.\d+\s+/, ""))}</li>`; }).join("");
   return `<div class="topic-separator cfx-sepline">CASE FLOW DAY ${d.cf.n} &middot; PRACTICE LAB &middot; ACTIVITY ${k + 1} OF ${acts.length}</div>
-    <div class="card lesson-card cf-card cfx cfx-deck ctl-card" data-ctl="${E(b.id)}">
-      <div class="cfx-deck-head"><h2 class="cfx-deck-title">${E(title(l))}</h2></div>
+    <div class="card lesson-card cf-card cfx cfx-deck ctl-card" data-ctl="${E(b.id)}" data-kind="${kd.kind}">
+      <div class="cfx-deck-head" data-pl="🧪 PRACTICE LAB · ACTIVITY ${kd.n} OF ${kd.of}"><h2 class="cfx-deck-title">${E(title(l))}</h2></div>
       <div class="cfx-ribbon cfx-what"><span><i class="cfx-what-k">${E(role)}</i><b class="cfx-what-v">Your Task</b><em class="ctl-where">is in the 🧪 Practice Lab</em></span></div>
       <div class="cfx-body"><div class="cfx-sheet ctl-sheet">
         <div class="ctl-main">
           ${of ? `<b class="cfx-of ctl-of">Practices: ${E(of.h)}</b>` : ""}
-          ${b.act && b.act.scenario ? `<p class="ctl-scn"><b>📂 The case:</b> ${E(words(b.act.scenario, 34))}</p>` : ""}
+          ${b.act && b.act.scenario ? `<p class="ctl-scn"><b>📂 Your Case</b> ${E(sentences(b.act.scenario, 40))}</p>` : ""}
           <p class="ctl-st ${st ? "ok" : ""}">${st === "graded" ? "✓ Done and graded: open it to see your grade and the answers." : st ? "✓ Started: your work is saved. Open it to carry on or submit." : "Not started yet."}</p>
           <button type="button" class="btn ctl-go" onclick="cmTaskLab.open(${d.id},${li})">▶ ${st ? "Open" : "Start"} in the Practice Lab</button>
         </div>
@@ -111,11 +124,12 @@ function pageHtml(){
   const steps = views.length > 1 ? `<div class="ctl-steps" role="tablist">${views.map((v, j) => `<button type="button" role="tab" aria-selected="${j + 1 === part}" class="${j + 1 === part ? "on" : ""}" onclick="cmTaskLab.open(${d.id},${t.li},${j + 1})"><span>${j + 1}</span>${E(LBL[v] || v)}</button>`).join("")}</div>` : "";
   const next = part < views.length ? `<div class="ctl-next"><button type="button" class="btn ctl-go2" onclick="cmTaskLab.open(${d.id},${t.li},${part + 1})">Next: ${E(LBL[views[part]] || views[part])} →</button></div>` : "";
   body = steps + body + next;
+  const kd = kindOf(d, t.li);
   const side = acts.map(([j], n) => { const bb = blockOf(d, j), s = doneOf(bb.id);
-    return `<li><button type="button" class="${j === t.li ? "on" : ""}${s ? " done" : ""}" onclick="cmTaskLab.open(${d.id},${j})"><span>${s ? "✓" : n + 1}</span>${E(String(title(d.lessons[j])))}</button></li>`; }).join("");
-  return `<div class="ctl-page">
+    return `<li><button type="button" data-kind="${kindOf(d, j).kind}" class="${j === t.li ? "on" : ""}${s ? " done" : ""}" onclick="cmTaskLab.open(${d.id},${j})"><span>${s ? "✓" : n + 1}</span>${E(String(title(d.lessons[j])))}</button></li>`; }).join("");
+  return `<div class="ctl-page" data-kind="${kd.kind}">
     <div class="ctl-top"><button type="button" class="btn ctl-back" onclick="cmTaskLab.back()">← Back to Day ${d.cf.n}</button>
-      <div class="ctl-h"><small>🧪 Practice Lab · Day ${d.cf.n} · Activity ${k + 1} of ${acts.length}${roleOf(d, t.li) ? " · " + E(roleOf(d, t.li)) : ""}</small><b>${E(title(l))}</b></div></div>
+      <div class="ctl-h"><small>🧪 Practice Lab · Day ${d.cf.n} · Activity ${k + 1} of ${acts.length}</small><i class="cpi-tag" data-kind="${kd.kind}">${E(kd.label)}</i><b>${E(title(l))}</b></div></div>
     <div class="ctl-grid"><nav class="ctl-side" aria-label="Day ${d.cf.n}'s activities"><p>Day ${d.cf.n}'s activities</p><ol>${side}</ol></nav>
       <div class="ctl-work">${body}</div></div>
   </div>`;
@@ -171,7 +185,7 @@ function openView(id, view){
     const j = viewsOf(d.lessons[li].cf.block).indexOf(view || "task"); if(j < 0) return false; open(d.id, li, j + 1); return !!state.taskLab; }
   return false;
 }
-window.cmTaskLab = {openView, views: b => viewsOf(b), open, back, start: () => { const d = DAYS.find(x => x.id === state.dayId), sl = d && buildDaySlides(d)[state.lessonSlide || 0]; if(isAct(d, sl)) open(d.id, sl.lessonIndex); }, card: cardHtml, acts: actsOf};
+window.cmTaskLab = {openView, views: b => viewsOf(b), open, back, start: () => { const d = DAYS.find(x => x.id === state.dayId), sl = d && buildDaySlides(d)[state.lessonSlide || 0]; if(isAct(d, sl)) open(d.id, sl.lessonIndex); }, card: cardHtml, acts: actsOf, kind: kindOf};
 
 const st = document.createElement("style"); st.id = "cm-task-lab"; st.textContent = `
 /* the deck's card */
