@@ -28,8 +28,9 @@ function decorate(){
     if(day.querySelector(".cpi-legend") || !day.querySelector(".cf-px-tile[data-kind]")) return;
     const g = day.querySelector(".cf-px-grid"); if(!g) return;
     const l = document.createElement("div"); l.className = "cpi-legend"; l.setAttribute("aria-label", "What each colour means");
-    l.innerHTML = `<span data-kind="skill">🎯 Skill Building: today's graded build</span><span data-kind="drive">📁 Required: Backup File Maintenance</span><span data-kind="side">🧪 Skill Activity: a short Practice Lab exercise</span>`;
-    g.parentNode.insertBefore(l, g);
+    l.innerHTML = `<span data-kind="skill" title="Today's graded build">🎯 Skill Building: graded</span><span data-kind="drive" title="Required: Backup File Maintenance">📁 Required</span><span data-kind="side" title="A short Practice Lab exercise">🧪 Skill Activity</span>`;
+    const dh = day.querySelector(".cf-px-dh"), pr = dh && dh.querySelector(".cf-px-prog");   // on the day's heading line, before its progress
+    if(pr) dh.insertBefore(l, pr); else g.parentNode.insertBefore(l, g);
   });
   document.querySelectorAll(".cfx-lab.dl-side .cfx-lab-list button[onclick]:not([data-kind])").forEach(b => {
     b.setAttribute("data-kind", "side");
@@ -54,7 +55,7 @@ html body .ctl-card${pill(k)} .cfx-deck-head::before{background:${c};}
 html body .ctl-card .ctl-list li${pill(k)}${XX}{border-left:5px solid ${c} !important;}
 html body .ctl-card .ctl-list li${pill(k)}.on${XX}{box-shadow:inset 0 0 0 2px ${c} !important;}
 /* ${k}: 🧪 Practice's tiles */
-html body .cf-px-tile${pill(k)}${XX}{border:1px solid #CBD5E1 !important;border-left:6px solid ${c} !important;border-radius:12px !important;background:#FFFFFF !important;}
+html body .cf-px-tile${pill(k)}${XX}{border:1px solid #CBD5E1 !important;border-top:5px solid ${c} !important;border-radius:12px !important;background:#FFFFFF !important;}
 html body .cf-px-tile${pill(k)} .cf-px-loop${XX}, html body .cpi-legend > span${pill(k)}${XX}, html body .cpi-tag${pill(k)}${XX}{background:${bg} !important;color:${ink} !important;border:1px solid ${c} !important;}
 html body .cf-px-tile${pill(k)} .cf-px-k${XX}{color:${ink} !important;}
 /* ${k}: the Practice Lab page */
@@ -86,7 +87,37 @@ html body .cfx-lab.dl-side .cfx-lab-list .t${XX}{white-space:normal !important;o
 html body .cf-px-tile .cf-px-loop${XX}{display:inline-flex;align-items:center;border-radius:999px !important;padding:3px 10px !important;font-weight:800 !important;font-size:12.5px !important;letter-spacing:.02em;}
 html body .cf-px-tile .cf-px-t${XX}, html body .cf-px-tile b${XX}{-webkit-line-clamp:unset !important;display:block !important;overflow:visible !important;white-space:normal !important;text-overflow:clip !important;}
 html body .cpi-legend${XX}{display:flex;flex-wrap:wrap;gap:6px 10px;margin:0 0 10px;}
+html body .cf-px-dh .cpi-legend${XX}{margin:0 0 0 auto;}
+html body .cf-px-dh .cpi-legend + .cf-px-prog${XX}{margin-left:4px;}
+html body .cf-px-dh${XX}{align-items:center !important;}
 html body .cpi-legend > span${XX}{border-radius:999px;padding:3px 12px;font:800 12.5px/1.4 'Plus Jakarta Sans',sans-serif;}
+/* 🧪 Practice in the LSH Academy master style (as the other courses' Practice Lab): a navy title bar with an amber rule,
+   navy tool cards, white activity cards with a centred heading box and a full-width gold Open bar */
+html body .cf-px-page${XX}{max-width:none !important;}
+html body main:has(> .cf-px-page)${XX}{max-width:none !important;}   /* the window's full width, as the other courses' Practice Lab */
+html body .cf-px-head${XX}{display:flex !important;flex-direction:row !important;align-items:center !important;justify-content:space-between;flex-wrap:wrap;gap:8px 16px !important;margin:0 0 10px !important;background:#0F172A;border-radius:12px;border-bottom:3px solid #F59E0B;padding:10px 14px 10px 18px;}
+html body .cf-px-head h1${XX}{margin:0 !important;background:none !important;color:#FFFFFF !important;padding:0 !important;font:800 26px/1.15 'Plus Jakarta Sans',sans-serif !important;display:flex;flex-direction:column;gap:2px;flex:1 1 300px;min-width:0;}
+html body .cf-px-head h1 span${XX}{margin:0 !important;color:#CBD5E1 !important;font:600 16px/1.35 'Plus Jakarta Sans',sans-serif !important;}
+html body .cf-px-any${XX}{display:flex !important;flex-wrap:wrap !important;align-items:center !important;height:auto !important;min-height:0 !important;gap:8px !important;margin:0 !important;}
+html body .cf-px-any > .btn${XX}{background:#1E293B !important;color:#FFFFFF !important;border:1px solid #334155 !important;border-radius:10px !important;padding:7px 8px 7px 12px !important;height:auto !important;min-height:0 !important;font:800 16px/1.2 'Plus Jakarta Sans',sans-serif !important;display:flex;align-items:center;gap:8px;box-shadow:none !important;}
+html body .cf-px-any > .btn::after{content:"↗";background:#F59E0B;color:#0F172A;border-radius:999px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font:800 16px 'Plus Jakarta Sans',sans-serif;}
+html body .cf-px-any > .btn:hover${XX}{background:#334155 !important;}
+html body .cf-px-day${XX}{background:#FFFFFF !important;border:1px solid #CBD5E1 !important;border-radius:14px !important;padding:14px 16px !important;}
+html body .cf-px-dh h2${XX}{font:800 22px/1.25 'Plus Jakarta Sans',sans-serif !important;color:#0F172A !important;}
+html body .cf-px-prog${XX}{font:800 14px 'Plus Jakarta Sans',sans-serif !important;color:#B45309 !important;}
+html body .cf-px-day .cf-px-tools${XX}{background:#0F172A !important;border:0 !important;border-radius:12px !important;padding:8px 12px !important;}
+html body .cf-px-day .cf-px-tools > b${XX}{color:#FFFFFF !important;font:800 14px 'Plus Jakarta Sans',sans-serif !important;letter-spacing:.08em;}
+html body .cf-px-day .cf-px-toolrow > *${XX}{opacity:1 !important;background:#FFFFFF !important;color:#0F172A !important;border:1px solid #F59E0B !important;font-weight:800 !important;}
+html body .cf-px-grid${XX}{grid-template-columns:repeat(auto-fill,minmax(250px,1fr)) !important;gap:10px !important;}
+html body .cf-px-tile${XX}{padding:7px 0 0 !important;gap:4px !important;overflow:hidden;box-shadow:0 8px 20px -14px rgba(15,23,42,.5) !important;}
+html body .cf-px-tile > *${XX}{margin-left:10px !important;margin-right:10px !important;}
+html body .cf-px-tile .cf-px-k${XX}{text-align:center;font:800 12px 'Plus Jakarta Sans',sans-serif !important;letter-spacing:.1em;white-space:normal !important;}
+html body .cf-px-tile b${XX}{text-align:center;font:800 16px/1.25 'Plus Jakarta Sans',sans-serif !important;color:#0F172A !important;min-height:0 !important;}
+html body .cf-px-tile .cf-px-loop${XX}{align-self:center !important;}
+html body .cf-px-tile .cf-px-m${XX}{flex-wrap:wrap;gap:4px 12px !important;font:700 14px 'Plus Jakarta Sans',sans-serif !important;color:#334155 !important;margin-top:auto !important;margin-left:0 !important;margin-right:0 !important;padding:0 10px;}
+html body .cf-px-tile .cf-px-m .go${XX}{flex:1 0 100%;margin:3px -10px 0 !important;padding:6px 10px;text-align:center;background:linear-gradient(135deg,#F59E0B 0%,#D97706 100%);color:#0F172A !important;font:800 14px 'Plus Jakarta Sans',sans-serif !important;letter-spacing:.08em;text-transform:uppercase;}
+html body .cf-px-tile.locked .cf-px-m .go${XX}{background:#E2E8F0;color:#475569 !important;}
+html body .cf-px-tile:hover .cf-px-m .go${XX}{filter:brightness(1.06);}
 /* the Practice Lab page: its kind, beside the title */
 html body .ctl-page .cpi-tag${XX}{font-style:normal;border-radius:999px;padding:3px 12px;font:800 13px/1.4 'Plus Jakarta Sans',sans-serif;}
 @media (prefers-reduced-motion: no-preference){ html body .ctl-card .ctl-list li.on${XX}{animation:cpiPulse 2.4s ease-in-out infinite;} }
