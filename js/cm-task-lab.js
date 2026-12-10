@@ -80,7 +80,7 @@ function cardHtml(d, sl, idx){
       <div class="cfx-body"><div class="cfx-sheet ctl-sheet">
         <div class="ctl-main">
           ${of ? `<b class="cfx-of ctl-of">Practices: ${E(of.h)}</b>` : ""}
-          ${b.act && b.act.scenario ? `<p class="ctl-scn"><b>📂 Your Case</b> ${E(sentences(b.act.scenario, 50))}</p>` : ""}
+          ${b.act && b.act.scenario ? `<p class="ctl-scn"><b>📂 Your Case</b> ${E(sentences(b.act.scenario, 40))}</p>` : ""}
           <p class="ctl-st ${st ? "ok" : ""}">${st === "graded" ? "✓ Done and graded: open it to see your grade and the answers." : st ? "✓ Started: your work is saved. Open it to carry on or submit." : "Not started yet."}</p>
           <button type="button" class="btn ctl-go" onclick="cmTaskLab.open(${d.id},${li})">▶ ${st ? "Open" : "Start"} in the Practice Lab</button>
         </div>

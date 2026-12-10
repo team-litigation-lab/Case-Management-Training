@@ -22,7 +22,7 @@ function decorate(){
   document.querySelectorAll(".cf-px-tile[onclick]:not([data-kind])").forEach(t => {
     const a = args(t), k = a && kindOf(a[0], a[1]); if(!k) return;
     t.setAttribute("data-kind", k.kind);
-    const tag = t.querySelector(".cf-px-loop"); if(tag){ tag.textContent = k.label; tag.setAttribute("data-kind", k.kind); }
+    const tag = t.querySelector(".cf-px-loop"); if(tag){ tag.textContent = k.label.replace("Skill Activity", "Skill activity"); tag.setAttribute("data-kind", k.kind); }
   });
   document.querySelectorAll(".cf-px-day").forEach(day => {
     if(day.querySelector(".cpi-legend") || !day.querySelector(".cf-px-tile[data-kind]")) return;
@@ -64,19 +64,21 @@ html body .ctl-page .ctl-side button${pill(k)}${XX}{border-left:5px solid ${c} !
 }
 css.push(`
 /* the deck's activity slide: flagged PRACTICE LAB over its title, so it never reads as a lesson */
-html body .ctl-card .cfx-deck-head${XX}{flex-wrap:wrap !important;}
+html body .ctl-card .cfx-deck-head${XX}{flex-wrap:nowrap !important;align-items:center !important;}
+html body .ctl-card .cfx-deck-head .cfx-deck-title${XX}{flex:1 1 auto;min-width:0;}
 html body .ctl-card .cfx-deck-head[data-pl]::before{content:attr(data-pl);order:-1;flex:0 0 auto;margin:0 12px 0 0;padding:5px 14px;border-radius:999px;color:#0F172A;font:800 16px/1.2 'League Spartan','Plus Jakarta Sans',sans-serif;letter-spacing:.06em;white-space:nowrap;align-self:center;}
 html body .ctl-card .cfx-what-k${XX}{font-size:16px !important;font-weight:800 !important;padding:4px 14px !important;border-radius:999px !important;}
-html body .ctl-card .ctl-scn${XX}{background:#0F172A !important;color:#FFFFFF !important;border-radius:12px !important;padding:12px 16px !important;font-size:18px !important;line-height:1.45 !important;}
+html body .ctl-card .ctl-scn${XX}{background:#0F172A !important;color:#FFFFFF !important;border-radius:12px !important;padding:10px 14px !important;font-size:18px !important;line-height:1.45 !important;}
 html body .ctl-card .ctl-scn b${XX}{display:inline-block;margin-right:8px;padding:2px 10px;border-radius:999px;border:1px solid rgba(245,158,11,.7);color:#F59E0B !important;}
 html body .ctl-card .ctl-go${XX}{background:linear-gradient(135deg,#F59E0B 0%,#D97706 100%) !important;color:#0F172A !important;}
-html body .ctl-card .ctl-list li${XX}{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:8px !important;padding:6px 8px !important;}
+html body .ctl-card .ctl-list${XX}{gap:4px !important;padding:8px !important;}
+html body .ctl-card .ctl-list li${XX}{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:8px !important;padding:3px 8px !important;}
 html body .ctl-card .ctl-list li.on${XX}{background:#0F172A !important;color:#FFFFFF !important;}
 /* the 🧪 Practice Lab slide: the Skill Activities as emerald cards, whole titles, the rule in a gold-bordered callout */
 html body .cfx-lab.dl-side .dl-side-lead${XX}{display:block;max-width:900px;margin:0 auto 14px !important;padding:10px 18px;border:2px solid #F59E0B;border-radius:12px;background:#FFFBEB;text-align:center !important;font-size:18px !important;font-weight:800 !important;color:#0F172A !important;}
-html body .cfx-lab.dl-side .cfx-lab-list${XX}{grid-template-columns:1fr !important;gap:10px !important;max-width:1060px;margin:0 auto !important;width:100%;}
+html body .cfx-lab.dl-side .cfx-lab-list${XX}{grid-template-columns:1fr !important;gap:8px !important;max-width:1060px;margin:0 auto !important;width:100%;}
 html body .cfx-lab.dl-side .cfx-lab-list .tt${XX}{display:flex;flex-direction:column;gap:2px;font-size:18px !important;}
-html body .cfx-lab.dl-side .cfx-lab-list button${XX}{background:#FFFFFF !important;border:1px solid #CBD5E1 !important;border-left:6px solid #10B981 !important;border-radius:12px !important;padding:12px 16px !important;gap:14px !important;align-items:center !important;}
+html body .cfx-lab.dl-side .cfx-lab-list button${XX}{background:#FFFFFF !important;border:1px solid #CBD5E1 !important;border-left:6px solid #10B981 !important;border-radius:12px !important;padding:8px 16px !important;gap:14px !important;align-items:center !important;}
 html body .cfx-lab.dl-side .cfx-lab-list button:hover${XX}{background:#ECFDF5 !important;}
 html body .cfx-lab.dl-side .cfx-lab-list .n${XX}{background:#10B981 !important;color:#0F172A !important;width:30px !important;height:30px !important;line-height:30px !important;font-size:16px !important;}
 html body .cfx-lab.dl-side .cfx-lab-list .t${XX}{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;}
