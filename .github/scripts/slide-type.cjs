@@ -34,6 +34,10 @@ const MIN_PX = 16, MIN_WEIGHT = 600, MAX_BUTTONS = 3;
         if (x.tagName === 'DETAILS' && !x.open && !(el.closest('summary') && el.closest('summary').parentElement === x)) return false; }
       const r = el.getBoundingClientRect(); return r.width > 1 && r.height > 1; };
     const out = [], count = { slides: 0, labs: 0, modes: 0, texts: 0, acts: 0, results: 0 };
+    // why a slide was scaled down, printed with the problem: the frame it had to fit, what fills it, and what sits around it
+    const why = (wrap) => { const h = n => Math.round(n.getBoundingClientRect().height), box = wrap.querySelector('.cfx-deck > .cfx-body > .cfx-sheet') || wrap.querySelector('.cfx-deck > .cfx-body');
+      const around = wrap.parentElement ? [...wrap.parentElement.children].filter(n => n !== wrap && n.getClientRects().length).map(n => `${n.id || String(n.className).split(' ')[0]}:${h(n)}`).join(' ') : '';
+      return ` [frame ${wrap.style.height} at top ${Math.round(wrap.getBoundingClientRect().top)}; ${box ? `card ${box.clientHeight}/${box.scrollHeight}: ${[...box.children].map(n => `${String(n.className).split(' ')[0]}:${h(n)}`).join(' ')}` : ''}; beside: ${around}; fonts ${document.fonts.status}; window ${innerWidth}x${innerHeight}]`; };
     const measure = (where, act) => {
       const wrap = document.getElementById('lessonSlideWrap'); if (!wrap) return;
       for (const el of wrap.querySelectorAll('*')) {
@@ -41,7 +45,7 @@ const MIN_PX = 16, MIN_WEIGHT = 600, MAX_BUTTONS = 3;
         count.texts++;
         const cs = getComputedStyle(el), px = parseFloat(cs.fontSize) * zoomOf(el), w = parseInt(cs.fontWeight, 10), t = el.textContent.trim().replace(/\s+/g, ' ').slice(0, 40);
         const cls = ALL ? ` [${el.tagName.toLowerCase()}.${String(el.className || '').split(' ').join('.')}]` : '';   // SLIDE_TYPE_ALL=1: every one, with its class
-        if (px < MIN_PX - 0.05) { out.push(`${where}: "${t}" is ${px.toFixed(1)}px (want ≥ ${MIN_PX}px)${cls}`); if (ALL) continue; break; }
+        if (px < MIN_PX - 0.05) { out.push(`${where}: "${t}" is ${px.toFixed(1)}px (want ≥ ${MIN_PX}px)${cls}${zoomOf(el) < 1 ? why(wrap) : ''}`); if (ALL) continue; break; }
         if (w < MIN_WEIGHT) { out.push(`${where}: "${t}" is weight ${w} (want bold, ≥ ${MIN_WEIGHT})${cls}`); if (ALL) continue; break; }
       }
       if (act) {
