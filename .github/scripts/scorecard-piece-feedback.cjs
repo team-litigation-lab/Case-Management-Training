@@ -48,16 +48,19 @@ const WORDS = 'Strong Day 1: re-read the intake checklist before Day 2.';
     }
     // 2. a background redraw keeps words not yet saved; then the trainer saves them
     const box = `#bs-fb-${dom} details.bs-fb-day[data-day="1"] .bs-pfb`;
-    const kcBox = await page.evaluate((b) => { const x = [...document.querySelectorAll(b)].find(e => /Knowledge Check/.test(e.dataset.k)); if (x) x.setAttribute('data-t', '1'); return !!x; }, box);
+    // (found by its own data-k each time, not by a mark put on it here: the Scorecard redraws itself in the background, and a
+    // box redrawn while still empty would lose such a mark)
+    const kc = `${box}[data-k*="Knowledge Check"]`;
+    const kcBox = await page.evaluate((s) => !!document.querySelector(s), kc);
     if (!kcBox) fail('no feedback box under the Knowledge Check');
     else {
-        await page.fill('[data-t="1"] textarea', WORDS);
+        await page.fill(`${kc} textarea`, WORDS);
         await page.evaluate(() => document.activeElement && document.activeElement.blur());
         await page.evaluate(() => cmScorecard.reload()); await page.waitForTimeout(500);
-        const kept = await page.evaluate(() => { const t = document.querySelector('[data-t="1"] textarea'); return t ? t.value : null; });
+        const kept = await page.evaluate((s) => { const t = document.querySelector(s + ' textarea'); return t ? t.value : null; }, kc);
         if (kept !== WORDS) fail(`a background redraw should keep feedback typed but not saved: "${kept}"`);
-        await page.click('[data-t="1"] button'); await page.waitForTimeout(1200);
-        const st = await page.textContent('[data-t="1"] .bs-pfb-st').catch(() => '');
+        await page.click(`${kc} button`); await page.waitForTimeout(1200);
+        const st = await page.textContent(`${kc} .bs-pfb-st`).catch(() => '');
         if (!/Saved/.test(st)) fail(`the box should say the feedback is saved: "${st}"`);
         const rec = await page.evaluate(async (id) => (await sharedGet('feedback:' + id)) || {}, id);
         if (!rec.pieces || !rec.pieces['1|✍️ Knowledge Check'] || rec.pieces['1|✍️ Knowledge Check'].text !== WORDS) fail(`feedback:<id>.pieces should hold the words: ${JSON.stringify(rec.pieces)}`);

@@ -128,7 +128,18 @@ const PARAPHRASE = 'John Doe called. Someone from an insurance company phoned hi
     check(F.shut.pend === 0 && F.shut.pct < F.open.pct && F.shut.areas.docs < 75, `once the day is passed, what was never done counts 0: ${F.open.pct}% → ${F.shut.pct}%`);
 
     // 5. the trainee's own card: the CMS Case File, the rubric profile, the rubric itself
-    await page.evaluate(async () => { state.progress = { 11: { score: 90, done: true, takeaway: 85 } }; await storeSet('day-progress', state.progress); await cloudSaveNow(); goto('scorecard'); });
+    // (the page can reload itself once here, as it can while a trainee signs in (.github/scripts/sign-in.cjs): a record that
+    // now holds work moves the page to the trainee's case year (js/cm-case-flow.js keepCaseYear). The reload is the app
+    // working: what navigated is printed, and the step is done again on the reloaded page, so every check below still runs.)
+    const toCard = () => page.evaluate(async () => { state.progress = { 11: { score: 90, done: true, takeaway: 85 } }; await storeSet('day-progress', state.progress); await cloudSaveNow(); goto('scorecard'); });
+    try { await toCard(); }
+    catch (e) {
+        if (!/Execution context was destroyed|navigation/i.test(String(e && e.message))) throw e;
+        await page.waitForLoadState('load').catch(() => {}); await page.waitForTimeout(1200);
+        console.log(`the page reloaded while Day 1 was marked passed (now at ${page.url()}): done again on the reloaded page`);
+        await page.evaluate(() => { const o = document.getElementById('ktLogin'); if (o) o.remove(); });
+        await toCard();
+    }
     // (the CMS Case File, the rubric profile and the grading systems sit under the card's "▸ How this is scored" toggle: opened here)
     await page.waitForSelector('.bs-pt details.bs-pt-how', { timeout: 15000 }).catch(() => {});
     await page.evaluate(() => document.querySelectorAll('.bs-pt details.bs-pt-how').forEach(d => { d.open = true; }));

@@ -16,11 +16,19 @@ const X = ":not(#cpiX):not(.cpiX1):not(.cpiX2):not(.cpiX3):not(.cpiX4)", XX = X 
 const C = {skill: ["#F59E0B", "#FEF3C7", "#92400E"], drive: ["#EF4444", "#FEE2E2", "#991B1B"], side: ["#10B981", "#D1FAE5", "#065F46"]};
 const kindOf = (dayId, li) => { try{ const d = DAYS.find(x => x.id === dayId); return d && window.cmTaskLab && cmTaskLab.kind ? cmTaskLab.kind(d, li) : null; }catch(e){ return null; } };
 const args = el => { const m = /\((\d+)\s*,\s*(\d+)/.exec(el.getAttribute("onclick") || ""); return m ? [+m[1], +m[2]] : null; };
+/* a day not open yet has tiles that open nothing (no onclick): its day is the one its heading names ("Day 2 · …"), and
+   its tiles are that day's activities in order (js/cm-case-flow.js draws them so), so the k-th tile is the k-th activity */
+const place = el => { try{
+  const day = el.closest(".cf-px-day"), h = day && day.querySelector(".cf-px-dh h2"), n = h && /Day\s+(\d+)/.exec(h.textContent);
+  const d = n && DAYS.find(x => x.cf && x.cf.n === +n[1]); if(!d) return null;
+  const k = [...day.querySelectorAll(".cf-px-tile")].indexOf(el), li = d.lessons.map((l, i) => l.cf && l.cf.block.kind === "activity" ? i : -1).filter(i => i >= 0)[k];
+  return li === undefined ? null : [d.id, li];
+}catch(e){ return null; } };
 
 /* the 🧪 Practice page's tiles and the 🧪 Practice Lab slide: their kind, from the activity each one opens */
 function decorate(){
-  document.querySelectorAll(".cf-px-tile[onclick]:not([data-kind])").forEach(t => {
-    const a = args(t), k = a && kindOf(a[0], a[1]); if(!k) return;
+  document.querySelectorAll(".cf-px-tile:not([data-kind])").forEach(t => {
+    const a = args(t) || place(t), k = a && kindOf(a[0], a[1]); if(!k) return;
     t.setAttribute("data-kind", k.kind);
     const tag = t.querySelector(".cf-px-loop"); if(tag){ tag.textContent = k.label.replace("Skill Activity", "Skill activity"); tag.setAttribute("data-kind", k.kind); }
   });
