@@ -387,12 +387,21 @@ function textW(t){
   try{ cvs = cvs || document.createElement("canvas"); var g = cvs.getContext("2d"); g.font = "800 12px 'Plus Jakarta Sans', sans-serif"; return Math.ceil(g.measureText(t).width + t.length * 0.96); }
   catch(e){ return t.length * 9; }
 }
+/* measured only when something that sizes the bar has changed (its words, its tabs, the window, the fonts): measuring
+   reads layout, and after every render that would make the browser lay out the page just drawn, mid-render (on a deck,
+   most of the time a slide change took) */
+var barWas = "";
 function topbar(){
   var tb = document.querySelector(".topbar"), inner = tb && tb.querySelector(".topbar-inner"), txt = tb && tb.querySelector(".brand-text");
   if(!tb || !inner || !txt) return;
-  if(window.innerWidth <= 1000){ if(tb.classList.contains("lsha-tight")) tb.classList.remove("lsha-tight"); return; }
+  if(window.innerWidth <= 1000){ barWas = ""; if(tb.classList.contains("lsha-tight")) tb.classList.remove("lsha-tight"); return; }
   var nav = tb.querySelector(".nav"), brand = tb.querySelector(".brand");
   if(!nav || !brand) return;
+  var sig = [window.innerWidth, document.body.className, tb.className.replace(/\blsha-tight\b/, ""), txt.textContent, nav.children.length];
+  for(var j = 0; j < nav.children.length; j++){ var ch = nav.children[j]; sig.push(ch.className, ch.getAttribute("style") || "", ch.hidden ? 1 : 0, ch.textContent); }
+  sig = sig.join("\u0001");
+  if(sig === barWas) return;
+  barWas = sig;
   var navW = 0; for(var i = 0; i < nav.children.length; i++){ var c = nav.children[i]; if(c.offsetParent !== null) navW += c.getBoundingClientRect().width + 6; }
   var need = (brand.querySelector(".brand-mark") ? brand.querySelector(".brand-mark").getBoundingClientRect().width : 60) + 14 + textW(txt.textContent.trim()) + 24;
   var tight = need + navW + 60 > inner.clientWidth;
@@ -489,6 +498,7 @@ function sizeCards(main, grid){
   if(grid.style.getPropertyValue("--lsha-cardh") !== v) grid.style.setProperty("--lsha-cardh", v);
 }
 
+var slidesN = {k: null, n: 0};
 // the day's overview: Today's focus (the day's theme) and a progress line in the banner
 function intro(){
   var obj = document.querySelector(".cf-intro .cf-intro-obj");
@@ -507,8 +517,11 @@ function intro(){
   var head = document.querySelector("main .day-head-compact");
   if(head && day){
     var bar = head.querySelector(".lsha-dbar");
-    var n = 0; try{ n = typeof buildDaySlides === "function" ? buildDaySlides(day).length : 0; }catch(e){}
     var reached = (s.slideProgress && s.slideProgress[day.id]) || 0;
+    // the day's slide count: counted again only when the day, or who is looking, changes (building the slides on every render cost more than all the rest)
+    var nk = [day.id, s.isAdmin ? 1 : 0, s.adminPreview ? 1 : 0, s.traineeId || ""].join("|");
+    if(slidesN.k !== nk){ var n0 = 0; try{ n0 = typeof buildDaySlides === "function" ? buildDaySlides(day).length : 0; }catch(e){} slidesN = {k: nk, n: n0}; }
+    var n = slidesN.n;
     var pct = n > 1 ? Math.max(0, Math.min(100, Math.round(reached / (n - 1) * 100))) : 0;
     if(!bar){ bar = document.createElement("div"); bar.className = "lsha-dbar"; bar.setAttribute("aria-hidden", "true"); bar.innerHTML = "<i></i>"; head.appendChild(bar); }
     var w = pct + "%"; if(bar.firstChild.style.width !== w) bar.firstChild.style.width = w;
@@ -593,6 +606,6 @@ function start(){
   apply();
 }
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
-window.addEventListener("resize", function(){ apply(); });
-if(document.fonts && document.fonts.ready) document.fonts.ready.then(apply);
+window.addEventListener("resize", function(){ barWas = ""; apply(); });
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ barWas = ""; apply(); });
 })();
