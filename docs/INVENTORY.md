@@ -261,7 +261,7 @@ None.
 | `vm-answer-keys.cjs` | voicemail answer keys grade a correct answer right: the number as heard, a "no" not taken for a "yes", audit kinds |
 | `worker-guards.cjs` | Worker guards (a renewal stays on the trainee's own record, a trainee's review is the auto-review, certificates are their own, a bad body is a 400) |
 
-## Browser checks (96)
+## Browser checks (97)
 
 | Check | What it covers |
 |---|---|
@@ -324,6 +324,7 @@ None.
 | `one-overall.cjs` | One Overall score: a seeded trainee's Overall is the same number on their card, 🏅 Scores, the one Admin → 🏅 Scorecard page (its table, the card, cmScorecard.overall), its ⬇ Download (Scores, Detailed Scores, Score Card) and their dashboard, with the best Knowledge Check kept |
 | `one-screen.cjs` | Every page fits one screen (the window never scrolls; a long page scrolls inside its body) |
 | `open-lessons.cjs` | 🔓 Open Lessons (the trainer opens a Case Flow day for a batch or one trainee; the trainee sees it; a trainee can't write it) |
+| `practice-lab-page.cjs` | 🧪 Practice: a tile opens its activity in the Practice Lab (← Back to the Practice Lab · where you are · Return to Day N; the day's activities beside it, each with its status; 🧪 Every activity) |
 | `practice-tools.cjs` | One tools access per Practice Lab session (not on every activity row) |
 | `presenter-late-addon.cjs` | Presenter view on a slow connection: a slide drawn by an add-on script (Day 1's Backup File Maintenance card, js/cm-task-lab.js) is right in the slides window even when the presenter's slide arrives before that script has loaded |
 | `presenter-slow-load.cjs` | Presenter view on a slow connection: the slides window shows the presenter's slide even when the presenter answers before the page has finished loading |

@@ -4489,7 +4489,7 @@ function caseFlowPractice(){
     typeof openTool === "function" ? `<button class="btn btn-ghost btn-sm" onclick="openTool('cms',null,'library=1')">📚 CMS Training Library</button>` : "",
     typeof openCms === "function" ? `<button class="btn btn-ghost btn-sm" onclick="openCms()">🗂 Open LSH CaseWorX</button>` : ""].join("");
   // one screen: a single header line, the day tabs, then the day's tiles; the any-day links ride in the header
-  return `<div class="cf-px-page"><div class="cf-px-head"><h1>🧪 Practice <span>The Case Flow Skill Activities, on ${E(CF.case.style)}: each opens on its slide.</span></h1><div class="cf-px-any">${any}</div></div>
+  return `<div class="cf-px-page"><div class="cf-px-head"><h1>🧪 Practice <span>The Case Flow Skill Activities, on ${E(CF.case.style)}: each opens in the Practice Lab, beside the day's other activities.</span></h1><div class="cf-px-any">${any}</div></div>
     ${tabs}
     ${days}</div>
 `;

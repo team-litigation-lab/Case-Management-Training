@@ -48,6 +48,11 @@ function doneOf(id){
   if((r.work || {})[id] || (r.listen || {})[id]) return "worked";
   return "";
 }
+/* where the trainee is on it, in words, for the day's list beside the activity */
+function statusOf(id){
+  const st = doneOf(id), r = (window.cmCaseFlow && typeof cmCaseFlow.record === "function" && cmCaseFlow.record()) || {};
+  return st === "graded" ? {t: "✓ Done", c: "done"} : st || (r.reached || {})[id] ? {t: "In progress", c: "going"} : {t: "Not started", c: ""};
+}
 function roleOf(d, li){
   const id = (blockOf(d, li) || {}).id, L = loop();
   if(L.mainId && L.mainId(d) === id) return "🎯 Skill Building";
@@ -110,6 +115,11 @@ function back(){
   state.taskLab = null; goto("day", t.dayId);
   if(at) setTimeout(() => { state.dayViewMode = "slides"; if(typeof goToSlide === "function") goToSlide(at[1]); }, 0);
 }
+function lab(){
+  const t = state.taskLab, d = t && DAYS.find(x => x.id === t.dayId);
+  state.taskLab = null; if(d && d.cf) state.cfPxDay = d.cf.n;
+  goto("practice"); window.scrollTo(0, 0);
+}
 function pageHtml(){
   const t = state.taskLab, d = t && DAYS.find(x => x.id === t.dayId);
   if(!cfDay(d) || !blockOf(d, t.li)) { state.taskLab = null; return null; }
@@ -126,11 +136,14 @@ function pageHtml(){
   body = steps + body + next;
   const kd = kindOf(d, t.li);
   const side = acts.map(([j], n) => { const bb = blockOf(d, j), s = doneOf(bb.id);
-    return `<li><button type="button" data-kind="${kindOf(d, j).kind}" class="${j === t.li ? "on" : ""}${s ? " done" : ""}" onclick="cmTaskLab.open(${d.id},${j})"><span>${s ? "✓" : n + 1}</span>${E(String(title(d.lessons[j])))}</button></li>`; }).join("");
+    const ss = statusOf(bb.id);
+    return `<li><button type="button" data-kind="${kindOf(d, j).kind}" class="${j === t.li ? "on" : ""}${s ? " done" : ""}" onclick="cmTaskLab.open(${d.id},${j})"><span>${s ? "✓" : n + 1}</span><em>${E(String(title(d.lessons[j])))}<small class="ctl-st2 ${ss.c}">${ss.t}</small></em></button></li>`; }).join("");
   return `<div class="ctl-page" data-kind="${kd.kind}">
-    <div class="ctl-top"><button type="button" class="btn ctl-back" onclick="cmTaskLab.back()">← Back to Day ${d.cf.n}</button>
-      <div class="ctl-h"><small>🧪 Practice Lab · Day ${d.cf.n} · Activity ${k + 1} of ${acts.length}</small><i class="cpi-tag" data-kind="${kd.kind}">${E(kd.label)}</i><b>${E(title(l))}</b></div></div>
-    <div class="ctl-grid"><nav class="ctl-side" aria-label="Day ${d.cf.n}'s activities"><p>Day ${d.cf.n}'s activities</p><ol>${side}</ol></nav>
+    <div class="ctl-top ctl-crumbs"><button type="button" class="btn ctl-lab" onclick="cmTaskLab.lab()">← Back to the Practice Lab</button>
+      <div class="ctl-h"><small>Practice Lab · Day ${d.cf.n} · Activity ${k + 1} of ${acts.length} ·</small><b>${E(title(l))}</b><i class="cpi-tag" data-kind="${kd.kind}">${E(kd.label)}</i></div>
+      <button type="button" class="btn ctl-back" onclick="cmTaskLab.back()" title="Back to the slide in Day ${d.cf.n}'s deck">Return to Day ${d.cf.n}</button></div>
+    <div class="ctl-grid"><nav class="ctl-side" aria-label="Day ${d.cf.n}'s activities"><p>Day ${d.cf.n}'s activities</p><ol>${side}</ol>
+      <button type="button" class="ctl-every" onclick="cmTaskLab.lab()">🧪 Every activity</button></nav>
       <div class="ctl-work">${body}</div></div>
   </div>`;
 }
@@ -139,6 +152,16 @@ if(typeof window.renderPracticeHub === "function"){
   window.renderPracticeHub = function(){
     if(state.taskLab){ const h = pageHtml(); if(h != null) return h; }
     return __hub.apply(this, arguments);
+  };
+}
+/* the 🧪 Practice page's tiles (js/cm-case-flow.js cmCaseFlow.openBlock) open the activity in the Practice Lab, beside the
+   day's other activities, as the deck's ▶ Start does; anywhere else openBlock still goes to the activity's slide */
+if(window.cmCaseFlow && typeof cmCaseFlow.openBlock === "function"){
+  const __openBlock = cmCaseFlow.openBlock;
+  cmCaseFlow.openBlock = function(dayId, li){
+    const d = DAYS.find(x => x.id === dayId);
+    if(state.view === "practice" && cfDay(d) && actsOf(d).some(x => x[0] === li)) return open(dayId, li);
+    return __openBlock.apply(this, arguments);
   };
 }
 /* any other page (the top bar's 🧪 Practice included) leaves the activity */
@@ -185,8 +208,9 @@ function openView(id, view){
     const j = viewsOf(d.lessons[li].cf.block).indexOf(view || "task"); if(j < 0) return false; open(d.id, li, j + 1); return !!state.taskLab; }
   return false;
 }
-window.cmTaskLab = {openView, views: b => viewsOf(b), open, back, start: () => { const d = DAYS.find(x => x.id === state.dayId), sl = d && buildDaySlides(d)[state.lessonSlide || 0]; if(isAct(d, sl)) open(d.id, sl.lessonIndex); }, card: cardHtml, acts: actsOf, kind: kindOf};
+window.cmTaskLab = {openView, views: b => viewsOf(b), open, back, lab, start: () => { const d = DAYS.find(x => x.id === state.dayId), sl = d && buildDaySlides(d)[state.lessonSlide || 0]; if(isAct(d, sl)) open(d.id, sl.lessonIndex); }, card: cardHtml, acts: actsOf, kind: kindOf};
 
+const CB = ":not(#ctlX):not(.ctlX1):not(.ctlX2):not(.ctlX3):not(.ctlX4)".repeat(3);   // (outweighs js/lsh-academy-ui.js on the breadcrumb bar)
 const st = document.createElement("style"); st.id = "cm-task-lab"; st.textContent = `
 /* the deck's card */
 .ctl-card .ctl-sheet{text-align:left !important;display:grid !important;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:center;}
@@ -209,7 +233,17 @@ const st = document.createElement("style"); st.id = "cm-task-lab"; st.textConten
 /* the Practice Lab page */
 .ctl-page{max-width:1400px;margin:0 auto;padding:8px 16px 16px;}
 .ctl-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px;padding:6px 12px;border-radius:18px;background:linear-gradient(135deg,#1E2340 0%,#2B3266 100%);box-shadow:0 14px 30px -18px rgba(20,24,48,.7);}
-body:has(.ctl-page) #cf-return, body:has(.ctl-page) .nav-back-row{display:none !important;}
+/* the breadcrumb bar, as the LSH labs have it: ← Back to the Practice Lab · where you are · Return to Day N (light: over
+   js/lsh-academy-ui.js's navy pill, hence the :not() weight) */
+html body .ctl-page .ctl-top.ctl-crumbs${CB}{flex-wrap:nowrap;gap:8px 14px !important;padding:6px 8px !important;border-radius:14px !important;background:#fff !important;border:1.5px solid #E3E6EF !important;box-shadow:0 8px 20px -16px rgba(20,24,48,.5) !important;}
+html body .ctl-page .ctl-top.ctl-crumbs .ctl-lab${CB}{font:800 15px/1 'Inter',sans-serif !important;padding:8px 14px !important;border-radius:999px !important;background:#fff !important;color:#1E2340 !important;border:1.5px solid #1E2340 !important;white-space:nowrap;flex:none;}
+html body .ctl-page .ctl-top.ctl-crumbs .ctl-lab${CB}:hover{background:#1E2340 !important;color:#fff !important;}
+html body .ctl-page .ctl-top.ctl-crumbs .ctl-h${CB}{flex:1 1 auto;align-items:center;gap:4px 10px;min-width:0;}
+html body .ctl-page .ctl-top.ctl-crumbs .ctl-h small${CB}{color:#7A8099 !important;font:800 13px/1.3 'Inter',sans-serif !important;letter-spacing:.06em !important;}
+html body .ctl-page .ctl-top.ctl-crumbs .ctl-h b${CB}{color:#1E2340 !important;font-size:17px !important;}
+html body .ctl-page .ctl-top.ctl-crumbs .ctl-back${CB}{margin-left:auto;flex:none;font:800 14px/1 'Inter',sans-serif !important;padding:8px 14px !important;border-radius:999px !important;background:#F3F4F8 !important;color:#1E2340 !important;border:1.5px solid #D7DBE6 !important;white-space:nowrap;}
+html body .ctl-page .ctl-top.ctl-crumbs .ctl-back${CB}:hover{background:#1E2340 !important;color:#fff !important;border-color:#1E2340 !important;}
+@media (max-width:900px){ html body .ctl-page .ctl-top.ctl-crumbs${CB}{flex-wrap:wrap;} }
 .ctl-back{font:800 16px/1 'Inter',sans-serif !important;padding:9px 16px !important;border-radius:999px !important;background:#fff !important;color:#1E2340 !important;border:0 !important;}
 .ctl-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;min-width:0;}
 .ctl-h small{font:800 14px/1.3 'Inter',sans-serif;color:#C9A27A;letter-spacing:.02em;text-transform:uppercase;}
@@ -222,7 +256,14 @@ body:has(.ctl-page) #cf-return, body:has(.ctl-page) .nav-back-row{display:none !
 .ctl-side button{display:flex;gap:8px;width:100%;text-align:left;border:0;background:transparent;border-radius:10px;padding:8px;font:700 15px/1.35 'Inter',sans-serif;color:#2B3147;cursor:pointer;}
 .ctl-side button:hover{background:#EEF0F6;}
 .ctl-side button span{flex:0 0 24px;height:24px;border-radius:50%;background:#E3E6EF;display:grid;place-items:center;font:800 13px/1 'Inter',sans-serif;color:#1E2340;}
-.ctl-side button.on{background:#1E2340;color:#fff;} .ctl-side button.on span{background:#C9A27A;}
+.ctl-side button.on{background:#1E2340;color:#fff;} .ctl-side button.on span{background:#DB8437;color:#fff;}
+/* each activity's status under its name, and 🧪 Every activity under the list */
+.ctl-side button em{display:flex;flex-direction:column;gap:2px;font-style:normal;min-width:0;}
+.ctl-side .ctl-st2{font:700 13px/1.2 'Inter',sans-serif;color:#7A8099;}
+.ctl-side .ctl-st2.going{color:#B35A1F;} .ctl-side .ctl-st2.done{color:#15803D;}
+.ctl-side button.on .ctl-st2{color:#C9CEE0;} .ctl-side button.on .ctl-st2.done{color:#86EFAC;}
+.ctl-side .ctl-every{display:block;width:100%;margin-top:10px;padding:8px;border:1.5px dashed #D7DBE6;border-radius:10px;background:#FAFBFD;font:800 14px/1.2 'Inter',sans-serif;color:#1E2340;cursor:pointer;text-align:center;}
+.ctl-side .ctl-every:hover{background:#EEF0F6;}
 .ctl-side button.done span{background:#16A34A;color:#fff;}
 .ctl-work{display:flex;flex-direction:column;gap:16px;min-width:0;}
 .ctl-work .ctl-stage .lesson-slide{animation:none !important;}
