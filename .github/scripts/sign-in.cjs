@@ -23,7 +23,7 @@ module.exports = async function signIn(page, first, last, batch) {
                 await page.waitForTimeout(800);
                 const why = await page.evaluate(() => { const o = {}; try { for (let i = 0; i < sessionStorage.length; i++) { const k = sessionStorage.key(i); if (/reload|resume|update|year|dol/i.test(k)) o[k] = String(sessionStorage.getItem(k)).slice(0, 120); } } catch (x) {} return o; }).catch(() => ({}));
                 const kept = await page.evaluate(() => typeof state === 'object' && !!state.traineeId).catch(() => false);
-                console.log(`sign-in: the page navigated while ${first} ${last} signed in (to ${navs.join(', ') || page.url()}; ${JSON.stringify(why)}; ${cdp.said() || 'no script said why'}); ${kept ? 'still signed in after the reload' : 'signing in again on the reloaded page'}`);
+                console.log(`sign-in: the page navigated while ${first} ${last} signed in (to ${navs.length ? navs.join(', ') : 'no navigation request; now at ' + page.url()}; ${JSON.stringify(why)}; ${cdp.said() || 'no script said why'}); ${kept ? 'still signed in after the reload' : 'signing in again on the reloaded page'}`);
                 if (kept) break;
             }
         }
@@ -33,16 +33,23 @@ module.exports = async function signIn(page, first, last, batch) {
 // Which script asked for the navigation, and from where (Chromium's own record: the reason, and the script's call stack),
 // so a reload in CI names the line that made it. Nothing is changed by watching; a browser without it just says nothing.
 async function watchNavigations(page) {
-    const seen = []; let s = null;
+    const seen = [], t0 = Date.now(); let s = null, attached = false;
+    const at = () => `+${((Date.now() - t0) / 1000).toFixed(1)}s`;
     const frames = (st) => { const out = []; for (let x = st; x && out.length < 6; x = x.parent) for (const f of x.callFrames || []) if (out.length < 6) out.push(`${f.functionName || '(anonymous)'}@${String(f.url).replace(/^https?:\/\/[^/]+/, '').replace(/\?.*$/, '')}:${f.lineNumber + 1}`); return out.join(' < '); };
+    // (Playwright's own view too: a navigation with no request (a document replaced, a crash) is seen here and not in the network)
+    const onNav = (f) => { if (f === page.mainFrame()) seen.push(`${at()} frame now ${f.url()}`); }, onCrash = () => seen.push(`${at()} the page crashed`);
+    page.on('framenavigated', onNav); page.on('crash', onCrash);
     try {
         s = await page.context().newCDPSession(page);
-        s.on('Page.frameRequestedNavigation', (e) => { if (!e.frameId || e.frameId === s._main) seen.push(`${e.reason}${e.disposition && e.disposition !== 'currentTab' ? '/' + e.disposition : ''}`); });
-        s.on('Network.requestWillBeSent', (e) => { if (e.type === 'Document' && e.initiator && e.initiator.stack) seen.push(`from ${frames(e.initiator.stack)}`); });
+        s.on('Page.frameRequestedNavigation', (e) => { if (!e.frameId || e.frameId === s._main) seen.push(`${at()} asked: ${e.reason}${e.disposition && e.disposition !== 'currentTab' ? '/' + e.disposition : ''}`); });
+        s.on('Network.requestWillBeSent', (e) => { if (e.type === 'Document' && (!e.frameId || e.frameId === s._main)) { const i = e.initiator || {}; seen.push(`${at()} request ${e.request && e.request.method} ${String(e.request && e.request.url).replace(/^https?:\/\/[^/]+/, '')} (initiator ${i.type || '?'}${i.url ? ' ' + i.url.replace(/^https?:\/\/[^/]+/, '') + ':' + ((i.lineNumber || 0) + 1) : ''}${i.stack ? ', from ' + frames(i.stack) : ''})`); } });
+        s.on('Runtime.executionContextsCleared', () => seen.push(`${at()} contexts cleared`));
+        s.on('Inspector.targetCrashed', () => seen.push(`${at()} renderer crashed`));
         const tree = await s.send('Page.getFrameTree'); s._main = tree.frameTree.frame.id;
-        await s.send('Page.enable'); await s.send('Network.enable');
-    } catch (e) { s = null; }
-    return { said: () => seen.join('; '), stop: () => { if (s) s.detach().catch(() => {}); } };
+        await s.send('Page.enable'); await s.send('Network.enable'); await s.send('Runtime.enable'); await s.send('Inspector.enable').catch(() => {});
+        attached = true;
+    } catch (e) { seen.push(`(the watcher could not attach: ${String(e && e.message || e).slice(0, 80)})`); }
+    return { said: () => seen.join('; ') || (attached ? 'the watcher saw nothing' : ''), stop: () => { page.off('framenavigated', onNav); page.off('crash', onCrash); if (s) s.detach().catch(() => {}); } };
 }
 module.exports.watchNavigations = watchNavigations;
 async function submitIn(page, first, last, batch) {
