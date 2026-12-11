@@ -2846,7 +2846,7 @@ window.cmCaseFlow.labGate = function(dayId, qi, oi, btn){
 };
 window.cmCaseFlow.labGo = function(dayId, li){
   const d = cfDay(dayId), slides = d && typeof buildDaySlides === "function" ? buildDaySlides(d) : [];
-  const idx = slides.findIndex(sl => sl.type === "topic" && sl.lessonIndex === li && sl.part === 1);
+  const idx = slides.findIndex(sl => sl.type === "topic" && (sl.lessonIndex === li || sl.pair === li) && sl.part === 1);
   if(idx >= 0 && typeof goToSlide === "function") goToSlide(idx);
 };
 /* The day's own slides, outside any block: the opening Training Agenda, the Practice Lab, and the End-of-Day
@@ -2983,7 +2983,7 @@ window.cmCaseFlow.toView = function(blockId, view){
   const li = d.lessons.findIndex(l => l.cf && l.cf.block.id === blockId), b = li >= 0 ? d.lessons[li].cf.block : null, vs = b ? viewsOf(b) : [];
   const mode = b && b.kind === "activity" && !vs.includes(view) && (view === "check" || view === "audit") ? view : "";
   const at = vs.includes(view) ? view : mode ? "task" : vs[0];
-  const i = buildDaySlides(d).findIndex(sl => sl.type === "topic" && sl.lessonIndex === li && vs[sl.part - 1] === at);
+  const i = buildDaySlides(d).findIndex(sl => sl.type === "topic" && (sl.lessonIndex === li || sl.pair === li) && vs[sl.part - 1] === at);
   if(i < 0) return nextSlide();
   if(typeof goToSlide === "function") goToSlide(i); else state.lessonSlide = i;
   if(mode){ MODE[blockId] = mode; } else delete MODE[blockId];
@@ -4440,7 +4440,7 @@ window.cmCaseFlow.openBlock = function(dayId, lessonIndex){
   if(typeof goto !== "function") return;
   goto("day", dayId);
   const d = cfDay(dayId), slides = d && typeof buildDaySlides === "function" ? buildDaySlides(d) : [];
-  const idx = slides.findIndex(sl => sl.lessonIndex === lessonIndex && sl.part === 1);
+  const idx = slides.findIndex(sl => (sl.lessonIndex === lessonIndex || sl.pair === lessonIndex) && sl.part === 1);
   if(idx >= 0 && typeof goToSlide === "function") setTimeout(() => { state.dayViewMode = "slides"; goToSlide(idx); }, 0);
 };
 /* one page per Case Flow day: a tab for each day, opening on the trainee's current day */

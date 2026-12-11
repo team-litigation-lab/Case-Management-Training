@@ -1,4 +1,4 @@
-// @check browser — 🧪 Practice: a tile opens its activity in the Practice Lab (← Back to the Practice Lab · where you are · Return to Day N; the day's activities beside it, each with its status; 🧪 Every activity), and each activity's bar offers the tools it is worked in
+// @check browser — 🧪 Practice: a tile opens its activity in the Practice Lab (← Back to the Practice Lab · where you are · Return to Day N; the day's activities beside it, each with its status; 🧪 Every activity), and each activity's bar offers the tools it is worked in; two activities on one deck slide (1.20 & 1.21) keep every link
 // js/cm-task-lab.js, as the LSH labs set their practice up. As a trainee on Day 1 (open), at 1366×768:
 //   · on the 🧪 Practice page, a tile's OPEN → stays on the page and opens that activity in the Practice Lab (state.taskLab), not
 //     its slide in the deck;
@@ -67,6 +67,26 @@ const failures = []; const fail = (m) => failures.push(m);
         if (miss.length || extra.length) out.push(`Day ${d.cf.n} ${b.id}: missing ${miss.join(',') || '-'}, extra ${extra.join(',') || '-'}`); } }
     state.isAdmin = false; return out; });
   if (sync.length) fail(`each activity's bar should offer the tools it is worked in, as the day's 🛠 Tools row does: ${sync.join(' | ')}`);
+
+  // two activities on one deck slide (js/cm-task-lab.js PAIRS, 1.20 & 1.21): only the layout changed, every link still works
+  const pair = await page.evaluate(async () => { const sleep = t => new Promise(r => setTimeout(r, t)); state.isAdmin = true; const out = [];
+    for (const d of DAYS.filter(x => x.cf)) { const deck = buildDaySlides(d);
+      for (let k = 0; k < deck.length; k++) { const sl = deck[k]; if (sl.type !== 'topic' || sl.pair == null) continue; const id = li => d.lessons[li].cf.block.id;
+        if (deck.some((x, i) => i !== k && x.type === 'topic' && x.lessonIndex === sl.pair)) out.push(`${id(sl.pair)} still has a slide of its own`);
+        for (const [n, li] of [[0, sl.lessonIndex], [1, sl.pair]]) {
+          goto('day', d.id); state.dayViewMode = 'slides'; goToSlide(k); await sleep(250);
+          const go = document.querySelectorAll('#lessonSlideWrap .ctl-half .ctl-go')[n]; if (!go) { out.push(`slide ${k + 1} has no ▶ Start for ${id(li)}`); continue; }
+          go.click(); await sleep(300);
+          if (!state.taskLab || state.taskLab.li !== li) out.push(`▶ Start ${n + 1} on slide ${k + 1} should open ${id(li)} in the Practice Lab`);
+          const back = document.querySelector('.ctl-crumbs .ctl-back'); if (back) { back.click(); await sleep(400); }
+          if (state.view !== 'day' || state.lessonSlide !== k) out.push(`Return to Day ${d.cf.n} from ${id(li)} should land on slide ${k + 1}: ${state.view} ${state.lessonSlide + 1}`); }
+        // the Roadmap opens both, a place saved on the second's old slide comes back on the pair, and the title names both
+        openRoadmap(); const shut = document.querySelectorAll('.rmx-topic:disabled').length; closeRoadmap(); if (shut) out.push(`the 🗺 Roadmap has ${shut} topic(s) a trainer can't open`);
+        const keys = cmSlideKeys.keysOf(d), old = keys.slice(); old.splice(k + 1, 0, id(sl.pair) + ':task');
+        if (cmSlideKeys.resolve(keys, cmSlideKeys.trail(old, k + 1)) !== k) out.push(`a place saved on ${id(sl.pair)}'s old slide should come back on slide ${k + 1}`);
+        const t = daySlideTitle(d, sl); if (t.indexOf(d.lessons[sl.lessonIndex].h) < 0 || t.indexOf(d.lessons[sl.pair].h) < 0) out.push(`the slide's name should carry both activities: "${t}"`); } }
+    state.isAdmin = false; return out; });
+  if (pair.length) fail(`two activities on one slide: ${pair.join(' | ')}`);
 
   await browser.close();
   if (failures.length) { console.error(failures.length + ' problem(s):\n' + failures.map((f, i) => `${i + 1}. ${f}`).join('\n')); process.exit(1); }

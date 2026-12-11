@@ -32,13 +32,23 @@ const __build = buildDaySlides;
 buildDaySlides = window.buildDaySlides = function(d){
   const s = __build.apply(this, arguments);
   if(!cfDay(d)) return s;
-  return s.filter(sl => !(isAct(d, sl) && sl.part > 1));
+  const out = s.filter(sl => !(isAct(d, sl) && sl.part > 1));
+  // two activities the owner put on one slide (PAIRS): the first's card slide carries the second (pair: its lessonIndex)
+  PAIRS.forEach(([a, b2]) => {
+    const i = out.findIndex(sl => isAct(d, sl) && blockOf(d, sl.lessonIndex).id === a), j = out.findIndex(sl => isAct(d, sl) && blockOf(d, sl.lessonIndex).id === b2);
+    if(i >= 0 && j === i + 1){ out[i] = Object.assign({}, out[i], {pair: out[j].lessonIndex}); out.splice(j, 1); }
+  });
+  return out;
 };
+/* Activities shown together on one deck slide, side by side, each with its own ▶ Start (the owner: 1.20 and 1.21). A place
+   saved on the second's old slide lands on the pair's (js/cm-slide-keys.js: a slide that is gone, the one before it). */
+const PAIRS = [["d2m1-a1", "d2m2-a1"]];
 
 /* the day's activities, in the deck's order: [lessonIndex, its deck slide] */
 function actsOf(d){
   const deck = buildDaySlides(d), out = [];
-  deck.forEach((sl, k) => { if(isAct(d, sl) && !out.some(x => x[0] === sl.lessonIndex)) out.push([sl.lessonIndex, k]); });
+  deck.forEach((sl, k) => { if(isAct(d, sl) && !out.some(x => x[0] === sl.lessonIndex)) out.push([sl.lessonIndex, k]);
+    if(isAct(d, sl) && sl.pair != null && !out.some(x => x[0] === sl.pair)) out.push([sl.pair, k]); });
   return out;
 }
 /* done: graded (its answers revealed), submitted or its work logged */
@@ -93,8 +103,38 @@ function cardHtml(d, sl, idx){
       </div></div>
     </div>`;
 }
+/* a pair's slide: the two activities side by side, each its kind, title, the lesson it practices, its case, where the
+   trainee is on it and its own ▶ Start in the Practice Lab */
+function pairHtml(d, sl){
+  const acts = actsOf(d), two = [sl.lessonIndex, sl.pair], ks = two.map(li => acts.findIndex(x => x[0] === li) + 1);
+  const half = li => { const l = d.lessons[li], b = l.cf.block, kd = kindOf(d, li), st = doneOf(b.id), of = l.cf.of && l.cf.of.h ? l.cf.of : null;
+    return `<section class="ctl-half" data-ctl="${E(b.id)}" data-kind="${kd.kind}">
+        <i class="cpi-tag" data-kind="${kd.kind}">${E(kd.label)}</i>
+        <h3>${E(title(l))}</h3>
+        ${of ? `<b class="cfx-of ctl-of">Practices: ${E(of.h)}</b>` : ""}
+        ${b.act && b.act.scenario ? `<p class="ctl-scn"><b>📂 Your Case</b> ${E(words(b.act.scenario, 30))}</p>` : ""}
+        <p class="ctl-st ${st ? "ok" : ""}">${st === "graded" ? "✓ Done and graded." : st ? "✓ Started: your work is saved." : "Not started yet."}</p>
+        <button type="button" class="btn ctl-go" onclick="cmTaskLab.open(${d.id},${li})">▶ ${st ? "Open" : "Start"} in the Practice Lab</button>
+      </section>`; };
+  const kinds = two.map(li => kindOf(d, li));
+  return `<div class="topic-separator cfx-sepline">CASE FLOW DAY ${d.cf.n} &middot; PRACTICE LAB &middot; ACTIVITIES ${ks[0]} &amp; ${ks[1]} OF ${acts.length}</div>
+    <div class="card lesson-card cf-card cfx cfx-deck ctl-card ctl-pair" data-ctl="${E(blockOf(d, sl.lessonIndex).id)}" data-kind="${kinds[0].kind}">
+      <div class="cfx-deck-head" data-pl="🧪 PRACTICE LAB · ACTIVITIES ${ks[0]} & ${ks[1]} OF ${acts.length}"><h2 class="cfx-deck-title">${two.map(li => E(String(title(d.lessons[li])).split(" ")[0])).join(" &amp; ")} · Two Skill Activities</h2></div>
+      <div class="cfx-ribbon cfx-what"><span><i class="cfx-what-k">${kinds.every(k => k.kind === "side") ? E(kinds[0].label.replace(/Skill Activity (\d+) of (\d+)$/, (m, a, n) => `Skill Activities ${a} & ${Number(a) + 1} of ${n}`)) : kinds.map(k => E(k.label)).join(" · ")}</i><b class="cfx-what-v">Your Tasks</b><em class="ctl-where">are in the 🧪 Practice Lab</em></span></div>
+      <div class="cfx-body"><div class="cfx-sheet ctl-sheet ctl-two"><div class="ctl-two-in">${two.map(half).join("")}</div></div></div>
+    </div>`;
+}
+// a pair's slide is called by both its activities (NEXT UP, the Roadmap, the slide list)
+if(typeof daySlideTitle === "function"){
+  const __title = daySlideTitle;
+  daySlideTitle = window.daySlideTitle = function(d, sl){
+    if(cfDay(d) && sl && sl.type === "topic" && sl.pair != null && d.lessons[sl.pair]) return `${title(d.lessons[sl.lessonIndex])} & ${title(d.lessons[sl.pair])} — Your Tasks`;
+    return __title.apply(this, arguments);
+  };
+}
 const __content = renderDaySlideContent;
 renderDaySlideContent = window.renderDaySlideContent = function(d, sl){
+  if(!FULL && isAct(d, sl) && sl.pair != null) return pairHtml(d, sl);
   if(!FULL && isAct(d, sl)) return cardHtml(d, sl, arguments[2]);
   return __content.apply(this, arguments);
 };
@@ -216,6 +256,14 @@ const st = document.createElement("style"); st.id = "cm-task-lab"; st.textConten
 .ctl-card .ctl-sheet{text-align:left !important;display:grid !important;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:center;}
 .ctl-card .ctl-main{display:flex !important;flex-direction:column !important;gap:16px !important;align-items:flex-start !important;justify-content:center !important;align-self:center !important;margin:0 !important;}
 .ctl-card .ctl-main > *{margin:0 !important;align-self:flex-start !important;text-align:left !important;}
+.ctl-card .ctl-sheet.ctl-two{display:flex !important;flex-direction:column !important;justify-content:center !important;}
+.ctl-pair .ctl-two-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch;width:100%;}
+.ctl-pair .ctl-half{align-self:stretch !important;height:auto !important;display:flex;flex-direction:column;gap:10px;align-items:flex-start;padding:14px 16px;border:2px solid #E3E6EF;border-radius:16px;background:#FAFBFD;min-width:0;}
+.ctl-pair .ctl-half > *{align-self:stretch !important;text-align:left !important;margin:0 !important;}
+.ctl-pair .ctl-half > .cpi-tag, .ctl-pair .ctl-half > .ctl-of, .ctl-pair .ctl-half > .ctl-st, .ctl-pair .ctl-half > .ctl-go{align-self:flex-start !important;}
+.ctl-pair .ctl-half h3{margin:0;font:900 19px/1.3 'Poppins','Inter',sans-serif;color:#1E2340;text-align:left;}
+.ctl-pair .ctl-half .ctl-scn{font-size:17px;line-height:1.45;}
+.ctl-pair .ctl-half .ctl-go{margin-top:auto !important;}
 .ctl-card .ctl-where{font-style:normal;margin-left:8px;opacity:.85;}
 .ctl-card .ctl-of{display:inline-block;padding:4px 12px;border-radius:999px;background:#EEF0F6;color:#1E2340;font:800 16px/1.35 'Inter',sans-serif;}
 .ctl-card .ctl-scn{margin:0;font:700 19px/1.5 'Inter',sans-serif;color:#1E2340;}

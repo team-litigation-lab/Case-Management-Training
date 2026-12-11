@@ -97,9 +97,9 @@ const BASE = process.argv[2] || 'http://localhost:8787/';
         if (!(c.steps || []).length || c.steps.length > (c.ownerSteps ? 5 : 3)) out.push(`${L}: side exercise ${l.cf.block.id} has ${(c.steps || []).length} steps (want 2–3; the owner's own, ownerSteps, up to 5)`); });
       const heads = deck.filter((sl, k) => steps[k] === 'side' && sl.type !== 'topic');
       if (sideActs.length && heads.length !== 1) out.push(`${L}: the side exercises should sit behind one Practice Lab slide (${heads.length})`);
-      d.lessons.forEach((l, li) => { if (l.cf.block.kind !== 'activity') return; const ks = deck.filter(sl => sl.type === 'topic' && sl.lessonIndex === li);
+      d.lessons.forEach((l, li) => { if (l.cf.block.kind !== 'activity') return; const ks = deck.filter(sl => sl.type === 'topic' && (sl.lessonIndex === li || sl.pair === li));   // (two activities may share one card slide: js/cm-task-lab.js PAIRS)
         if (ks.length !== 1) out.push(`${L}: ${l.cf.block.id} should be one card slide in the deck, its pages in the 🧪 Practice Lab (${ks.length} slides)`); });
-      const sideIds = [...new Set(deck.filter((sl, k) => steps[k] === 'side' && sl.type === 'topic').map(sl => d.lessons[sl.lessonIndex].cf.block.id))];
+      const sideIds = [...new Set(deck.filter((sl, k) => steps[k] === 'side' && sl.type === 'topic').flatMap(sl => [sl.lessonIndex].concat(sl.pair != null ? [sl.pair] : [])).map(li => d.lessons[li].cf.block.id))];
       if (sideIds.join(' ') !== sideActs.map(l => l.cf.block.id).join(' ')) out.push(`${L}: the side exercises' slides (${sideIds.join(', ')}) should be every other activity, in the sequence's order (${sideActs.map(l => l.cf.block.id).join(', ')})`);
       // the schedule
       const sc = cmCaseFlow.schedule(d);

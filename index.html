@@ -5421,7 +5421,7 @@ function openRoadmap(){
     const n = dayN(d, i), p = state.progress[d.id] || {}, open = state.isAdmin || dayUnlocked(d.id);
     const st = p.done ? "done" : d.id === here ? "here" : "";
     const slides = buildDaySlides(d), first = {};
-    slides.forEach((x, k) => { if(x.lessonIndex != null && first[x.lessonIndex] == null) first[x.lessonIndex] = k; });
+    slides.forEach((x, k) => { if(x.lessonIndex != null && first[x.lessonIndex] == null) first[x.lessonIndex] = k; if(x.pair != null && first[x.pair] == null) first[x.pair] = k; });   // (pair: a second activity on the slide, js/cm-task-lab.js)
     const sp = (state.slideProgress || {})[d.id];
     const reached = state.isAdmin || p.done ? Infinity : Math.max(typeof sp === "number" ? sp : 0, d.id === state.dayId ? (state.maxSlideReached || 0) : 0);
     const curLesson = d.id === state.dayId && inDay && slides[hereSlide] ? slides[hereSlide].lessonIndex : null;
@@ -12850,7 +12850,7 @@ function lessonParts(l){
 /* Which slides a lesson occupies, using the same numbering trainees see ("Step X of N"). */
 function lessonSlideSteps(d, i){
   const slides = buildDaySlides(d);
-  const idx = slides.map((s,k)=>(s.type==="topic" && s.lessonIndex===i) ? k+1 : null).filter(Boolean);
+  const idx = slides.map((s,k)=>(s.type==="topic" && (s.lessonIndex===i || s.pair===i)) ? k+1 : null).filter(Boolean);
   return {first: idx[0]||null, last: idx[idx.length-1]||null, total: slides.length};
 }
 function slideLabel(d, i){

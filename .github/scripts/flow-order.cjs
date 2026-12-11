@@ -68,6 +68,9 @@ const LABEL = { map: 'The Roadmap', theory: 'The Theory', theory2: 'The Theory, 
       if (d.cf.build && at.findIndex(x => x.type === 'extraPractice') < at.findIndex(x => x.type === 'companionBuild2')) out.push(`${L}: the optional extra practice should follow the build`);
       // every block: its slides together, once, in the fixed order
       const runs = []; at.forEach((x, k) => { if (!x.id) return; const r = runs[runs.length - 1]; if (r && r.id === x.id && r.to === k - 1) { r.to = k; r.views.push(x.view); } else runs.push({ id: x.id, kind: x.kind, from: k, to: k, views: [x.view], b: x.b }); });
+      // two activities on one card slide (js/cm-task-lab.js PAIRS): the second is a run of its own on the same slide, right after the first
+      deck.forEach((sl, k) => { if (sl.type !== 'topic' || sl.pair == null) return; const i = runs.findIndex(r => r.from === k), b2 = d.lessons[sl.pair].cf.block;
+        if (i >= 0) runs.splice(i + 1, 0, { id: b2.id, kind: b2.kind, from: k, to: k, views: [cmCaseFlow.viewsOf(b2)[0]], b: b2, pairOf: runs[i].id }); });
       const seen = {};
       runs.forEach(r => {
         if (seen[r.id]) out.push(`${L}: ${r.id}'s slides are split (slides ${seen[r.id].from + 1}–${seen[r.id].to + 1} and again from ${r.from + 1}): another slide sits inside the block`);
@@ -137,7 +140,7 @@ const LABEL = { map: 'The Roadmap', theory: 'The Theory', theory2: 'The Theory, 
         const s = sectionOf(of.cf.block.id), lab = r.id !== main && r.id !== drive && !earlier; if (lab && s < far) out.push(`${L}: ${r.id} practices a lesson (${of.cf.block.id}) of a section taught before the lessons of the activity ahead of it: the lab follows the lessons' order`); if (lab) far = Math.max(far, s);
         // its own first slide says it
         state.lessonSlide = r.from; render();
-        const line = norm((document.querySelector('#lessonSlideWrap .cfx-of') /* in the Practice Lab line; under the steps on a Backup File Maintenance task */ || {}).textContent), num = of.h.split(' ')[0];
+        const line = norm((document.querySelector(`#lessonSlideWrap .ctl-half[data-ctl="${r.id}"] .cfx-of`) /* its half of a two-activity slide */ || document.querySelector('#lessonSlideWrap .cfx-of') /* in the Practice Lab line; under the steps on a Backup File Maintenance task */ || {}).textContent), num = of.h.split(' ')[0];
         if (!line.startsWith('practices: ' + num + ' ') || !norm(of.cf.block.title).startsWith(line.slice(('practices: ' + num + ' ').length).slice(0, 12))) out.push(`${L}: ${r.id}'s Your Task should say "Practices: ${num} ${of.cf.block.title.slice(0, 30)}…"; it says "${line}"`);
       });
       const labAt = at.findIndex(x => x.type === 'practiceLab');

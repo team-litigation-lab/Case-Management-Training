@@ -154,7 +154,7 @@ function viewsWere(b, vs, from){
    trainee had passed to be there] */
 function runWas(D, li, from){
   const deck = D.slides, b = D.lessons[li], vs = b.views, out = [];
-  const part = p => deck.findIndex(x => x.type === "topic" && x.lessonIndex === li && x.part === p + 1);
+  const part = p => deck.findIndex(x => x.type === "topic" && (x.lessonIndex === li || x.pair === li) && x.part === p + 1);
   if(from < 5 && deckLesson(b)){
     // drawn from the deck now: the slides it had, spread over its deck pages in order (slide j of m: page ⌊j·n/m⌋ of n)
     const was = viewsWere(b, b.drawn.slice(), from), n = vs.length;
