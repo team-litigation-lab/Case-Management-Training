@@ -131,7 +131,14 @@ const PARAPHRASE = 'John Doe called. Someone from an insurance company phoned hi
     // (the page can reload itself once here, as it can while a trainee signs in (.github/scripts/sign-in.cjs). What asked for the
     // reload is printed (the reason and the script's call stack, from Chromium), and the step is done again on the reloaded page,
     // so every check below still runs.)
-    const toCard = () => page.evaluate(async () => { state.progress = { 11: { score: 90, done: true, takeaway: 85 } }; await storeSet('day-progress', state.progress); await cloudSaveNow(); goto('scorecard'); });
+    // (started in the page and waited for, not one evaluate waiting through it: the move to the Scorecard's address while it
+    // waited read as a navigation under CI's Playwright 1.56 and Chromium 141, though nothing navigated: sign-in.cjs submitIn)
+    const toCard = async () => {
+        await page.evaluate(() => { const run = window.__lshSignIn = { done: false, err: '' };
+            (async () => { state.progress = { 11: { score: 90, done: true, takeaway: 85 } }; await storeSet('day-progress', state.progress); await cloudSaveNow(); goto('scorecard'); })()
+                .catch((e) => { run.err = String(e && e.message || e) || 'failed'; }).finally(() => { run.done = true; }); });
+        await signIn.waitInPage(page, 'marking Day 1 passed');
+    };
     const navWatch = await signIn.watchNavigations(page);
     try { await toCard(); }
     catch (e) {

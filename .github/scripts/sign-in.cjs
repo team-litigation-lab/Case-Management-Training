@@ -4,10 +4,10 @@
 // Usage: const signIn = require('./sign-in.cjs'); await signIn(page, 'First', 'Last', 'BATCH');
 //
 // A page can reload itself once while a returning trainee signs in (js/cm-case-flow.js keepCaseYear / keepDolOffset: it
-// moves to the trainee's case year or Date of Loss offset; or it takes a new version). That ends the evaluate below with
-// "Execution context was destroyed". The reload is the app working: once it is back, a trainee it kept signed in is done;
-// otherwise the sign-in is simply done again on the reloaded page. What navigated, and to where, is printed so a reload
-// nobody expected is seen in the log.
+// moves to the trainee's case year or Date of Loss offset; or it takes a new version). The reload is the app working: once
+// it is back, a trainee it kept signed in is done; otherwise the sign-in is simply done again on the reloaded page. What
+// navigated, why (Chromium's reason and the script's call stack) and the error are printed, so a reload nobody expected is
+// seen in the log.
 const reloaded = (e) => /Execution context was destroyed|navigation|Target closed/i.test(String(e && e.message || e));
 module.exports = async function signIn(page, first, last, batch) {
     const navs = [], onReq = (r) => { try { if (r.isNavigationRequest() && r.frame() === page.mainFrame()) navs.push(r.url()); } catch (e) {} };
@@ -53,8 +53,13 @@ async function watchNavigations(page) {
     return { said: () => seen.join('; ') || (attached ? 'the watcher saw nothing' : ''), stop: () => { page.off('framenavigated', onNav); page.off('crash', onCrash); if (s) s.detach().catch(() => {}); } };
 }
 module.exports.watchNavigations = watchNavigations;
+// The sign-in runs in the page on its own and the test waits for it to finish, rather than one evaluate waiting through it:
+// with Playwright 1.56 driving Chromium 141 (what CI runs), an evaluate still waiting while the sign-in moves the address to
+// #/dashboard (history.replaceState, the same page) was rejected with "Execution context was destroyed", though nothing
+// navigated (no request, no context lost: seen in every CI run, and here with that pair; either one newer and it never
+// happens). A real reload still reads as one: the page's mark of the sign-in is gone, so it is told apart and handled above.
 async function submitIn(page, first, last, batch) {
-    await page.evaluate(async ([first, last, batch]) => {
+    await page.evaluate(([first, last, batch]) => {
         const box = document.createElement('div');
         box.style.cssText = 'position:fixed;left:-9999px;top:0';
         box.innerHTML = '<input id="loginFirstInput"><input id="loginLastInput"><input id="loginBatchInput">';
@@ -62,6 +67,19 @@ async function submitIn(page, first, last, batch) {
         document.getElementById('loginFirstInput').value = first;
         document.getElementById('loginLastInput').value = last;
         document.getElementById('loginBatchInput').value = batch;
-        try { await submitLogin(); } finally { box.remove(); }
+        const run = window.__lshSignIn = { done: false, err: '' };
+        Promise.resolve().then(() => submitLogin())
+            .catch((e) => { run.err = String(e && e.message || e) || 'the sign-in failed'; })
+            .finally(() => { box.remove(); run.done = true; });
     }, [first, last, batch]);
+    await waitInPage(page, 'the sign-in');
 }
+// Waits for what was started in the page (window.__lshSignIn) to finish; a reload meanwhile (the mark is gone) is reported
+// as a navigation, as an evaluate ended by one would be, and an error the page met is thrown here.
+async function waitInPage(page, what) {
+    await page.waitForFunction(() => !window.__lshSignIn || window.__lshSignIn.done, null, { timeout: 60000, polling: 100 });
+    const run = await page.evaluate(() => window.__lshSignIn ? { done: window.__lshSignIn.done, err: window.__lshSignIn.err } : null);
+    if (!run) throw new Error(`Execution context was destroyed: the page navigated (reloaded) during ${what}`);
+    if (run.err) throw new Error(run.err);
+}
+module.exports.waitInPage = waitInPage;
