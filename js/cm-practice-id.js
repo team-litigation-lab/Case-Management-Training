@@ -26,7 +26,9 @@ const place = el => { try{
 }catch(e){ return null; } };
 
 /* the 🧪 Practice page's tiles and the 🧪 Practice Lab slide: their kind, from the activity each one opens */
+const tiles = document.getElementsByClassName("cf-px-tile"), labs = document.getElementsByClassName("cfx-lab");   // live: nothing to look through on any other page
 function decorate(){
+  if(!tiles.length && !labs.length) return;
   document.querySelectorAll(".cf-px-tile:not([data-kind])").forEach(t => {
     const a = args(t) || place(t), k = a && kindOf(a[0], a[1]); if(!k) return;
     t.setAttribute("data-kind", k.kind);
@@ -132,6 +134,6 @@ html body .ctl-page .cpi-tag${XX}{font-style:normal;border-radius:999px;padding:
 @keyframes cpiPulse{0%,100%{filter:none;}50%{filter:brightness(1.18);}}
 `);
 const st = document.createElement("style"); st.id = "cm-practice-id"; st.textContent = css.join("\n");
-const put = () => document.head.appendChild(st);   // last in <head>: after the design files
+const put = () => { if(document.head && document.head.lastElementChild !== st) document.head.appendChild(st); };   // last in <head>: after the design files
 put(); document.addEventListener("DOMContentLoaded", put); window.addEventListener("load", put);
 })();
