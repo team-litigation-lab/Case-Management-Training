@@ -23,7 +23,7 @@ module.exports = async function signIn(page, first, last, batch) {
                 await page.waitForTimeout(800);
                 const why = await page.evaluate(() => { const o = {}; try { for (let i = 0; i < sessionStorage.length; i++) { const k = sessionStorage.key(i); if (/reload|resume|update|year|dol/i.test(k)) o[k] = String(sessionStorage.getItem(k)).slice(0, 120); } } catch (x) {} return o; }).catch(() => ({}));
                 const kept = await page.evaluate(() => typeof state === 'object' && !!state.traineeId).catch(() => false);
-                console.log(`sign-in: the page navigated while ${first} ${last} signed in (to ${navs.length ? navs.join(', ') : 'no navigation request; now at ' + page.url()}; ${JSON.stringify(why)}; ${cdp.said() || 'no script said why'}); ${kept ? 'still signed in after the reload' : 'signing in again on the reloaded page'}`);
+                console.log(`sign-in: the page navigated while ${first} ${last} signed in ("${String(e && e.message || e).split('\n')[0].slice(0, 160)}"; to ${navs.length ? navs.join(', ') : 'no navigation request; now at ' + page.url()}; ${JSON.stringify(why)}; ${cdp.said() || 'no script said why'}); ${kept ? 'still signed in after the reload' : 'signing in again on the reloaded page'}`);
                 if (kept) break;
             }
         }
@@ -44,6 +44,7 @@ async function watchNavigations(page) {
         s.on('Page.frameRequestedNavigation', (e) => { if (!e.frameId || e.frameId === s._main) seen.push(`${at()} asked: ${e.reason}${e.disposition && e.disposition !== 'currentTab' ? '/' + e.disposition : ''}`); });
         s.on('Network.requestWillBeSent', (e) => { if (e.type === 'Document' && (!e.frameId || e.frameId === s._main)) { const i = e.initiator || {}; seen.push(`${at()} request ${e.request && e.request.method} ${String(e.request && e.request.url).replace(/^https?:\/\/[^/]+/, '')} (initiator ${i.type || '?'}${i.url ? ' ' + i.url.replace(/^https?:\/\/[^/]+/, '') + ':' + ((i.lineNumber || 0) + 1) : ''}${i.stack ? ', from ' + frames(i.stack) : ''})`); } });
         s.on('Runtime.executionContextsCleared', () => seen.push(`${at()} contexts cleared`));
+        s.on('Runtime.executionContextDestroyed', (e) => seen.push(`${at()} context ${e.executionContextId || e.executionContextUniqueId} destroyed`));
         s.on('Inspector.targetCrashed', () => seen.push(`${at()} renderer crashed`));
         const tree = await s.send('Page.getFrameTree'); s._main = tree.frameTree.frame.id;
         await s.send('Page.enable'); await s.send('Network.enable'); await s.send('Runtime.enable'); await s.send('Inspector.enable').catch(() => {});

@@ -137,7 +137,7 @@ const PARAPHRASE = 'John Doe called. Someone from an insurance company phoned hi
     catch (e) {
         if (!/Execution context was destroyed|navigation/i.test(String(e && e.message))) throw e;
         await page.waitForLoadState('load').catch(() => {}); await page.waitForTimeout(1200);
-        console.log(`the page reloaded while Day 1 was marked passed (now at ${page.url()}; ${navWatch.said() || 'no script said why'}): done again on the reloaded page`);
+        console.log(`the page reloaded while Day 1 was marked passed ("${String(e && e.message || e).split('\n')[0].slice(0, 160)}"; now at ${page.url()}; ${navWatch.said() || 'no script said why'}): done again on the reloaded page`);
         await page.evaluate(() => { const o = document.getElementById('ktLogin'); if (o) o.remove(); });
         await toCard();
     } finally { navWatch.stop(); }
