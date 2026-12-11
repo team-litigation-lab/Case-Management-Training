@@ -1,4 +1,4 @@
-// @check browser — Every Case Flow slide's text, and every 🧪 Practice Lab page's, is bold and at least 16px on a laptop (after any fit-to-screen scaling); a Skill Activity shows at most 3 buttons
+// @check browser — Every Case Flow slide's text, and every 🧪 Practice Lab page's, is bold and at least 16px on a laptop (after any fit-to-screen scaling); a Skill Activity shows at most 3 buttons besides its tool buttons
 // The owner: practice slides as minimal as they can be, and no slide that overwhelms or strains the eye. CLAUDE.md: type
 // on the slides is bold and at least 16px on a laptop. At 1366x768, as a trainer sees them (every day open, the trainer's
 // ⚡ Inject drawn), every slide of every Case Flow day is walked (a Skill Activity is one card on the deck, js/cm-task-lab.js),
@@ -8,7 +8,7 @@
 // text on the slide or the lab page (in #lessonSlideWrap,
 // shown: not inside a closed menu or a folded box) is at least 16px once the slide is scaled to fit and weighs 600 or
 // more. A Trainer's deck page is a picture (no text to measure). On a Skill Activity's deck card and its lab pages at most
-// 3 buttons are in view (🚀 Launch and Submit →: the rest of its tools are in 📖 Reference, js/cm-task-card.js). A lab page
+// 3 buttons are in view besides one button per tool the activity is worked in (js/cm-task-card.js .cfx-tool-go: 📞 the call, 📊 Net Sheet…; the rest in 📖 Reference). A lab page
 // may scroll: it is not scaled to fit, so its type is measured as drawn.
 // Usage: node .github/scripts/slide-type.cjs [baseUrl]   (with .github/scripts/server.mjs running; needs playwright)
 const { chromium } = require('playwright');
@@ -50,7 +50,8 @@ const MIN_PX = 16, MIN_WEIGHT = 600, MAX_BUTTONS = 3;
       }
       if (act) {
         const body = wrap.querySelector('.cfx-body') || wrap;
-        const bs = [...body.querySelectorAll('button, a.btn, summary')].filter(shown);
+        // (each tool the activity is worked in has its own button in the bar, the owner's choice: js/cm-task-card.js .cfx-tool-go; not counted)
+        const bs = [...body.querySelectorAll('button, a.btn, summary')].filter(shown).filter(b => !b.classList.contains('cfx-tool-go'));
         if (bs.length > MAX_BUTTONS) out.push(`${where}: ${bs.length} buttons in view (at most ${MAX_BUTTONS}): ${bs.map(b => b.textContent.trim().replace(/\s+/g, ' ').slice(0, 18)).join(' | ')}`);
       }
     };

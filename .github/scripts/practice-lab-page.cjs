@@ -1,4 +1,4 @@
-// @check browser — 🧪 Practice: a tile opens its activity in the Practice Lab (← Back to the Practice Lab · where you are · Return to Day N; the day's activities beside it, each with its status; 🧪 Every activity)
+// @check browser — 🧪 Practice: a tile opens its activity in the Practice Lab (← Back to the Practice Lab · where you are · Return to Day N; the day's activities beside it, each with its status; 🧪 Every activity), and each activity's bar offers the tools it is worked in
 // js/cm-task-lab.js, as the LSH labs set their practice up. As a trainee on Day 1 (open), at 1366×768:
 //   · on the 🧪 Practice page, a tile's OPEN → stays on the page and opens that activity in the Practice Lab (state.taskLab), not
 //     its slide in the deck;
@@ -53,8 +53,23 @@ const failures = []; const fail = (m) => failures.push(m);
     }
   }
 
+  // 🛠 in sync with the tools: on every day (as a trainer: every day open), each activity's bar has a button for each tool it
+  // is worked in (its blockTools, beyond 🗂 LSH CaseWorX and 📁 Case Backup Files) that the day's 🛠 Tools row offers, and nothing else
+  const sync = await page.evaluate(async () => { const sleep = t => new Promise(r => setTimeout(r, t)); state.isAdmin = true; const out = []; const T = window.cmCaseFlowTest;
+    for (const d of DAYS.filter(x => x.cf)) {
+      state.taskLab = null; state.cfPxDay = d.cf.n; goto('practice'); render(); await sleep(120);
+      const row = new Set([...document.querySelectorAll('.cf-px-tools [data-tool]')].map(x => x.getAttribute('data-tool')));
+      for (let li = 0; li < d.lessons.length; li++) { const b = d.lessons[li].cf.block; if (b.kind !== 'activity') continue;
+        cmTaskLab.open(d.id, li); await sleep(120);
+        const bar = [...document.querySelectorAll('.ctl-work .cfx-task-foot [data-tool]')].map(x => x.getAttribute('data-tool'));
+        const want = T.blockTools(b).filter(id => id !== 'cms' && id !== 'drive' && row.has(id));
+        const miss = want.filter(id => !bar.includes(id)), extra = bar.filter(id => !want.includes(id));
+        if (miss.length || extra.length) out.push(`Day ${d.cf.n} ${b.id}: missing ${miss.join(',') || '-'}, extra ${extra.join(',') || '-'}`); } }
+    state.isAdmin = false; return out; });
+  if (sync.length) fail(`each activity's bar should offer the tools it is worked in, as the day's 🛠 Tools row does: ${sync.join(' | ')}`);
+
   await browser.close();
   if (failures.length) { console.error(failures.length + ' problem(s):\n' + failures.map((f, i) => `${i + 1}. ${f}`).join('\n')); process.exit(1); }
-  console.log('🧪 Practice: a tile opens its activity in the Practice Lab (← Back to the Practice Lab · Practice Lab · Day 1 · Activity 2 of N · its title · Return to Day 1), Day 1\'s activities beside it with their status and 🧪 Every activity; both ways out work.');
+  console.log('🧪 Practice: a tile opens its activity in the Practice Lab (← Back to the Practice Lab · Practice Lab · Day 1 · Activity 2 of N · its title · Return to Day 1), Day 1\'s activities beside it with their status and 🧪 Every activity; both ways out work; every activity\'s bar offers its tools, as the day\'s 🛠 Tools row does.');
   console.log('All good.');
 })().catch(e => { console.error(e); process.exit(1); });

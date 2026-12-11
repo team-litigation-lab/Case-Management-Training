@@ -4495,7 +4495,7 @@ function caseFlowPractice(){
 `;
 }
 if(typeof window.renderPracticeHub === "function") window.renderPracticeHub = () => caseFlowPractice();
-window.cmCaseFlowTest = {blockTools, EMAIL_NEED, emailTarget};   // .github/scripts/practice-tools.cjs
+window.cmCaseFlowTest = {blockTools, EMAIL_NEED, emailTarget, toolChip};   // (toolChip: js/cm-task-card.js draws an activity's tool buttons with it)   // .github/scripts/practice-tools.cjs
 
 /* ---------- styles: only what the course's own classes don't already give ---------- */
 const st = document.createElement("style"); st.id = "cm-case-flow"; st.textContent = `
