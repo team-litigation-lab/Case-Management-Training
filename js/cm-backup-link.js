@@ -22,6 +22,26 @@ CMSbTask.launch = function(blockId){
   return html.replace(/<\/span>\s*$/, `<button type="button" class="btn cfx-launch cfx-launch-link" data-bkl-open onclick="CMBackupLink.open()" title="How to link your Backup Drive, and the firm's case folder structure">🔗 Link Backup</button></span>`);
 };
 
+/* The bar keeps at most three buttons (the owner's rule, .github/scripts/slide-type.cjs). Where another add-on has already
+   put a third on it (the voicemail's 🎧 Listening Check, js/cm-vm-transcribe.js), 🔗 Link Backup leaves the bar and is a
+   line of text under it instead. Wrapped once every script has loaded, so this runs after all the others. */
+function trimBar(html){
+  if(typeof html !== "string" || html.indexOf("cfx-launch-link") < 0) return html;
+  const t = document.createElement("template"); t.innerHTML = html;
+  const foot = t.content.querySelector(".cfx-task-foot"), btn = foot && foot.querySelector(".cfx-launch-link");
+  if(!btn || foot.querySelectorAll("button, a.btn, summary").length <= 3) return html;
+  btn.remove();
+  foot.insertAdjacentHTML("afterend", `<p class="bkl-line"><a href="#" data-bkl-open onclick="event.preventDefault();CMBackupLink.open()">🔗 Link your Backup Drive: the steps, and the firm's case file structure</a></p>`);
+  return t.innerHTML;
+}
+function wrapCard(){
+  if(typeof window.renderLessonCard !== "function" || window.renderLessonCard.__bkl) return;
+  const card = window.renderLessonCard;
+  window.renderLessonCard = function(){ return trimBar(card.apply(this, arguments)); };
+  window.renderLessonCard.__bkl = true;
+}
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", wrapCard, {once:true}); else wrapCard();
+
 // the firm's standard, asked of the Worker once
 let STD = null, asked = false, failed = false;
 async function loadStandard(){
@@ -111,6 +131,8 @@ document.addEventListener("keydown", e=>{ if(isOpen && e.key === "Escape"){ e.pr
 window.CMBackupLink = {open, close, input, link, panel};
 
 const st = document.createElement("style"); st.id = "cm-backup-link"; st.textContent = `
+.cfx-task1 .bkl-line{margin:8px 0 0;font:700 16px/1.4 var(--font-ui,'Inter',sans-serif);}
+.cfx-task1 .bkl-line a{color:#1E2340;text-decoration:underline;text-decoration-color:#DB8437;text-underline-offset:3px;}
 #cmBackupLink .bkl-back{position:fixed;inset:0;z-index:10050;background:rgba(15,18,38,.55);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;}
 #cmBackupLink .bkl-card{background:#fff;color:#1E2340;border-radius:14px;border-top:5px solid #DB8437;max-width:1100px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:18px 22px;box-sizing:border-box;box-shadow:0 20px 60px rgba(0,0,0,.35);font-size:16px;}
 #cmBackupLink .bkl-head{display:flex;align-items:center;justify-content:space-between;gap:12px;}
