@@ -1,0 +1,14 @@
+# Browser caching for the course's scripts and stylesheets (Cloudflare applies this file to static assets at the edge).
+# Every page that loads them is stamped by the Worker with ?v=<the file's content fingerprint> (worker.js stampAssets), so a
+# changed file always has a new address: a browser may keep what it has for a year and ask nothing (before, each visit
+# re-asked the server about all ~125 scripts, one round trip each). Checked by .github/scripts/asset-cache.cjs.
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# a file in js/ that is not a script is fetched by its plain address (no fingerprint): checked on every visit, as before
+/js/lsh-logo-dark.png
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate

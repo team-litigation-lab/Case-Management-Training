@@ -2073,7 +2073,7 @@ export default {
         const type = res.headers.get("Content-Type") || "";
         if (!type.includes("text/html")) return res;
         const h = new Headers(res.headers);
-        if (path === "/report.html") { h.set("X-Robots-Tag", "noindex, nofollow"); h.set("Referrer-Policy", "no-referrer"); }   // 🔗 the shared report page (js/cm-rankings.js)
+        if (path === "/report.html" || path === "/report") { h.set("X-Robots-Tag", "noindex, nofollow"); h.set("Referrer-Policy", "no-referrer"); }   // 🔗 the shared report page (js/cm-rankings.js)
         h.delete("Content-Length"); h.delete("ETag");
         if (res.status !== 200) { h.set("Cache-Control", "no-cache, no-store, must-revalidate"); return new Response(res.body, { status: res.status, headers: h }); }
         // 🔖 every local script and stylesheet gets ?v=<its content fingerprint> (stampAssets): nobody writes a version by hand.

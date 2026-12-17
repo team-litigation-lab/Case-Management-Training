@@ -208,7 +208,8 @@ const st = document.createElement("style"); st.id = "cm-task-lab"; st.textConten
 .ctl-card .ctl-list li.done span{background:#16A34A;color:#fff;}
 @media (max-width:900px){ .ctl-card .ctl-sheet{grid-template-columns:1fr;} }
 /* the Practice Lab page */
-.ctl-page{max-width:1400px;margin:0 auto;padding:8px 16px 16px;}
+.ctl-page{max-width:none;width:100%;margin:0;padding:8px 16px 16px;box-sizing:border-box;}
+main:has(.ctl-page){max-width:none !important;}   /* the whole width, both sides (the owner: "maximize the space") */
 .ctl-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px;padding:6px 12px;border-radius:18px;background:linear-gradient(135deg,#1E2340 0%,#2B3266 100%);box-shadow:0 14px 30px -18px rgba(20,24,48,.7);}
 body:has(.ctl-page) #cf-return, body:has(.ctl-page) .nav-back-row{display:none !important;}
 .ctl-back{font:800 16px/1 'Inter',sans-serif !important;padding:9px 16px !important;border-radius:999px !important;background:#fff !important;color:#1E2340 !important;border:0 !important;}

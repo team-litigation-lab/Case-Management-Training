@@ -59,7 +59,7 @@ const D3 = [
         .map(e => { const st = getComputedStyle(e); return [e.textContent.trim().slice(0, 40), parseFloat(st.fontSize), Number(st.fontWeight)]; }).filter(x => x[1] < 16 || x[2] < 700) : [];
       const card = c && c.getBoundingClientRect(), foot = c && c.querySelector('.cfx-task-foot'), fr = foot && foot.getBoundingClientRect();
       return { card: !!c, oneCol: q('.cfx-task.cfx-task1'), side: q('.cfx-side, .cfx-why'), pills: q('.cfx-at'), naming: q('[data-drv-naming], .drv-nc-lb, .drv-nc-pts'),
-        deliver: q('.cfx-deliver'), launch: q('.cfx-launch'), launchTop: c && c.querySelector('.cfx-task-foot .cfx-launch') ? 1 : 0, tools: c && !c.querySelector('.cfx-task-foot .cfx-tools-menu') && c.querySelector('.cfx-tools-stash[hidden] .cfx-tools-pop') ? 1 : 0, brief: c && c.querySelector('.cfx-brief .cfx-yc') && c.querySelector('.cfx-brief ol.cfx-steps') ? 1 : 0, stash: c ? ((c.querySelector('.cfx-tools-stash') || {}).textContent || '').replace(/\s+/g, ' ') : '', steps, small,
+        deliver: q('.cfx-deliver'), launch: q('.cfx-launch'), linkBk: q('.cfx-launch-link'), launchTop: c && c.querySelector('.cfx-task-foot .cfx-launch') ? 1 : 0, tools: c && !c.querySelector('.cfx-task-foot .cfx-tools-menu') && c.querySelector('.cfx-tools-stash[hidden] .cfx-tools-pop') ? 1 : 0, brief: c && c.querySelector('.cfx-brief .cfx-yc') && c.querySelector('.cfx-brief ol.cfx-steps') ? 1 : 0, stash: c ? ((c.querySelector('.cfx-tools-stash') || {}).textContent || '').replace(/\s+/g, ' ') : '', steps, small,
         foot: !!foot, footText: foot ? foot.textContent.replace(/\s+/g, ' ').trim() : '', pts: c ? /points/i.test(c.textContent) : true,
         dock: !!document.getElementById('cm-sb-dock'), footInside: !!(fr && card && fr.bottom <= card.bottom + 1 && fr.top >= card.top - 1) };
     });
@@ -70,7 +70,7 @@ const D3 = [
     if (s.naming) fail(`${id}: the naming convention (bar, _DRAFT/_SUPERSEDED labels or points) is still on the page`);
     if (s.deliver) fail(`${id}: the old 📤 Deliver box is still on the page`);
     if (s.dock) fail(`${id}: the floating CMS · Drive card (#cm-sb-dock) is still on the page`);
-    if (s.launch !== 2 || !s.launchTop) fail(`${id}: want two tool buttons in the foot bar, 🗂 LSH CaseWorX and 📁 Case Backup Files (js/cm-tool-split.js), found ${s.launch}`);
+    if (s.launch !== 3 || s.linkBk !== 1 || !s.launchTop) fail(`${id}: want three buttons in the foot bar, 🗂 LSH CaseWorX and 📁 Case Backup Files (js/cm-tool-split.js) and 🔗 Link Backup (js/cm-backup-link.js), found ${s.launch}`);
     if (!s.tools) fail(`${id}: the task's other tools and its Source Files should be off the foot bar, kept for 📖 Reference (.cfx-tools-stash)`);
     if (!s.brief) fail(`${id}: 📂 Your Case and the steps should be one instruction card (.cfx-brief)`);
     if (s.pts) fail(`${id}: a point counter shows before anything is submitted`);

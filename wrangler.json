@@ -19,7 +19,9 @@
       "/case-doc.html",
       "/net-sheet.html",
       "/case-doc",
-      "/net-sheet"
+      "/net-sheet",
+      "/report.html",
+      "/report"
     ]
   },
   "kv_namespaces": [
