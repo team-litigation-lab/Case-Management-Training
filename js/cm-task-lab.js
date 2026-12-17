@@ -129,10 +129,10 @@ function pageHtml(){
     return `<li><button type="button" data-kind="${kindOf(d, j).kind}" class="${j === t.li ? "on" : ""}${s ? " done" : ""}" onclick="cmTaskLab.open(${d.id},${j})"><span>${s ? "✓" : n + 1}</span>${E(String(title(d.lessons[j])))}</button></li>`; }).join("");
   return `<div class="ctl-page" data-kind="${kd.kind}">
     <div class="ctl-top">
-      <div class="ctl-h"><small>🧪 Practice Lab · Day ${d.cf.n} · Activity ${k + 1} of ${acts.length}</small><i class="cpi-tag" data-kind="${kd.kind}">${E(kd.label)}</i><b>${E(title(l))}</b></div></div>
+      <div class="ctl-h"><small>🧪 Practice Lab · Day ${d.cf.n} · Activity ${k + 1} of ${acts.length}</small><i class="cpi-tag" data-kind="${kd.kind}">${E(kd.label)}</i><b>${E(title(l))}</b></div>
+      <button type="button" class="btn ctl-back" onclick="cmTaskLab.back()" title="Back to your place in Day ${d.cf.n}">← Back to Progress</button></div>
     <div class="ctl-grid"><nav class="ctl-side" aria-label="Day ${d.cf.n}'s activities"><p>Day ${d.cf.n}'s activities</p><ol>${side}</ol></nav>
       <div class="ctl-work">${body}</div></div>
-    <div class="ctl-foot"><button type="button" class="btn ctl-back" onclick="cmTaskLab.back()" title="Back to your place in Day ${d.cf.n}">← Back to Progress</button></div>
   </div>`;
 }
 if(typeof window.renderPracticeHub === "function"){
@@ -214,9 +214,11 @@ main:has(.ctl-page){max-width:none !important;}   /* the whole width, both sides
 body:has(.ctl-page) #cf-return, body:has(.ctl-page) .nav-back-row{display:none !important;}
 .ctl-back{font:800 16px/1 'Inter',sans-serif !important;padding:9px 16px !important;border-radius:999px !important;background:#fff !important;color:#1E2340 !important;border:0 !important;}
 /* ← Back to Progress: the page's one way back, under the activity */
-.ctl-foot{display:flex;justify-content:flex-start;margin-top:10px;padding-bottom:56px;}   /* (clear of the floating 💬 Feedback button) */
-.ctl-foot .ctl-back{border:1.5px solid #1E2340 !important;cursor:pointer;}
-.ctl-foot .ctl-back:hover{background:#1E2340 !important;color:#fff !important;}
+/* ← Back to Progress sits at the right end of the lab's own bar, always in view (it was under the page, behind the floating
+   💬 Feedback button: the owner, "placed strategically"); the page keeps room at its foot for that button */
+.ctl-page{padding-bottom:56px !important;}
+.ctl-top .ctl-back{margin-left:auto;flex:0 0 auto;cursor:pointer;}
+.ctl-top .ctl-back:hover{background:#DB8437 !important;color:#fff !important;}
 .ctl-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;min-width:0;}
 .ctl-h small{font:800 14px/1.3 'Inter',sans-serif;color:#C9A27A;letter-spacing:.02em;text-transform:uppercase;}
 .ctl-h b{font:900 19px/1.25 'Poppins','Inter',sans-serif;color:#fff;}
