@@ -5,7 +5,7 @@
    page on that activity: its full Your Task (📂 Your Case, the steps, the tools, Submit for grading and the AI Grader),
    and its second page where it has one (the Skill Building's document audit, Day 1's Backup Drive set-up: a step tab and
    Next →, one page at a time, as the EA/PA lab's parts), with the
-   day's other activities beside it and ← Back to the slide you came from.
+   day's other activities beside it and ← Back to Progress under it (back to the slide you came from).
    · the deck: an activity's second slide (the audit, the Your Case) leaves the deck; its work is on the lab page. Saved
      places need nothing (js/cm-slide-keys.js: a place on a slide that is gone lands on the one before it, the card).
    · the page: the 🧪 Practice view with state.taskLab {dayId, li}; the 🧪 Practice button in the top bar (or any other
@@ -128,10 +128,11 @@ function pageHtml(){
   const side = acts.map(([j], n) => { const bb = blockOf(d, j), s = doneOf(bb.id);
     return `<li><button type="button" data-kind="${kindOf(d, j).kind}" class="${j === t.li ? "on" : ""}${s ? " done" : ""}" onclick="cmTaskLab.open(${d.id},${j})"><span>${s ? "✓" : n + 1}</span>${E(String(title(d.lessons[j])))}</button></li>`; }).join("");
   return `<div class="ctl-page" data-kind="${kd.kind}">
-    <div class="ctl-top"><button type="button" class="btn ctl-back" onclick="cmTaskLab.back()">← Back to Day ${d.cf.n}</button>
+    <div class="ctl-top">
       <div class="ctl-h"><small>🧪 Practice Lab · Day ${d.cf.n} · Activity ${k + 1} of ${acts.length}</small><i class="cpi-tag" data-kind="${kd.kind}">${E(kd.label)}</i><b>${E(title(l))}</b></div></div>
     <div class="ctl-grid"><nav class="ctl-side" aria-label="Day ${d.cf.n}'s activities"><p>Day ${d.cf.n}'s activities</p><ol>${side}</ol></nav>
       <div class="ctl-work">${body}</div></div>
+    <div class="ctl-foot"><button type="button" class="btn ctl-back" onclick="cmTaskLab.back()" title="Back to your place in Day ${d.cf.n}">← Back to Progress</button></div>
   </div>`;
 }
 if(typeof window.renderPracticeHub === "function"){
@@ -211,6 +212,10 @@ const st = document.createElement("style"); st.id = "cm-task-lab"; st.textConten
 .ctl-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px;padding:6px 12px;border-radius:18px;background:linear-gradient(135deg,#1E2340 0%,#2B3266 100%);box-shadow:0 14px 30px -18px rgba(20,24,48,.7);}
 body:has(.ctl-page) #cf-return, body:has(.ctl-page) .nav-back-row{display:none !important;}
 .ctl-back{font:800 16px/1 'Inter',sans-serif !important;padding:9px 16px !important;border-radius:999px !important;background:#fff !important;color:#1E2340 !important;border:0 !important;}
+/* ← Back to Progress: the page's one way back, under the activity */
+.ctl-foot{display:flex;justify-content:flex-start;margin-top:10px;padding-bottom:56px;}   /* (clear of the floating 💬 Feedback button) */
+.ctl-foot .ctl-back{border:1.5px solid #1E2340 !important;cursor:pointer;}
+.ctl-foot .ctl-back:hover{background:#1E2340 !important;color:#fff !important;}
 .ctl-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;min-width:0;}
 .ctl-h small{font:800 14px/1.3 'Inter',sans-serif;color:#C9A27A;letter-spacing:.02em;text-transform:uppercase;}
 .ctl-h b{font:900 19px/1.25 'Poppins','Inter',sans-serif;color:#fff;}
