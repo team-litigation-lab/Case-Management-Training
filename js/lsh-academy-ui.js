@@ -16,7 +16,7 @@
      • Top bar  Variant B: Dashboard · Case Profile · Practice · Tools ▾ · Guides ▾ · (a trainee's Tasks,
                 Scorecard, Progress Log, Focus) · (a trainer's Open Lessons · Switch View · Admin) · LSH Academy
                 Index, by CSS order (the buttons stay where they are drawn, with their own onclick).
-     • Dashboard  hero; a 50/50 strip (🧰 Know Your Tools and 📇 Case Profile as navy utility cards | five KPI
+     • Dashboard  hero; a 50/50 strip (🧰 Know Your Tools as a navy utility card | five KPI
                 tiles from the stats band, its other tiles in a compact row under them); the day cards, then
                 📚 LSH Atlas as a last card; the Drive card, competency profile, Progress Log and scores below.
      • Day overview  35/65: the day's parts as numbered navy rows with CLASSROOM / READ & DO / ASSESSMENT
@@ -127,7 +127,7 @@ html body .dash-hero-text > .eyebrow${X}{order:2;align-self:flex-start;margin:4p
 
 /* 2. the utility and KPI strip, 50/50 */
 html body .dash-main > .lsha-strip{order:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:0 0 12px;flex:0 0 auto;}
-html body .lsha-util{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;min-width:0;}
+html body .lsha-util{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0;}
 html body .lsha-util > .lsha-ucard${X}{display:flex !important;flex-direction:column !important;align-items:stretch !important;justify-content:space-between;gap:8px !important;
   margin:0 !important;padding:12px 14px !important;min-width:0;background:var(--lsha-navy) !important;border:1px solid rgba(245,158,11,.30) !important;
   border-left:1px solid rgba(245,158,11,.30) !important;border-radius:var(--lsha-r) !important;box-shadow:var(--lsha-shadow) !important;color:#FFFFFF !important;}
@@ -427,20 +427,13 @@ function dashboard(){
   if(!strip){ strip = document.createElement("div"); strip.className = "lsha-strip"; dm.insertBefore(strip, dm.firstChild); }
   var util = strip.querySelector(":scope > .lsha-util");
   if(!util){ util = document.createElement("div"); util.className = "lsha-util"; strip.insertBefore(util, strip.firstChild); }
-  // 🧰 Know Your Tools (the course's own card and button) and 📇 Case Profile (the top bar's own Case Profile tab)
+  // 🧰 Know Your Tools (the course's own card and button)
   var kt = dm.querySelector(".kt-card");
   if(kt && kt.parentNode !== util){ util.insertBefore(kt, util.firstChild); }
   if(kt && !kt.classList.contains("lsha-ucard")) kt.classList.add("lsha-ucard");
   if(kt){ var kb = kt.querySelector(":scope > div > b"); if(kb && !kb.hasAttribute("data-ic")){ var ic = kt.querySelector(".kt-card-ic"); kb.setAttribute("data-ic", ic ? ic.textContent.trim() : "🧰"); } }
-  var cpTab = navBtn("clientprofile"), cp = util.querySelector(".lsha-cp");
-  if(cpTab && !cp){
-    cp = document.createElement("div"); cp.className = "lsha-ucard lsha-cp";
-    var word = (cpTab.getAttribute("data-lsh-label") || cpTab.textContent).replace(/^[^A-Za-z]+/, "").trim() || "Case Profile";
-    var cs = window.CM_CASE_FLOW && CM_CASE_FLOW.case, sub = cs && cs.style ? cs.style + (cs.no ? " · " + cs.no : "") : (cpTab.title || word);
-    cp.innerHTML = '<div><b data-ic="📇">' + E(word) + '</b><small>' + E(sub) + '</small></div><button type="button" class="btn btn-primary btn-sm">Start</button>';
-    cp.querySelector("button").addEventListener("click", function(){ var b = navBtn("clientprofile"); if(b) b.click(); else if(typeof goto === "function") goto("clientprofile"); });
-    util.appendChild(cp);
-  }else if(!cpTab && cp){ cp.remove(); }
+  // (no 📇 Case Profile card here: the top bar's Case Profile tab is the way in)
+  var cp = util.querySelector(".lsha-cp"); if(cp) cp.remove();
   // the stats band joins the strip: five KPI tiles, the rest in a compact row
   var side = dm.querySelector(".dash-side");
   if(side && side.parentNode !== strip) strip.appendChild(side);
