@@ -122,7 +122,7 @@ html body .dash-hero h1${XXX}, html body .dash-hero h1 *${XXX}{font-family:${SAN
 html body .dash-hero .hero-spark path:first-child{fill:var(--lsha-amber);}
 html body .dash-hero-text${X}{display:flex !important;flex-direction:column;}
 html body .dash-hero-text > h1{order:1;}
-html body .dash-hero-text > .eyebrow${X}{order:2;align-self:flex-start;margin:4px 0 0 !important;background:transparent !important;border:1px solid rgba(245,158,11,.55) !important;
+html body .dash-hero-text > .eyebrow${X}{order:0;align-self:flex-start;margin:0 0 6px !important;background:transparent !important;border:1px solid rgba(245,158,11,.55) !important;
   color:#FCD34D !important;font-size:12px !important;font-weight:700 !important;letter-spacing:.08em !important;text-transform:uppercase;}
 
 /* 2. the utility and KPI strip, 50/50 */
