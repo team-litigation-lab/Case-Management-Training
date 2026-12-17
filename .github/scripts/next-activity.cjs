@@ -1,4 +1,4 @@
-// @check browser — 🧪 Next activity on the dashboard opens the next unfinished Practice Lab activity, beside ▶ Continue where you left off
+// @check browser — 🧪 Next activity on the dashboard opens the next unfinished Practice Lab activity, from a footer row under the day cards (never the banner)
 // js/cm-next-activity.js. Checks, as a new trainee:
 //   - the dashboard shows 🧪 Next activity, naming Day 1's first activity, and ▶ Continue where you left off is untouched;
 //   - a click opens that activity in the 🧪 Practice Lab, the way its own ▶ Start does (state.taskLab on it);
@@ -32,10 +32,11 @@ const uniq = () => Array.from({ length: 6 }, () => 'abcdefghijklmnopqrstuvwxyz'[
         const acts = cmTaskLab.acts(d1), idOf = (li) => d1.lessons[li].cf.block.id, nameOf = (li) => String(d1.lessons[li].h || '').trim() || d1.lessons[li].cf.block.title;
         if (acts.length < 2) return ['Day 1 has fewer than two Practice Lab activities'];
         goto('dashboard'); await sleep(300);
-        const btn = () => document.querySelector('#app .dash-top .cm-next-btn');
+        const btn = () => document.querySelector('#app .cm-next-foot .cm-next-btn');
         if (!btn()) return ['no 🧪 Next activity button on the dashboard'];
         if (!btn().textContent.includes(nameOf(acts[0][0]))) f.push(`the button doesn't name Day 1's first activity "${nameOf(acts[0][0])}": "${btn().textContent}"`);
         if (document.querySelectorAll('#app .cm-next-btn').length !== 1) f.push('more than one 🧪 Next activity button');
+        if (document.querySelector('#app .dash-top .cm-next-btn')) f.push('🧪 Next activity is in the banner; it belongs in the footer row');
         btn().click(); await sleep(400);
         if (state.view !== 'practice' || !state.taskLab || state.taskLab.dayId !== d1.id || state.taskLab.li !== acts[0][0]) f.push(`the click opened ${state.view} ${JSON.stringify(state.taskLab)}, not Day 1's first activity`);
         // the first one done: the button moves on
