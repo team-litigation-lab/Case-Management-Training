@@ -33,7 +33,7 @@
      Activities; a row of 🏅 Scores scrolls to its card. ⬇ Download starts with 🏅 Scores and carries every table the page
      folds in; ⬇ Scores only is 🏅 Scores alone; ⚡ Run now (js/cm-run-now.js) holds the manual triggers.
    It only reads: trainee:<id> (its caseFlow summary, dayProgress and practiceProgress), progress:<id> (case-flow,
-   work-log, cf-ai-grades, doc-filing, net-sheet, case-folder, drive-setup), callsim:<id>, simresults:<id> and feedback:<id>
+   work-log, cf-ai-grades, doc-filing, net-sheet, case-folder, drive-setup, backup-link-grade), callsim:<id>, simresults:<id> and feedback:<id>
    (the trainer's Learning Check scores and each day's review with its rubric score), in one get-many. */
 (function(){
 "use strict";
@@ -171,7 +171,7 @@ const SOURCES = [
     items: c => { const f = window.cmCmsFile ? cmCmsFile.compute(c) : null; if(!f) return [];
       return f.days.filter(x => x.pct != null).map(x => ({name: `Day ${x.n}: the CMS case file`, pct: x.pct,
         note: x.areas.filter(a => a.pct != null).map(a => `${a.a.label} ${a.pct}%`).join(" · ") + (x.missing ? ` · ${x.missing} entr${x.missing === 1 ? "y" : "ies"} missing` : " · complete")})); }},
-  {id: "bd", icon: "📂", label: "Backup Drive", about: "Your Backup Drive, graded automatically: Day 1's folder structure, then each day's Backup File Maintenance, read from your Drive itself (where each document is, whether every file is named by the firm's naming convention, what was moved and put back). File names are 12 of the 60 points graded each day. 70% passes.", dims: ["pc"], how: "Read from the Drive by the Worker: the share of the day's checks that pass.",
+  {id: "bd", icon: "📂", label: "Backup Drive", about: "Your Backup Drive, graded automatically: Day 1's folder structure, then each day's Backup File Maintenance, read from your Drive itself (where each document is, whether every file is named by the firm's naming convention, what was moved and put back). File names are 12 of the 60 points graded each day. 🔗 Link Backup's 📤 Submit for grading is graded on four measures (🎯 Accuracy, 🔍 Attention to detail, 📋 Following instructions, ⚖️ Compliance). 70% passes.", dims: ["pc"], how: "Read from the Drive by the Worker: the share of the day's checks that pass.",
     items: c => { const out = [], s = c.data["drive-setup"], g = c.data["drive-grades"] || {};
       if(s && typeof s.score === "number") out.push({name: "Day 1: the firm's folders", day: 1, pct: num(s.score), at: s.at || null, src: "saved", g: s, note: s.ok ? `Built on attempt ${s.attempts || 1}` : "Not built yet"});
       // (📂 built on the Training Portal's Backup Drive instead — /simulators/drive.html?program=CM, saved there as the "Backup Drive
@@ -180,6 +180,11 @@ const SOURCES = [
       // 🏷 the day's File names row is named in the note (js/cm-drive.js keeps it with the grade), so a lower score says why
       const names = x => { const m = x && x.names; if(!m || typeof m.got !== "number" || typeof m.max !== "number") return "";
         return `🏷 File names ${m.got}/${m.max}${m.wrong > 0 ? ` · ${m.wrong} name${m.wrong === 1 ? "" : "s"} wrong` : ""}`; };
+      // 🔗 Link Backup's 📤 Submit for grading (js/cm-backup-link.js): the drive graded on four measures, its latest attempt
+      const lk = c.data["backup-link-grade"];
+      if(lk && typeof lk.score === "number"){ const m = lk.measures || {}, v = k => typeof m[k] === "number" ? `${m[k]}%` : "n/a";
+        out.push({name: "Day 1: Backup Drive submitted (🔗 Link Backup)", day: 1, pct: num(lk.score), at: lk.at || null, src: "saved", g: lk,
+          note: [`🎯 Accuracy ${v("accuracy")}`, `🔍 Attention to detail ${v("detail")}`, `📋 Following instructions ${v("instructions")}`, `⚖️ Compliance ${v("compliance")}`, `attempt ${lk.attempts || 1}`, fmt(lk.at)].filter(Boolean).join(" · ")}); }
       Object.keys(g).sort().forEach(n => { const x = g[n]; if(x && typeof x.score === "number") out.push({name: `Day ${n}: Backup File Maintenance`, day: +n, pct: num(x.score), at: x.at || null, src: "saved", g: x, note: [x.passed ? "Passed" : "Below 70%: not passed yet", names(x), fmt(x.at)].filter(Boolean).join(" · ")}); });
       return out; }},
   {id: "ap", icon: "📝", label: "Action Plan", about: "Each action plan written in the Notes & Action Plan (the voicemail's plan), checked against the steps it must hold.", dims: ["cp"], how: "Auto-checked against the answer key: the share of the required steps the plan holds.",
@@ -712,7 +717,7 @@ const HOW_MODEL = `How the score is worked out: the client's 100-point model. Fo
 /* ---------- 🏅 My Performance: the trainee's own card ---------- */
 const MINE = {id: null, at: 0, loading: null, recs: null, dev: {}};
 // the records this device keeps (storeGet): after a reload index.html's mem holds only what is saved since, so these are read too
-const DEVICE_KEYS = ["case-flow", "net-sheet", "case-folder", "drive-setup", "drive-grades", "doc-filing", "cms-file", "cms-upload", "cf-ai-grades", "day-progress"];
+const DEVICE_KEYS = ["case-flow", "net-sheet", "case-folder", "drive-setup", "drive-grades", "backup-link-grade", "doc-filing", "cms-file", "cms-upload", "cf-ai-grades", "day-progress"];
 function loadMine(force){
   if(!isTrainee() || MINE.loading) return;
   const id = state.traineeId;

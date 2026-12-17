@@ -1,11 +1,23 @@
-/* 🔗 LINK BACKUP: the third button on every activity's Your Task, beside 🗂 LSH CaseWorX and 📁 Case Backup Files
+/* 🔗 LINK BACKUP: the Backup Drive's one button on every activity's Your Task, beside 🗂 LSH CaseWorX
    The owner: the task card "should have the link back up option too with explicit instructions how to do it and the case
-   file structure we set up before". 🔗 Link Backup opens a card with:
+   file structure we set up before"; then 📁 Case Backup Files beside it "should be removed" (opening the drive is a button
+   in this card now: 📂 Open my Backup Drive ↗, CMSbTask.drive), and the card "should have a submit button to grade the
+   correctness or accuracy … attention to detail, following instructions, compliance and accuracy", using the whole screen.
+   🔗 Link Backup opens, full screen:
    · where the trainee's Backup Drive stands (linked, or not yet);
    · the linking, step by step (make "LSH Case Backups", Share it as Editor with the platform's address, copy its link,
      paste it here and 🔗 Link my folder): the link itself goes through the Backup Drive panel (CMDrive.linkFolder),
      so its errors and what it links are said there;
-   · the firm's case folder structure, numbered and nested, from the Worker (action "standard"), never a copy here.
+   · the firm's case folder structure, numbered and nested, from the Worker (action "standard"), never a copy here;
+   · 📤 Submit for grading: the Worker reads the drive as it is (action "grade": the folders made by hand are found in it,
+     worker-drive-found.js) and the result is scored here on four measures, each 0–100 (measure()):
+       🎯 Accuracy                every folder of the firm's standard is there
+       🔍 Attention to detail     each folder, and the linked folder itself, spelled exactly the firm's way
+       📋 Following instructions  each folder nested where the standard puts it, each Day 1 document in its own folder
+       ⚖️ Compliance              every file on the drive named by the firm's naming convention
+     the score is their average (a measure with nothing to read yet, Compliance before a file is on the drive, is left
+     out), 70% passes, as the Backup Drive does. Saved on the trainee's progress as "backup-link-grade" (every attempt
+     counted), which the 🏅 Scorecard's 📂 Backup Drive reads (js/cm-scorecard.js).
    Wraps CMSbTask.launch (js/cm-tool-split.js); loads after it. */
 (function(){
 "use strict";
@@ -14,11 +26,12 @@ const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;
 const trainee = () => typeof state === "object" && !!state.traineeId && !state.isAdmin && !state.adminPreview;
 const drive = () => (window.CMDrive && typeof CMDrive.status === "function" && CMDrive.status()) || null;
 
-// the button goes inside the pair, after 📁 Case Backup Files
+// the button goes inside the pair, in place of 📁 Case Backup Files (which opens from the card: CMSbTask.drive)
 const before = CMSbTask.launch;
 CMSbTask.launch = function(blockId){
-  const html = before.apply(this, arguments);
+  let html = before.apply(this, arguments);
   if(typeof html !== "string" || !/<\/span>\s*$/.test(html)) return html;
+  html = html.replace(/<button\b[^>]*\bcfx-launch-drive\b[^>]*>[\s\S]*?<\/button>/, "");
   return html.replace(/<\/span>\s*$/, `<button type="button" class="btn cfx-launch cfx-launch-link" data-bkl-open onclick="CMBackupLink.open()" title="How to link your Backup Drive, and the firm's case folder structure">🔗 Link Backup</button></span>`);
 };
 
@@ -71,6 +84,81 @@ function link(){
   if(typeof CMDrive.linkFolder === "function") setTimeout(()=>CMDrive.linkFolder(), 0);
 }
 function panel(){ close(); if(window.CMDrive && typeof CMDrive.show === "function") CMDrive.show(); }
+// 📂 the drive in a new tab, inside the click itself so the browser lets it open (CMSbTask.drive: the case folder, the linked
+// folder, or the Backup Drive panel to link it first; a trainer gets Google Drive)
+function openDrive(){ if(typeof CMSbTask.drive !== "function") return; const D = drive(); if(trainee() && !(D && D.connected)) close(); CMSbTask.drive(); }
+
+/* ---------- 📤 Submit for grading: four measures from the drive as the Worker read it ---------- */
+const PASS = 70, KEY = "backup-link-grade";
+try{ if(typeof registerPersonalKeys === "function") registerPersonalKeys([KEY]); }catch(e){}
+const leaf = p => String(p || "").split("/").pop();
+const pct = (a, b) => b > 0 ? Math.round(100 * Math.max(0, Math.min(a, b)) / b) : null;
+/* D: the drive status (worker.js driveStatus). Each measure: {pct (null when there is nothing to read yet), issues: [text]} */
+function measure(D){
+  D = D || {};
+  const std = D.standard || [], of = std.length, F = D.found || null, S = D.setup || {};
+  const missing = (F && !D.built ? F.missing : D.lastMissing) || [];
+  const here = std.filter(p => !missing.includes(p));
+  const root = D.root || "LSH Case Backups", rootOk = !D.folderName || D.folderName === root;
+  const names = (F && !D.built && F.names) || {}, misnamed = here.filter(p => names[p] != null && names[p] !== leaf(p));
+  const misplaced = (F && !D.built && F.misplaced) || {}, filing = Array.isArray(S.filing) ? S.filing : [];
+  const R = (D.naming && D.naming.report) || null;
+  const acc = {pct: pct(here.length, of), issues: missing.map(p => `"${leaf(p)}" is missing${p.includes("/") ? ` from ${leaf(p.slice(0, p.lastIndexOf("/")))}` : ""}.`)};
+  const det = {pct: here.length ? pct(here.length - misnamed.length + (rootOk ? 1 : 0), here.length + 1) : 0,
+    issues: (rootOk ? [] : [`The linked folder is "${D.folderName}"; the firm names it "${root}".`])
+      .concat(misnamed.map(p => `"${names[p]}" should be spelled "${leaf(p)}": the numbers, spaces, hyphens and capitals count.`))};
+  const badFile = filing.filter(f => !f.ok), placed = here.filter(p => !misplaced[p]);
+  const ins = {pct: here.length ? pct(placed.length + filing.length - badFile.length, here.length + filing.length) : 0,
+    issues: Object.keys(misplaced).map(p => `"${names[p] || leaf(p)}" is in ${misplaced[p]}; the standard keeps it in ${p.includes("/") ? leaf(p.slice(0, p.lastIndexOf("/"))) : "the top folder"}.`)
+      .concat(badFile.map(f => `${f.title} is in ${f.folder}; it belongs in ${f.home}.`))};
+  const checked = R && Number(R.checked) || 0, wrong = R ? Math.max(0, Number(R.wrongFiles != null ? R.wrongFiles : R.wrong) || 0) : 0;
+  const badName = filing.filter(f => f.nameOk === false);
+  const com = checked ? {pct: pct(checked - wrong, checked), issues: (wrong ? [`${wrong} of ${checked} file${checked === 1 ? "" : "s"} on the drive ${wrong === 1 ? "isn't" : "aren't"} named by the firm's convention (see 🏷 in 📂 My Backup Drive).`] : [])
+      .concat(badName.map(f => `"${f.name}" ${f.nameWant ? `should be named "${f.nameWant}"` : "isn't named the firm's way"}.`))}
+    : filing.length ? {pct: pct(filing.length - badName.length, filing.length), issues: badName.map(f => `"${f.name}" ${f.nameWant ? `should be named "${f.nameWant}"` : "isn't named the firm's way"}.`)}
+    : {pct: null, issues: ["No file on the drive yet: file a document in LSH CaseWorX and its name is graded here."]};
+  const m = {accuracy: acc, detail: det, instructions: ins, compliance: com};
+  const got = Object.values(m).map(x => x.pct).filter(x => typeof x === "number");
+  const score = got.length ? Math.round(got.reduce((a, b) => a + b, 0) / got.length) : 0;
+  return {score, ok: score >= PASS, measures: m};
+}
+const MEASURES = [["accuracy", "🎯 Accuracy", "every folder of the firm's standard is there"], ["detail", "🔍 Attention to detail", "every name spelled exactly the firm's way"],
+  ["instructions", "📋 Following instructions", "each folder nested where the standard puts it, each document in its own folder"], ["compliance", "⚖️ Compliance", "every file named by the firm's naming convention"]];
+
+let busy = false, result = null, gradeErr = "";
+async function submit(){
+  if(busy) return;
+  if(!trainee()){ gradeErr = "Each trainee submits their own Backup Drive, signed in as themselves."; return paint(); }
+  const D0 = drive();
+  if(D0 && D0.configured === false){ gradeErr = "The Backup Drive isn't switched on for this site yet."; return paint(); }
+  if(D0 && !D0.connected){ gradeErr = "Link your folder first (steps 1 to 5), then build the firm's folders in it and submit."; return paint(); }
+  busy = true; gradeErr = ""; paint();
+  try{
+    const r = await fetch("/api/drive", {method:"POST", headers:Object.assign({"Content-Type":"application/json"}, typeof authHeaders === "function" ? authHeaders() : {}), body:JSON.stringify({action:"grade", filed:[]})});
+    let j = {}; try{ j = await r.json(); }catch(e){}
+    if(!r.ok || !j.drive){ gradeErr = j.error || `Your Backup Drive couldn't be graded just now (${r.status}). Try again.`; }
+    else {
+      result = Object.assign(measure(j.drive), {at:new Date().toISOString()});
+      let prev = null; try{ prev = typeof storeGet === "function" ? await storeGet(KEY) : null; }catch(e){}
+      const rec = {score:result.score, ok:result.ok, at:result.at, attempts:((prev && prev.attempts) || 0) + 1, best:Math.max(result.score, (prev && prev.best) || 0),
+        measures:Object.fromEntries(Object.entries(result.measures).map(([k, v]) => [k, v.pct])), issues:Object.values(result.measures).reduce((n, v) => n + (v.pct == null ? 0 : v.issues.length), 0)};
+      result.attempts = rec.attempts;
+      try{ if(typeof storeSet === "function") await storeSet(KEY, rec); }catch(e){}
+      try{ if(window.CMDrive && typeof CMDrive.reload === "function") CMDrive.reload(); }catch(e){}
+    }
+  }catch(e){ gradeErr = "Your Backup Drive couldn't be reached. Check your connection, then try again."; }
+  busy = false; paint();
+}
+function gradeHTML(){
+  const rows = MEASURES.map(([k, label, what]) => {
+    const x = result && result.measures[k], v = x ? x.pct : undefined;
+    const cls = v == null ? "" : v >= PASS ? " is-ok" : " is-low";
+    return `<li class="bkl-m${cls}" data-bkl-m="${k}"><div class="bkl-m-h"><b>${label}</b><span class="bkl-m-v">${v === undefined ? "—" : v === null ? "n/a" : v + "%"}</span></div><small>${what}</small>${x && x.issues.length ? `<ul class="bkl-m-i">${x.issues.slice(0, 6).map(t => `<li>${E(t)}</li>`).join("")}${x.issues.length > 6 ? `<li>…and ${x.issues.length - 6} more.</li>` : ""}</ul>` : ""}</li>`; }).join("");
+  const top = result ? `<p class="bkl-score ${result.ok ? "is-ok" : "is-low"}" data-bkl-score>${result.score}% · ${result.ok ? "Passed" : `Below ${PASS}%: fix what is listed and submit again`}${result.attempts ? ` · attempt ${result.attempts}` : ""}</p>`
+    : `<p class="bkl-note">Built your folders? Submit: your drive is read as it is now and graded on these four measures. ${PASS}% passes; submit as often as you need.</p>`;
+  return `${top}${gradeErr ? `<p class="bkl-msg" data-bkl-err role="alert">${E(gradeErr)}</p>` : ""}<ul class="bkl-ms">${rows}</ul>`;
+}
+
 
 function treeHTML(){
   const list = (STD && STD.standard) || (drive() && drive().standard) || [];
@@ -94,7 +182,7 @@ function paint(){
   const linked = !!(D && D.connected);
   const status = !mine ? `<p class="bkl-status">Each trainee links their own Backup Drive, signed in as themselves. These are the steps they follow.</p>`
     : off ? `<p class="bkl-status bkl-off">The Backup Drive isn't switched on for this site yet. Nothing else in the course is blocked; the steps are here for when it is.</p>`
-    : linked ? `<p class="bkl-status bkl-ok">✓ Your Backup Drive is linked${D.folderName ? `: <b>${E(D.folderName)}</b>` : ""}. Keep its folders exactly to the structure below; 📁 Case Backup Files opens it.</p>`
+    : linked ? `<p class="bkl-status bkl-ok">✓ Your Backup Drive is linked${D.folderName ? `: <b>${E(D.folderName)}</b>` : ""}. Keep its folders exactly to the structure below, then 📤 Submit for grading.</p>`
     : `<p class="bkl-status bkl-todo">Your Backup Drive isn't linked yet. It takes two minutes: follow the steps below.</p>`;
   const addr = sa ? `<code class="bkl-sa">${E(sa)}</code> <button type="button" class="bkl-mini" data-copy="${E(sa)}" onclick="CMDrive.copy(this)">📋 Copy</button>` : "the platform's address (shown in 📂 My Backup Drive)";
   const pasteBox = mine && !off && !linked ? `<div class="bkl-paste"><input type="url" aria-label="Your Google Drive folder's link" placeholder="https://drive.google.com/drive/folders/…" value="${E(url)}" oninput="CMBackupLink.input(this.value)" onkeydown="if(event.key==='Enter')CMBackupLink.link()"><button type="button" class="bkl-go" data-bkl-link onclick="CMBackupLink.link()">🔗 Link my folder</button></div><p class="bkl-msg" data-bkl-msg role="status"></p>` : "";
@@ -110,7 +198,7 @@ function paint(){
           <li>Set the role to <b>Editor</b> (not Viewer or Commenter) and press <b>Send</b>. The platform works in this folder only, nothing else in your Drive.</li>
           <li>Open the folder and copy its link from the browser's address bar. It looks like <code>https://drive.google.com/drive/folders/…</code></li>
           <li>Paste the link ${pasteBox ? "in the box below" : "in 📂 My Backup Drive"} and press <b>🔗 Link my folder</b>.</li>
-          <li>Inside <b>${E(root)}</b>, build the firm's folders by hand, exactly as the structure shows: every folder named, numbered, nested and in order. Then press <b>✓ Check my drive</b> in 📂 My Backup Drive.</li>
+          <li>Inside <b>${E(root)}</b>, build the firm's folders by hand, exactly as the structure shows: every folder named, numbered, nested and in order. Then press <b>📤 Submit for grading</b>: it is graded on accuracy, attention to detail, following instructions and compliance.</li>
           <li>From then on, each document you file in LSH CaseWorX lands in its folder here too, under the name you filed it with.</li>
         </ol>
         ${pasteBox}
@@ -119,8 +207,12 @@ function paint(){
         <h3>🗂 The firm's case file structure</h3>
         ${treeHTML()}
       </div>
+      <div class="bkl-col bkl-grade" data-bkl-grade>
+        <h3>📤 Submit for grading</h3>
+        ${gradeHTML()}
+      </div>
     </div>
-    <div class="bkl-foot">${mine && !off ? `<button type="button" class="bkl-go" onclick="CMBackupLink.panel()">📂 Open My Backup Drive</button>` : ""}<button type="button" class="bkl-mini" onclick="CMBackupLink.close()">Close</button></div>
+    <div class="bkl-foot"><button type="button" class="bkl-mini bkl-drive" onclick="CMBackupLink.openDrive()" title="Open your case's Backup Drive folder in a new tab">📂 Open my Backup Drive ↗</button>${mine && !off ? `<button type="button" class="bkl-mini" onclick="CMBackupLink.panel()">⚙️ Backup Drive panel</button>` : ""}<button type="button" class="bkl-go bkl-submit" data-bkl-submit onclick="CMBackupLink.submit()" ${busy ? "disabled" : ""}>${busy ? "Grading…" : "📤 Submit for grading"}</button><button type="button" class="bkl-mini" onclick="CMBackupLink.close()">Close</button></div>
   </div></div>`;
   if(had){ const b = host.querySelector(".bkl-x"); if(b) try{ b.focus(); }catch(e){} }
 }
@@ -128,13 +220,16 @@ function paint(){
 // Escape closes it wherever the focus is (a repaint, when the structure arrives, puts the focus back on ✕)
 document.addEventListener("keydown", e=>{ if(isOpen && e.key === "Escape"){ e.preventDefault(); close(); } });
 
-window.CMBackupLink = {open, close, input, link, panel};
+window.CMBackupLink = {open, close, input, link, panel, openDrive, submit, measure};
 
 const st = document.createElement("style"); st.id = "cm-backup-link"; st.textContent = `
 .cfx-task1 .bkl-line{margin:8px 0 0;font:700 16px/1.4 var(--font-ui,'Inter',sans-serif);}
 .cfx-task1 .bkl-line a{color:#1E2340;text-decoration:underline;text-decoration-color:#DB8437;text-underline-offset:3px;}
-#cmBackupLink .bkl-back{position:fixed;inset:0;z-index:10050;background:rgba(15,18,38,.55);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;}
-#cmBackupLink .bkl-card{background:#fff;color:#1E2340;border-radius:14px;border-top:5px solid #DB8437;max-width:1100px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:18px 22px;box-sizing:border-box;box-shadow:0 20px 60px rgba(0,0,0,.35);font-size:16px;}
+/* the whole screen (the owner: "maximize the spaces as well full width"), the buttons in one bar at its foot, always in view */
+#cmBackupLink .bkl-back{position:fixed;inset:0;z-index:10050;background:rgba(15,18,38,.55);display:flex;padding:10px;box-sizing:border-box;}
+#cmBackupLink .bkl-card{background:#fff;color:#1E2340;border-radius:14px;border-top:5px solid #DB8437;width:100%;height:100%;display:flex;flex-direction:column;overflow:hidden;padding:14px 22px 12px;box-sizing:border-box;box-shadow:0 20px 60px rgba(0,0,0,.35);font-size:16px;font-weight:700;}
+#cmBackupLink .bkl-cols{flex:1 1 auto;min-height:0;}
+#cmBackupLink .bkl-col{min-height:0;overflow:auto;padding-right:4px;}
 #cmBackupLink .bkl-head{display:flex;align-items:center;justify-content:space-between;gap:12px;}
 #cmBackupLink h2{margin:0;font-size:22px;color:#1E2340;}
 #cmBackupLink h3{margin:0 0 8px;font-size:17px;color:#1E2340;}
@@ -143,8 +238,9 @@ const st = document.createElement("style"); st.id = "cm-backup-link"; st.textCon
 #cmBackupLink .bkl-ok{background:#E8F6EE;color:#14532D;}
 #cmBackupLink .bkl-todo{background:#FDF1E6;color:#7A3E0C;}
 #cmBackupLink .bkl-off{background:#FEF2F2;color:#7F1D1D;}
-#cmBackupLink .bkl-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
-@media (max-width:820px){#cmBackupLink .bkl-cols{grid-template-columns:1fr;}}
+#cmBackupLink .bkl-cols{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:20px;}
+@media (max-width:1100px){#cmBackupLink .bkl-cols{grid-template-columns:1fr 1fr;}#cmBackupLink .bkl-grade{grid-column:1 / -1;}}
+@media (max-width:760px){#cmBackupLink .bkl-card{overflow:auto;}#cmBackupLink .bkl-cols{grid-template-columns:1fr;}#cmBackupLink .bkl-col{overflow:visible;}}
 #cmBackupLink .bkl-steps{margin:0;padding-left:22px;line-height:1.5;}
 #cmBackupLink .bkl-steps li{margin:0 0 7px;}
 #cmBackupLink code{background:#F4F5FA;border-radius:4px;padding:1px 5px;font-size:14px;word-break:break-all;}
@@ -159,7 +255,22 @@ const st = document.createElement("style"); st.id = "cm-backup-link"; st.textCon
 #cmBackupLink .bkl-tree li{padding-top:3px;padding-bottom:3px;}
 #cmBackupLink .bkl-tree small{display:block;color:#5B6075;font-size:13px;font-weight:500;margin-left:24px;}
 #cmBackupLink .bkl-note{color:#5B6075;font-weight:600;}
-#cmBackupLink .bkl-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:14px;}
+#cmBackupLink .bkl-foot{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid #E4E6EF;}
+#cmBackupLink .bkl-foot .bkl-mini,#cmBackupLink .bkl-foot .bkl-go{font-size:16px;padding:9px 16px;}
+#cmBackupLink .bkl-go:disabled{opacity:.6;cursor:wait;}
+#cmBackupLink .bkl-submit{background:#DB8437;}
+#cmBackupLink .bkl-submit:hover:not(:disabled){background:#1E2340;}
+#cmBackupLink .bkl-ms{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;}
+#cmBackupLink .bkl-m{border:1px solid #E4E6EF;border-left:5px solid #C9CCDA;border-radius:10px;padding:8px 12px;}
+#cmBackupLink .bkl-m.is-ok{border-left-color:#16A34A;}
+#cmBackupLink .bkl-m.is-low{border-left-color:#DC2626;}
+#cmBackupLink .bkl-m-h{display:flex;justify-content:space-between;gap:10px;}
+#cmBackupLink .bkl-m-v{font-size:18px;font-weight:900;}
+#cmBackupLink .bkl-m small{display:block;color:#5B6075;font-size:14px;}
+#cmBackupLink .bkl-m-i{margin:6px 0 0;padding-left:18px;font-size:14px;font-weight:600;color:#7F1D1D;}
+#cmBackupLink .bkl-score{margin:0;padding:8px 12px;border-radius:8px;font-size:18px;font-weight:900;}
+#cmBackupLink .bkl-score.is-ok{background:#E8F6EE;color:#14532D;}
+#cmBackupLink .bkl-score.is-low{background:#FEF2F2;color:#7F1D1D;}
 `;
 document.head.appendChild(st);
 })();
