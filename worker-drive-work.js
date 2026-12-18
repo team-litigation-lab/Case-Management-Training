@@ -79,7 +79,7 @@
 
 /* Each activity whose deliverable is written work: [id, Case Flow day, the DRIVE_HOMES folder its work is kept in, key terms].
    The day and the title are the course's (.github/scripts/drive-work.cjs checks every id against js/cm-case-flow-data.js). */
-import { courseDocs, docOfName, driveFind, keepFound, knownFor, listedOf, setupOf, whyUngraded } from "./worker-drive-found.js";
+import { courseDocs, docOfName, keepFound, knownFor, listedOf, setupOf, whyUngraded } from "./worker-drive-found.js";
 import { homeFinder, walkNote, walkSettled } from "./worker-drive-walk.js";
 
 export const WORK = [
@@ -228,7 +228,6 @@ export async function courseActivities(env) {
   CATALOG = parseActivities(await r.text());
   return CATALOG;
 }
-export const _resetCatalog = () => { CATALOG = null; };
 
 /* ---------- matching a file to its activity ---------- */
 const norm = (s) => " " + String(s || "").toLowerCase().replace(/[‘’ʼ]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, "-")

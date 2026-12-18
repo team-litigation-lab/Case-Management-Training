@@ -1,6 +1,6 @@
 // @check node — 🏅 A trainer's 40% (feedback:<id>.caseFlow) survives a trainee's write to feedback:<id> made from a copy read before the trainer saved (KV reads can be up to 60 s stale), so the record's t and Composite stay the trainer's
 // worker.js OWNED.feedback: the trainer's part of feedback:<id> is kept in feedback-admin:<id> (ownerPut) and laid back over
-// every read. The days' reviews were, and now so is caseFlow, the only source of each module's t (trainerScoresOf).
+// every read. The days' reviews were, and now so is caseFlow, the only source of each module's t (trainerScoresAt).
 //   1. the trainer saves caseFlow.<module>.score: it is in the trainer's own copy;
 //   2. the trainee's routine write (a read mark) lands on an edge whose read of feedback:<id> is still the copy from before:
 //      the trainer's score is still there afterwards, read as the admin and as stored;
