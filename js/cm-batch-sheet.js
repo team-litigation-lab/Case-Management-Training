@@ -31,12 +31,10 @@ const num = v => typeof v === "number" && isFinite(v) ? Math.max(0, Math.min(100
 const pct = p => p == null ? "" : p + "%";
 const tone = p => p == null ? "" : p >= 85 ? "gs-hi" : p >= 70 ? "gs-mid" : "gs-lo";
 const T0 = v => { const d = v ? new Date(v) : null; return d && isFinite(d) ? d : null; };
-const DF = new Intl.DateTimeFormat(undefined, {month: "short", day: "numeric", year: "numeric"});
 const DTF = new Intl.DateTimeFormat(undefined, {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"});
 const dTime = v => { const d = T0(v); return d ? DTF.format(d) : ""; };
 const ago = v => { const d = T0(v); if(!d) return ""; const m = Math.round((Date.now() - d) / 60000);
   return m < 2 ? "just now" : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} day${Math.round(m / 1440) === 1 ? "" : "s"} ago`; };
-const letter = i => { let s = ""; i++; while(i > 0){ const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
 const days = () => (typeof DAYS !== "undefined" ? DAYS : []);
 const dayLabel = d => d.cf ? `Day ${d.cf.n}` : `Day ${d.id}`;
 // a stored label as shown: "Day 11 · Case Flow Day 1 · …" → "Day 1 · …" (index.html dayText: the Case Flow day, never the internal id)
@@ -58,7 +56,6 @@ function people(){
   return (MA() ? MA().live(xs) : xs).sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
 }
 const scored = ppl => MA() ? MA().scored(ppl) : ppl.filter(r => r.approved === true && !r.rejected && !r.archived);
-const statusOf = r => r.archived ? "Archived" : r.approved === true ? "Approved" : "Waiting for approval";
 const nameOf = r => (typeof cleanName === "function" ? cleanName(r.name) : "") || String(r.name || "Unnamed").slice(0, 60);
 const extraOf = r => (r && r.__extra) || (state.auditExtra || {})[r.id];
 const dataOf = r => (extraOf(r) || {}).data || {};
@@ -231,7 +228,7 @@ const ratingTone = s => /strong|excellent|exceed/i.test(s || "") ? "gs-hi" : /ne
 function dayParts(r, d){
   // (🛡 the day's Case Flow summary only when it is this day's: one naming another day's id is not its score, js/cm-scorecard.js cfDay)
   const data = dataOf(r), n = d.cf.n, out = [], cf0 = ((r.caseFlow || {}).days || {})[n], cfd = cf0 && typeof cf0 === "object" && (cf0.id == null || String(cf0.id) === String(d.id)) ? cf0 : {};
-  const dp = (data["day-progress"] || r.dayProgress || {})[d.id] || {}, wl = Array.isArray(data["work-log"]) ? data["work-log"] : [];
+  const wl = Array.isArray(data["work-log"]) ? data["work-log"] : [];
   // ✍️ the Knowledge Check (its last attempt's missed questions are what to improve)
   // (🛡 the best score of the trainee's record and its Case Flow summary only: js/cm-scorecard.js kcBest / kcPassed. A score
   // only the device holds is shown as unconfirmed, never counted: kcDevice)
@@ -577,7 +574,6 @@ function practOf(r, d, cx){
 }
 const cxRows = (cx, d) => cx.filter(i => Number(i.day) === Number(d.cf.n)).map(i => ({grp: "cx", name: `🔎 ${clip(i.name, 90)}`, pct: num(i.pct), status: "Case exercise", why: String(i.note || "").replace(/^Day \d+ · /, ""), best: [], improve: []}));
 function cxOf(r){ try{ const s = ((window.cmScorecard || {}).sources || []).find(x => x.id === "cx"); return s ? (s.items(ctxFor(r)) || []).filter(i => i && i.pct != null) : []; }catch(e){ return []; } }
-const said = (xs, none) => xs && xs.length ? xs.map(x => E(String(x).replace(/\s+$/, ""))).join(" · ") : `<i>${none}</i>`;
 /* the grader's "to improve" notes split in two: the finding (before its →) and the fix (after it); a note that is only advice
    ("Practice…", "Build…", "Before…") is a fix */
 const ADVICE = /^(practice|build|before|try|next time|keep|always|start|make|write|use|re-?do|redo)\b/i;

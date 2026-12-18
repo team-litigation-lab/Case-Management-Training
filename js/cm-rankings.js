@@ -33,7 +33,6 @@ if(typeof window === "undefined") return;
 const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[c]);
 const fin = x => typeof x === "number" && isFinite(x);
 const clip = (t, n) => (t = String(t || "").replace(/\s+/g, " ").trim()).length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : t;
-const mean = a => a.length ? a.reduce((n, x) => n + x, 0) / a.length : null;
 const SC = () => window.cmScorecard || null;
 const cfDays = () => (typeof DAYS !== "undefined" ? DAYS : []).filter(d => d.cf);
 const today = () => new Date().toLocaleDateString("en-US", {month: "long", day: "numeric", year: "numeric"});
@@ -60,9 +59,6 @@ const GOOD = {pc: "follows the firm's procedures in order and on time", na: "spo
 const GAP = {pc: "doing each step the firm's way, in order and on time", na: "finding a file's gaps and risks before they cause harm",
   cp: "building complete plans, each step with an owner and a date", cd: "writing clear updates and keeping the file's notes and logs current"};
 /* ---------- one trainee's row, generated ---------- */
-const dayN = (it) => it && it.day ? `Day ${it.day}: ` : "";
-// "Day 13 · Case Flow Day 3 · Demand Package — Skill Building" → "Demand Package"; a takeaway's review → "Takeaway"
-const itemName = n => clip(String(n || "").replace(/^Day \d+[:·]?\s*/, "").replace(/^Case Flow Day \d+\s*·\s*/, "").replace(/\s+—\s+(Skill Building|CM Self-Summary)\s*$/, ""), 60);
 const dimLabel = k => k.label;
 function rowOf(r, c){
   const S = SC(), ov = S.overall(c), m = ov.m, dims = m.dims.filter(x => x.v != null), items = m.items || [];
@@ -110,7 +106,6 @@ function rowOf(r, c){
 const nameOf = r => { const n = (typeof cleanName === "function" ? cleanName(r.name) : "") || String(r.name || r.id || "Trainee").slice(0, 80);
   const nick = String(r.nickname || r.nickName || r.preferredName || "").trim();
   return nick && nick.toLowerCase() !== n.toLowerCase() ? `${n} "${clip(nick, 30)}"` : n; };
-const CRIT = () => (SC() && SC().model && SC().model.CRIT) || [];
 // 🚩 and the endorsement, once the batch is known (far behind is read against the batch's furthest day)
 // 🏁 THE ranking number, the batch score: the Overall's day scores (the 100-point model, weighted by complexity) over EVERY
 // day the batch has reached, a day this trainee didn't do counting 0. The Overall averages only the days a trainee has a

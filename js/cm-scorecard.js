@@ -72,7 +72,6 @@ const kcPassed = (c, d) => { const p = ((c.rec || {}).dayProgress || {})[d.id] |
   if((p.done && has) || (!has && s.passed)) return true; const b = kcBest(p, s); return fin(b) && b >= 70; };
 // 🛡 a Net Sheet stage is credited with its best stored result (js/cm-credit-kept.js keeps it best; .last is a lower, later check)
 const nsBest = k => window.cmCreditKept ? cmCreditKept.nsBest(k) : k;
-const tier = p => p == null ? "none" : p >= 85 ? "hi" : p >= 70 ? "ok" : "lo";
 const isAdmin = () => typeof state !== "undefined" && !!state.isAdmin && !state.adminPreview;
 const isTrainee = () => typeof state !== "undefined" && !!state.traineeId && !state.isAdmin;
 const cfDays = () => (typeof DAYS !== "undefined" ? DAYS : []).filter(d => d.cf);
@@ -290,7 +289,6 @@ function compute(c){
 const overallWhy = sc => sc.overall == null ? "Nothing graded yet" : `Grading systems average (not the Overall): the average of ${sc.systems} grading system${sc.systems === 1 ? "" : "s"} = ${sc.overall}%`;
 // how THE Overall is made, said the same on every surface
 const overallTip = m => m.overall == null ? "Nothing scored yet" : `Overall = the 100-point model's Final: each Case Flow day's score (the four dimensions, 25/25/30/20), weighted by the day's complexity = ${m.overall}%`;
-const HOW = "Each grading system's score is the average of its graded items; the grading systems average (not the Overall, which is the 100-point model's Final) is the average of the grading systems that have a score, so each one counts the same.";
 // a trainee's records as one context (the trainer's table and the trainee's own page read the same)
 const ctxOf = (rec, prog, callsim, sim, fb) => ({rec: rec || {}, cf: (rec && rec.caseFlow) || {days: {}}, data: (prog && prog.data) || {}, callsim, sim, fb: fb || {}});
 
@@ -359,7 +357,7 @@ const MODEL = (function(){
     const items = [], crit = [];
     const add = (dim, group, day, name, pct, note) => { pct = num(pct); if(pct == null || !day) return; items.push({dim, group, day, name, pct, note: note || ""}); };
     const gate = (id, day, name, met, note) => { if(day) crit.push({id, day, name, met: !!met, note: note || ""}); };
-    const dp = c.rec.dayProgress || {}, cfd = c.cf.days || {}, data = c.data || {}, R = data["case-flow"] || {};
+    const dp = c.rec.dayProgress || {}, data = c.data || {}, R = data["case-flow"] || {};
     const EX = window.CM_CF_EXHIBITS || {}, SIM = window.CM_CF_SIM || {}, DOCS = window.CM_CF_DOCS || [], names = moduleNames();
     // ⏱ Procedural Compliance & Timeliness
     cfDays().forEach(d => { const p = dp[d.id] || {}, s = cfDay(c, d), kc = kcBest(p, s);
@@ -369,7 +367,7 @@ const MODEL = (function(){
     // on the drive (the 📂 Backup Drive grading system's own items, with a trainer's override); a passed day with no grade counts 0
     const bdItems = backupItems(c);
     bdItems.forEach(x => add("pc", "📂 Backup Drive", x.day, x.name.replace(/^Day \d+: /, ""), x.pct, x.note));
-    cfDays().forEach(d => { const n = d.cf.n, p = dp[d.id] || {}, s = cfd[n] || {};
+    cfDays().forEach(d => { const n = d.cf.n;
       if(kcPassed(c, d) && !bdItems.some(x => x.day === n)) add("pc", "📂 Backup Drive", n, n === 1 ? "The firm's folders" : "Backup File Maintenance", 0, "Not done: the Backup Drive is required every day"); });
     Object.entries(data["doc-filing"] || {}).forEach(([id, r]) => { if(!r || !(r.attempts > 0)) return; const doc = DOCS.find(x => x.id === id) || {};
       add("pc", "🗂 CMS filing", doc.day, doc.title || r.name || id, r.filed ? 100 / r.attempts : 0, r.filed ? (r.attempts === 1 ? "Filed first time right" : `Filed in ${r.attempts} attempts`) : "Not filed yet"); });
@@ -431,7 +429,7 @@ const MODEL = (function(){
       if(jc) add("na", "⚖️ Judgement calls", day, title, jc.ok ? 100 : 0, jc.ok ? "The right call" : "A call that costs the file");
       const v = sentScore(r); if(v != null) add("cd", "✉️ Written communication", day, title, v, sentNote(r)); });
     Object.entries(R.notes || {}).forEach(([b, r]) => { const n = (EX.notes || {})[b]; if(!n || !r) return; const day = taught(b);
-      const facts = ((n.transcribe || {}).facts || []).length, req = ((n.plan || {}).required || []).length;
+      const facts = ((n.transcribe || {}).facts || []).length;
       if(r.txAt && facts) add("cd", "🗒 Documentation", day, "Voicemail transcript", typeof r.txScore === "number" ? r.txScore : 100 * (r.txGot || []).filter(Boolean).length / facts,
         `${(r.txGot || []).filter(Boolean).length} of ${facts} facts caught${(r.txTries || []).length ? ` · ${r.txTries[r.txTries.length - 1].acc}% word accuracy · ${r.txTries.length} graded attempt${r.txTries.length === 1 ? "" : "s"}` : ""}`);
       (n.emails || []).forEach(e => { const v = sentScore((r.mails || {})[e.id]); if(v != null) add("cd", "✉️ Written communication", day, clean(e.title), v, sentNote(r.mails[e.id])); }); });
