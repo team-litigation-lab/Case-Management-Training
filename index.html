@@ -10046,7 +10046,6 @@ function renderIntakeCallSection(){
   if(ic.step==="done" && ic.personaId){
     return renderIntakeCallChat();
   }
-  const persona = INTAKE_CALL_PERSONAS.find(p=>p.id===ic.personaId);
   return `
     <h3 style="margin:0 0 6px;color:var(--navy);font-size:15px;">C. Live Intake Call Simulator</h3>
     <p style="font-size:12.8px;color:var(--ink-soft);margin:0 0 14px;max-width:65ch;">A live, unscripted intake call with a prospective client calling the firm for the first time. Pick who's calling, then handle the call in real time — this is graded on four specific competencies, and each submission uses one of your Skill Builders attempts for this program.</p>
@@ -11229,7 +11228,6 @@ const SOP_DATA = []; // CM: SOP is generated from the live day content (sopForDa
 function sopLiveSections(d){
   const tools = relatedTools(d.id);
   const lessons = d.lessons;
-  const minutes = Math.round(lessons.length*2.5 + 25);
   const sec = [];
   sec.push({h:"Session plan (auto-built from the portal)", type:"table", headers:["Segment","Time","What happens"], rows:[
     ["Open & recap", "5 min", `Welcome, recap yesterday's Focus items, state today's objective: ${d.objective||d.title}.`],
@@ -11844,11 +11842,6 @@ function auditSummary(rec){
 function renderAuditStrip(rec){
   const a = auditSummary(rec);
   if(!a.loaded) return `<div class="audit-strip loading">Loading exact progress…</div>`;
-  const cell = (d)=>{
-    const cls = d.passed ? "ok" : (d.score!==null ? "low" : (d.reached>0 ? "wip" : "none"));
-    const tip = `Day ${dayNo(d.id)}: ${d.reached}/${d.n} slides · ${d.score!==null ? `Knowledge Check ${d.score}%${d.passed?" ✓":" (below 70%)"}` : d.deviceScore!=null ? `Knowledge Check unconfirmed: ${d.deviceScore}% on the trainee's device only, not on their record` : "Knowledge Check not taken"} · Skill Builders ${d.labDone?"done":"not done"}`;
-    return `<span class="ad-cell ${cls}" title="${esc(tip)}">${d.id}${d.labDone?`<i></i>`:""}</span>`;
-  };
   return `<div class="audit-strip">
     <!-- (where they are, slides, days, Knowledge Checks and Skill Builders: the 📋 Batch Sheet's tables) -->
     <div class="as-block"><b>Random tasks</b><span>${a.tasksTotal ? `${a.tasksDone}/${a.tasksTotal} resolved${a.tasksAvg!==null?` · avg ${a.tasksAvg}%`:""}${a.tasksMissed?` · <em class="warn">${a.tasksMissed} missed</em>`:""}${a.tasksOpen?` · ${a.tasksOpen} open`:""}` : "none yet"}</span></div>

@@ -1219,8 +1219,7 @@ function setSopStart(v){ state.sopStart = v; try{ localStorage.setItem("lsh_sop_
 try{ state.sopStart = state.sopStart || localStorage.getItem("lsh_sop_start") || "09:00"; }catch(e){}
 function sopRunOfShow(dRaw){
   const d = DAYS.find(x=>x.id===dRaw.id); if(!d) return "";
-  const tools = relatedTools(d.id), lab = tools[0];
-  const acts = lab ? (SOP_LAB_ACTIVITIES[lab.id] || []) : [];
+  const tools = relatedTools(d.id);
   const n = d.lessons.length, qcs = d.cmDeck ? [] : (d.quickChecks||[]).slice().sort((a,b)=>a.afterIndex-b.afterIndex);   // (the deck slides have no Quick Checks: js/cm-decks.js)
   const kc = (d.quiz||[]).length;
   const steps = []; let t = 0;
@@ -1280,7 +1279,6 @@ function sopRunOfShow(dRaw){
   const start = sopStartMin(), live = steps.filter(s=>!s.pre), liveMins = live.reduce((a,s)=>a+(s.to-s.from),0);
   const rows = steps.map(s=>{
     const from = s.pre && s.title==="Before trainees join" ? -15 : s.from - 15;
-    const to = from + (s.to-s.from);
     const when = s.pre && s.title==="After the session" ? `After<small>≈20 min</small>` : (s.to===s.from ? `${sopClock(start, from)}<small>as teaching resumes</small>` : `${sopClock(start, from)}<small>${s.to-s.from} min</small>`);
     const cls = s.brk ? "brk" : (s.opt ? "opt" : "");
     return `<li><div class="sopf-time">${when}</div><div class="sopf-step ${cls}"><h4><span class="n"></span>${s.title}</h4><div class="sopf-rows">
@@ -1391,7 +1389,7 @@ window.renderMeetClientTrainerGuide = function(){
     const html = __card(d), t = document.createElement("template"); t.innerHTML = html.trim();
     const card = t.content.firstElementChild; if(!card) return html;
     card.querySelectorAll(".module-icon, .module-topic-list, .module-more").forEach(n=>n.remove());
-    const n = (d.lessons||[]).length, start = card.querySelector(".module-start-btn");
+    const start = card.querySelector(".module-start-btn");
     // A day that's started but not passed says so: "Continue", and the recorded Knowledge Check score with the 70% pass
     // mark (a score under 70% is kept, it just doesn't complete the day). How much of the deck was clicked through is NOT
     // shown: the client asked that the dashboard track what the trainee did (📒 My Progress Log, js/cm-progress-log.js),
