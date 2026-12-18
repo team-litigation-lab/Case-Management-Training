@@ -9,7 +9,7 @@
 "use strict";
 if(typeof document === "undefined") return;
 
-const NAVY = "#1E2340", SAND = "#C9A27A";
+const NAVY = "#1E2340";
 const css = document.createElement("style"); css.id = "cm-task-elegant"; css.textContent = `
 html body .cfx .cfx-task1 .cfx-brief{border:1px solid #E6E9F1 !important;border-radius:18px !important;box-shadow:0 18px 40px -30px rgba(30,35,64,.5),0 2px 6px -4px rgba(30,35,64,.15);gap:8px;padding-bottom:14px;}
 html body .cfx .cfx-task1 .cfx-brief > .cfx-yc{background:linear-gradient(135deg,#262C52 0%,${NAVY} 100%) !important;border-left:0 !important;padding:14px 20px !important;}

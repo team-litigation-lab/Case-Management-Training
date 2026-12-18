@@ -21,7 +21,6 @@ if(!window.CM_HIPAA_TEMPLATE) return;
 
 const TPL = window.CM_HIPAA_TEMPLATE;
 const e = v => esc(String(v == null ? "" : v));
-const isTrainee = () => !!state.traineeId && !state.isAdmin;
 const adminOn = () => !!state.isAdmin && !state.adminPreview;
 const FILE_IN_CMS = "Draft the form here, then <b>upload it in the CMS</b>: open your client's case file, file it under the right tab and name it the firm's way. You are graded on the tab you choose and the name you apply. ⬇ Download PDF is still there for the client's Drive.";
 
@@ -89,7 +88,7 @@ function renderLetter(){
 function letterLines(){
   return TPL.blocks.map(b => {
     if(b.t === "tbl") return b.rows.map(r => r.filter(Boolean).join("  ")).join("\n");
-    let s = "", item = 0;
+    let s = "";
     b.runs.forEach(r => {
       if(r.f){
         if(r.k === "date") s += letterDate();
