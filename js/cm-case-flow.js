@@ -498,7 +498,6 @@ function falloutFor(blockId){
 }
 const VIEW_LABEL = {grade: "The Grade-A Standard", audit: "Audit & the Finished Set", why: "Why It Matters", doc: "The Document", theory: "The Theory", theory2: "The Theory, Continued", frame: "The Framework", rules: "The Rules", map: "The Roadmap", model: "See It", dodont: "Do & Don't",
   case: "Your Case", task: "Your Task", check: "Submit", questions: "Knowledge Check", questions2: "Knowledge Check, Continued", summary: "Self-Summary", scale: "Skill Scale"};
-const VIEW_ICON = {grade: "🏅", audit: "🔍", why: "💡", doc: "📄", theory: "📚", theory2: "📚", frame: "🧭", rules: "📏", map: "🗺", model: "🔍", dodont: "✅", case: "📂", task: "🎯", check: "🤖", questions: "🧠", questions2: "🧠", summary: "📝", scale: "📊"};
 const KC_PER = 4;   // Knowledge Check questions on one slide
 /* The Theory: the lesson's concepts from the original Canva decks (build/case-flow/slides/theory-dN.json), four to a
    slide (a deep topic, 6–8 concepts, takes two); then The Framework, the deck page's own table, flowchart or checklist
@@ -615,7 +614,6 @@ const hl = t => E(t).replace(/\*\*(.+?)\*\*/g, '<mark class="cfx-hl">$1</mark>')
 /* The answers (an activity's checkpoints, and the **marked** parts of its checks) open once the trainee has finished the activity
    (graded by the grader, or revealed on a record from before it); the trainer always sees them, except on the shared slides window. */
 const inAudience = () => typeof document !== "undefined" && !!document.body && document.body.classList.contains("audience-mode");
-let justRevealed = null;   // the block whose answers were just revealed: they animate from blurred to clear once
 const answersOpen = id => (isTrainer() && !inAudience()) || !!((REC.revealed || {})[id]);
 const words = (t, n) => { const w = String(t || "").replace(/\s+/g, " ").trim().split(" "); return w.length <= n ? w.join(" ") : w.slice(0, n).join(" ").replace(/[,;:]$/, "") + "…"; };
 const firstSentence = t => (String(t || "").match(/^.*?[.!?](\s|$)/) || [t])[0].trim();
@@ -1233,10 +1231,9 @@ const shortTitle = (t, max) => { t = titleCase(String(t || "").split(/:\s| — /
   const cut = [...t.matchAll(/\s&\s|,\s/g)].map(m => t.slice(0, m.index)).find(x => x.length >= 12); return cut || t; };
 const lessonRef = l => l ? `${l.h.split(" ")[0]} ${shortTitle(l.cf.block.title, 40)}` : "";
 const practisesLine = l => l && l.cf.of ? `Practices: ${lessonRef(l.cf.of)}` : "";
-/* beside the agenda: the one file the day works, and the stretch of it today covers (its activities' file dates) */
+/* beside the agenda: the one file the day works */
 function agendaFile(d){
-  const c = CF.case, dates = d.lessons.filter(l => l.cf.block.kind === "activity" && !l.cf.block.otherMatter && SIM.events[l.cf.block.id]).map(l => SIM.events[l.cf.block.id].date).sort((a, b) => dayMs(a) - dayMs(b));
-  const tracks = [...new Set(d.lessons.filter(l => l.cf.block.kind === "activity").map(l => trackOf(l.cf.mod.id)).filter(Boolean))].sort();
+  const c = CF.case;
   const rows = [["👤 Client", `${c.client.name} · ${c.client.position.toLowerCase()}`], ["⚖️ Lead counsel", c.counsel], ["📆 Date of loss · SOL", `${c.dol} · ${c.sol}`],
     ["🧱 Recovery stack", `${stackLayers().map(x => `${x.tag} ${money(x.limit)}`).join(" → ")} = ${money(c.total)}`]];
   return `<div class="cfx-ag-file"><p class="cfx-ag-file-h">📂 ${E(c.style)} <small>${E(c.no)}</small></p><dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${E(v)}</dd></div>`).join("")}</dl></div>`;
@@ -1363,7 +1360,6 @@ const vmTotal = e => Math.round(vmWords(e.spoken) / 2.3 + VM_SYS);
 const vmClock = s => { s = Math.max(0, Math.floor(s + 1e-6)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 // the bar's place, cut (not rounded) to the tenth, so it never runs ahead of the clock: 28.96 s reads 0:28 and 28.9
 const vmTenth = s => (Math.floor(Math.max(0, s) * 10 + 1e-6) / 10).toFixed(1);
-const vmLength = e => vmClock(vmTotal(e));
 const vmRec = id => { REC.listen = REC.listen || {}; return (REC.listen[id] = REC.listen[id] || {plays: 0, answers: []}); };
 const canSpeak = () => typeof speechSynthesis !== "undefined" && typeof SpeechSynthesisUtterance !== "undefined";
 function vmVoice(kind){
@@ -2131,7 +2127,7 @@ function amWorkspace(blockId){
 }
 function amCard(blockId, a, r, q, i){
   const x = amReq(blockId, q.doc), sent = !!x.sent, src = exDoc(q.doc), missed = r.marks[q.doc] !== AM_FIX;
-  const chose = x.choice != null, nextOk = chose && !!(q.next.choices[x.choice] || {}).ok;
+  const chose = x.choice != null;
   const copy = q.corrected ? exDoc(q.corrected) : null, filedRec = copy ? amFiled(copy.id) : {}, copyOpen = !!copy && docAvail(copy);
   const finished = sent && (q.next ? chose : !!filedRec.filed);
   const head = `<p class="am-wrong">${missed ? "<b>You missed this one in the screening.</b> " : ""}${hl(q.wrong)}</p>`;
@@ -3833,7 +3829,7 @@ const status = (modId, t) => { const el = document.getElementById(`cfss_st_${mod
 window.cmCaseFlow = Object.assign(window.cmCaseFlow || {}, {
   draft(modId){ readForm(modId); clearTimeout(draftTimer); draftTimer = setTimeout(() => { persist(); status(modId, "Draft saved"); }, 900); },
   rate(modId, j, n){ rec(modId).scale[j] = n; persist(); },
-  reveal(blockId){ (REC.revealed = REC.revealed || {})[blockId] = new Date().toISOString(); persist(); justRevealed = blockId; if(typeof render === "function") render(); justRevealed = null; },   // the answers clear from blurred on this one render
+  reveal(blockId){ (REC.revealed = REC.revealed || {})[blockId] = new Date().toISOString(); persist(); if(typeof render === "function") render(); },   // the answers clear from blurred on this one render
   tick(blockId, j, on){ REC.ticks = REC.ticks || {}; (REC.ticks[blockId] = REC.ticks[blockId] || [])[j] = !!on; (REC.tickAt = REC.tickAt || {})[blockId] = new Date().toISOString(); persist(); },   // tickAt: when, for the 📒 Progress Log
   kcDraft(modId, j, v){ rec(modId).kc[j] = v; clearTimeout(draftTimer); draftTimer = setTimeout(() => { persist(); status(modId, "Draft saved"); }, 900); },
   async save(modId){ const m = readForm(modId); m.savedAt = new Date().toISOString(); await persist(); status(modId, "Saved " + new Date(m.savedAt).toLocaleString()); },

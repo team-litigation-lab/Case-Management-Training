@@ -33,7 +33,6 @@ const E = v => (typeof esc === "function" ? esc(v) : String(v == null ? "" : v).
 const money = n => "$" + Number(n).toLocaleString("en-US");
 const layers = () => (CF.case.stack || []).slice().sort((a, b) => a.order - b.order);
 const cfDayOf = id => DAYS.find(d => d.id === id && d.cf);
-const trainer = () => typeof isTrainer === "function" ? isTrainer() : !!state.isAdmin;
 const WORDS = ["no", "one", "two", "three", "four", "five", "six"];
 const HL = t => `<b class="lshx-hl">${t}</b>`;   // a key fact or a standing rule, in amber (sparingly)
 const shortCarrier = s => String(s || "").replace(/ Insurance$/, "");
