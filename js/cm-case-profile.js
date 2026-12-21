@@ -395,6 +395,8 @@ if(!document.getElementById("cpx-css")){
 .cpx-facts > div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:3px 10px;}
 .cpx-facts dt{font:700 10.5px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#F4B77A;}
 .cpx-facts dd{margin:0;font:700 13.5px/1.3 var(--font-ui,'Inter',sans-serif);color:#fff;}
+/* full width: the Case Profile uses the whole screen, not the 1400px column of the other pages */
+#app > main:has(> .cf-file-page){max-width:none;padding-left:clamp(20px,2.2vw,48px);padding-right:clamp(20px,2.2vw,48px);}
 .cf-file-page .cpx-tab{flex:1 1 auto;min-height:0;overflow:auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;font-size:16px;
   padding:12px 16px;border:1px solid #D7DCE7;border-radius:12px;background:rgba(255,255,255,.75);}
 /* the dossier card: the pinned tab name, the serif heading, then its body (key-value rows, tables, two columns) */
