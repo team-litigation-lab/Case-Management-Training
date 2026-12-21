@@ -38,21 +38,43 @@ const WORDS = ["no", "one", "two", "three", "four", "five", "six"];
 const HL = t => `<b class="lshx-hl">${t}</b>`;   // a key fact or a standing rule, in amber (sparingly)
 const shortCarrier = s => String(s || "").replace(/ Insurance$/, "");
 
+/* ---------- 📅 the profile opens day by day (the owner: "show data only if they enter the next day of training so it
+   will not confuse them. So for Day 1 only the intake and treatment details are open and so on")
+   A trainee sees a tab, and the facts inside the open tabs, once they have entered its Case Flow day: Day 1 always; a
+   later day once they have started it (slides read past its first, or a Knowledge Check score: the rule that never
+   locks a started day again, js/cm-open-lessons.js). A trainer (not an admin's trainee preview) sees the whole file.
+     Day 1  Read This First, Case Snapshot, Injuries & Treatment Timeline, Standing Case Instructions, Do's and Don'ts
+     Day 2  Parties & Counsel Directory, Insurance & Coverage Limits, Liability & Facts Summary,
+            Non-Negotiables & Deadlines, Key Documents & Evidence (and the coverage facts in the open tabs)
+     Day 3  Damages & Liens Breakdown
+     Day 4  Why This Case Is Complex (the file's life across the five days and the strategy)
+   A tab not open yet says which day opens it, and nothing of what is in it. ---------- */
+const TAB_DAY = {meet: 1, now: 1, treat: 1, standing: 1, dos: 1, parties: 2, insure: 2, facts: 2, rules: 2, docs: 2, damages: 3, map: 4};
+const started = n => { const d = DAYS.find(x => x.cf && x.cf.n === n); if(!d) return false;
+  const p = (state.progress || {})[d.id];
+  return !!(p && (p.done || typeof p.score === "number")) || ((state.slideProgress || {})[d.id] || 0) > 0; };
+const dayIn = () => trainer() ? 5 : [5, 4, 3, 2].find(started) || 1;
+const upTo = n => dayIn() >= n;
+// a tab not open yet: which day opens it, and nothing of what is in it
+const locked = (id, name, n) => `<div class="cpx-tab cpx-dossier cpx-locked" data-cpx="${id}" data-cpx-day="${n}">
+    <div class="cpx-card-top"><p class="lshx-eyebrow">🔒 ${E(name)}</p></div>
+    <h2 class="lshx-serif">Opens on Case Flow Day ${n}</h2>
+    <p class="cpx-lead">This part of John Doe's file opens when you start Case Flow Day ${n}. Until then, work from what is open: on Day 1, the intake and the treatment.</p></div>`;
+
 /* ---------- the header card: the subtitle and the posture under the title, then the client and the claim at a glance.
    The chips sit on one line at 1366 and 1920 wide (js/lsh-nexus-design.js sets them nowrap): keep each one short. ---------- */
 function head(){
   const c = CF.case, ls = layers();
   const facts = [
     ["Date of loss", c.dol],
-    ["Claim", c.no],
-    ["Coverage", `${money(c.total)}: ${ls.map(l => `${l.tag} ${money(l.limit)}`).join(" → ")}`],
+    upTo(2) && ["Coverage", `${money(c.total)}: ${ls.map(l => `${l.tag} ${money(l.limit)}`).join(" → ")}`],
     ["Health Plan", c.health && c.health.carrier],
     ["Counsel", c.counsel],
     ["SOL", c.sol]
-  ].filter(x => x[1]);
+  ].filter(x => x && x[1]);
   // the posture: what the file has to prove and what it can reach, never where it ends up
-  const posture = `Liability to be proven · ${money(c.total)} ${WORDS[ls.length] || ls.length}-layer stack`;
-  return `<p class="lshx-sub">Personal Injury · Motor Vehicle Collision · Claim ${E(c.no)}</p>
+  const posture = upTo(2) ? `Liability to be proven · ${money(c.total)} ${WORDS[ls.length] || ls.length}-layer stack` : "Liability to be proven";
+  return `<p class="lshx-sub">Personal Injury · Motor Vehicle Collision</p>
     <p class="lshx-epi">“${E(posture)}”</p>
     <div class="cpx-head"><div class="cpx-who"><span class="cf-client-k">📌 Your Client</span><b>${E(c.client.name)}</b><span class="cpx-role">${E(c.client.role)}</span></div>
     <dl class="cpx-facts">${facts.map(([k, v]) => `<div><dt>${E(k)}</dt><dd>${E(v)}</dd></div>`).join("")}</dl></div>`;
@@ -84,15 +106,15 @@ function meet(){
     ["🚗", "The collision", `${E(c.dol)}${c.time ? ", " + E(c.time) : ""}${c.scene ? ", at " + E(c.scene) : ""}. Who ran the stop, which vehicles were involved and who was cited: read the Police Report, don't assume.`],
     ["👤", "Your client", `${E(c.client.name)}, born ${E(c.client.dob)}${c.client.job ? ", " + E(c.client.job) : ""}. Where he was sitting is a fact you find in the records.`],
     ["⚖️", "The team", `Lead Counsel: ${E(c.counsel)}. Case Manager: you.`],
-    ["🩺", "Health", `${E(c.health ? c.health.carrier : "The Health Plan")} asserted a reimbursement right on first notice.${pip ? ` ${E(shortCarrier(pip.carrier))} carries $10,000 PIP and $5,000 MedPay on the Escape.` : ""}`],
+    ["🩺", "Health", `${E(c.health ? c.health.carrier : "The Health Plan")} asserted a reimbursement right on first notice.${pip && upTo(2) ? ` ${E(shortCarrier(pip.carrier))} carries $10,000 PIP and $5,000 MedPay on the Escape.` : ""}`],
     ["⚠️", "The critical fact", `Compare the EMS Run Report's date with the first treatment record. The days between them are a ${HL("Treatment Gap")}: record the dates and, later, John Doe's own explanation. Never judge it.`],
     ["📅", "The deadline", `The statute of limitations is docketed for ${HL(E(c.sol))}. Every deadline counts from the date of loss.`]
   ];
   return card("meet", "Read This First", "Meet John Doe, your client", `<div class="cpx-cols">
     <section><p class="cpx-lead">Every lesson, activity and Learning Check in this course works this one file. Know its facts cold: who, when, which policies, and what is at risk. Then open the other eleven tabs as the course reaches them.</p>
       <ul class="cpx-list">${facts.map(([i, k, t]) => `<li><span aria-hidden="true">${i}</span><div><b>${E(k)}</b> ${t}</div></li>`).join("")}</ul></section>
-    <section>${sec("🧱 Who pays, in order", `<p class="cpx-stack">${ls.map(l => `<span>${E(l.tag)} · ${money(l.limit)}</span>`).join(" → ")} = <b>${money(c.total)}</b></p>
-      <p class="cpx-hint">The carriers, the claim numbers and the rules of the order are in <b>Insurance &amp; Coverage Limits</b>. His position in the vehicle decides which layers he can reach: work it out from the Police Report and the policies before you name a carrier.</p>`)}
+    <section>${upTo(2) ? sec("🧱 Who pays, in order", `<p class="cpx-stack">${ls.map(l => `<span>${E(l.tag)} · ${money(l.limit)}</span>`).join(" → ")} = <b>${money(c.total)}</b></p>
+      <p class="cpx-hint">The carriers, the claim numbers and the rules of the order are in <b>Insurance &amp; Coverage Limits</b>. His position in the vehicle decides which layers he can reach: work it out from the Police Report and the policies before you name a carrier.</p>`) : sec("🧱 Who pays, in order", `<p class="cpx-hint">The carriers and the order they pay in open on <b>Case Flow Day 2</b>, when you open the claims. On Day 1 the file is the intake and the treatment.</p>`)}
       ${sec("🧭 How to use this profile", ul(["Facts here come from the file. Anything marked <i>find it</i> is yours to find in 📁 Documents.", "Your own work, as the file moves, is in <b>Case Snapshot</b> → 📅 So Far."]))}
       ${upl()}</section></div>`, "cpx-meet");
 }
@@ -102,9 +124,9 @@ function snapshot(ctx){
   const c = CF.case;
   const so = ctx && typeof ctx.soFar === "function" ? ctx.soFar() : "";
   return card("now", "Case Snapshot", "The file on one card", `${kv([
-    ["Case", E(c.style)], ["Claim / matter", E(c.no)], ["Type", "Personal injury · motor vehicle collision"], ["Date of loss", `${E(c.dol)}${c.time ? ", " + E(c.time) : ""}`],
+    ["Case", E(c.style)], ["Type", "Personal injury · motor vehicle collision"], ["Date of loss", `${E(c.dol)}${c.time ? ", " + E(c.time) : ""}`],
     ["Client", `${E(c.client.name)} · born ${E(c.client.dob)}`], ["Lead Counsel", E(c.counsel)], ["Case Manager", "You"], ["SOL docketed", HL(E(c.sol))],
-    ["Coverage", `${money(c.total)} in ${WORDS[layers().length] || layers().length} layers`], ["Health Plan", c.health ? E(c.health.carrier) : ""], ["Liability", "To be proven: find it in the Police Report"], ["Critical fact", "A Treatment Gap: find its dates in the records"]
+    upTo(2) && ["Coverage", `${money(c.total)} in ${WORDS[layers().length] || layers().length} layers`], ["Health Plan", c.health ? E(c.health.carrier) : ""], ["Liability", "To be proven: find it in the Police Report"], ["Critical fact", "A Treatment Gap: find its dates in the records"]
   ])}
     <section class="cpx-sec cpx-sofar"><h3>📅 So Far</h3>${so || `<p class="cpx-hint">Your case's timeline fills in as you work the file.</p>`}</section>`, "cpx-snap");
 }
@@ -279,10 +301,8 @@ function dosDonts(){
       "Tell John Doe what his case is worth"]))}</section></div>`);
 }
 
-window.cmCaseFlow.profileExt = {
-  head,
-  // the dossier's twelve tabs, in its two rows; labels are plain text (the design pins the open one)
-  tabs: [
+// the dossier's twelve tabs, in its two rows; labels are plain text (the design pins the open one)
+const TABS = [
     {id: "meet", label: "Read This First", title: "Read This First: meet John Doe, your client, the collision, who pays and the critical fact", html: meet},
     {id: "now", label: "Case Snapshot", title: "Case Snapshot: the file on one card, and 📅 So Far, your case as you've worked it", html: snapshot},
     {id: "rules", label: "Non-Negotiables & Deadlines", title: "The deadlines and the rules that never move", html: rules},
@@ -295,7 +315,13 @@ window.cmCaseFlow.profileExt = {
     {id: "damages", label: "Damages & Liens Breakdown", title: "What you'll document, and who gets paid back", html: damages},
     {id: "docs", label: "Key Documents & Evidence", title: "The documents in the file, and what to find in each", html: documents},
     {id: "dos", label: "Quick Reference: Do's and Don'ts", title: "The rules on one card", html: dosDonts}
-  ]
+];
+// each tab as the trainee's day has it: open, or 🔒 with the day that opens it (read at render time)
+window.cmCaseFlow.profileExt = {
+  head,
+  get tabs(){ return TABS.map(t => { const n = TAB_DAY[t.id] || 1; if(upTo(n)) return t;
+    return Object.assign({}, t, {label: "🔒 " + t.label, title: `${t.label}: opens on Case Flow Day ${n}`, html: () => locked(t.id, t.label, n)}); }); },
+  dayIn, tabDay: id => TAB_DAY[id] || 1
 };
 
 /* the card's text at the largest size that still fits the screen (16px down to 13px); where even 13px won't fit (a laptop:

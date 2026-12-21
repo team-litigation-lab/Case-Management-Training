@@ -107,3 +107,16 @@ python3 build/videoslide/make_video.py --deck "Day 1.pdf" --notes build/videosli
 Copy `out/day1/day1-narrated-web.mp4` to `decks/day1/day1-narrated.mp4` and `day1-narrated.vtt` beside it, put the
 `start` of each slide in `out/day1/slides.json` into the notes file's `video.starts`, and run
 `node build/videoslide/deck-slides.cjs`.
+
+## Principles scripts (drafts to record)
+
+`principles/dayN.json` are new scripts for the five videos, drafts waiting to be recorded. Each slide's notes teach the
+principle, why the process matters and the best practices; the *John Doe VS Robert Smith* file comes in at most a
+sentence, for the trainee's practice. They have the same pages and titles as `dayN.json`
+(`.github/scripts/principles-scripts.cjs`), so a day is swapped in by copying its notes over once it is recorded again:
+the live notes ARE the captions of the video on the site (`narration-captions.cjs`), so they change together.
+
+```bash
+node build/videoslide/principles/script.cjs 1 > "Day 1 script.md"   # the day as a script to read and record
+python3 build/videoslide/make_video.py --deck "Day 1.pdf" --notes build/videoslide/principles/day1.json --voice en_US-lessac-high.onnx --out out/day1 --web
+```

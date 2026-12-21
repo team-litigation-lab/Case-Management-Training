@@ -1,0 +1,438 @@
+{
+  "title": "Case Management Training — Day 1",
+  "deck": "Revised Case Management Training Day 1 (Canva, 50 pages, in two parts: 1-18 and 19-50)",
+  "voice": "the trainer's own voice, spoken by Chatterbox Turbo from voice/sample.wav (make_video.py --turbo)",
+  "day": 11,
+  "lessons": {
+    "d1m1-role": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "d1m1-l1": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "d1m4-l1": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    "d1m4-tplan": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      34,
+      35,
+      36
+    ],
+    "d1m4-tmap": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      48,
+      49
+    ],
+    "d1m4-tcare": [
+      32,
+      33,
+      45,
+      46,
+      47,
+      50
+    ]
+  },
+  "video": {
+    "src": "/decks/day1/day1-narrated.mp4",
+    "captions": "/decks/day1/day1-narrated.vtt",
+    "starts": [
+      0,
+      32.8,
+      63.3,
+      106.3,
+      146.3,
+      185.5,
+      228.9,
+      274.1,
+      333,
+      376.1,
+      415.6,
+      450.8,
+      485.3,
+      531.1,
+      568.9,
+      607.5,
+      642.4,
+      715.7,
+      749.5,
+      792.8,
+      837.3,
+      909.8,
+      965.8,
+      1023.2,
+      1069.1,
+      1127.8,
+      1161.7,
+      1204.2,
+      1245.3,
+      1288.7,
+      1334.9,
+      1382.5,
+      1438.2,
+      1491.8,
+      1535.5,
+      1578.6,
+      1621.9,
+      1676.2,
+      1728.8,
+      1770.7,
+      1820.3,
+      1864.6,
+      1906.6,
+      1957.2,
+      2005.7,
+      2051.2,
+      2096.6,
+      2152.4,
+      2196.3,
+      2235.7
+    ]
+  },
+  "say": {
+    "PIP/MedPay": "P I P or Med Pay",
+    "PIP": "P I P",
+    "MedPay": "Med Pay",
+    "UM/UIM": "U M and U I M",
+    "MRI/CT": "M R I or C T",
+    "MRI": "M R I",
+    "CMS": "C M S",
+    "IME": "I M E",
+    "BCRC": "B C R C",
+    "SSDI": "S S D I",
+    "MMSEA": "M M S E A",
+    "SCHIP": "S CHIP",
+    "SOC2": "SOC 2",
+    "LOP": "L O P",
+    "ADLs": "A D Ls",
+    "RTW": "R T W",
+    "ROM": "R O M",
+    "MMI": "M M I",
+    "MOI": "M O I",
+    "ODI": "O D I",
+    "VAS": "V A S",
+    "FCE": "F C E",
+    "DASH": "Dash",
+    "PHQ-9": "P H Q 9",
+    "GAD-7": "G A D 7",
+    "GIRP": "G I R P",
+    "SOAP": "soap",
+    "OARS": "oars",
+    "TBI": "T B I",
+    "UDS": "U D S",
+    "DME": "D M E",
+    "CBT": "C B T",
+    "PTSD": "P T S D",
+    "MDT": "M D T",
+    "TENS": "tens",
+    "UR": "U R",
+    "ER": "E R",
+    "EMC": "E M C",
+    "PT": "P T",
+    "HEP": "H E P",
+    "PRN": "P R N",
+    "FIM": "F I M",
+    "L4-L5": "L 4 L 5",
+    "1–14": "1 to 14",
+    "2–8": "2 to 8",
+    "2–6": "2 to 6",
+    "2–3": "2 to 3",
+    "20–30%": "20 to 30 percent",
+    "30–60": "30 to 60",
+    "65+": "65 or older",
+    "10/10": "10 out of 10",
+    "f/up": "follow-up",
+    "Atty.": "Attorney",
+    "BI": "B I",
+    "UM": "U M",
+    "SOL": "S O L",
+    "EMS": "E M S",
+    "C5-C6": "C 5 C 6"
+  },
+  "slides": [
+    {
+      "page": 1,
+      "title": "Case Management Training — Day 1",
+      "notes": "Welcome to Day 1 of Case Management Training with Legal Support Help. Today is about the foundations of the craft: what a Case Manager owns, why a disciplined process protects the client and the firm, and the habits that keep a file clean, compliant and on time. In the practice sessions you'll work the John Doe versus Robert Smith file, so this lesson stays on the principles you'll carry onto every file. Listen for the why behind each step."
+    },
+    {
+      "page": 2,
+      "title": "Training Agenda",
+      "notes": "Today has three parts. First, the fundamentals: what case management is, and what you are and are not responsible for. Second, intake, case evaluation and representation approval, where the firm decides whether to take a case and sets it up correctly. Third, the Treatment Phase, where most of a personal injury case's value is built or lost. As we go, keep asking: what goes wrong for the client if this step is skipped?"
+    },
+    {
+      "page": 3,
+      "title": "What is Case Management?",
+      "notes": "Case management is the end-to-end coordination, tracking and handling of a case from intake to resolution. The rule of thumb is that every task on a file passes three tests. Timely progression: nothing sits without a next step and a date. Documentation and compliance: if it isn't in the file, it didn't happen. And communication: every party knows what they need, when they need it. Why so strict? Personal injury files fail quietly. A deadline slips, a carrier is never notified, a client stops treating, and nobody notices until the value is gone. So review every active file on a schedule, confirm each has a next action, and log every contact the day it happens."
+    },
+    {
+      "page": 4,
+      "title": "The General Process",
+      "notes": "These seven stages are the life of a file, from intake and case opening through planning, documentation, communication, monitoring, billing support, and finally resolution and closing. The principle behind the arrows is that no stage gets skipped. A file that jumps from intake straight into treatment, with no plan and no coverage picture, stalls later, usually at the demand, when problems cost the most to fix. Use the stages as a checklist. At each one, ask what has to be true before the file moves on, and record that it is. The attorney makes the legal decisions. You are the constant who carries the file from start to finish."
+    },
+    {
+      "page": 5,
+      "title": "Key Duties",
+      "notes": "These are the duties that fill a Case Manager's day. Notice how practical they are, and notice the last one: planning and recommendation. You plan and you recommend; the attorney decides strategy, value and settlement. That line protects everyone. A Case Manager who gives legal advice or predicts a result exposes the firm to ethics complaints and the client to bad decisions. Inside that line, your reach is wide. Write summaries the attorney can act on in minutes. Docket the statute of limitations the day the file opens, and have a second person check it. And read the whole file for risk, not just for missing paperwork."
+    },
+    {
+      "page": 6,
+      "title": "Understanding Case Phases",
+      "notes": "A case moves through structured phases: intake, investigation or claim set up, treatment, pre-demand, demand, settlement and lien negotiation, disbursement, and litigation when a case doesn't settle. Each phase has its own goals and deliverables, and knowing the phase tells you what the file needs next. When a team loses track of the phase, work happens out of order. A demand goes out before treatment ends, or liens surface after the client was told what they'd receive. So record the current phase in the system, and move it only when that phase's deliverables are done. Today we cover the first three."
+    },
+    {
+      "page": 7,
+      "title": "Case Phase: Intake",
+      "notes": "Intake is where you establish control, structure and clarity from day one. It is not just data entry. It is your first and cheapest chance to get the case right, because every later phase inherits intake's mistakes. A wrong date of loss, a missed party or a skipped conflict check follows the case all the way to the demand. That is why intake has four jobs: capture complete and accurate client details, screen for conflicts of interest, assess viability and eligibility, and build a properly structured file. The best practice is to verify, not just record. Check each key fact against a document, like the police report or a photo ID, and note the source. This phase decides whether the case moves forward at all."
+    },
+    {
+      "page": 8,
+      "title": "Intake in Practice",
+      "notes": "Here is intake as a real workflow. You speak with the client or review what they submitted. You ask structured questions: who, what, when, where and how. You run the conflict check before anything else moves. You review the documents, and you create the file with the firm's naming convention. Then the case is approved or escalated, and logged. Why a fixed order? Each step protects the next. A conflict found after the client has shared confidential facts can force the firm off the case. A carelessly named file gets lost. A missing retainer or medical authorization stops records requests cold. So work from a written checklist every time, even when the call feels routine. Run the conflict check on every name connected to the claim, not just the defendant: drivers, owners, carriers, witnesses and family. And before you hang up, tell the client exactly what happens next and when they'll hear from you."
+    },
+    {
+      "page": 9,
+      "title": "Intake and Initial Client Contact",
+      "notes": "Initial client contact gathers the basic facts, judges urgency, and decides whether the case can move forward. Your role as Case Manager begins once intake is done. You are the quality control reviewer before a case becomes active, the gatekeeper of case quality. The rule of thumb: read the intake the way an adjuster eventually will. Adjusters look for anything that questions the injury, such as late treatment, inconsistent dates or missing records. Catch those issues on day one and the firm can explain them while the evidence is fresh. Miss them, and the defense finds them at the demand. So confirm the intake is complete, accurate, documented and ready, write down every risk you see, and make sure the attorney knows."
+    },
+    {
+      "page": 10,
+      "title": "Case Acceptance Determination",
+      "notes": "After the verification call confirms the facts of loss, the question changes. You are no longer gathering information. You are checking whether the case meets the firm's criteria for acceptance. The principle is balance: present the strengths and the risks side by side, and let the attorney decide. Accepting a weak case wastes resources and raises a client's hopes unfairly. Declining a good one fails someone who needed help. Both mistakes are worse when they rest on unverified facts. Best practice is a short acceptance summary: liability evidence, coverage, treatment status, deadlines and known risks, each with its source."
+    },
+    {
+      "page": 11,
+      "title": "Common Intake Bottlenecks",
+      "notes": "Intake bottlenecks are the places where a file slows down, gets stuck or becomes inconsistent. The five common causes are missing information, slow client responses, poorly documented submissions, delays in verification or the conflict check, and unclear eligibility decisions. They matter because time at intake is never free. Every lost day counts against the statute of limitations, risks lost evidence, and often means a client without treatment. One habit fixes most of them: name the blocker, give it an owner and a due date, and follow up on that date."
+    },
+    {
+      "page": 12,
+      "title": "Bottleneck: Incomplete Client Information",
+      "notes": "The first bottleneck is incomplete information: missing contact details or incident facts, no supporting documents, or a vague case summary. Each gap sends you back to the client before the file can move. The principle: some blanks are normal on day one, but no blank should be accidental. An adjuster may not be assigned yet, or a limit may be given by phone but not in writing. That's fine, as long as the file says so. The danger is the blank nobody noticed. Mark each item confirmed, pending or unknown, note the source, and set a follow-up for every pending item."
+    },
+    {
+      "page": 13,
+      "title": "Bottleneck: Delayed Client Follow-Up",
+      "notes": "The second bottleneck is the client who goes quiet. Clarification requests go unanswered, confirmations never come back, documents trickle in. The principle is to follow a set contact protocol and document every step. Silence puts the case at risk. Treatment may stop, deadlines keep running, and the firm may eventually have to decide whether it can keep representing someone it can't reach. That decision needs a clear record. So use several channels over several days: calls, texts and email, then a written warning the attorney approves, and the emergency contact if there is one, with no case details shared. Log each attempt with the date, time, channel and outcome. An attempt you don't log is an attempt you can't prove."
+    },
+    {
+      "page": 14,
+      "title": "Bottleneck: Conflict Check Delays",
+      "notes": "The third bottleneck is the conflict check: system backlogs, incomplete entries, or unclear information about the other side. The rule is simple. The conflict check runs before anything else moves, and it runs on complete names. Conflict rules are ethics rules. If the firm has a conflict, it may have to withdraw, and the client loses time and trust. So search every person and company connected to the claim, using full names and spelling variants, and record who ran the check, when, and the result. A conflict check run on half the information is not a conflict check."
+    },
+    {
+      "page": 15,
+      "title": "Bottleneck: Intake Form Errors",
+      "notes": "The fourth bottleneck is the intake form error: wrong dates, inconsistent statements, missing signatures or authorizations, and duplicate or misfiled records. Errors are cheap to fix at intake and expensive later. A wrong date of loss gets copied into medical histories and carrier claims, and every copy then needs a written correction. Adjusters use inconsistencies to attack credibility. So confirm the date of loss and every name against an official source such as the police report, check that the retainer and medical authorization are signed and filed, and search for duplicates before creating a record."
+    },
+    {
+      "page": 16,
+      "title": "Bottleneck: Case Eligibility Uncertainty",
+      "notes": "The fifth bottleneck is eligibility uncertainty: no clear legal assessment, a case that needs attorney review, or ambiguous facts of loss or liability. The rule: when eligibility is unclear, don't guess and don't sit on it. Escalate. Guessing is legal judgment, which isn't yours. Sitting on it burns time the client may not have. Write the question plainly, attach what bears on it, note any deadline, and send it to the attorney. Then record the decision and the reason."
+    },
+    {
+      "page": 17,
+      "title": "Tools for Case Planning",
+      "notes": "In a legal setting, case management shifts from best effort to strict compliance, and your tools make that possible: case management software, task trackers and calendars, document management and workflow automation. The system gives you efficiency and accountability. The strategy behind it is that a personal injury case is a race against two things: the statute of limitations, and the gap in treatment defense insurers use to cut value. The table shows how the focus moves by phase. In intake and investigation, it is liability: confirm every layer of coverage, order the police report and nine one one transcripts, and identify every potential defendant. In treatment, it is damages: track compliance, prevent gaps, and get imaging results quickly, because objective findings are what an adjuster respects. In the demand phase, it is value: the special damages summary and final narratives from the doctors. And in litigation, it is evidence: the discovery calendar, depositions and expert reviews. The best practice running through it all: let the system remind you. Every deadline is calendared with advance warnings, every task has an owner, and nothing important lives only in your memory or your inbox."
+    },
+    {
+      "page": 18,
+      "title": "Bottleneck: Communication Gaps",
+      "notes": "The last intake bottleneck is the communication gap: intake not updating the Case Manager, a packet that arrives incomplete, or departments talking past each other. Every hand-off is a point where information can be lost, and when it is, a client gets asked the same questions twice or a carrier never gets notice. Closing those gaps is your job. Check the intake packet against a checklist, log every hand-off with the date and the person, and ask for anything missing the same day."
+    },
+    {
+      "page": 19,
+      "title": "Claim Set Up: Coverage and Liability",
+      "notes": "Now claim set up, the early evaluation. It rests on two questions. Coverage: which policies apply, what type, what limits, and what exclusions. Liability: who caused the crash, whether fault is clear, shared or disputed, what evidence proves it, and whether comparative negligence comes into play. The principle: never assume the obvious policy is the only one. The vehicle's policy, a household member's policy and health insurance may all matter, and so does the order they pay in. Missing a layer costs the client real money. Get every policy and limit confirmed in writing, and keep the evidence that answers the comparative negligence question."
+    },
+    {
+      "page": 20,
+      "title": "Case Projection",
+      "notes": "Case projection is the early estimate of value, risk and how the case will move. It draws on coverage, liability strength, injury severity, expected treatment and documentation quality. Each piece answers a question. Coverage asks whether there is money to pay. Liability asks who is responsible. Projection asks what the case is likely worth and how it will move. Projecting early tells the team where to spend effort, which risks to manage, and when coverage limits, not injuries, will cap the recovery. Remember that value is the attorney's call. Your projection supports that decision. It is never a promise to the client."
+    },
+    {
+      "page": 21,
+      "title": "Case Example: Coverage Analysis",
+      "notes": "This slide applies coverage analysis to a real fact pattern, and the principle is the recovery stack: the layers of insurance that can pay a claim, and the order they pay in. Usually the at-fault driver's bodily injury coverage pays first. Uninsured or underinsured motorist coverage may sit behind it, on the vehicle the client was in, or on the policy of a relative the client lives with. Each layer has its own limit and conditions, a later layer often opens only once the earlier one is exhausted, and a written rejection can remove a layer entirely. The most important rule is at the bottom of the slide. Never settle or release the BI claim without the UM carriers' written consent, because that can forfeit the rest of the stack. Build the stack in writing for every file: layer, carrier, claim number, limit and trigger. A limit given by phone is a lead until a declarations page confirms it. You'll build this stack yourself on the John Doe file in the practice."
+    },
+    {
+      "page": 22,
+      "title": "Case Example: Liability Determination",
+      "notes": "Now liability. The principle is that liability is proven with evidence, not with how a story sounds. Build a fact pattern for every file: the accident type and location, the client's position, what each driver did, and the evidence behind each point. The strongest evidence is independent: a police report and any citation, an independent witness, and video or photographs. Why be this careful? The defense will look for any way to shift fault, and comparative negligence can reduce what the client recovers. Video can be overwritten in days, so preservation is urgent. Check each piece against the police report, send written preservation requests at once, and log what you secured and when. And remember the risk note. Fault and value are the attorney's call. You document; you never predict."
+    },
+    {
+      "page": 23,
+      "title": "Case Planning Framework: Regulatory Triple-Check",
+      "notes": "Before clinical planning begins, clear the Regulatory Triple-Check, so the claim is properly established and you are authorized to act. First, HIPAA. A general release often isn't enough. You need a claim-specific authorization that names the incident date and allows communication with legal and insurance parties. Without it, providers can refuse records and your file stalls. Second, Medicare and Medicaid reporting. If a client is 65 or older or on SSDI, the case may have to be reported to the BCRC, or the firm risks federal penalties and a frozen settlement. Never assume a client's status; confirm and document it. Third, subrogation and payer order. Identify who pays medical bills while the claim is open: usually PIP or MedPay, then private health insurance, then Letters of Protection and provider liens. Any payer may claim reimbursement from the settlement, so identify each one early and track what they assert."
+    },
+    {
+      "page": 24,
+      "title": "The Three-Pillar Case Plan",
+      "notes": "Once the claim is set up, the case plan has to be filed, often within 30 to 60 days depending on the state, and it stands on three pillars. Clinical covers the acute interventions, such as physical therapy and specialty consults. Functional covers activities of daily living and return to work status. And subrogation management is the payer order we just covered. Why three? A plan that tracks only treatment misses what the injury does to the client's life and work, which is often the strongest damages evidence. A plan that ignores payers leads to lien surprises at settlement. Write the plan with dates and owners, name known risks plainly from day one, and review it on a fixed schedule."
+    },
+    {
+      "page": 25,
+      "title": "Mandatory Disclosure & Compliance Tracking",
+      "notes": "Your file is discoverable in litigation, so keep it clean. Write every entry as if opposing counsel will read it, because one day they might. Three things to track. Electronic record integrity: your case management system should be SOC2 compliant, with an audit trail no one can alter, which protects the firm if a record is ever challenged. State-specific timelines: in no-fault states like New York or Florida, the plan must schedule the independent medical exams the carrier will require early. Other states run under different rules, so know which rules your file actually follows, and check the governing statute in your state. And Letter of Protection management. A provider treating under an LOP is paid from the settlement, so track every visit and every charge, and no bill surprises the client or outruns the policy limits at the end."
+    },
+    {
+      "page": 26,
+      "title": "The Golden Rule of US Claim Set-Up",
+      "notes": "The golden rule of claim set up is coordinate, don't commingle. The medical plan and the legal claim run on two parallel tracks that never cross. Your treatment notes record facts: attendance, reported symptoms, the next appointment. They never include a legal opinion, because defense counsel will use it to attack your neutrality and the treatment's credibility. A note that the client attended therapy and reported neck pain is a fact. A note that a gap won't hurt the case is an opinion, and it doesn't belong there. Keep strategy in privileged communication with the attorney."
+    },
+    {
+      "page": 27,
+      "title": "The Treatment Phase: Core Objectives",
+      "notes": "Now the Treatment Phase. The question changes from what does the client need, to is the plan working. Your role rests on three pillars. Facilitation means the client can actually reach care: transportation, paperwork and scheduling. Coordination means the chiropractor, the therapist and the doctor aren't working at cross-purposes. Advocacy means stepping in when the client hits a wall. This phase matters because it is where damages are documented. Consistent treatment supports the injury; gaps and confusion undermine it. Keep scheduled check-ins, a current list of every provider and payer, and act the moment something blocks care."
+    },
+    {
+      "page": 28,
+      "title": "Key Responsibilities & Skills",
+      "notes": "Your responsibilities here come in three parts. Monitoring progress means looking at real clinical and functional outcomes, not checking boxes. At a check-in, don't just ask how the client feels. Ask whether they made this week's visits and whether a specific symptom has changed. Then document in GIRP or SOAP format. Identifying barriers means being a detective. Internal barriers include motivation and mental health; external ones include transportation and insurance problems. Find a barrier early and care continues; miss it and you get a gap. And crisis intervention means that when something urgent comes up, you deal with it first, and adjust the plan around it."
+    },
+    {
+      "page": 29,
+      "title": "Essential Client Communication Strategies",
+      "notes": "Three communication skills keep a client on track. Motivational interviewing keeps commitment going after the newness of treatment wears off. Boundaries protect you from burnout and keep the client moving toward self-sufficiency. Active listening makes the client feel heard and reduces misunderstandings with providers. These skills matter because most treatment gaps aren't about the injury. They come from frustration, fear, cost or logistics, and a client who feels heard will tell you about them. Treatment is a cycle, not a straight line. Assess the response, evaluate the plan, and adjust. When a client isn't reaching their goals, look at the plan first, not the person."
+    },
+    {
+      "page": 30,
+      "title": "Handling the Treatment Phase: Documentation",
+      "notes": "Your notes are the legal and professional record of treatment, so structure them with GIRP. Goal: which part of the plan you're working on today. Intervention: what you did. Response: how the client reacted, in their own words where you can. Plan: the next step and its date. A consistent format makes your file easy to audit and hard to attack. Midway through treatment, many clients plateau as the early energy fades. That's where motivational interviewing helps. Develop discrepancy, by gently showing the gap between what the client is doing and what they want, such as getting back to full duty at work. Roll with resistance: don't argue; explore why. And use OARS: open questions, affirmations, reflective listening and summaries."
+    },
+    {
+      "page": 31,
+      "title": "Handling the Treatment Phase: Coordination & Boundaries",
+      "notes": "You are the hub of the wheel, and the key skill is the warm handoff. Instead of handing a client a phone number, you say: let's call them together and book it now. That stops the referral leak, where clients drop out between providers. Every transition, from emergency care to therapy, to a specialist, to imaging, to pain management, is a point where a client can slip, and each slip can become a gap the defense will use. Confirm the first appointment with each new provider, and check in the day after. Then manage boundaries and avoid mission creep, where every new problem pulls you off the main goal. Coach the client rather than solving everything yourself. And end every contact with one question: what is the one thing that might get in the way this week?"
+    },
+    {
+      "page": 32,
+      "title": "Red Flags: Physical Therapy & Surgery",
+      "notes": "Know the standard treatment protocols and their red flags. Physical therapy is usually the baseline of care, and its red flags signal a case that is stagnating or being over-treated: more than twelve sessions with no improvement and no referral or imaging, passive care like heat packs and TENS units with no active exercise, and two or more missed appointments, which lets the defense argue the injury isn't serious. For surgery, the red flags are about safety and the standard of care: surgery before therapy or injections outside an emergency, left and right switched in the records, a fever or redness the client is told to ignore, and sharp mechanical pain after surgery. Why should you know this? Because you often see the pattern first. You don't diagnose. You notice, document, and raise it with the provider and the attorney."
+    },
+    {
+      "page": 33,
+      "title": "Red Flags: Pain Management & Behavioral Health",
+      "notes": "Pain management is the most scrutinized area, because of opioid rules and medical necessity audits. The red flags are clear: an opioid, a muscle relaxant and a sedative prescribed together; a urine drug screen showing the client isn't taking the prescribed medication; and doses rising with no change in diagnosis. Each one invites an insurer to deny care and question the whole claim, and some are real safety concerns. With traumatic brain injury, the red flag is symptoms that never appeared at the E R and show up months later. They need medical validation right away, or causation becomes very hard to prove. And behavioral health has to be clearly tied to the trauma of the accident. Records that connect anxiety to the crash hold up; records that don't are easily dismissed. Raise any of these flags with the provider and the attorney promptly, and never give the client medical advice yourself."
+    },
+    {
+      "page": 34,
+      "title": "Case Planning: The Assessment Phase",
+      "notes": "Before you build a treatment plan, you assess the whole person. Clinical: the physical, cognitive and psychological impairments. Social: housing, family support and money, which decide whether a client can actually get to care. Pre-morbid status: the baseline before the accident, including any prior treatment to the same body part. And vocational: can the client return to their job, and what does it physically demand? The rule of thumb is to find the history before the defense does. A prior injury hidden from the file destroys credibility. One disclosed early can be explained by the treating doctor. So ask about prior care directly, and request those records."
+    },
+    {
+      "page": 35,
+      "title": "SMART Goal Setting",
+      "notes": "In a personal injury case, goals have to be defensible and measurable for clinicians and adjusters alike. Use SMART goals. Specific means a concrete task, like the slide's example of walking 50 meters with a rolling walker, or for a working client, the lifting their job requires. Measurable means a standardized scale, such as a disability score or the PHQ-9 for mood. Achievable means realistic for the prognosis. Relevant means tied to the injury in the claim. And time-bound means a clear milestone, such as a twelve-week review. Vague goals like feeling better can't be proven. Measured progress is evidence an adjuster can't easily dismiss."
+    },
+    {
+      "page": 36,
+      "title": "The Care Coordination Strategy",
+      "notes": "The care coordination strategy maps the interventions a client needs, in four groups. Acute and restorative care: surgery, physiotherapy and occupational therapy. Psychological support: counseling for anxiety or trauma, which is often overlooked and often essential. Durable medical equipment: wheelchairs, ramps and assistive technology. And rehabilitation milestones: the steps from one level of care to the next. The principle is to plan the whole picture, not just the next appointment, because an unmet need in one area stalls progress in another. For each need, list the provider, who pays, and the start date."
+    },
+    {
+      "page": 37,
+      "title": "The Standard Treatment Map",
+      "notes": "This is the Standard Treatment Map, the typical path of care in a personal injury case. It runs from emergency medical services and the E R, through imaging, to providers like chiropractic, physical therapy and orthopedics, then pain management, and where needed, surgery, post-operative care and long-term pain management. The emergency medical condition finding sits early on the map, because some benefits depend on it. Why learn the map? Because insurers judge treatment against it. Care that follows a recognizable path looks reasonable. Care that starts late, jumps around or stops early invites questions. Knowing the map lets you see when a client drifts off it, and act before an adjuster does. Keep a simple timeline for every client: each provider, the first visit, and the referral that led there."
+    },
+    {
+      "page": 38,
+      "title": "Treatment Road Map Mastery",
+      "notes": "Mastering the map is the difference between watching a recovery and driving it, because departures from the map are what trigger insurance denials and independent medical exams. Phase one, acute, days 1 to 14: the E R, imaging and early care, with your focus on causation and PIP or MedPay coverage. Treatment in these first days is powerful evidence, and its absence is the classic gap the defense attacks. Phase two, sub-acute, weeks 2 to 8: active therapy two or three times a week and specialist follow-up. Phase three, restorative, months 2 to 6: injections and psychological adjustment. Phase four, maintenance, ends with maximum medical improvement. Know which phase each client is in, and ask at every check-in whether their care matches it."
+    },
+    {
+      "page": 39,
+      "title": "Variance Analysis: Why the Map Fails",
+      "notes": "When a client drifts off the map, find out why before the insurer stops paying. Every variance has a cause, and the cause decides the fix. There are three kinds. Clinical variance is a new complication, like nerve symptoms that weren't in the first report; that usually calls for imaging or a specialist. Psychosocial variance covers yellow flags like fear, low mood or no transportation; that calls for support or practical help. And systemic variance is delay in the system itself, such as waiting on an authorization for imaging or a referral; that calls for escalation. Name the type of variance in your note, so the response is targeted."
+    },
+    {
+      "page": 40,
+      "title": "Communication Loops: The Stakeholder Triad",
+      "notes": "You are the router for information, and a break in any of these three loops can stall a case for months. The clinical loop: the therapist's notes should line up with the doctor's orders. If they don't, the records contradict each other, and the defense will notice. The legal loop: your status reports to the attorney translate medical terms into what the client can't do in daily life, such as lifting at work or playing a sport they love, because that is the evidence for pain and suffering. And the financial loop: keep the carriers and payers current, and track what each has paid, because benefits run out, and a provider with unpaid bills may stop treating. Set a regular update for each loop, so no one is ever surprised."
+    },
+    {
+      "page": 41,
+      "title": "The Golden Standard: Reasonable and Necessary",
+      "notes": "Every item in your monitoring plan has to meet two tests in utilization review. Reasonable: is this treatment common for this mechanism of injury? Necessary: is there objective evidence, not just reported pain, that it is improving function? Care that fails either test may be denied, and its bills challenged later in the demand. Then the red flag rule. The slide's example is the Oswestry Disability Index after twelve weeks of therapy: if the scores aren't improving, continuing the same care is hard to justify. A proactive Case Manager looks for the next step and raises it with the provider, rather than letting treatment run on when it isn't working."
+    },
+    {
+      "page": 42,
+      "title": "Immediate Action Protocol: A-C-T",
+      "notes": "When you spot a red flag, use A-C-T. Assess: is this a medical danger, like a fever or hardware failure, or a legal danger, like a gap in care or generic notes? Medical danger always comes first. Clarify: call the provider's office and ask a direct, factual question, such as whether the doctor is considering a referral after many sessions with no progress. Don't speculate and don't diagnose. Track: document the red flag, what you did and what you learned. Why so disciplined? The attorney may one day have to make a hard call, like dropping a provider who is damaging the case. Your documentation provides the why."
+    },
+    {
+      "page": 43,
+      "title": "Illustration: The Clinical Pathway Flowchart",
+      "notes": "This flowchart puts the treatment map on one page, and under utilization review every step has to be reasonable and necessary. Phase one, acute: early diagnostics, establishing causation and the mechanism of injury, and verifying PIP or MedPay. Phase two, sub-acute: conservative care and diagnostic imaging. Then the key question: is the patient improving? If yes, the plan continues. If not, the variance loop begins: injections, a specialist referral, and psychological screening for yellow flags. Phase three is restorative, with work hardening or surgery if needed. Phase four is maximum medical improvement and discharge, where the impairment rating, final lien resolution and settlement support come together. The principle: ask the improving question on purpose, at set points, and write down the answer."
+    },
+    {
+      "page": 44,
+      "title": "Using the Map for Course Correction",
+      "notes": "Here is how to use the map for course correction. First, find the plateau with the six-week rule. Most adjusters look for a functional change around week six, typically a 20 to 30 percent gain in range of motion or a drop in pain scores. If the client is still at 10 out of 10 pain after twelve sessions, pivot now. Don't wait for the adjuster to deny the next six sessions. A missed re-evaluation is itself a warning, because the measures that prove progress never get taken. Second, monitor with objective tools: a disability score every 30 days, gait analysis for leg injuries, the PHQ-9 and GAD-7 when progress stalls, and a functional capacity evaluation before a return to work. Numbers keep the loop with the insurer tight."
+    },
+    {
+      "page": 45,
+      "title": "The Yellow Flag Warning System",
+      "notes": "Watch for yellow flags, the psychosocial barriers that knock a client off the map: catastrophizing, litigation stress, and dependence on passive care or medication. They matter because they are often the hidden reason a client misses visits or stops improving, and they can be treated once they are named. Ask about sleep, mood and fear, not just pain. Document what the client says in their own words, and raise it with the treating provider, who decides on any referral. Then, when you report to the attorney or a carrier, use the map to justify the plan. The slide's example, imaging and a specialist consult for radiating pain, shows how a documented symptom keeps the next step reasonable and necessary."
+    },
+    {
+      "page": 46,
+      "title": "Handling Treatment Gaps",
+      "notes": "Treatment gaps weaken the credibility of the injury, slow recovery, create inconsistent records and reduce settlement value. The rule: step in early, because a gap explained now is far easier than one explained at the demand. An adjuster's first argument about a gap is that the client wasn't really hurt, or that something else caused the pain. The common causes are missed appointments, transportation, cost and co-pays, work schedules, stopping after temporary relief, and delays in referrals or authorizations. Most are practical and solvable. Measure every gap in days, and find the real reason while the client still remembers it."
+    },
+    {
+      "page": 47,
+      "title": "Treatment Gaps: Case Manager Responsibilities",
+      "notes": "Your responsibilities with treatment gaps are concrete. Monitor frequency and attendance. Follow up immediately after a missed visit. Explain to the client why steady treatment matters, in plain words, without pressure. Help with transportation, scheduling and referrals. Talk with providers about interruptions. And document every explanation and every follow-up. As best practice, keep the treatment timelines current, track referrals and pending appointments, encourage clients to report worsening symptoms promptly, and escalate a long or unexplained gap to supervising staff or the attorney. Why all this effort? Consistent documentation strengthens both the medical support and the negotiation leverage later. A documented explanation gives the attorney something to defend. An undocumented gap is left to the adjuster's imagination."
+    },
+    {
+      "page": 48,
+      "title": "Bottlenecks: The Escalation Protocol",
+      "notes": "When a bottleneck stalls care, escalate in three levels, starting with the lowest one that can solve it. Level one, clinical: contact the provider's office manager to move notes along or ask for a peer-to-peer review. Level two, administrative: send a notice of delay to the adjuster and the plaintiff's attorney, documenting the barrier to care. Level three, legal: ask the attorney about a motion, or about a Letter of Protection to get past insurance stalling. The graphic shows the stakes: authorization lag, documentation gaps and non-compliance each lead to longer disability, independent exams and a reduced settlement. Escalating in order keeps relationships intact and builds a record. Level three always belongs to the attorney."
+    },
+    {
+      "page": 49,
+      "title": "Resolve: The Escalation Ladder",
+      "notes": "When the treatment map hits a wall, climb the ladder one step at a time. Step A, the clinician: ask for a peer-to-peer review between the treating doctor and the insurer's medical director. Doctors talking to doctors often settles a necessity dispute fastest. Step B, the adjuster: send a status update that says plainly that the delay is raising the total claim cost by extending the period of disability. That frames the delay in the carrier's own terms. Step C, the attorney: if step B fails, tell the attorney, who may send a 30-day demand or move the provider to a Letter of Protection. Your job is to bring a clean, dated record of each step."
+    },
+    {
+      "page": 50,
+      "title": "Thank You!",
+      "notes": "That completes Day 1. You've learned what a Case Manager owns, why a disciplined intake and acceptance decision protects the client and the firm, how to set up coverage and liability correctly, and how to keep treatment on track with every gap explained. The thread through all of it: verify, document, calendar, and let the attorney decide strategy and value. In the practice, you'll apply these principles to the John Doe file. Thank you, and bring your questions to the next session."
+    }
+  ]
+}

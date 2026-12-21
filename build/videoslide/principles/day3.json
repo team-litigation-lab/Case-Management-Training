@@ -1,0 +1,177 @@
+{
+  "title": "Case Management Training — Day 3",
+  "deck": "Revised Case Management Training Day 3 (Canva, 20 pages; the Skill Building page 10 is left out of the video)",
+  "voice": "the trainer's own voice, spoken by Chatterbox Turbo from voice/sample.wav (make_video.py --turbo)",
+  "day": 13,
+  "lessons": {
+    "d3m3-l1": [
+      1,
+      2
+    ],
+    "d3m3-l2": [
+      3,
+      4
+    ],
+    "d3m4-l1": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "d3m4-l2": [
+      11,
+      12,
+      13,
+      14
+    ],
+    "d3m4-close": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  "video": {
+    "src": "/decks/day3/day3-narrated.mp4",
+    "captions": "/decks/day3/day3-narrated.vtt",
+    "starts": [
+      0,
+      77,
+      152.3,
+      228.7,
+      306.2,
+      382.2,
+      457.8,
+      563.7,
+      633.8,
+      706.5,
+      775.8,
+      850.4,
+      917.2,
+      980.9,
+      1052.7,
+      1125.5,
+      1193.8,
+      1264.1,
+      1321.7
+    ]
+  },
+  "say": {
+    "UM/UIM": "U M and U I M",
+    "BI": "B I",
+    "UM": "U M",
+    "UIM": "U I M",
+    "LSH": "L S H",
+    "PT": "P T",
+    "MRI": "M R I",
+    "PIP": "P I P",
+    "ACH": "A C H",
+    "W-9": "W 9",
+    "IDs": "I Ds",
+    "ID": "I D",
+    "33.33": "33 point 33",
+    "LOP": "L O P",
+    "Atty.": "Attorney",
+    "0048213": "0 0 4 8 2 1 3"
+  },
+  "slides": [
+    {
+      "page": 1,
+      "title": "Lien Negotiations: Key Legal Doctrines",
+      "notes": "Welcome to Day 3 of Case Management Training with Legal Support Help. Today covers two phases where money is won or lost for the client: lien negotiation and reduction, and then disbursement. The principle behind both is simple. A settlement isn't really the client's money until every claim against it is resolved and every dollar is accounted for. Let's start with liens. When a case settles, the health plans and providers that paid for treatment will want to be repaid in full. But the attorney has legal doctrines that can push them to accept less. The Common Fund Doctrine says a lienholder who benefits from money the attorney worked to recover should share the cost of recovering it. The Made Whole Doctrine says that in many jurisdictions, a lienholder collects nothing until the client has been fully compensated, pain and suffering included. And comparative fault says that if the client's recovery was cut for their share of fault, the lien should be cut by the same share. Why does this matter? Every dollar a lien is reduced goes straight to the client. Your job is to spot when a doctrine may apply and gather the proof. Which argument to make, and whether to accept a reduction, is always the attorney's call."
+    },
+    {
+      "page": 2,
+      "title": "Quantum Meruit: Prior Attorney Liens",
+      "notes": "Not every lien comes from a medical provider. Sometimes a lawyer who handled the case before us claims part of the fee. Quantum Meruit means as much as he has deserved. It's how the law values work when there's no valid contract to enforce, typically when a lawyer is dismissed before the case settles. Personal injury fees are usually contingent, a percentage of the recovery, so a dismissed lawyer generally can't claim that percentage. Instead, they assert a lien for the reasonable value of the work they actually did. The law balances two rights. The client can fire their lawyer at any time, and the lawyer deserves fair pay for the benefit they added before being let go. Why does this matter to you? If a prior attorney lien is missed, the client's funds can be tied up in a dispute, or the firm can end up paying it out of its own fee. So treat every such claim as something to verify, not something to pay. Log it the day it arrives and route it to the attorney the same day. Request the signed fee agreement and the prior firm's time records, and check who signed and what work was really done. Hold the disputed amount in trust until the attorney resolves it in writing."
+    },
+    {
+      "page": 3,
+      "title": "Increasing the Client's Net",
+      "notes": "Here's the mindset for this phase. Half of a case manager's job is getting money from the insurance company, and the other half is protecting it from the providers. A settlement is a fixed pie. Every dollar paid to a lienholder is a dollar the client doesn't take home. The pro rata argument makes that visible. You show the provider the total settlement and everything being claimed against it, and you explain that if the bills don't come down, by 30 percent in the slide's example, the settlement may not work for the client, and nobody gets paid for a long time. Most providers prefer a reduced, certain payment now. The Made Whole argument applies only where state law allows it, and whether a health plan is governed by state or federal law can change the answer, so that analysis belongs to the attorney. Then the rule that protects everything else. Never send a check without a signed final payoff letter stating that acceptance is full and final satisfaction of the lien. Without it, a provider can cash the reduced check and still come after the client for the balance. Best practice: get every reduction in writing, have the attorney approve it, and match the letter to the check before it goes out."
+    },
+    {
+      "page": 4,
+      "title": "Auditing the Billing",
+      "notes": "Before you ask anyone for a discount, make sure the bill is right. Some providers upcode, billing a more complex service than they gave, or unbundle, splitting one service into several charges so the total climbs. If the bill is wrong, you're not negotiating, you're correcting. That difference matters. A correction is something you demand, not a favor you ask for, and it should come off before any reduction is calculated. So cross reference the medical records against the billing statement, line by line. If the record shows a Level 3 office visit and the bill says Level 5, document it and ask for a corrected bill. Then hunt for duplicate charges, especially overlapping dates between a hospital stay and the separate physician groups who bill for the same days. Keep a visit log next to the ledger so a double entry stands out. You'll see this on the John Doe file in the practice, where one therapy visit was billed twice. Once the bill is clean, bring in the Common Fund Doctrine. The attorney did the work and advanced the costs that created the fund, so in many states lienholders reduce their claim by their share of fees and costs, often about one third. Always confirm the rule that applies with the attorney."
+    },
+    {
+      "page": 5,
+      "title": "The Net Sheet: Purpose of a Combined BI/UM Net Sheet",
+      "notes": "Now the tool that ties it all together, the net sheet. Think of it as the client's financial story on one page: what came in, what went out, and why. When a case recovers from both a third party BI policy and the client's own UM coverage, use one combined sheet, for three reasons. First, avoiding double dipping. Carriers audit settlement files. You have to show exactly where every dollar came from, and allocate costs and liens to each source in a consistent way, usually by each stream's share of the gross. Mixing funds invites disputes and can make it look like a loss was paid twice. Second, fee transparency. A fee agreement can treat a third party BI recovery and a first party UM/UIM recovery differently, so track each one separately and apply exactly what the signed retainer says. Third, protecting the final aggregate net. Showing both streams side by side lets the client see how their coverages stacked up and how negotiation grew their check. Best practice: build the sheet from source documents, have a second person check the math, and get the attorney's approval before the client ever sees it."
+    },
+    {
+      "page": 6,
+      "title": "The Net Sheet: Two Recovery Streams",
+      "notes": "So what are the two streams? Stream one is third party Bodily Injury, or BI, paid by the at fault driver's insurer. Your focus is exhausting that policy limit first, because that's usually a legal prerequisite before first party coverage opens. Get the limit confirmed in writing, usually with a declarations page, and calendar every step toward the tender. Stream two is first party Uninsured or Underinsured Motorist coverage, UM/UIM. It comes from the client's own policy, or from a resident relative's household policy, and sometimes from the policy on the vehicle the client was riding in. Never assume a client has no UM just because they don't own a car. Ask who they live with and whose car they were in, and request every policy. UM triggers only when the BI policy is exhausted, or when the at fault driver has no insurance at all. Why does the order matter? A UM claim opened too early is premature, and stacking rules vary by state and by policy wording, so the attorney decides the order. You'll see this on the John Doe file in the practice: three layers, BI first, then Host UM, then Relative UM."
+    },
+    {
+      "page": 7,
+      "title": "The BI/UM Master Financial Ledger",
+      "notes": "Here's what a combined net sheet looks like: the LSH corporate net sheet. It reads top to bottom, the way the money flows, and that's the principle to hold on to. Every number on it should trace back to a document in the file. Section one is the settlement recovery summary, the gross amount from each carrier, listed by source. Section two is attorney fees and advanced case expenses. The fee comes from the signed retainer, not from memory, and the template shows 33.33 percent as an example. Below it sits every cost line, from filing fees and process servers to medical records, postage and file storage. Check every line, even the empty ones, and back each cost with a receipt. An unsupported cost is one the client can fairly question, and so can an auditor. Section three is the medical provider ledger, where your lien work lands. For each provider you track total charges, PIP payments, health insurance payments, med pay, adjustments, the balance owed and your max offer. That max offer is an internal number the attorney approves before you negotiate, and it's never shared with the provider. Keep a separate place for non-medical expenses like pharmacy, counseling, equipment and transportation, and note who paid each one. A bill the client already paid, or a service that was never charged, isn't a lien and shouldn't reduce the client's net. Why be this careful? Because the net sheet becomes the settlement statement the client signs. If a line is wrong, the client's check is wrong, and fixing it after disbursement is slow, costly and damaging to trust. Update the sheet every time a lien changes, date each version, and keep the earlier ones in the file."
+    },
+    {
+      "page": 8,
+      "title": "Case Manager Protocols for Dual Settlements",
+      "notes": "When a case has both BI and UM, the order of steps is everything. First, secure the BI tender in writing from the at fault carrier. A verbal offer isn't a tender. Second, before the client signs any BI release, send a formal Consent to Settle request to every UM carrier, so they can protect their subrogation rights. Why? In many states, if the client releases the at fault driver without the UM carrier's consent, the UM carrier can deny the claim, and the whole UM recovery can be lost. Calendar the response deadline, follow up in writing, and don't let a release be signed until every consent is in the file. Third, negotiate medical bills once, against the combined value of all the policies, not provider by provider for each policy. One negotiation is cleaner, gives you more leverage, and keeps a provider from being paid twice. Fourth, run the aggregate math. Fill out both sides of the net sheet together, and confirm the client's net matches the firm's software ledger to the penny. You'll see this on the John Doe file in the practice: every UM consent was in before the BI release was signed."
+    },
+    {
+      "page": 9,
+      "title": "Key Takeaway: The Value of a CM",
+      "notes": "If you take one thing from this section, take this. Your job isn't data entry, it's financial engineering. When you pair a third party BI recovery with first party UM coverage, you grow the pool the client can recover from. Sometimes it doubles, or more. That only happens because someone asked the right coverage questions early and kept the order of steps clean. Tracking both streams on one dual net sheet protects the firm, keeps the medical liens clear, and gets the client every dollar they're legally entitled to. Then there are firm costs, things like police report fees, medical records retrieval and expert witness retainers. The rule is simple: costs must be deducted accurately. Total them for the whole case, then take them out either as one line or split proportionally across both accounts, and use the same method all the way through. Whichever method you use has to match the retainer and the attorney's approval. Why does it matter? Charging a client for a cost they don't owe is an ethics problem, and missing a cost leaves the firm absorbing money it advanced. Keep a receipt for every cost from the day it's paid. Now, with the money calculated, let's get it out the door."
+    },
+    {
+      "page": 11,
+      "title": "Disbursement: Core Objectives",
+      "notes": "Which brings us to our second phase, disbursement. This is where money leaves the trust account, so mistakes are hard to undo. Client funds held in trust are governed by strict ethics rules, and a misdirected payment can mean a bar complaint, not just an awkward phone call. Keep four objectives in mind. Accuracy means every payment matches what was approved, the figures on the final net sheet the attorney signed off on. Compliance means following every local, state and federal rule that applies, including your state's trust accounting rules. Fraud prevention means spotting red flags before funds go out, not after. A last minute claim from someone you've never heard from, a request to change bank details by email, a payee name that doesn't match the invoice. Stop, verify by phone using a number you already have, and tell the attorney. The slide lists compliance a second time, about meeting statutory requirements like the Statute of Limitations before the demand goes out. Disbursement is your last checkpoint, so confirm that everything that should have happened earlier is actually documented in the file."
+    },
+    {
+      "page": 12,
+      "title": "Disbursement: The Workflow",
+      "notes": "So how does a payment actually move through the office? Think of four stages, each one feeding the next, and none of them skipped. Verification comes first. You pull files marked Ready for Payment and confirm every condition precedent is met, meaning everything that must happen before money moves has happened. Settlement funds received and cleared, releases signed, every lien resolved in writing, and any disputed amount either released or still held. Next is documentation. Gather invoices and receipts, and make sure they're readable and match the claim. Then authorization. The attorney signs off on the release of funds, the client signs the settlement statement, and the packet goes to finance and accounting. Never disburse against funds that haven't cleared. Finally, reconciliation. Once you confirm each payment was received, update the case file to show Paid, and check that the trust ledger for the case is back to zero. Why a fixed workflow? Because it separates duties. The person who prepares a payment isn't the only one who approves it, and that's how firms catch errors and prevent fraud. Next, let's look at what goes into that documentation packet."
+    },
+    {
+      "page": 13,
+      "title": "Disbursement: Documentation Checklist",
+      "notes": "Here's what belongs in the packet before money is released. Each item answers a simple question. Who's getting paid? That's proof of identity, a valid ID for the payee. Who asked for the payment? That's the payment request form, signed by the beneficiary or an authorized representative. What exactly are we paying for? That's the verified invoices, with dates, service descriptions and tax IDs. The amount must match the audited, reduced figure in the payoff letter, not the original bill. Where is the money going? That's the banking information, confirmed directly with the payee and never taken only from an email, and the slide pairs it with updating the case file to Paid once the payment goes through. And finally, W-9 and other tax forms where they apply, which is for vendor payments. Best practice is a written checklist in every file, initialed as each item comes in. If any one item is missing, the packet isn't ready. It's far easier to hold a payment for a missing document than to pull back money that already went to the wrong place. Which brings us to the challenges you'll run into."
+    },
+    {
+      "page": 14,
+      "title": "Disbursement: Common Challenges and Mitigation",
+      "notes": "Even with a good checklist, a few problems come up again and again. The first is incomplete paperwork. Use a Kickback Protocol. Tell the client exactly what's missing, in writing, and give a clear deadline. A vague request just leaves the file sitting while the client waits for money that's already been won, and that frustration damages trust. The second is a change of circumstance, when something about the payment changes along the way, like a new address, a new payee name, or a request to add someone to a check. Any change needs a signature from the beneficiary or an authorized representative, and it goes to the attorney before anything moves. Changes like that are never yours to decide alone, and a sudden change is also a classic fraud signal. The third is duplicate payments. Before you click Approve, cross reference the invoice number in the system, and check whether another source already paid that bill. It's the same discipline you used auditing the bills. A few seconds of checking can save hours of clawing money back, and sometimes that money never comes back."
+    },
+    {
+      "page": 15,
+      "title": "Final Case Reconciliation: The Net Sheet",
+      "notes": "The money is out. Can we close the file? Not yet. Before any case is marked Archived, the case manager confirms that four key document sets are in the file. The principle is that a closed file must answer any question about the money without relying on anyone's memory. The first set is the net sheet, the money trail, the final accounting of every dollar that moved. Behind it, you need three things. An itemized list of every check, ACH or wire transfer, in and out. The transaction IDs, the bank confirmation numbers for each payment, so any payment can be traced. And a zero balance confirmation, a report showing the approved budget minus the total disbursed equals zero. That zero tells a later reviewer that nothing is outstanding and nothing is still sitting in trust. Why does it matter? Money left in a trust account with no explanation is one of the most common problems auditors find, and it can become an ethics issue for the firm. If you don't get to zero, the case isn't ready to close. Find the difference first, document it, and tell the attorney."
+    },
+    {
+      "page": 16,
+      "title": "Final Case Reconciliation: Proof of Delivery",
+      "notes": "The net sheet shows where the money went. The next set proves it got there and did what it was meant to do. That's proof of delivery or completion, evidence the funds were used for their intended purpose. The most basic piece is a signed acknowledgment of receipt, the client's own signature confirming they received their funds. It protects the firm if questions come up months or years later, and it closes the loop with the client. If a disbursement paid for construction or repairs, you'd also need a signed Certificate of Completion or a final inspection report. Most personal injury disbursements won't need one, but check before you mark it not applicable. And when you pay providers, you need provider lien waivers, signed documents saying they've been paid in full and waive any future claims against the client or the claim. Why? Without a waiver, a provider that accepted a reduced payment can still send the balance to collections, and the client gets a bill for something the firm told them was settled. This ties back to the final payoff letter. Paying a provider isn't enough. You need it in writing that they're done, and that writing belongs in the file before you close it."
+    },
+    {
+      "page": 17,
+      "title": "Final Case Reconciliation: Compliance and Identity",
+      "notes": "The next set is compliance and identity verification. In other words, proving on paper that we paid the right people the right way. It has two items. First, updated W-9 and tax documents, so the most recent tax information is on file for any ten ninety-nine reporting. Check that what's in the file is current before you close it. An outdated tax ID or name can mean incorrect reporting, notices from the tax authorities, and time spent fixing it long after the case is over. Second, the duplication of benefits final review. This is a signed statement from the beneficiary confirming they didn't receive double funding from another source, like insurance, after the case started. Why does that matter? When care is paid from several directions, such as PIP, med pay, health insurance and a letter of protection, it's easy for one bill to be paid twice, or for a payer to claim a right to be repaid later. Best practice is to lay every payer side by side against every bill and make sure each charge has one clear source. It's the same principle as the net sheet. Every dollar should come from one source, and the file should prove it."
+    },
+    {
+      "page": 18,
+      "title": "Final Case Reconciliation: The Closing Memo",
+      "notes": "Next is the document people tend to skip, the internal closing memo. It's a one page summary the case manager writes for the internal file, and it's the first thing anyone reads if they open the case years from now. Write it as if the reader knows nothing about the case, because they won't. It should cover three things. First, a case summary, a brief look at how it started versus how it ended: the opening problems, the key turning points and the final result. Second, discrepancy notes. If the final payout differs from the first estimate, explain why. The slide's example about a change order comes from another industry, but the idea is the same. Explain why a bill went down after an audit, or why a lien was reduced, and point to the document that proves it. Third, exception reports, documenting any policy waivers granted along the way, and who approved them. If a rule was bent for a good reason, write the reason down now, while you still remember it. A missing explanation can look like a mistake, or worse, during an audit or a malpractice review."
+    },
+    {
+      "page": 19,
+      "title": "Final Case Reconciliation: Retention Schedule",
+      "notes": "The last piece of reconciliation is the retention and disposition schedule. Once a case closes, the paperwork doesn't just sit forever. It's organized under a retention policy, and each document type has its own timeline and its own end step. The slide's table is a general example. Financial records are kept 7 years as the standard and then digitally deleted. Eligibility documents are kept 3 to 5 years and then archived or moved off site. Correspondence is kept 3 years and then purged from the active server. Always follow your firm's written schedule and your state's rules for client files and trust records, which can be longer. Why does this matter? Keep too little and the firm can't defend itself in a complaint or an audit. Keep too much, too loosely, and you're holding private medical and financial information longer than you should. Best practice: tag each document by type when you file it at closing, record its disposal date, and never destroy anything under a litigation hold. Filing it right at closing is the final step in handling a case well."
+    },
+    {
+      "page": 20,
+      "title": "Thank You!",
+      "notes": "That brings us to the end of Day 3. Today we learned how to protect the client's settlement: knowing the doctrines that reduce liens, auditing bills before negotiating, and building one clear net sheet across every recovery stream. Then we followed that money through disbursement, from the workflow and the documentation packet to the final reconciliation that lets a case be archived. In the practice, you'll put these habits to work on John Doe versus Robert Smith. Remember, every dollar you protect is a dollar the client keeps. Thank you."
+    }
+  ]
+}
