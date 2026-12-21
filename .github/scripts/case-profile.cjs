@@ -3,7 +3,12 @@
 //   · the case title reads exactly "John Doe VS Robert Smith" (CM_CASE_FLOW.case.style) and no "Doe v. (Robert) Smith"
 //     is left in what the course shows: the case data, the slides, the trainer scripts, the simulation, and the pages;
 //   · the page and its top-bar tab are "Case Profile" (not "Case File"); its header card shows the client, the case
-//     title, the date of loss, the claim and the coverage;
+//     title and the date of loss, and never the claim / matter number (the owner: "trainees are going to create a new file
+//     and build it from scratch"); the coverage only once the trainee has entered Case Flow Day 2, and to a trainer;
+//   · the profile opens day by day (the owner: "show data only if they enter the next day of training … for Day 1 only the
+//     intake and treatment details are open"): a Day 1 trainee has Read This First, Case Snapshot, Injuries & Treatment
+//     Timeline, Standing Case Instructions and Do's and Don'ts open, every other tab 🔒 with the day that opens it and
+//     none of its contents; started Day 2 opens the Day 2 tabs and the coverage; a trainer sees every tab;
 //   · Meet John Doe, the dossier's first tab "Read This First" (js/cm-case-profile.js), is the one a trainee lands on:
 //     the collision, the client, the team, who pays in order, the critical fact and the UPL line, with no answer a
 //     trainee is meant to find in the documents (where John Doe sat); every tab, trainee and trainer, shows its card
@@ -91,8 +96,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
                 const out = { first: tabs[0] ? tabs[0].textContent.trim() : '', on: (document.querySelector('.cf-file-tab.on') || {}).textContent || '',
                     h1: hero ? (hero.querySelector('h1') || {}).textContent || '' : '', head: hero ? hero.innerText : '', switch: (document.querySelector('.cf-file-switch .on') || {}).textContent || '',
                     bar: [...document.querySelectorAll('button')].filter(b => /goto\('clientprofile'\)/.test(b.getAttribute('onclick') || '') && b.offsetParent).map(b => b.textContent.trim()),
+                    all: (document.querySelector('.cf-file-page') || {}).innerText || '',
                     eyebrow: typeof PAGE_EYEBROWS !== 'undefined' ? PAGE_EYEBROWS.clientprofile : '', meet: (document.querySelector('.cpx-meet') || {}).innerText || '', over: [],
-                    labels: tabs.filter(b => !b.classList.contains('key')).map(b => b.textContent.trim()),
+                    labels: tabs.filter(b => !b.classList.contains('key')).map(b => b.textContent.replace(/📌/g, '').trim()),
                     chips: (() => { const c = [...document.querySelectorAll('.cpx-facts > div')], f = document.querySelector('.cpx-facts');
                         return { sum: c.reduce((a, x) => a + x.scrollWidth, 0) + 6 * Math.max(0, c.length - 1), room: f ? f.parentElement.clientWidth : 0, rows: new Set(c.map(x => Math.round(x.getBoundingClientRect().top))).size }; })() };
                 state.cfFileTab = 'now'; render(); await new Promise(r => setTimeout(r, 300));
@@ -106,15 +112,22 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
             const L = `${W}x${H} ${role}:`;
             check(/Read This First/.test(r.first) && /Read This First/.test(r.on) && /Meet John Doe/.test(r.meet), `${L} Meet John Doe (Read This First) is the first tab and the one the page opens on ("${r.first}", on "${r.on.trim()}")`);
             check(r.h1.includes(TITLE), `${L} the page's title is the case title ("${r.h1.trim()}")`);
-            check(/Your Client/i.test(r.head) && /John Doe/.test(r.head) && /Date of loss/i.test(r.head) && /Coverage/i.test(r.head) && /\$40,000/.test(r.head) && /Claim/i.test(r.head), `${L} the header card shows the client, the date of loss, the claim and the coverage`);
+            check(/Your Client/i.test(r.head) && /John Doe/.test(r.head) && /Date of loss/i.test(r.head) && !/770412|Claim \/ matter|\bClaim\b/i.test(r.head) && (role === 'trainee' ? !/Coverage|\$40,000/i.test(r.head) : /Coverage/i.test(r.head) && /\$40,000/.test(r.head)),
+                `${L} the header card shows the client and the date of loss, no claim / matter number, and the coverage ${role === 'trainee' ? 'not yet (Day 1)' : '(a trainer)'}`);
+            check(!/770412|Claim \/ matter/i.test(r.all), `${L} no claim / matter number anywhere on the profile`);
             check(/Case Profile/.test(r.switch) && r.eyebrow === 'Case Profile' && r.bar.length > 0 && r.bar.every(t => /Case Profile/.test(t) && !/Case File/.test(t)), `${L} it is called "Case Profile", not "Case File" (switch "${r.switch}", eyebrow "${r.eyebrow}", top bar ${JSON.stringify(r.bar)})`);
             if (role === 'trainee') {
-                const want = [/7:10 a\.m\./, /Maple Hollow Rd & Birch Ave/, /Atty\. Elijah Thorne/, /BI · \$10,000/i, /HOST UM · \$20,000/i, /REL UM · \$10,000/i, /Treatment Gap/, /UPL/];
+                // (a Day 1 trainee: who pays waits for Day 2, and says so)
+                const want = [/7:10 a\.m\./, /Maple Hollow Rd & Birch Ave/, /Atty\. Elijah Thorne/, /Case Flow Day 2/, /Treatment Gap/, /UPL/];
+                if (/BI · \$10,000|HOST UM · \$20,000/i.test(r.meet)) failures.push(`${L} Meet John Doe shows who pays to a Day 1 trainee`), console.log(`FAIL ${L} Meet John Doe shows who pays to a Day 1 trainee`);
                 const missing = want.filter(re => !re.test(r.meet)).map(String);
                 // the dossier: its twelve tabs in their two rows, 📅 So Far inside Case Snapshot, the header's chips on one line
                 const DOSSIER = ['Read This First', 'Case Snapshot', 'Non-Negotiables & Deadlines', 'Why This Case Is Complex', 'Parties & Counsel Directory', 'Standing Case Instructions',
                     'Liability & Facts Summary', 'Injuries & Treatment Timeline', 'Insurance & Coverage Limits', 'Damages & Liens Breakdown', 'Key Documents & Evidence', "Quick Reference: Do's and Don'ts"];
-                check(JSON.stringify(r.labels) === JSON.stringify(DOSSIER), `${L} the dossier's twelve tabs, in order (${r.labels.join(' | ')})`);
+                check(JSON.stringify(r.labels.map(t => t.replace(/^🔒\s*/, ''))) === JSON.stringify(DOSSIER), `${L} the dossier's twelve tabs, in order (${r.labels.join(' | ')})`);
+                const OPEN1 = ['Read This First', 'Case Snapshot', 'Injuries & Treatment Timeline', 'Standing Case Instructions', "Quick Reference: Do's and Don'ts"];
+                const wrong = r.labels.filter(t => /^🔒/.test(t) === OPEN1.includes(t.replace(/^🔒\s*/, '')));
+                check(!wrong.length, `${L} on Day 1 only the intake and treatment tabs are open, the rest 🔒${wrong.length ? ': wrong ' + wrong.join(', ') : ''}`);
                 check(r.soFar, `${L} 📅 So Far is a section of Case Snapshot, where every link to So Far lands`);
                 check(r.chips.rows === 1 && r.chips.sum <= r.chips.room, `${L} the header's fact chips sit on one line, each whole (${r.chips.sum}px of ${r.chips.room}px, ${r.chips.rows} line(s))`);
                 check(!missing.length, `${L} Meet John Doe carries the case's facts${missing.length ? '; missing ' + missing.join(', ') : ''}`);
@@ -122,6 +135,23 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
             }
             check(!r.over.length, `${L} every tab ${H >= 1000 ? 'fits one screen' : 'shows its card whole'}${r.over.length ? ': ' + r.over.join('; ') : ''}`);
         }
+        // day by day: a 🔒 tab shows only the day that opens it; once the trainee starts Case Flow Day 2, its tabs and the coverage open
+        const g = await page.evaluate(async () => {
+            const d2 = DAYS.find(d => d.cf && d.cf.n === 2), sp = state.slideProgress, pr = state.progress;
+            state.isAdmin = false; state.adminPreview = false; state.slideProgress = Object.assign({}, sp); delete state.slideProgress[d2.id];
+            state.progress = Object.assign({}, pr); delete state.progress[d2.id];
+            state.cfFileTab = 'insure'; goto('clientprofile'); await new Promise(r => setTimeout(r, 400));
+            const lockedTab = (document.querySelector('.cpx-tab') || {}).innerText || '';
+            state.slideProgress[d2.id] = 3; state.cfFileTab = 'insure'; render(); await new Promise(r => setTimeout(r, 400));
+            const openTab = (document.querySelector('.cpx-tab') || {}).innerText || '', labels = [...document.querySelectorAll('.cf-file-tab')].map(b => b.textContent.replace(/📌/g, '').trim());
+            state.cfFileTab = 'meet'; render(); await new Promise(r => setTimeout(r, 300));
+            const meet = (document.querySelector('.cpx-meet') || {}).innerText || '', head = (document.querySelector('.cf-file-hero') || {}).innerText || '';
+            state.slideProgress = sp; state.progress = pr;
+            return { lockedTab, openTab, labels, meet, head };
+        });
+        check(/Opens on Case Flow Day 2/.test(g.lockedTab) && !/\$\d/.test(g.lockedTab), `${W}x${H} a 🔒 tab says the day that opens it and nothing of its contents`);
+        check(!/Opens on Case Flow Day/.test(g.openTab) && /\$/.test(g.openTab) && g.labels.includes('Insurance & Coverage Limits') && g.labels.includes('🔒 Damages & Liens Breakdown'), `${W}x${H} started Day 2: its tabs open, Day 3's still 🔒 (${g.labels.join(' | ')})`);
+        check(/BI · \$10,000/i.test(g.meet) && /HOST UM · \$20,000/i.test(g.meet) && /Coverage/i.test(g.head) && /\$40,000/.test(g.head), `${W}x${H} started Day 2: Meet John Doe and the header show who pays and the coverage`);
         await page.close();
     }
     await browser.close();
