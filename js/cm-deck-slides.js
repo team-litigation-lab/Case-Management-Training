@@ -1119,247 +1119,247 @@ window.CM_DAY_VIDEOS = {
     "title": "Case Management Training — Day 1"
    },
    {
-    "t": 32.8,
+    "t": 29.7,
     "page": 2,
     "title": "Training Agenda"
    },
    {
-    "t": 63.3,
+    "t": 58.7,
     "page": 3,
     "title": "What is Case Management?"
    },
    {
-    "t": 106.3,
+    "t": 104.9,
     "page": 4,
     "title": "The General Process"
    },
    {
-    "t": 146.3,
+    "t": 147.6,
     "page": 5,
     "title": "Key Duties"
    },
    {
-    "t": 185.5,
+    "t": 188.7,
     "page": 6,
     "title": "Understanding Case Phases"
    },
    {
-    "t": 228.9,
+    "t": 228.2,
     "page": 7,
     "title": "Case Phase: Intake"
    },
    {
-    "t": 274.1,
+    "t": 275.8,
     "page": 8,
     "title": "Intake in Practice"
    },
    {
-    "t": 333,
+    "t": 334.2,
     "page": 9,
     "title": "Intake and Initial Client Contact"
    },
    {
-    "t": 376.1,
+    "t": 381.6,
     "page": 10,
     "title": "Case Acceptance Determination"
    },
    {
-    "t": 415.6,
+    "t": 423.1,
     "page": 11,
     "title": "Common Intake Bottlenecks"
    },
    {
-    "t": 450.8,
+    "t": 461.5,
     "page": 12,
     "title": "Bottleneck: Incomplete Client Information"
    },
    {
-    "t": 485.3,
+    "t": 500.5,
     "page": 13,
     "title": "Bottleneck: Delayed Client Follow-Up"
    },
    {
-    "t": 531.1,
+    "t": 547.9,
     "page": 14,
     "title": "Bottleneck: Conflict Check Delays"
    },
    {
-    "t": 568.9,
+    "t": 586.3,
     "page": 15,
     "title": "Bottleneck: Intake Form Errors"
    },
    {
-    "t": 607.5,
+    "t": 626.7,
     "page": 16,
     "title": "Bottleneck: Case Eligibility Uncertainty"
    },
    {
-    "t": 642.4,
+    "t": 659.8,
     "page": 17,
     "title": "Tools for Case Planning"
    },
    {
-    "t": 715.7,
+    "t": 739.8,
     "page": 18,
     "title": "Bottleneck: Communication Gaps"
    },
    {
-    "t": 749.5,
+    "t": 772.7,
     "page": 19,
     "title": "Claim Set Up: Coverage and Liability"
    },
    {
-    "t": 792.8,
+    "t": 815.6,
     "page": 20,
     "title": "Case Projection"
    },
    {
-    "t": 837.3,
+    "t": 857.3,
     "page": 21,
     "title": "Case Example: Coverage Analysis"
    },
    {
-    "t": 909.8,
+    "t": 920.5,
     "page": 22,
     "title": "Case Example: Liability Determination"
    },
    {
-    "t": 965.8,
+    "t": 973.5,
     "page": 23,
     "title": "Case Planning Framework: Regulatory Triple-Check"
    },
    {
-    "t": 1023.2,
+    "t": 1037.9,
     "page": 24,
     "title": "The Three-Pillar Case Plan"
    },
    {
-    "t": 1069.1,
+    "t": 1084,
     "page": 25,
     "title": "Mandatory Disclosure & Compliance Tracking"
    },
    {
-    "t": 1127.8,
+    "t": 1139.8,
     "page": 26,
     "title": "The Golden Rule of US Claim Set-Up"
    },
    {
-    "t": 1161.7,
+    "t": 1177.1,
     "page": 27,
     "title": "The Treatment Phase: Core Objectives"
    },
    {
-    "t": 1204.2,
+    "t": 1218.8,
     "page": 28,
     "title": "Key Responsibilities & Skills"
    },
    {
-    "t": 1245.3,
+    "t": 1263.1,
     "page": 29,
     "title": "Essential Client Communication Strategies"
    },
    {
-    "t": 1288.7,
+    "t": 1306.2,
     "page": 30,
     "title": "Handling the Treatment Phase: Documentation"
    },
    {
-    "t": 1334.9,
+    "t": 1354.4,
     "page": 31,
     "title": "Handling the Treatment Phase: Coordination & Boundaries"
    },
    {
-    "t": 1382.5,
+    "t": 1401.9,
     "page": 32,
     "title": "Red Flags: Physical Therapy & Surgery"
    },
    {
-    "t": 1438.2,
+    "t": 1457.1,
     "page": 33,
     "title": "Red Flags: Pain Management & Behavioral Health"
    },
    {
-    "t": 1491.8,
+    "t": 1516.8,
     "page": 34,
     "title": "Case Planning: The Assessment Phase"
    },
    {
-    "t": 1535.5,
+    "t": 1560.5,
     "page": 35,
     "title": "SMART Goal Setting"
    },
    {
-    "t": 1578.6,
+    "t": 1605.1,
     "page": 36,
     "title": "The Care Coordination Strategy"
    },
    {
-    "t": 1621.9,
+    "t": 1647.1,
     "page": 37,
     "title": "The Standard Treatment Map"
    },
    {
-    "t": 1676.2,
+    "t": 1701,
     "page": 38,
     "title": "Treatment Road Map Mastery"
    },
    {
-    "t": 1728.8,
+    "t": 1753,
     "page": 39,
     "title": "Variance Analysis: Why the Map Fails"
    },
    {
-    "t": 1770.7,
+    "t": 1797.2,
     "page": 40,
     "title": "Communication Loops: The Stakeholder Triad"
    },
    {
-    "t": 1820.3,
+    "t": 1842.9,
     "page": 41,
     "title": "The Golden Standard: Reasonable and Necessary"
    },
    {
-    "t": 1864.6,
+    "t": 1886.9,
     "page": 42,
     "title": "Immediate Action Protocol: A-C-T"
    },
    {
-    "t": 1906.6,
+    "t": 1930.4,
     "page": 43,
     "title": "Illustration: The Clinical Pathway Flowchart"
    },
    {
-    "t": 1957.2,
+    "t": 1987.3,
     "page": 44,
     "title": "Using the Map for Course Correction"
    },
    {
-    "t": 2005.7,
+    "t": 2037.8,
     "page": 45,
     "title": "The Yellow Flag Warning System"
    },
    {
-    "t": 2051.2,
+    "t": 2083.9,
     "page": 46,
     "title": "Handling Treatment Gaps"
    },
    {
-    "t": 2096.6,
+    "t": 2126.3,
     "page": 47,
     "title": "Treatment Gaps: Case Manager Responsibilities"
    },
    {
-    "t": 2152.4,
+    "t": 2182.2,
     "page": 48,
     "title": "Bottlenecks: The Escalation Protocol"
    },
    {
-    "t": 2196.3,
+    "t": 2232,
     "page": 49,
     "title": "Resolve: The Escalation Ladder"
    },
    {
-    "t": 2235.7,
+    "t": 2275.4,
     "page": 50,
     "title": "Thank You!"
    }
@@ -1376,192 +1376,192 @@ window.CM_DAY_VIDEOS = {
     "title": "Case Management Training — Day 2"
    },
    {
-    "t": 35,
+    "t": 27.5,
     "page": 2,
     "title": "Training Agenda"
    },
    {
-    "t": 70.2,
+    "t": 61.1,
     "page": 3,
     "title": "Pre-Demand Case Auditing: Core Objectives"
    },
    {
-    "t": 136.2,
+    "t": 125,
     "page": 4,
     "title": "The Auditing Checklist: The Trinity of Case Alignment"
    },
    {
-    "t": 198.3,
+    "t": 184.3,
     "page": 5,
     "title": "Master Audit Checklist: Financial & Lien Verification"
    },
    {
-    "t": 267.1,
+    "t": 252.9,
     "page": 6,
     "title": "Master Audit Checklist: Liability Proof"
    },
    {
-    "t": 330.6,
+    "t": 318.7,
     "page": 7,
     "title": "Master Audit Checklist: Property Damage Deep Dive"
    },
    {
-    "t": 389.3,
+    "t": 379.7,
     "page": 8,
     "title": "Master Audit Checklist: Medical & Billing Audit"
    },
    {
-    "t": 457.2,
+    "t": 444.8,
     "page": 9,
     "title": "The Defense-Eye Audit: Red Flag Detection"
    },
    {
-    "t": 518.7,
+    "t": 511.2,
     "page": 10,
     "title": "Final Package Readiness"
    },
    {
-    "t": 580.5,
+    "t": 573.8,
     "page": 13,
     "title": "Case Phase: Demand — The Legal & Procedural Foundation"
    },
    {
-    "t": 640,
+    "t": 638.2,
     "page": 14,
     "title": "Case Phase: Demand — The Policy Limit Mindset"
    },
    {
-    "t": 698.4,
+    "t": 700.5,
     "page": 15,
     "title": "Treatment Gaps in the Demand Phase"
    },
    {
-    "t": 755.9,
+    "t": 764.5,
     "page": 16,
     "title": "The Demand Packet Checklist"
    },
    {
-    "t": 816.3,
+    "t": 828.2,
     "page": 17,
     "title": "Quality Control: The Final Scrub"
    },
    {
-    "t": 876.6,
+    "t": 890,
     "page": 18,
     "title": "Negotiating the First Call"
    },
    {
-    "t": 932.4,
+    "t": 951.4,
     "page": 19,
     "title": "Demand: Best Practices"
    },
    {
-    "t": 990.6,
+    "t": 1013.1,
     "page": 21,
     "title": "Settlement Negotiations: The Pitch"
    },
    {
-    "t": 1051.4,
+    "t": 1076.4,
     "page": 22,
     "title": "The Valuation Baseline: The Set-Off"
    },
    {
-    "t": 1110.7,
+    "t": 1137,
     "page": 23,
     "title": "The Valuation Baseline: PIP as a Valuation Baseline"
    },
    {
-    "t": 1164.8,
+    "t": 1194.6,
     "page": 24,
     "title": "The Valuation Baseline: The EMC and the Benefit Ceiling"
    },
    {
-    "t": 1229.8,
+    "t": 1256.6,
     "page": 25,
     "title": "The Valuation Baseline: Subrogation vs. Non-Subrogation"
    },
    {
-    "t": 1286.8,
+    "t": 1318.7,
     "page": 26,
     "title": "The Valuation Baseline: Strategic Exhaustion"
    },
    {
-    "t": 1352.6,
+    "t": 1383.1,
     "page": 27,
     "title": "Negotiations Initiated: The Battle"
    },
    {
-    "t": 1410.9,
+    "t": 1442.4,
     "page": 28,
     "title": "The Bracketing Technique"
    },
    {
-    "t": 1464.4,
+    "t": 1499.7,
     "page": 29,
     "title": "Common Adjuster Stall Tactics"
    },
    {
-    "t": 1519.3,
+    "t": 1559.7,
     "page": 30,
     "title": "Close the Deal: The Final-Final"
    },
    {
-    "t": 1577.5,
+    "t": 1617.3,
     "page": 31,
     "title": "The Never Rule"
    },
    {
-    "t": 1629.3,
+    "t": 1672.5,
     "page": 33,
     "title": "BI Settlement: The UM/UIM Safety Check"
    },
    {
-    "t": 1689.4,
+    "t": 1732.8,
     "page": 34,
     "title": "BI Settlement: Key Laws & Doctrines"
    },
    {
-    "t": 1743.4,
+    "t": 1791.7,
     "page": 35,
     "title": "The Execution: The Release of All Claims"
    },
    {
-    "t": 1807.3,
+    "t": 1854.9,
     "page": 36,
     "title": "The Execution: The Settlement Disclosure Statement"
    },
    {
-    "t": 1864.1,
+    "t": 1910.8,
     "page": 37,
     "title": "The Execution: Lien Payoff Letters"
    },
    {
-    "t": 1920.7,
+    "t": 1969.6,
     "page": 38,
     "title": "The Execution: The Settlement Statement"
    },
    {
-    "t": 1978.6,
+    "t": 2026.5,
     "page": 39,
     "title": "The Execution: The Dismissal"
    },
    {
-    "t": 2027,
+    "t": 2077.1,
     "page": 40,
     "title": "The Execution: W-9 and Key Post-Settlement Documents"
    },
    {
-    "t": 2086.6,
+    "t": 2135.5,
     "page": 41,
     "title": "Finalized Settlement: Administrative Document Control"
    },
    {
-    "t": 2145.7,
+    "t": 2195.7,
     "page": 42,
     "title": "Finalized Settlement: Final Lien Mitigation"
    },
    {
-    "t": 2205.1,
+    "t": 2257.8,
     "page": 44,
     "title": "Thank You!"
    }
@@ -1578,92 +1578,92 @@ window.CM_DAY_VIDEOS = {
     "title": "Lien Negotiations: Key Legal Doctrines"
    },
    {
-    "t": 77,
+    "t": 76.9,
     "page": 2,
     "title": "Quantum Meruit: Prior Attorney Liens"
    },
    {
-    "t": 152.3,
+    "t": 150.9,
     "page": 3,
     "title": "Increasing the Client's Net"
    },
    {
-    "t": 228.7,
+    "t": 225.2,
     "page": 4,
     "title": "Auditing the Billing"
    },
    {
-    "t": 306.2,
+    "t": 301.5,
     "page": 5,
     "title": "The Net Sheet: Purpose of a Combined BI/UM Net Sheet"
    },
    {
-    "t": 382.2,
+    "t": 375.4,
     "page": 6,
     "title": "The Net Sheet: Two Recovery Streams"
    },
    {
-    "t": 457.8,
+    "t": 450.9,
     "page": 7,
     "title": "The BI/UM Master Financial Ledger"
    },
    {
-    "t": 563.7,
+    "t": 558.5,
     "page": 8,
     "title": "Case Manager Protocols for Dual Settlements"
    },
    {
-    "t": 633.8,
+    "t": 632.4,
     "page": 9,
     "title": "Key Takeaway: The Value of a CM"
    },
    {
-    "t": 706.5,
+    "t": 708.7,
     "page": 11,
     "title": "Disbursement: Core Objectives"
    },
    {
-    "t": 775.8,
+    "t": 779.2,
     "page": 12,
     "title": "Disbursement: The Workflow"
    },
    {
-    "t": 850.4,
+    "t": 854.1,
     "page": 13,
     "title": "Disbursement: Documentation Checklist"
    },
    {
-    "t": 917.2,
+    "t": 924.5,
     "page": 14,
     "title": "Disbursement: Common Challenges and Mitigation"
    },
    {
-    "t": 980.9,
+    "t": 992.3,
     "page": 15,
     "title": "Final Case Reconciliation: The Net Sheet"
    },
    {
-    "t": 1052.7,
+    "t": 1062.3,
     "page": 16,
     "title": "Final Case Reconciliation: Proof of Delivery"
    },
    {
-    "t": 1125.5,
+    "t": 1134.5,
     "page": 17,
     "title": "Final Case Reconciliation: Compliance and Identity"
    },
    {
-    "t": 1193.8,
+    "t": 1209.6,
     "page": 18,
     "title": "Final Case Reconciliation: The Closing Memo"
    },
    {
-    "t": 1264.1,
+    "t": 1276.9,
     "page": 19,
     "title": "Final Case Reconciliation: Retention Schedule"
    },
    {
-    "t": 1321.7,
+    "t": 1346.7,
     "page": 20,
     "title": "Thank You!"
    }

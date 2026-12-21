@@ -1,7 +1,7 @@
 {
   "title": "Case Management Training — Day 3",
   "deck": "Revised Case Management Training Day 3 (Canva, 20 pages; the Skill Building page 10 is left out of the video)",
-  "voice": "the trainer's own voice, spoken by Chatterbox Turbo from voice/sample.wav (make_video.py --turbo)",
+  "voice": "Kokoro af_heart, a natural human-sounding narrator (make_video.py --kokoro af_heart)",
   "day": 13,
   "lessons": {
     "d3m3-l1": [
@@ -39,24 +39,24 @@
     "captions": "/decks/day3/day3-narrated.vtt",
     "starts": [
       0,
-      77,
-      152.3,
-      228.7,
-      306.2,
-      382.2,
-      457.8,
-      563.7,
-      633.8,
-      706.5,
-      775.8,
-      850.4,
-      917.2,
-      980.9,
-      1052.7,
-      1125.5,
-      1193.8,
-      1264.1,
-      1321.7
+      76.9,
+      150.9,
+      225.2,
+      301.5,
+      375.4,
+      450.9,
+      558.5,
+      632.4,
+      708.7,
+      779.2,
+      854.1,
+      924.5,
+      992.3,
+      1062.3,
+      1134.5,
+      1209.6,
+      1276.9,
+      1346.7
     ]
   },
   "say": {
