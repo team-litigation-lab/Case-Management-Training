@@ -1,0 +1,336 @@
+{
+  "title": "Case Management Training — Day 5",
+  "deck": "Revised Case Management Training Day 5 (Canva, 42 pages; the Skill Building page 38 is left out of the video)",
+  "voice": "the trainer's own voice, spoken by Chatterbox Turbo from voice/sample.wav (make_video.py --turbo)",
+  "day": 15,
+  "lessons": {
+    "d5m1-l1": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      29,
+      31,
+      32,
+      33,
+      36
+    ],
+    "d5m1-l2": [
+      7,
+      8,
+      30,
+      37
+    ],
+    "d5m1-subp": [
+      28,
+      35
+    ],
+    "d5m3-l1": [
+      6,
+      9,
+      10,
+      11,
+      12,
+      15,
+      16,
+      20
+    ],
+    "d5m3-l2": [
+      13,
+      14,
+      17,
+      18,
+      19,
+      21
+    ],
+    "d5m4-l2": [
+      34,
+      42
+    ],
+    "d5m2-l1": [
+      39,
+      40,
+      41
+    ]
+  },
+  "video": {
+    "src": "/decks/day5/day5-narrated.mp4",
+    "captions": "/decks/day5/day5-narrated.vtt",
+    "starts": [
+      0,
+      54.1,
+      98.6,
+      195.8,
+      268.1,
+      336.5,
+      405.9,
+      474.6,
+      549.3,
+      615,
+      676.3,
+      744.1,
+      801.7,
+      861.7,
+      914.2,
+      981.4,
+      1045.3,
+      1110.8,
+      1169.8,
+      1224.4,
+      1291.3,
+      1353.3,
+      1423.6,
+      1492.2,
+      1541.3,
+      1587,
+      1639.4,
+      1706.9,
+      1766.7,
+      1838.7,
+      1895.3,
+      1976.7,
+      2047.5,
+      2122,
+      2193.9,
+      2259.6,
+      2326.1,
+      2388.1,
+      2463.3,
+      2530.6,
+      2593.9
+    ]
+  },
+  "say": {
+    "SOL": "S O L",
+    "PD": "P D",
+    "RFAs": "R F As",
+    "RFA": "R F A",
+    "KPIs": "K P Is",
+    "LLC": "L L C",
+    "MIA": "M I A",
+    "pre-lit": "pre lit",
+    "Duces": "doo sees",
+    "Tecum": "tee kum",
+    "CMS": "C M S",
+    "26-CV-04417": "26 C V 0 4 4 1 7",
+    "17c": "seventeen C",
+    "BI": "B I",
+    "UM": "U M",
+    "MRI": "M R I",
+    "MMI": "M M I"
+  },
+  "slides": [
+    {
+      "page": 1,
+      "title": "Case Management Training — Day 5",
+      "notes": "Welcome to Day 5 of Case Management Training with Legal Support Help. Up to now, most of our work has happened outside the courthouse, in negotiation with adjusters. Today the case goes inside it. When a claim can't be resolved by agreement, it becomes a lawsuit, and the rules you work by change. Deadlines stop being requests and become orders. Documents stop being paperwork and become evidence. And the client, who now faces questions under oath, needs more steady support than ever. Our focus today is the craft behind litigation support: why each step exists, what goes wrong when it's skipped, and the habits strong case managers build so it never does. We'll cover the phases of a lawsuit and your role in each, how to prepare a client for a deposition, the core documents and deadlines you'll manage every week, and how property damage is valued. You'll practice all of it on the John Doe file in the hands-on activities. Let's get started."
+    },
+    {
+      "page": 2,
+      "title": "Training Agenda",
+      "notes": "Here's the road map for today. The first and biggest block is the litigation phase itself: what happens once a lawsuit is filed, and where you fit in. The principle to carry through it is simple. Once a court is involved, the calendar and the record control everything. The second block takes a topic you already know from pre-lit, property damage, and asks how it's measured and argued once a case is in suit. The third block covers two situations every litigation team faces sooner or later. A liability dispute is when the defense says our client caused or shared the blame, and it shapes what evidence you gather. An MIA client is a client who stops responding, and in litigation that can cost the case, because the court won't wait for them. Keep these three in mind. Each one builds on the one before, and together they make up the core of litigation support."
+    },
+    {
+      "page": 3,
+      "title": "Case Phases: Litigation — Your Tactical Role",
+      "notes": "So what actually changes when negotiations break down and a case moves into formal litigation? The short answer is that the audience changes. In pre-lit, you're dealing with an adjuster who can bend. In litigation, you're dealing with a court that runs on a structured, mandatory process. Miss a deadline or misfile a document, and the court can dismiss the client's case entirely, sometimes for good. That's not just a bad outcome for the client. It's the kind of mistake that leads to malpractice claims against the firm. Before you touch a newly litigated file, confirm who is assigned to it. Often the litigation paralegal takes over from the pre-lit case manager, and every call, update and deadline has to reach the right person. Notice the point about property damage, too. Photos and repair estimates can prove how hard the impact was, which supports the injury claim. But a small repair bill can become the defense's favorite argument that nobody could have been hurt. Either way, it belongs in the file and in front of the attorney. Now look at the lifecycle across the bottom. There are three phases: pleadings, then discovery, then trial preparation. In pleadings, your role is to track service timelines and draft the initial files. In discovery, you gather the information the other side requests and prepare the client for questions. And in trial prep, you coordinate everyone's schedules and bring the medicals fully up to date. The attorney sets the strategy in every phase. Your job is to make sure nothing the strategy depends on is late, missing or wrong. We'll take each phase in turn."
+    },
+    {
+      "page": 4,
+      "title": "Phase 1: Pleadings & Service",
+      "notes": "Phase one is about starting the lawsuit the right way, and it comes down to two jobs: file on time, and make sure the defendant is truly notified. Start with the Statute of Limitations. It's the most important deadline in the firm, because once it passes, the claim is gone for good, no matter how strong it was. The rule of thumb is never to file at the edge. Calendar the SOL the day the file opens, set an earlier internal target date, and confirm with your attorney well ahead of time. Check the governing statute in your state, because the period and the way it's counted vary. Next is service. Filing a complaint doesn't bind the defendant until they've been formally served, so you coordinate the process server or the sheriff and track every attempt. Then close the loop. Get the signed Affidavit of Service back and file it right away. That affidavit is the proof that stops a defendant from later claiming they never knew about the suit. And if a defendant is dodging service, don't sit on it. Flag it to your attorney, who decides whether to ask the court for alternative service, such as publication or certified mail."
+    },
+    {
+      "page": 5,
+      "title": "Phase 2: Discovery — Interrogatories & RFPs",
+      "notes": "Discovery is the formal process where each side has to put its cards on the table, and it's where case managers spend most of their litigation time, about 80 percent of it. The defense will send written questions, called interrogatories, and demands for documents, called Requests for Production. The principle here is that discovery answers are sworn evidence. Whatever goes into them follows the client for the rest of the case. That's why the biggest mistake is the easy one: mailing the packet to the client and asking them to fill it out. Clients leave things blank, misunderstand legal wording, guess at dates, or volunteer things that hurt them. And an answer that later turns out to be wrong can be used to attack their honesty in front of a jury. The better practice is a dedicated Discovery Intake Meeting, in person or by video. Walk through every question together, draft the answers into the formal template, and gather the documents requested, such as tax returns, employment records and prior medical history. The attorney reviews and approves the final responses. Last, the client signs a Verification Page under oath, swearing the answers are true. Take the time to get it right the first time."
+    },
+    {
+      "page": 6,
+      "title": "Phase 2: Deposition Coordination & Preparation",
+      "notes": "The other half of discovery is the deposition. It's an oral interview under oath, with a court reporter taking down every word, and the defense attorney may question your client for hours looking for anything that trips them up. A deposition can shape the value of the whole case, so your work here matters a great deal, and it falls into two parts. The first is logistics. You schedule the court reporter and, if needed, a videographer, book the room or set up the video link, and line up the calendars of your attorney, defense counsel and the client. Confirm every one of those details in writing, because a no-show reporter or a broken link wastes everyone's day and can mean costs and a reschedule. The second part is the human side. Most clients are frightened of depositions. Send a preparation packet about a week ahead, and keep the core rules in front of them: listen carefully, pause before answering, never guess, and always tell the truth. Remember your boundary, too. You support preparation, but the attorney prepares the testimony itself. We'll go much deeper on deposition prep in a few slides."
+    },
+    {
+      "page": 7,
+      "title": "Phase 3: Trial & Mediation Preparation",
+      "notes": "As a case nears its end, your job is to hand the attorney a complete, organized picture, whether the case is headed to mediation or to trial. Mediation is a structured settlement meeting run by a neutral mediator who has no power to decide the case. The mediator's job is to help both sides find a number they can accept. Many courts order it before trial. Behind the scenes, the mediator usually receives a confidential mediation statement and a binder ahead of time, often a week before, so calendar that due date and work backward from it. The client normally attends, so prepare them for a long day of waiting and offers going back and forth. Settlement authority always comes from the attorney and the client, never from you. The preparation is the same for mediation or trial. Start with a final run on medicals. Litigation can take one to three years, and clients see new doctors, have procedures and run up new bills. If the file stops at the date of filing, the jury or mediator sees only part of the injury, and the value drops. Next, subpoenas. Witnesses, treating physicians and officers appear because a trial subpoena requires it, not because we hope they will, so you draft and issue them on time. Finally, the binders. Every exhibit should be indexed and tabbed so your attorney can find it in seconds."
+    },
+    {
+      "page": 8,
+      "title": "The Litigation Mindset: Traps & KPIs",
+      "notes": "Moving into litigation means changing habits, and two traps catch new case managers. The first is treating a court deadline like an adjuster's deadline. In pre-lit, a polite request often buys time. A court doesn't work that way. Miss a discovery deadline, and the judge can bar the client from using key medical evidence at trial, which can gut the value of the case. The only safe extension is one the attorney arranges and confirms in writing. The second trap is letting the client keep talking to the adjuster. Once suit is filed, every contact with the defense goes through the lawyers. An innocent conversation can produce a statement that's used against the client. So if an adjuster or a defense investigator reaches out, step in, stop the conversation politely, and tell your attorney the same day. To stay ahead, audit your files weekly against three measures: a process server confirmed within 48 hours of filing, draft discovery responses to your attorney at least 7 days before the court deadline, and a call to every litigation client at least once every 30 days, even when nothing has happened. Litigation is slow, and a client who feels forgotten stops answering just when you need them."
+    },
+    {
+      "page": 9,
+      "title": "Deposition Prep: The Pre-Deposition Audit",
+      "notes": "A client's deposition can shape the outcome of the case, so preparation starts with the file, not the client. The principle is simple: nothing the defense knows should surprise your attorney. Before any prep meeting, audit the file for landmines, anything the defense can use to make the client look dishonest. Start with prior medical history. Look through intake notes and records for earlier injuries to the same body parts. The defense will ask, and they usually already know. A client who answers openly about an old injury stays credible. A client who seems to hide one can lose the jury's trust in everything else. You'll see this on the John Doe file in the practice, where he had three chiropractic visits in 2021 for low-back stiffness. Next, re-read the interrogatory answers the client already signed. Spoken testimony has to match sworn written answers, because inconsistency is the defense's best tool. Then check the client's public social media. A claim of serious injury next to photos of a hike or a night of dancing can cost real money. Your job is to find these things, document them, and flag them to the attorney promptly. Deciding what to do about them is the attorney's call."
+    },
+    {
+      "page": 10,
+      "title": "Discovery Intake Meeting: Pillar 1, De-escalating Anxiety",
+      "notes": "Once the audit is done, the client comes in, or joins by video, for the prep meeting. The slide organizes that meeting around three pillars. Keep the division of roles clear as we go. The attorney leads the substance of deposition preparation. You run the logistics, the technology check and the document set, and you support the client's comfort and readiness. The first pillar is calming the client down. Why does that matter so much? Because most people's picture of the legal system comes from television, with angry judges and shouting lawyers. A frightened witness listens poorly, answers too fast and says more than they mean to. Calm clients make better witnesses. The script on the slide is a good model: this is not a courtroom drama. There's no judge, no jury and no shouting. It's a business meeting where the other side hears your story. And the line that tends to land best: you can't lose your case today, but you can protect it by staying composed. Reassure, but never promise outcomes or give legal advice about the case."
+    },
+    {
+      "page": 11,
+      "title": "Pillar 2: Essential Testimony Guidelines",
+      "notes": "The second pillar is the heart of deposition prep: practicing a few testifying habits until they're automatic, with mock questions to check whether the client really does them. In most firms the attorney runs that practice, and the case manager never coaches the content of testimony. What you need is to understand the habits, so you can support the sessions and recognize when a client is struggling. The first habit is the two-second pause. After every question, the client silently counts one, two, then answers. It breaks the defense attorney's rhythm, gives the client time to think, and gives our attorney a moment to object. The second is understanding the liar's trap. When the defense asks about prior injuries, they usually already know the answer from insurance databases. They're not asking for information. They're testing honesty, and a client who passes that test is far harder to attack. The third habit is to stop talking. Short, literal answers only. Asked whether they know what time it was, the answer is yes or no, not the time itself. Each of these habits protects the one thing a plaintiff can't replace: credibility."
+    },
+    {
+      "page": 12,
+      "title": "Pillar 3: Dress Code & Professional Demeanor",
+      "notes": "The third pillar is how the client looks and carries themselves, and it matters more than people expect. After the deposition, the defense attorney usually writes an evaluation report on the client for the insurance company. It's a review of the client as a witness: likable or not, believable or not, how a jury will react. The adjuster leans on that report when deciding what the case is worth, so appearance and demeanor have a real dollar value. The standard is simple. Dress as you would for a job interview or a funeral: neat, clean and respectful. That holds for a video deposition too, because the client is on camera the whole time. Be clear about what to leave out: flashy jewelry, expensive watches, and clothing with political or graphic slogans. The reason is consistency. If a client describes money trouble or serious pain and shows up in designer labels, the story and the appearance don't match, and the defense will notice. Give this guidance in writing in the prep packet, kindly and without judgment."
+    },
+    {
+      "page": 13,
+      "title": "Silent Traps — Drill A: The “Is That All?” Trap",
+      "notes": "Now two traps the defense likes to set. The slide frames them as mock drills for the prep session, which the attorney usually runs. Your job is to understand them so you can recognize them and reinforce the attorney's guidance. The first is the is-that-all trap. It sounds harmless. The defense attorney lists an injury or two and asks, so you only hurt your neck, correct? A nervous client says yes just to agree. But that yes can lock them in, and later they may be barred from raising other injuries, like the back or shoulder. Why does it work? Because injured people focus on what hurts most today, and forget symptoms that were real but quieter. This is also why the medical record matters so much. A complete, current record is the safety net under the client's memory. The better answer is honest and keeps the record open, something like: these are the main injuries that come to mind right now, but my complete medical records detail everything I've discussed with my doctors."
+    },
+    {
+      "page": 14,
+      "title": "Silent Traps — Drill B: The Thoughtful Silence",
+      "notes": "The second drill is about silence. After the client answers, the defense attorney simply says nothing and lets the quiet drag on. Why? Because most people can't stand an awkward pause, and they start filling it with more words. Those extra words are often exactly what the defense was hoping for: a new detail, an exaggeration, or something that contradicts an earlier answer. The principle is that a complete answer doesn't need decoration. So the habit is the opposite of what feels natural. Once the client has answered, they look at the attorney, or at the camera on a video deposition, and wait for the next question. The phrase on the slide says it well: embrace the awkwardness, that's their problem, not yours. This one feels strange the first time, which is why it gets practiced out loud in the prep session rather than just explained."
+    },
+    {
+      "page": 15,
+      "title": "Checklist: The Day Before the Deposition",
+      "notes": "The day before the deposition is about removing surprises, and there are three things to lock down. First, logistics. Confirm the date, the time and the location or video link with everyone involved: the client, the attorney and the court reporter. Confirm in writing, and test the link if it's a video deposition. Second, exhibits. Make sure the final medical records, invoices and property damage photos are organized and ready for your attorney, because nobody should be hunting for paper while the clock runs. Third, a backup way to reach the client. Phones get lost, numbers change, and people get stuck in traffic. If you can't reach the client on the morning of a deposition, it can mean a no-show, sanctions or costs, and a damaged relationship with the court. So keep a current number and a working emergency contact on file, and verify both. You'll see on the John Doe file in the practice how a client can go unreachable right before a deposition. None of this is complicated, but skipping it is how good preparation falls apart at the last minute."
+    },
+    {
+      "page": 16,
+      "title": "What Will the Defense Attorney Ask Me?",
+      "notes": "This is probably the first question every client asks: what are they going to ask me? The principle is that clients feel calmer, and testify better, when they know what's coming. The defense is allowed to ask about a broad range of things, but the questions usually fall into four buckets. The first is personal background: work history, where they've lived, and any past lawsuits. The second is the mechanics of the crash: the lane, the speed, the weather, what they saw, and how the impact felt. The third is medical history, both the injuries from this accident and anything they had before. The fourth is how the injury has changed daily life, work, hobbies and family. Walking a client through these buckets ahead of time takes the fear out of the unknown. It also helps you spot gaps. If the file is thin in one bucket, such as prior medical history, raise it with the attorney before the deposition, not after. The defense's likely topics shouldn't surprise the client on the day, and they shouldn't surprise you either."
+    },
+    {
+      "page": 17,
+      "title": "The 7 Golden Rules for Testifying: Rules 1–3",
+      "notes": "These next slides are the seven golden rules for testifying, written for the client. Start with the why. The defense is trying to get the client to contradict themselves, lose their temper or exaggerate, because any of those damages credibility, and credibility drives case value. Rule one is the foundation: always tell the truth. A case with weak spots can be managed. A case built on a lie usually can't. Prior accidents and injuries show up in insurance databases, and once a jury catches a plaintiff lying about one thing, it stops believing the rest. Rule two is to pause before answering, the same two seconds we talked about. It gives time to think, keeps the record clean, and gives the attorney room to object. Rule three is to answer out loud. A court reporter can't write down a nod, a shrug or an uh-huh, and that's just as true over video. An unclear record can be read the wrong way later. So the answer is yes or no, in words."
+    },
+    {
+      "page": 18,
+      "title": "Golden Rules 4 & 5",
+      "notes": "Rule four is never guess. The key is the difference between an estimate and a guess. An estimate rests on what the client actually saw or felt. A guess claims something they couldn't know. A passenger asked how fast the other car was going, for example, can only describe what they experienced. If they throw out a number, the defense will pick it apart, and that one bad answer can make the rest of their testimony look careless. Teach clients that I don't know and I don't recall are complete, honest answers, not failures. Rule five is to keep it short. Answer just the question asked, then stop. Asked what day of the week it happened, the slide's answer is a single word, not a story about why you remember it. Every extra detail is something new the defense can question, compare against the records, or use to open a fresh line of attack. The goal is to give them the smallest target possible."
+    },
+    {
+      "page": 19,
+      "title": "Golden Rules 6 & 7",
+      "notes": "Rule six should sound familiar: the silent trap, the same tactic from the drill. The defense attorney gets a short answer and then just waits, hoping the client starts rambling. Once the question is answered, the client sits quietly and waits for the next one. Rule seven is about mindset. Many clients walk in hoping to prove the other driver was a bad person, or to finally hear an apology. That's a very human feeling, especially when the other driver was clearly at fault. But a deposition isn't the place to argue the case. It's the defense gathering information and sizing up the witness. A client who tries to win there will only look combative, and that goes straight into the evaluation report. The proof of what happened lives in the evidence, and arguing it is the attorney's job at mediation or trial. The client's job is to be polite and calm, and to leave the legal battling to their attorney."
+    },
+    {
+      "page": 20,
+      "title": "Professional Presentation: Dress Code & Demeanor",
+      "notes": "Here's the client-facing version of the dress code, plus tone and body language. The reason behind it is the same as before. The insurance company uses the deposition to predict how a real jury will react to this person, and it sets its settlement value on that prediction. On clothing, the target is business casual: clean, respectful and serious about the claim. For men, a collared shirt, slacks or neat jeans without holes, and closed-toe shoes. For women, a professional blouse, slacks, a modest dress or a neat skirt. Leave out sweatpants, graphic tees, heavy jewelry, hats and athletic wear. On a video deposition, what's on camera still counts, including the background. On demeanor, there are two points. First, stay calm. If the defense gets under the client's skin and they snap, the report will say they're easily rattled and will look aggressive to a jury. Second, describe the pain honestly. Don't downplay it, and don't inflate it. A plain, factual account of what the client can and can't do is what sounds credible."
+    },
+    {
+      "page": 21,
+      "title": "What Happens When Your Lawyer Objects?",
+      "notes": "One more thing to prepare the client for, because it catches people off guard: objections. In the middle of a question, the client's attorney may suddenly say objection, followed by a short legal term like form or speculation. Clients often think something has gone wrong. It's routine. It's the lawyer putting a formal flag on the record to protect the witness and preserve the issue for later. The key instruction is to stop talking the instant the attorney speaks, even mid-sentence, and then listen. Most of the time, in about 95 percent of cases, the lawyer states the objection and then tells the client they can go ahead and answer. Occasionally, if a question intrudes on privileged or private matters, the attorney will instruct the witness not to answer. Then the client stays quiet and waits for the next question. Explaining this ahead of time prevents panic in the room. That wraps up deposition prep. Next, the documents that drive a lawsuit."
+    },
+    {
+      "page": 22,
+      "title": "Litigation Toolkit: The Complaint / Petition",
+      "notes": "Let's open the litigation toolkit. Here's the mindset shift. In pre-lit, documents are mostly something we track. In litigation, they're evidence, and a missing or misfiled one can put a trial at risk. So you need to know the five core documents well enough to recognize each one in a file instantly and know what clock it starts. We'll take them one per slide. First is the Complaint, which some courts call a Petition. It's the document that starts the lawsuit. It tells what happened, says the defendant was negligent, and formally asks for damages. The attorney drafts and signs it. Your role is to support it: assemble the filing set, check that names, dates and the court are right, and track the filing. Why does the filing date matter so much? Because it's the official start of the case, it's the proof that the lawsuit beat the Statute of Limitations, and it starts the clock on serving the defendant. Record it in the file and on the calendar the same day."
+    },
+    {
+      "page": 23,
+      "title": "Core Document: The Answer",
+      "notes": "Second is the Answer, the defense's formal response to the Complaint. Don't be surprised by what's in it. The defense will almost always deny liability and list affirmative defenses, often claiming the client was partly or fully at fault. Common ones are comparative negligence, meaning the client shares the blame, causation, meaning the injuries came from something else, like an old condition or a gap in treatment, and failure to mitigate, meaning the client didn't take reasonable steps to recover. This is where a liability dispute takes shape. The principle is to read the Answer as a road map. Each defense tells you what the other side plans to fight about, and therefore what evidence you need to gather or preserve. Make a simple list: each defense, and the records, photos, video, data or witnesses that answer it. Then share it with the attorney, who decides the strategy. You'll work exactly this kind of list on the John Doe file in the practice. The sooner the evidence is identified, the less likely it is to disappear."
+    },
+    {
+      "page": 24,
+      "title": "Core Document: Interrogatories",
+      "notes": "Third are Interrogatories, written questions from one side to the other, answered under oath. They come with a strict deadline, often 30 days, though you always confirm it under the court's rules. That's why the slide calls them the deadline clock, and the clock starts the moment they're served, not when someone gets around to reading them. The principle is to calendar on arrival. Log the date of service, calculate the response date, add reminder dates ahead of it, and tell the attorney. Then get the client scheduled for a Discovery Intake Meeting right away. Waiting is the mistake. Answers drafted in a rush are where errors creep in, and those errors are sworn. Late answers can lead to motions, court orders and penalties against the client. The earlier you start, the more time there is to get the answers right and to the attorney for review well before the deadline."
+    },
+    {
+      "page": 25,
+      "title": "Core Document: Requests for Production",
+      "notes": "Fourth are Requests for Production. Where interrogatories ask questions, these ask for things: medical records, payroll records, photos, even social media downloads. This one lands squarely on you. You're responsible for gathering every item requested. The best practice is to work line by line. Build a simple tracking list from the requests, note what the file already holds from the pre-lit work, and chase down the rest in writing, with follow-up dates. Never hand over anything without the attorney's review, because some requests may be objectionable. And remember that what we produce becomes evidence. An incomplete production can lead to motions to compel, and records left out may be barred later. Getting it right matters just as much as the client's written answers."
+    },
+    {
+      "page": 26,
+      "title": "Core Document: Requests for Admission",
+      "notes": "The fifth document is the one to fear most: Requests for Admission, or RFAs. These are statements the other side asks you to either admit or deny, something like, admit that you were speeding. Here's the danger. In many courts, if RFAs aren't answered by the deadline, they can be deemed admitted, meaning the court treats them as true without any proof. Think about what that means. A statement that goes to the heart of a liability defense, such as fault for the crash, could be established simply because a response was late. That can end a case, and it's a classic source of malpractice claims. So when RFAs arrive, treat them as urgent. Calendar the deadline immediately, tell the attorney the same day, and track the draft responses until they're served. That's why RFAs get special priority in the KPIs coming up."
+    },
+    {
+      "page": 27,
+      "title": "Critical Processes 1 & 2: Service and Docketing",
+      "notes": "Now that you know the documents, let's look at the processes you'll run every week. Court procedures are rigid, so these have to become routine. Process one is service of process. Filing means nothing until the defendant is legally notified, so you manage service like a pipeline. The flowchart shows the steps: get the summons issued and signed by the clerk, assign a process server and send the papers, follow up every few days while watching for a defendant who's dodging, and file proof of service once the signed affidavit comes back. A case can stall on day one if nobody owns this pipeline, and most courts set a deadline for completing service. Process two is e-filing and docketing. Every filing in the case, from either side, creates a docket entry. Check the docket yourself every week, and don't rely only on email notices. If a Motion to Dismiss notice lands in your spam folder, the clock is still running against you. When you find something new, save it, calendar it and tell the attorney."
+    },
+    {
+      "page": 28,
+      "title": "Critical Process 3: Third-Party Subpoenas",
+      "notes": "The third weekly process is subpoenas to third parties. Sometimes a hospital, a phone company or an employer simply won't release records voluntarily, even with a signed authorization. A subpoena gives us the legal power to require it. The flow has four steps. First, you draft the court-approved form, the Subpoena Duces Tecum, which is a command to produce documents. The attorney reviews and signs or approves it. Second, before it goes to the third party, a copy goes to opposing counsel. Most states require advance notice, often 5 to 10 days, so check your local rules. Skipping that notice can get the subpoena thrown out and the records excluded. Third, a process server formally delivers it to the facility's Registered Agent or records custodian. And fourth, don't just wait for the records. Call the facility's legal or records department about 5 days before the deadline to confirm they're being gathered. That follow-up call is often the difference between records that arrive on time and a deadline that slips."
+    },
+    {
+      "page": 29,
+      "title": "The 3 Golden Rules of File Maintenance",
+      "notes": "Good litigation work depends on a clean file, and these three rules keep it that way. Rule one: once suit is filed, keep pre-lit and lit separate. Give the litigation side its own folders for pleadings, discovery sent and received, motions and subpoenas. Mixing months of adjuster letters in with court filings is how a deadline-bearing document gets buried and missed. Rule two: treat the Scheduling Order like the Bible. The court issues it early in the case, and it sets the dates everything else hangs on, such as expert disclosures, the end of discovery, mediation and trial. Put it at the front of the file, and enter every date on the master calendar with warnings at 30, 14 and 7 days out. Rule three: get every extension in writing. If your attorney agrees on a call to give the other side more time, a phone agreement means nothing to the court if there's a dispute later. Send a short confirming email with the new date, save it to the file, and update the calendar the same day. These three habits protect the client, the attorney and you."
+    },
+    {
+      "page": 30,
+      "title": "KPIs for Document Management",
+      "notes": "Here's how you'll measure your document management, with three habits. First, the 48-hour docket rule. Anything that comes in from the court or opposing counsel gets saved into the case management system and put on the calendar within 48 hours. The reason is simple: a deadline you don't know about is a deadline you'll miss. Documents that sit in a pile or an inbox are how firms get sued. Second, treat Requests for Admission like a structural fire. You just saw why. The moment an RFA lands on your desk, the assigned attorney hears about it, that same hour, and the response date goes on the calendar with reminders. Third, review every outstanding subpoena every 10 days. Third parties are slow, and they don't share your deadlines. That regular check is your built-in proof that they're actually complying, and it gives you time to escalate to the attorney if they aren't. Together, these three habits turn the rules we just covered into a routine you can run without thinking."
+    },
+    {
+      "page": 31,
+      "title": "Deep-Dive: The Complaint / Petition",
+      "notes": "Now we go one level deeper. It's not enough to know a document's name. A strong litigation case manager knows how each one is built and what can go wrong with it. So let's take the Complaint apart. The attorney handles the legal arguments, and you make sure the facts underneath are solid. The table shows five sections. The caption names the court, the parties and the case number. Jurisdiction explains why this court can decide the case. The factual allegations tell the story of the incident. The causes of action name the legal claims, such as negligence. And the prayer for relief is the request for compensation. Before it goes to the attorney for signature, run three checks. Is the filing date safely inside the Statute of Limitations, with margin to spare? Is the defendant's exact legal name verified, through the Secretary of State, property records or vehicle records? Suing the wrong person, or an individual when the owner is really a business, can mean a dismissed case and a lost claim if the deadline has passed. And if the defendant is a business, have you found its Registered Agent for service? Document each check in the file, so anyone can see it was done and how."
+    },
+    {
+      "page": 32,
+      "title": "Written Discovery: Interrogatories, RFPs, and RFAs",
+      "notes": "Let's revisit written discovery, from both directions. When a discovery packet arrives from the other side, it can't sit in an inbox. It gets broken down and calendared right away. The flow shows two things happening at once. You calculate the due date, typically 30 days from service, and you pull the client file to see what was already gathered in pre-lit, so you don't start from zero or ask the client for something you already have. Then you bring the client in for a discovery intake conference, about an hour, to work through the answers together, and the draft goes to the attorney for review. Now flip it around. Our own discovery to the defendant is just as important, because it's how we learn what the other side knows and what money is really available. When the attorney asks you to draft interrogatories, the slide names three baseline topics. Insurance coverage, including excess and umbrella policies. Whether the defendant was working or running an errand for an employer at the time, which can bring in another source of coverage. And whether they've hired an investigator to follow or film the client. Calendar the response date on outgoing discovery too, and follow up if it passes."
+    },
+    {
+      "page": 33,
+      "title": "Master Timeline & Deadline Calculations",
+      "notes": "This slide is about something that sounds simple but isn't: counting days. In litigation, being one day late can get a case dismissed with prejudice, meaning it can never be filed again. So you have to know how legal time is calculated. The general rule in most courts is that you don't count the day of the event that starts the clock, but you do count the last day. Many rules also move a deadline that lands on a weekend or court holiday to the next business day. Then watch for the mailbox trap. When something is served by mail or electronic portal, many states add 3 days to respond. Always confirm your local rules, because they differ. The matrix shows how one event triggers the next: filing starts the clock on service, service starts the clock on the Answer, discovery starts the clock on responses, and a motion starts the clock on the opposition. The ranges vary by court. The best practices are to write the calculation into the file, have a second person or the attorney check it, and calendar reminders ahead of the date, not just on it."
+    },
+    {
+      "page": 34,
+      "title": "The Process Server & Evading Defendant Protocol",
+      "notes": "What happens when a defendant doesn't want to be found? It's more common than you'd think. Some people move without leaving a forwarding address, stop answering the door, or even quit their jobs to avoid service. And if they aren't served by the court's deadline, the judge can dismiss the case for Want of Prosecution. So you need a protocol, and you start it early, not when the deadline is close. Log every failed attempt with the date, time and what the server learned, because those notes may later support a request to the court. Step one on the flowchart is a skip trace, a background search to find where someone actually lives now. Step two is varying the server's hours, trying early morning, evening and weekends. And if those fail, the attorney can ask the court to allow alternative service, like posting on the door, mail, or in some courts even social media. You'll see on the John Doe file in the practice how a skip trace found a defendant who had moved. Keep the attorney informed at each step."
+    },
+    {
+      "page": 35,
+      "title": "Subpoena Duces Tecum: Execution Strategy",
+      "notes": "Let's take a closer look at the Subpoena Duces Tecum, our tool for making reluctant third parties hand over evidence. The biggest mistake is asking for too much. A subpoena demanding all records of any kind invites a Motion to Quash, with the other side calling it a fishing expedition, and the delay can cost you a discovery deadline. The principle is to be narrow and precise: exactly which records, about which person, for which dates. The slide's sample wording, limited to emergency room records, triage notes and imaging for the accident date only, is the model. A narrow request is easier to defend, faster for the facility to fill, and protects the client's unrelated private history. The workflow ties back to what we covered earlier. Draft the form with the precise list attached as Exhibit A, and get the attorney's approval. Give opposing counsel its copy before the third party gets theirs. Have the process server personally deliver it to the records custodian or Registered Agent. And don't forget the invoice check. Facilities charge for copies, so track, pay and log those invoices right away to keep the request moving."
+    },
+    {
+      "page": 36,
+      "title": "Litigation File Architecture",
+      "notes": "Remember the rule about separating pre-lit from lit? This slide shows what that looks like. The principle is uniformity. If every litigation file across the firm is set up the same way, anyone can open any file and find what they need in seconds, whether you're out sick, on vacation, or the file changes hands. And this structure goes in place the moment a lawsuit is filed, not months later. The master folder carries the client's last name and first name. Under it are five sub-folders that follow the life of the case. Pleadings holds the filed Complaint, the summons and the Answer with its affirmative defenses. Service documents holds the executed Affidavit of Service. Discovery gets two folders, one for what we sent the defendant and one for what they sent us, along with the client's verified responses. And subpoenas holds each subpoena with its proof of service. Name every file clearly, with the document and the date, and save it as soon as it arrives. File as you go, and the structure does a lot of the organizing for you."
+    },
+    {
+      "page": 37,
+      "title": "Advanced KPIs for Litigation Case Managers",
+      "notes": "Let's wrap up the litigation section with three advanced KPIs, the standards that separate a solid litigation case manager from a great one. The first is zero defaults. No discovery or motion deadline ever passes without either a filed response or a signed, written extension from opposing counsel. A default can mean deemed admissions, barred evidence or a dismissed case, and there's no fixing it afterward. The second is the 14-day service milestone. If a defendant still hasn't been served 14 days after the process server received the packet, don't keep waiting. Order a skip trace and update your attorney. Time spent hoping is time lost against the service deadline. The third is the clean discovery check. Before a draft response goes to your attorney, every blank is filled in and a signature-ready verification page is attached. Your attorney's review time is expensive, and it should go to substance, not to chasing missing pieces. Track these three across your caseload every week."
+    },
+    {
+      "page": 39,
+      "title": "Property Damage: Types of Damages You Can Recover",
+      "notes": "Now the second part of today, property damage in litigation. When someone's negligence or intentional act harms property, whether that's real estate like a house or personal property like a car, the law tries to make the owner whole again financially. That's the key idea. The goal isn't a windfall. It's putting the person back where they were before the incident. The table sorts recoverable damages into three kinds. Economic, or special, damages are losses you can put a number on, like medical bills, lost wages, lost earning capacity and rehab costs. Non-economic, or general, damages are real but harder to measure, like pain and suffering, emotional distress and loss of consortium, the strain on close relationships. And punitive damages exist to punish especially reckless or intentional conduct and deter it, and they're only available in limited situations. Why does this matter to you? Because every category has to be proven, and proof comes from the file: bills, wage records, estimates, photos and the client's own account. Also check who actually owns the damaged property. The owner is the one with the property claim, and it may not be your client. You'll see this on the John Doe file in the practice."
+    },
+    {
+      "page": 40,
+      "title": "Calculating the Value: The “Lesser Of” Rule",
+      "notes": "Knowing the categories is one thing. The real fight in a property damage case is usually over the number. Courts use set formulas, and the first is the lesser-of rule. For personal property like a car, compare two figures: the cost to repair, and the drop in value, meaning what it was worth before minus what it's worth after. The award is usually the smaller of the two. The slide's example: a car worth five thousand dollars with seven thousand dollars in repairs gets capped at its value and treated as totaled. This is also where insurers apply a total-loss threshold, a percentage of value above which they won't repair. Check the rule that applies in your state and in the policy. Best practices follow from the formula. Get written estimates, save every supplement, and keep a pre-loss valuation in the file. Photos from before and after help, too. And remember the make-whole principle at work: the owner is restored, not enriched. Any position the firm takes on value is the attorney's decision."
+    },
+    {
+      "page": 41,
+      "title": "Calculating the Value: Sentimental or Special Value",
+      "notes": "What about something that means far more to the owner than its market price? Standard law looks at fair market value, so sentimental value usually doesn't move the number. That can be hard for a client to hear, so explain it gently and plainly. There's a narrow exception. Some jurisdictions allow extra recovery when an item has a unique, special value to its owner, but you have to show the defendant knew about that value before the incident, or acted intentionally. Check the law in your state, and let the attorney decide whether a claim like that is worth making. Beyond sentimental value, watch for other lines that often get disputed, such as loss of use while the owner had no vehicle, and diminished value, the value a car loses even after a proper repair. Document the days without a car, the rental costs, and any independent appraisal. And remember, any offer or compromise to resolve a property claim needs the attorney's authority."
+    },
+    {
+      "page": 42,
+      "title": "Thank You!",
+      "notes": "That brings us to the end of Day 5. Today we took a case inside the courthouse. We saw why the rules change once suit is filed, how to start a lawsuit cleanly with timely filing and proper service, and how to keep discovery accurate, verified and on time. We prepared a client for a deposition, from the file audit to the golden rules, and built your toolkit of core documents, processes and deadline calculations. Then we looked at how property damage is valued. If there's one idea to take away, it's this: in litigation, the calendar and the record are everything. Next, you'll put these principles to work on the John Doe file. Thank you for your work today."
+    }
+  ]
+}

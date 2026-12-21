@@ -173,7 +173,7 @@ None.
 
 `/api/account-merge` · `/api/ai` · `/api/ai-check` · `/api/auth/admin` · `/api/auth/portal` · `/api/auth/refresh` · `/api/auth/status` · `/api/auth/tool-ticket` · `/api/auth/trainee` · `/api/checkin` · `/api/claude` · `/api/drive` · `/api/kc-reset` · `/api/kc-restore` · `/api/ranking` · `/api/share/get` · `/api/storage/delete` · `/api/storage/get` · `/api/storage/get-many` · `/api/storage/list` · `/api/storage/set` · `/api/version` · `/blueprint.pdf` · `/report` · `/report.html` · `/version`
 
-## Node checks (88)
+## Node checks (89)
 
 | Check | What it covers |
 |---|---|
@@ -242,6 +242,7 @@ None.
 | `narration-captions.cjs` | Every narrated Canva deck page's notes (build/videoslide/dayN.json) say the words its narrated video says: the page's captions in decks/dayN/dayN-narrated.vtt, word for word (punctuation, case and whitespace aside) |
 | `portal-uid-ticket.cjs` | 🪪 A trainee's tool ticket carries u (their Portal account id, set only from the Portal's own ticket) or is refused; who a trainee is (name, batch, portalUid, the uid index) is never theirs to write |
 | `practises-order.cjs` | Every Skill Activity practices a lesson the course still teaches, on its own day before it or on an earlier day (never a later one), and the lesson's skill is on its slides (its deck pages, or its drawn slides) |
+| `principles-scripts.cjs` | the draft principle scripts (build/videoslide/principles/dayN.json) cover the same slides as the live notes, each with notes |
 | `progress-merge.cjs` | A progress:<id> write keeps the stored day-progress attempts the incoming snapshot lacks, and is stamped with the Worker's time (serverAt), the device's savedAt untouched |
 | `r2-docs.mjs` | Documents served from R2 (ranges, 304s, static assets as the fallback) |
 | `r2-types.cjs` | Every file the R2 upload sends (decks/, documents/) has its content type in .github/scripts/r2-sync.mjs, so none goes up as application/octet-stream (a caption track or a stylesheet sent as that doesn't load) |
