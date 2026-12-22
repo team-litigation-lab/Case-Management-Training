@@ -10532,6 +10532,8 @@ function safeDoc(doc){
   return doc;
 }
 function buildAndSavePdf(title, subtitle, bodyLines, filenameBase){
+  // (the page's own copy of the PDF library is from one CDN: when it didn't load, ensureJsPdf tries the other first)
+  if(!(window.jspdf && window.jspdf.jsPDF)){ ensureJsPdf().then(ok => ok ? buildAndSavePdf(title, subtitle, bodyLines, filenameBase) : toast("Couldn't load the PDF tools — check your connection and try again.")); return; }
   const { jsPDF } = window.jspdf;
   const doc = safeDoc(new jsPDF({unit:"pt", format:"letter"}));
   drawPdfHeader(doc, title, subtitle);
@@ -11060,6 +11062,7 @@ ${n.content}
 window.getAIFeedback = getAIFeedback;
 
 function downloadNotesPdf(){
+  if(!(window.jspdf && window.jspdf.jsPDF)){ ensureJsPdf().then(ok => ok ? downloadNotesPdf() : toast("Couldn't load the PDF tools — check your connection and try again.")); return; }
   const { jsPDF } = window.jspdf;
   const doc = safeDoc(new jsPDF({unit:"pt", format:"letter"}));
   drawPdfHeader(doc, "My Notes & Action Plan", state.traineeName||"LSH Trainee");
