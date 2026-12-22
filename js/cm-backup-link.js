@@ -68,9 +68,9 @@ async function loadStandard(){
   paint();
 }
 
-let isOpen = false, url = "";
-function open(){ isOpen = true; if(!STD) loadStandard(); paint(); setTimeout(()=>{ const b = document.querySelector("#cmBackupLink .bkl-x"); if(b) try{ b.focus(); }catch(e){} }, 0); }
-function close(){ isOpen = false; paint(); }
+let isOpen = false, url = "", opener = null;
+function open(){ opener = document.activeElement; isOpen = true; if(!STD) loadStandard(); paint(); setTimeout(()=>{ const b = document.querySelector("#cmBackupLink .bkl-x"); if(b) try{ b.focus(); }catch(e){} }, 0); }
+function close(){ isOpen = false; paint(); const o = opener; opener = null; if(o && o.isConnected && typeof o.focus === "function") try{ o.focus(); }catch(e){} }   // focus back where it was, on 🔗 Link Backup
 function input(v){ url = String(v || ""); }
 function link(){
   const v = String(url || "").trim();
@@ -218,7 +218,16 @@ function paint(){
 }
 
 // Escape closes it wherever the focus is (a repaint, when the structure arrives, puts the focus back on ✕)
-document.addEventListener("keydown", e=>{ if(isOpen && e.key === "Escape"){ e.preventDefault(); close(); } });
+document.addEventListener("keydown", e=>{
+  if(!isOpen) return;
+  if(e.key === "Escape"){ e.preventDefault(); close(); return; }
+  if(e.key !== "Tab") return;   // a modal dialog: Tab cycles inside it, never onto the page behind
+  const f = [...document.querySelectorAll("#cmBackupLink .bkl-card a[href], #cmBackupLink .bkl-card button:not([disabled]), #cmBackupLink .bkl-card input, #cmBackupLink .bkl-card [tabindex]:not([tabindex='-1'])")].filter(x => x.offsetParent !== null);
+  if(!f.length) return;
+  const first = f[0], last = f[f.length - 1], a = document.activeElement, inside = a && a.closest && a.closest("#cmBackupLink");
+  if(e.shiftKey && (a === first || !inside)){ e.preventDefault(); last.focus(); }
+  else if(!e.shiftKey && (a === last || !inside)){ e.preventDefault(); first.focus(); }
+});
 
 window.CMBackupLink = {open, close, input, link, panel, openDrive, submit, measure};
 

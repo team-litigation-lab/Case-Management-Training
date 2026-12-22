@@ -4464,7 +4464,10 @@ function caseFlowPractice(){
     const sessionTools = open ? Object.keys(firstFor).map(id => toolChip(id, firstFor[id].blockId)).filter(Boolean).join("") : "";
     // the module's Practice, in the order the work happens, grouped under each activity's heading
     const groups = [];
-    d.lessons.forEach((l, li) => { if(l.cf.block.kind !== "activity") return; const t = l.cf.heading.replace(/^Skill Building:\s*/, ""), last = groups[groups.length - 1];
+    // in the deck's order, the one the 🧪 Practice Lab and the slides use (js/cm-task-lab.js actsOf): d.lessons can differ (2.9 before 2.8)
+    const seen = []; try{ if(typeof buildDaySlides === "function") buildDaySlides(d).forEach(sl => { if(typeof sl.lessonIndex === "number" && !seen.includes(sl.lessonIndex)) seen.push(sl.lessonIndex); }); }catch(e){}
+    const rank = li => { const k = seen.indexOf(li); return k < 0 ? 1e6 + li : k; };
+    d.lessons.map((l, li) => [l, li]).sort((x, y) => rank(x[1]) - rank(y[1])).forEach(([l, li]) => { if(l.cf.block.kind !== "activity") return; const t = l.cf.heading.replace(/^Skill Building:\s*/, ""), last = groups[groups.length - 1];
       if(last && last.title === t) last.acts.push({b: l.cf.block, li}); else groups.push({title: t, acts: [{b: l.cf.block, li}]}); });
     // one screen: every activity a compact tile (its topic, title, tool and documents; the output on hover), in a grid
     // the daily loop (js/cm-day-loop.js): the day's one Skill Building marked 🎯, every other activity a side exercise
@@ -4489,7 +4492,7 @@ function caseFlowPractice(){
     typeof openTool === "function" ? `<button class="btn btn-ghost btn-sm" onclick="openTool('cms',null,'library=1')">📚 CMS Training Library</button>` : "",
     typeof openCms === "function" ? `<button class="btn btn-ghost btn-sm" onclick="openCms()">🗂 Open LSH CaseWorX</button>` : ""].join("");
   // one screen: a single header line, the day tabs, then the day's tiles; the any-day links ride in the header
-  return `<div class="cf-px-page"><div class="cf-px-head"><h1>🧪 Practice <span>The Case Flow Skill Activities, on ${E(CF.case.style)}: each opens on its slide.</span></h1><div class="cf-px-any">${any}</div></div>
+  return `<div class="cf-px-page"><div class="cf-px-head"><h1>🧪 Practice <span>The Case Flow Skill Activities, on ${E(CF.case.style)}: each opens in the 🧪 Practice Lab.</span></h1><div class="cf-px-any">${any}</div></div>
     ${tabs}
     ${days}</div>
 `;
