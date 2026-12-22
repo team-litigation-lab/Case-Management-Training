@@ -180,7 +180,7 @@ None.
 
 `/api/account-merge` · `/api/ai` · `/api/ai-check` · `/api/auth/admin` · `/api/auth/portal` · `/api/auth/refresh` · `/api/auth/status` · `/api/auth/tool-ticket` · `/api/auth/trainee` · `/api/checkin` · `/api/claude` · `/api/cms-file` · `/api/drive` · `/api/kc-reset` · `/api/kc-restore` · `/api/ranking` · `/api/share/get` · `/api/storage/delete` · `/api/storage/get` · `/api/storage/get-many` · `/api/storage/list` · `/api/storage/set` · `/api/version` · `/blueprint.pdf` · `/report` · `/report.html` · `/version`
 
-## Node checks (95)
+## Node checks (96)
 
 | Check | What it covers |
 |---|---|
@@ -196,6 +196,7 @@ None.
 | `ai-key-fingerprint.cjs` | 🤖 The AI check shows a fingerprint of the gateway key this site sends (its length and SHA-256 prefix, never the key), the same one the page works out for a pasted value; a key the Portal refuses is said even when this Worker's own Gemini keys carry the grading |
 | `ai-keys.mjs` | Gemini key pool (every numbered key is used, keys take turns, a key out of credits rests; Google answered by the test) |
 | `asset-cache.cjs` | Scripts and stylesheets are kept by the browser (_headers: a year, immutable), so every page that loads one is stamped with its fingerprint (served through the Worker), and nothing but a script or stylesheet sits in js/ or css/ without its own rule |
+| `auto-grade-day.cjs` | ⚡ The auto-grade's daily limit (js/cm-auto-grade.js: MAX_FAILS_DAY, MAX_CALLS_DAY) turns over at midnight Eastern, the course's day (the Time In's), not at midnight UTC, which is mid-afternoon or evening for the trainees |
 | `auto-grade-drive.cjs` | A Backup Drive with something new is graded within the hour, with no one pressing Grade now: the hourly scheduled run picks only the drives whose trainee did something since it last looked, keeps to the run's budget and carries on the next hour; its 07:00 UTC firing is the nightly run |
 | `batch-fix.cjs` | A Batch ID corrected on the Portal reaches the trainee's record (a merged account), and nothing else changes |
 | `batch-id.cjs` | Batch IDs are B + MMDDYY (the page and the Worker read them the same way; older codes keep working) |
