@@ -278,7 +278,7 @@ None.
 | `worker-guards.cjs` | Worker guards (a renewal stays on the trainee's own record, a trainee's review is the auto-review, certificates are their own, a bad body is a 400) |
 | `worker-null-body.cjs` | A JSON body that isn't an object (null, a number, a string, a list) is never a 500 on any Worker route, signed in or not, trainee or trainer |
 
-## Browser checks (103)
+## Browser checks (104)
 
 | Check | What it covers |
 |---|---|
@@ -348,6 +348,7 @@ None.
 | `one-screen.cjs` | Every page fits one screen (the window never scrolls; a long page scrolls inside its body) |
 | `open-lessons.cjs` | 🔓 Open Lessons (the trainer opens a Case Flow day for a batch or one trainee; the trainee sees it; a trainee can't write it) |
 | `pdf-fallback.cjs` | A PDF download works when the page's own copy of the PDF library didn't load (cdnjs down: the jsDelivr copy is fetched first): Presenter view's ⬇ Speaker Notes (PDF), and Notes' ⬇ Download All Notes (PDF) |
+| `portal-names.cjs` | A Portal name with a comma, digit or bracket (or over 60 characters) signs in, opening Admin leaves trainee records as they are, and a missing AI key fails at once |
 | `practice-tools.cjs` | One tools access per Practice Lab session (not on every activity row) |
 | `presenter-late-addon.cjs` | Presenter view on a slow connection: a slide drawn by an add-on script (Day 1's Backup File Maintenance card, js/cm-task-lab.js) is right in the slides window even when the presenter's slide arrives before that script has loaded |
 | `presenter-slow-load.cjs` | Presenter view on a slow connection: the slides window shows the presenter's slide even when the presenter answers before the page has finished loading |

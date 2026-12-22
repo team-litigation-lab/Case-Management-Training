@@ -177,11 +177,11 @@ function rowHtml(x, ncol){
     x.status === "pending" ? `<button type="button" class="btn btn-sm btn-ghost at-danger" onclick="rejectTrainee('${J(id)}')">Reject</button>` : "",
     `<button type="button" class="btn btn-sm btn-ghost at-danger" onclick="cmAudit.revoke('${J(id)}')">Revoke</button>`].join("");
   const alertsN = a.loaded && window.cmCaseAlerts ? cmCaseAlerts.openFor(r).length : 0;
-  const flags = `${r.flaggedInvalidInput ? `<span class="at-flag bad">⚠ invalid input removed</span>` : ""}${alertsN ? `<button type="button" class="at-flag bad at-alerts" onclick="cmCaseAlerts.open()" title="Open the case-file alerts list">🚨 ${alertsN} case-file alert${alertsN === 1 ? "" : "s"}</button>` : ""}`;
+  const flags = `${r.flaggedInvalidInput ? `<span class="at-flag bad">⚠ invalid input removed</span>` : ""}${r.unusualInput ? `<span class="at-flag bad" title="The name or Batch ID has characters the sign-in form wouldn't take. Nothing was changed.">⚠ unusual name or batch</span>` : ""}${alertsN ? `<button type="button" class="at-flag bad at-alerts" onclick="cmCaseAlerts.open()" title="Open the case-file alerts list">🚨 ${alertsN} case-file alert${alertsN === 1 ? "" : "s"}</button>` : ""}`;
   return `<tr class="at-row${open ? " open" : ""} st-${x.status}" data-id="${E(id)}">
     <th scope="row" class="at-c-name"><div class="at-who"><button type="button" class="at-name" aria-expanded="${open}" onclick="cmAudit.toggle('${J(id)}')" title="${E(nameOf(r).slice(0, 200))}: ${open ? "close" : "open"} their detail (feedback, certificate, scorecard)">${open ? "▾" : "▸"} ${E(nameOf(r).slice(0, 60))}${nameOf(r).length > 60 ? "…" : ""}</button>${reset}</div>
       <div class="at-id">${E(String(id).slice(0, 48))}</div>${flags}</th>
-    <td class="at-nw">${r.batch ? E(cleanBatch(r.batch)) : `<span class="at-dim">—</span>`}</td>
+    <td class="at-nw">${r.batch ? E(cleanBatch(r.batch) || r.batch) : `<span class="at-dim">—</span>`}</td>
     <td class="at-c-st">${status}</td>
     <td>${a.loaded ? `<div class="at-now">${E(relabel(a.where))}</div>` : loading}<div class="at-dim" title="${E(r.lastActive ? new Date(r.lastActive).toLocaleString() : "")}">${r.lastActive ? E(ago(r.lastActive)) : "never active"}</div></td>
     <td>${a.loaded ? `<div class="ad-cells">${a.days.map(dayCell).join("")}</div><div class="at-dim">${x.day.done}/${x.day.total} passed</div>` : loading}${chip ? `<div class="at-ol">${chip}</div>` : ""}</td>
