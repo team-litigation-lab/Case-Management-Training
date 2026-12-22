@@ -180,7 +180,7 @@ None.
 
 `/api/account-merge` · `/api/ai` · `/api/ai-check` · `/api/auth/admin` · `/api/auth/portal` · `/api/auth/refresh` · `/api/auth/status` · `/api/auth/tool-ticket` · `/api/auth/trainee` · `/api/checkin` · `/api/claude` · `/api/cms-file` · `/api/drive` · `/api/kc-reset` · `/api/kc-restore` · `/api/ranking` · `/api/share/get` · `/api/storage/delete` · `/api/storage/get` · `/api/storage/get-many` · `/api/storage/list` · `/api/storage/set` · `/api/version` · `/blueprint.pdf` · `/report` · `/report.html` · `/version`
 
-## Node checks (93)
+## Node checks (94)
 
 | Check | What it covers |
 |---|---|
@@ -274,6 +274,7 @@ None.
 | `trainee-identity.cjs` | A renamed or re-batched Portal ticket with the same uid opens the trainee's existing record (the uid index), and B250926 / B092526 (the same day, as batchShow shows it) resolve to one id |
 | `trainer-save-no-rollback.cjs` | 🏅 A trainer's save of the 40% (feedback:<id>.caseFlow) never writes trainee:<id> back from a copy a stale edge served, so the trainee's newer Knowledge Check and work survive; the 40% still reads on the record at once, and a trainer's own write of the record stands |
 | `trainer-score-stale.cjs` | 🏅 A trainer's 40% (feedback:<id>.caseFlow) survives a trainee's write to feedback:<id> made from a copy read before the trainer saved (KV reads can be up to 60 s stale), so the record's t and Composite stay the trainer's |
+| `video-drawn.cjs` | Each Case Flow day's narrated video has the day's drawn lesson slides too (the lessons no Canva page teaches), in teaching order, each with its picture, its narration and its start |
 | `vm-answer-keys.cjs` | voicemail answer keys grade a correct answer right: the number as heard, a "no" not taken for a "yes", audit kinds |
 | `worker-guards.cjs` | Worker guards (a renewal stays on the trainee's own record, a trainee's review is the auto-review, certificates are their own, a bad body is a 400) |
 | `worker-null-body.cjs` | A JSON body that isn't an object (null, a number, a string, a list) is never a 500 on any Worker route, signed in or not, trainee or trainer |

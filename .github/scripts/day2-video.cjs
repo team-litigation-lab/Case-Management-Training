@@ -15,7 +15,7 @@ const spec = JSON.parse(fs.readFileSync(path.join(__dirname, '../../build/videos
 
 (async () => {
     if (spec.day !== DAY || !spec.video) fail(`build/videoslide/day2.json should name day ${DAY} and its video`);
-    const inVideo = spec.slides.length;
+    const inVideo = spec.slides.length + (spec.video.drawn || []).length;   // the deck's pages and its drawn lesson slides (video.drawn)
     if (spec.slides.some(s => /^Skill Building/i.test(s.title))) fail('a Skill Building page is in the Day 2 video');
     const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
     const page = await browser.newPage({ viewport: { width: 1366, height: 768 } });

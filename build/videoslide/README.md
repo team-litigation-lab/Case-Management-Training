@@ -55,6 +55,21 @@ The deck and its video are embedded in the course from the same `dayN.json`:
   it). The day card shows ▶ Video once a trainer unlocks it (Admin → 🔓 Open Lessons → 🎬 Unlock Videos), 🔒 Video until then.
 - The page images are `decks/dayN/NN.webp` (1600×900). The video must stay under 25 MB to be served by the site.
 
+## The drawn lesson slides in the videos
+
+A lesson no Canva page teaches (in no day's `lessons`) is its own drawn slide on the platform, and its day's video teaches
+it too, after the deck's last teaching page (before the Thank You page), in teaching order. `video.drawn` in `dayN.json`
+lists them: the lesson and its slide (`view`, The Rules), its title (the chapter's name), the page it follows (`after`),
+its picture and its `start` in the video. The pictures, `decks/dayN/drawn/NN-<lesson>.webp` (1600×900), are the slides as
+the shared slides window draws them (Presenter view → the slides window, at 1600×900); they are not the `NN.webp` deck
+pages and are on no slide of their own. The narration is the slide's `narration` in `build/case-flow/scripts/dN.json`:
+spoken prose written like the deck notes (the principle, why it matters, the best practices; John Doe in one sentence at
+most), which 🖥 Presenter view shows as the slide's script, its talking points after it. `make_video.py` reads it from
+there and prints the drawn slides' starts after `video.starts`: put each in its `video.drawn` entry's `start`, then run
+`node build/videoslide/deck-slides.cjs` (each is a chapter named by its lesson). `--web` encodes the web copy again with a
+lighter voice track and picture (CRF 32 and 32 kb/s, and so on) until it is under 25 MB.
+`.github/scripts/video-drawn.cjs` checks it all; `narration-captions.cjs` checks the narration against the captions.
+
 After changing `lessons`, the notes, or the video, run:
 
 ```bash

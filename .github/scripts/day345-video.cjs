@@ -72,7 +72,8 @@ function fileChecks({ n, id, spec }) {
             if (!new RegExp(`/decks/day${n}/day${n}-narrated\\.mp4$`).test(v.src)) fail(`the viewer should play decks/day${n}/day${n}-narrated.mp4: ${v.src}`);
             if (v.h264 && (v.ready < 1 || !(v.dur > 60))) fail(`the Day ${n} video doesn't load: readyState ${v.ready}, duration ${v.dur}`);   // CI's Chromium has no H.264 (CLAUDE.md)
             if (!v.tracks) fail(`the Day ${n} video has no captions track`);
-            if (v.chapters !== spec.slides.length) fail(`the Day ${n} viewer should list ${spec.slides.length} slides as chapters: ${v.chapters}`);
+            const nCh = spec.slides.length + (spec.video.drawn || []).length;   // the deck's pages and its drawn lesson slides (video.drawn)
+            if (v.chapters !== nCh) fail(`the Day ${n} viewer should list ${nCh} slides as chapters: ${v.chapters}`);
             if (v.h264 && Math.abs(v.t - spec.video.starts[5]) > 3) fail(`the Day ${n} 6th chapter should seek to ${spec.video.starts[5]}s: ${v.t}`);
         }
         // leave the store as found: the trainer locks the three videos again (other checks share this server)
@@ -82,6 +83,6 @@ function fileChecks({ n, id, spec }) {
         for (const { n, id } of DAYS) if (after && (after.all || []).includes(id)) fail(`locking Case Flow Day ${n} again should take it out of settings:openvideos: ${JSON.stringify(after)}`);
     } finally { await browser.close(); }
     if (failures.length) { console.log(`\n${failures.length} failure(s):`); failures.forEach((f, i) => console.log(`${i + 1}. ${f}`)); process.exit(1); }
-    console.log(`🎬 Case Flow Days 3, 4 and 5's videos: 🔒 until a trainer ticks each in 🎬 Unlock Videos, then ▶ Video plays it with captions and ${DAYS.map(d => d.spec.slides.length).join(', ')} chapters (no Skill Building pages, John Doe VS Robert Smith throughout).`);
+    console.log(`🎬 Case Flow Days 3, 4 and 5's videos: 🔒 until a trainer ticks each in 🎬 Unlock Videos, then ▶ Video plays it with captions and ${DAYS.map(d => d.spec.slides.length + (d.spec.video.drawn || []).length).join(', ')} chapters (no Skill Building pages, John Doe VS Robert Smith throughout).`);
     console.log('All good.');
 })().catch(e => { console.error(e); failures.forEach((f, i) => console.log(`${i + 1}. ${f}`)); process.exit(1); });

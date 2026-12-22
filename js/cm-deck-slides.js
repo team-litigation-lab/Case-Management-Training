@@ -1360,6 +1360,66 @@ window.CM_DAY_VIDEOS = {
    },
    {
     "t": 2275.4,
+    "page": null,
+    "lesson": "d2m1-l1",
+    "title": "1.7 LOR Drafting Mechanics & Three-Carrier Notification"
+   },
+   {
+    "t": 2356.8,
+    "page": null,
+    "lesson": "d2m1-afd",
+    "title": "1.8 Affidavits on the File: No Other Insurance, Residency, Records & Service"
+   },
+   {
+    "t": 2436.6,
+    "page": null,
+    "lesson": "d2m1-first",
+    "title": "1.9 Decision First: Lead Every Note to Atty. Thorne with the Decision Needed"
+   },
+   {
+    "t": 2510.9,
+    "page": null,
+    "lesson": "d1m3-l2",
+    "title": "1.10 Property Damage: Does It Touch Our Case?"
+   },
+   {
+    "t": 2590.9,
+    "page": null,
+    "lesson": "d2m2-l1",
+    "title": "1.11 LOP Issuance Guidelines, Provider Coordination & PIP Limits"
+   },
+   {
+    "t": 2672.3,
+    "page": null,
+    "lesson": "d2m2-eob",
+    "title": "1.12 Explanation of Benefits (EOB) & PIP"
+   },
+   {
+    "t": 2755.6,
+    "page": null,
+    "lesson": "d2m2-lop",
+    "title": "1.13 Letters of Protection & the Case Manager's Part in Provider Referrals"
+   },
+   {
+    "t": 2835.1,
+    "page": null,
+    "lesson": "d2m2-cost",
+    "title": "1.14 Rental & Reimbursement of Costs"
+   },
+   {
+    "t": 2910.5,
+    "page": null,
+    "lesson": "d1m2-l1",
+    "title": "1.15 The No Contact Protocol — Steps 1 to 3"
+   },
+   {
+    "t": 2992.2,
+    "page": null,
+    "lesson": "d1m4-l2",
+    "title": "1.16 The Action Plan Editor & Attorney Review Routing"
+   },
+   {
+    "t": 3066.8,
     "page": 50,
     "title": "Thank You!"
    }
@@ -1562,6 +1622,18 @@ window.CM_DAY_VIDEOS = {
    },
    {
     "t": 2257.8,
+    "page": null,
+    "lesson": "d2m3-l1",
+    "title": "2.5 Interview Techniques & UPL Boundaries in Client Investigation"
+   },
+   {
+    "t": 2338.9,
+    "page": null,
+    "lesson": "d2m3-cause",
+    "title": "2.6 The Causation Letter: Proving the Collision Caused the Harm"
+   },
+   {
+    "t": 2425.5,
     "page": 44,
     "title": "Thank You!"
    }
@@ -1826,6 +1898,18 @@ window.CM_DAY_VIDEOS = {
    },
    {
     "t": 1927.9,
+    "page": null,
+    "lesson": "d4m2-l1",
+    "title": "4.5 Court Hard Rules, SOL Cutoffs & the Master Calendar"
+   },
+   {
+    "t": 2012.2,
+    "page": null,
+    "lesson": "d4m2-um",
+    "title": "4.6 UM/UIM Disputes & Resolution Routes"
+   },
+   {
+    "t": 2101.6,
     "page": 36,
     "title": "Thank You!"
    }
@@ -2038,6 +2122,36 @@ window.CM_DAY_VIDEOS = {
    },
    {
     "t": 2664.3,
+    "page": null,
+    "lesson": "d4m1-l1",
+    "title": "5.8 Signs of Impasse & Filing Criteria"
+   },
+   {
+    "t": 2748.2,
+    "page": null,
+    "lesson": "d4m1-l2",
+    "title": "5.9 From Pre-Lit to Litigation & ADR"
+   },
+   {
+    "t": 2830.2,
+    "page": null,
+    "lesson": "d5m4-l1",
+    "title": "5.10 Comparative Negligence & the Liability Counter-Package"
+   },
+   {
+    "t": 2913.1,
+    "page": null,
+    "lesson": "d5m5-l1",
+    "title": "5.11 Disbursing a Litigated Recovery: the 40% Tier, Litigation Costs & the Fund"
+   },
+   {
+    "t": 2990.6,
+    "page": null,
+    "lesson": "d5m6-l1",
+    "title": "5.12 Dropped Cases: the Case Manager's Close-Out"
+   },
+   {
+    "t": 3064.5,
     "page": 42,
     "title": "Thank You!"
    }
