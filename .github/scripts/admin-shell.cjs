@@ -36,13 +36,19 @@ const SEED = [{ id: `pat-pend-${tag}--s`, name: `Pat Pend ${tag}`, batch: BATCH,
     await signIn(page, 'Sana', last, 'B100926');
 
     // 6. as a trainee first: goto('admin') is their dashboard, with no section pills
-    const asTrainee = await page.evaluate(async () => { goto('admin'); render(); await new Promise(r => setTimeout(r, 200)); return { view: state.view, pills: document.querySelectorAll('.cmsh-sec').length }; });
+    // (each move to a view is done in one evaluate and read in the next, with the wait outside the page: an evaluate still
+    // waiting while the app moves the address (#/admin, history.replaceState, the same page) is rejected with "Execution
+    // context was destroyed" under CI's Playwright 1.56 and Chromium 141, though nothing navigated: sign-in.cjs submitIn)
+    await page.evaluate(() => { goto('admin'); render(); }); await page.waitForTimeout(200);
+    const asTrainee = await page.evaluate(() => { return { view: state.view, pills: document.querySelectorAll('.cmsh-sec').length }; });
     if (asTrainee.view === 'admin' || asTrainee.pills) fail(`a trainee reached the Admin screen: ${JSON.stringify(asTrainee)}`);
 
-    const open = (tab) => page.evaluate(async (tab) => {
+    const open = async (tab) => { await page.evaluate((tab) => {
         const o = document.getElementById('ktLogin'); if (o) o.remove();
         state.isAdmin = true; if (tab) state.adminTab = tab; else delete state.adminTab;
-        goto('admin'); render(); await new Promise(r => setTimeout(r, 400)); render();
+        goto('admin'); render(); }, tab);
+      await page.waitForTimeout(400);
+      return page.evaluate(() => { render();
         const q = (s) => [...document.querySelectorAll(s)];
         const banner = document.querySelector('.cmsh-tabs ~ .ft-banner, .cmsh-tabs ~ div .ft-banner, .cmsh-tabs ~ .dsop-banner, .cmsh-tabs ~ div .dsop-banner, .cmsh-tabs ~ .cm-ol-banner, .cmsh-tabs ~ div .cm-ol-banner');
             const banners = document.querySelectorAll('main .ft-banner, main .dsop-banner, main .cm-ol-banner').length;   // one banner: a page's own, or the shell's
@@ -52,7 +58,7 @@ const SEED = [{ id: `pat-pend-${tag}--s`, name: `Pat Pend ${tag}`, batch: BATCH,
             rowHidden: !!(document.querySelector('.cmsh-row') || {}).hidden, activeTab: q('.cmsh-row .admin-tab-btn.active').map(b => ((b.getAttribute('onclick') || '').match(/setAdminTab\('([^']+)'\)/) || [])[1]),
             oldGroups: q('.cf-admin-secs').length, strips: q('.admin-tabs').length,
             banners, banner: banner ? banner.textContent.replace(/\s+/g, ' ').trim().slice(0, 120) : '', h1s: q('main h1').map(h => h.textContent.trim()), text: (document.querySelector('main') || document.body).innerText.slice(0, 4000) };
-    }, tab);
+    }); };
 
     await page.evaluate(async (SEED) => { for (const r of SEED) await sharedSet('trainee:' + r.id, r); }, SEED);
     await page.evaluate((b) => { state.adminData = null; state.adminBatchFilter = cleanBatch(b); }, BATCH);

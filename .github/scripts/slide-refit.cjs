@@ -30,7 +30,11 @@ const BASE = process.argv[2] || 'http://localhost:8787/';
     const tall = document.createElement('div'); tall.style.height = '260px'; main.appendChild(tall);
     paginateLessonSlide(); await sleep(60); const withBlock = z();
     await sleep(300); const stays = z();
-    tall.remove(); await sleep(80); const after = z();
+    // the refit runs in the ResizeObserver, at the browser's next rendering frame, which a busy machine (CI) can put well
+    // past a fixed 80ms: wait for frames, up to a second, for the size to come back; the same size is still required
+    const frame = () => new Promise(res => requestAnimationFrame(() => res()));
+    tall.remove(); for (let t = Date.now(); Date.now() - t < 1000 && z() !== before;) { await frame(); await sleep(10); }
+    const after = z();
     return { before, withBlock, stays, after };
   });
   if (r.err) failures.push(r.err);
