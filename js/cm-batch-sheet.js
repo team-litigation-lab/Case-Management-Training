@@ -426,7 +426,9 @@ function askAi(){
     .then(() => { if(typeof render === "function") render(); }).catch(() => {});
 }
 // what an empty cell says instead of nothing: why this trainee has no grade there
-const whyNone = (r, id) => { if(id === "sa" || id === "pa"){ const a = aiState(r); return a.failed ? `grading failed: ${a.why}` : "not graded yet"; } return "not done yet"; };
+const whyNone = (r, id) => { if(id === "sa" || id === "pa"){ const a = aiState(r); return a.failed ? `grading failed: ${a.why}` : "not graded yet"; }
+  if(id === "cms" && window.cmCmsRead){ const w = cmCmsRead.why(r.id); if(w) return w; }   // 🗂 what the CMS read found (js/cm-cms-read.js)
+  return "not done yet"; };
 const noneCell = (r, id, f) => { const w = whyNone(r, id); return {v: w, csv: w, f: f || w, cls: "gs-num bs-why", html: `<small class="bs-why">${E(w)}</small>`}; };
 const EXTRA = {
   kc: {head: ["Passed", "Attempts"], cells: (r, c, items) => { const dp = c.rec.dayProgress || {}, n = cfDaysL().length, p = items.filter(i => i.pct >= 70 && !i.unconfirmed).length;
@@ -539,6 +541,8 @@ function scoresSheet(rows){
   const K = KINDS.filter(([, ids]) => per.some(p => kindAvg(p.sc, ids).a != null)), none = KINDS.filter(k => !K.includes(k));
   // (🤖 every trainee's newest AI Grader attempt failed: the AI grading is down, the 🤖 AI check says why)
   const ai = per.map(p => aiState(p.r)).filter(a => a.any), down = ai.length > 0 && ai.every(a => a.failed);
+  // (📂 who has linked their Backup Drive, where it is switched on: js/cm-drive-required.js)
+  const DL = !!(window.cmDriveRequired && cmDriveRequired.column());
   const now = down ? aiNow() : null, waiting = ai.filter(a => a.failed).length;
   if(down && now === null) askAi();
   // (on screen, for room: no row numbers, and Registered and Days passed only in ⬇ Download and the trainee's card)
@@ -548,11 +552,11 @@ function scoresSheet(rows){
     none: none.length ? `No results yet: ${none.map(k => k[0].replace(/ %$/, "")).join(", ")}.` : "",
     note: "Click a trainee for their card. Hover a day for each thing they did that day, with its score; hover ✍️ Knowledge Checks for each day's best, attempts and pass.",
     foot: `What each column measures: Day 1–5 = the day's score (100-point model) · its slides · its work; ${K.map(k => `${k[0].replace(/ %$/, "").replace(/^\S+ /, "")} = ${k[3]}`).join("; ")}; Overall = the 100-point model's Final; Result = a pass at ${M.PASS}% with the safety gate at 100%.`,
-    head: ["Trainee", "Batch", "Registered", "Days passed"].concat(L.map(d => `${dayLabel(d)} %`), K.map(k => k[0]), ["Overall %", "Result"]),
+    head: ["Trainee", "Batch"].concat(DL ? ["📂 Drive link"] : [], ["Registered", "Days passed"], L.map(d => `${dayLabel(d)} %`), K.map(k => k[0]), ["Overall %", "Result"]),
     rows: per.map(({r, o, ov, sc}) => {
       const reg = T0(r.registeredAt), bt = typeof batchShow === "function" ? (batchShow(r.batch) || r.batch || "") : (r.batch || ""), evs = eventsOf(r);
       // (📤 Send progress, js/cm-send-progress.js: from the row too, without opening the card)
-      return [{v: nameOf(r), f: nameOf(r), cls: "gs-name", html: window.cmSendProgress && state.isAdmin ? `${E(nameOf(r))}<button type="button" class="sp-row" aria-label="Send ${E(nameOf(r))} their progress" title="📤 Send ${E(nameOf(r))} their progress" onclick="event.stopPropagation();cmSendProgress.open('${E(String(r.id).replace(/\\/g, "\\\\").replace(/'/g, "\\'"))}')"></button>` : null}, {v: bt, f: r.batch || "", cls: "gs-batch"},
+      return [{v: nameOf(r), f: nameOf(r), cls: "gs-name", html: window.cmSendProgress && state.isAdmin ? `${E(nameOf(r))}<button type="button" class="sp-row" aria-label="Send ${E(nameOf(r))} their progress" title="📤 Send ${E(nameOf(r))} their progress" onclick="event.stopPropagation();cmSendProgress.open('${E(String(r.id).replace(/\\/g, "\\\\").replace(/'/g, "\\'"))}')"></button>` : null}, {v: bt, f: r.batch || "", cls: "gs-batch"}, ...(DL ? [cmDriveRequired.cell(r)] : []),
         {v: [reg ? dTime(r.registeredAt) : "", bt].filter(Boolean).join(" · "), f: reg ? `Registered ${reg.toLocaleString()}${bt ? " in " + bt : ""}` : "Registration date not recorded", cls: "bs-reg"},
         {v: sc ? `${sc.done} / ${sc.total}` : "", f: sc ? `${sc.done} of the ${sc.total} Case Flow days passed (70% on the Knowledge Check passes a day)` : "", cls: "gs-num"}]
         .concat(L.map(d => { const v = dayS(r, d), parts = dayParts(r, d), s = slidesOf(r, d), bits = dayBits(r, d, parts), sum = bits.map(b => b[2]).join(" · "), ev = evs.filter(e => e.n === d.cf.n);

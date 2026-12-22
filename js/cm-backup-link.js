@@ -70,9 +70,10 @@ async function loadStandard(){
   paint();
 }
 
-let isOpen = false, url = "", opener = null;
-function open(){ opener = document.activeElement; isOpen = true; if(!STD) loadStandard(); paint(); setTimeout(()=>{ const b = document.querySelector("#cmBackupLink .bkl-x"); if(b) try{ b.focus(); }catch(e){} }, 0); }
-function close(){ isOpen = false; paint(); const o = opener; opener = null; if(o && o.isConnected && typeof o.focus === "function") try{ o.focus(); }catch(e){} }   // focus back where it was, on 🔗 Link Backup
+let isOpen = false, url = "", opener = null, gate = "";
+// (opts.gate: why it opened in an activity's place, said on top: js/cm-drive-required.js, Day 1's activities wait for the link)
+function open(opts){ opener = document.activeElement; isOpen = true; gate = (opts && typeof opts.gate === "string") ? opts.gate : ""; if(!STD) loadStandard(); paint(); setTimeout(()=>{ const b = document.querySelector("#cmBackupLink .bkl-x"); if(b) try{ b.focus(); }catch(e){} }, 0); }
+function close(){ isOpen = false; gate = ""; paint(); const o = opener; opener = null; if(o && o.isConnected && typeof o.focus === "function") try{ o.focus(); }catch(e){} }   // focus back where it was, on 🔗 Link Backup
 function input(v){ url = String(v || ""); }
 function link(){
   const v = String(url || "").trim();
@@ -192,7 +193,7 @@ function paint(){
   const pasteBox = mine && !off && !linked ? `<div class="bkl-paste"><label for="bklUrl">🔗 Paste your Drive folder's link</label><input id="bklUrl" type="url" placeholder="https://drive.google.com/drive/folders/…" value="${E(url)}" oninput="CMBackupLink.input(this.value)" onkeydown="if(event.key==='Enter')CMBackupLink.link()"><button type="button" class="bkl-go" data-bkl-link onclick="CMBackupLink.link()">🔗 Link my folder</button><span class="bkl-msg" data-bkl-msg role="status"></span></div>` : "";
   host.innerHTML = `<div class="bkl-back" onclick="if(event.target===this)CMBackupLink.close()"><div class="bkl-card" role="dialog" aria-modal="true" aria-labelledby="bklTitle">
     <div class="bkl-head"><h2 id="bklTitle">🔗 Link your Backup Drive</h2><button type="button" class="bkl-x" aria-label="Close" onclick="CMBackupLink.close()">✕</button></div>
-    ${status}
+    ${gate && mine && !off && !linked ? `<p class="bkl-gate" data-bkl-gate role="alert">🔒 ${E(gate)}</p>` : ""}${status}
     <div class="bkl-cols">
       <div class="bkl-col">
         <h3>How to link it</h3>
@@ -250,6 +251,7 @@ const st = document.createElement("style"); st.id = "cm-backup-link"; st.textCon
 #cmBackupLink .bkl-ok{background:#E8F6EE;color:#14532D;}
 #cmBackupLink .bkl-todo{background:#FDF1E6;color:#7A3E0C;}
 #cmBackupLink .bkl-off{background:#FEF2F2;color:#7F1D1D;}
+#cmBackupLink .bkl-gate{margin:10px 0 0;padding:10px 14px;border-radius:8px;background:#1E2340;color:#fff;border-left:6px solid #DB8437;font-size:18px;font-weight:900;}
 #cmBackupLink .bkl-cols{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:20px;}
 @media (max-width:1100px){#cmBackupLink .bkl-cols{grid-template-columns:1fr 1fr;}#cmBackupLink .bkl-grade{grid-column:1 / -1;}}
 @media (max-width:760px){#cmBackupLink .bkl-card{overflow:auto;}#cmBackupLink .bkl-cols{grid-template-columns:1fr;}#cmBackupLink .bkl-col{overflow:visible;}}

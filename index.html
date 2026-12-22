@@ -8172,6 +8172,9 @@ function toolIdToDayId(toolId){
    Accuracy & Technical Precision (35) + Executive Presence & Judgment (30)
    + Risk Mitigation & SOP Compliance (20) + Efficiency & Structure (15)
    ============================================================ */
+// (its four parts, the one definition: the clamps below and 🏅 Scorecard's rubric tables, js/cm-grade-cards.js, read it)
+const EVAL_PARTS = [{k:"accuracy", label:"Accuracy & Technical Precision", max:35}, {k:"presence", label:"Executive Presence & Judgment", max:30}, {k:"risk", label:"Risk Mitigation & SOP Compliance", max:20}, {k:"efficiency", label:"Efficiency & Structure", max:15}];
+window.CM_EVAL_PARTS = EVAL_PARTS;
 function gradeTierFor(score){
   if(score >= 85) return "Executive Lead";
   if(score >= 65) return "Proficient Assistant";
@@ -8251,10 +8254,10 @@ Return ONLY a JSON object with this exact shape, no other text:
   let raw;
   try{ raw = await callAIJson(prompt, 900, undefined, "grading"); }
   catch(err){ if(spent){ state.lastLabAttempt = Object.assign({}, spent, {at: Date.now()}); refundLastLabAttempt(); } throw err; }
-  const accuracyScore = Math.max(0, Math.min(35, Math.round(raw.accuracyScore||0)));
-  const presenceScore = Math.max(0, Math.min(30, Math.round(raw.presenceScore||0)));
-  const riskScore = Math.max(0, Math.min(20, Math.round(raw.riskScore||0)));
-  const efficiencyScore = Math.max(0, Math.min(15, Math.round(raw.efficiencyScore||0)));
+  const accuracyScore = Math.max(0, Math.min(EVAL_PARTS[0].max, Math.round(raw.accuracyScore||0)));
+  const presenceScore = Math.max(0, Math.min(EVAL_PARTS[1].max, Math.round(raw.presenceScore||0)));
+  const riskScore = Math.max(0, Math.min(EVAL_PARTS[2].max, Math.round(raw.riskScore||0)));
+  const efficiencyScore = Math.max(0, Math.min(EVAL_PARTS[3].max, Math.round(raw.efficiencyScore||0)));
   const totalScore = accuracyScore + presenceScore + riskScore + efficiencyScore;
   return {
     accuracyScore, presenceScore, riskScore, efficiencyScore, totalScore,
@@ -15996,6 +15999,8 @@ window.addEventListener("error", (ev)=>{ if(state.isAdmin && ev && ev.message &&
 <script src="/js/lsh-card-frame.js"></script>
 <script src="/js/lsh-tool-links.js"></script>
 <script src="/js/cm-cms-case.js"></script>
+<!-- 🔗 Paste your CMS Case ID: Day 1's Skill Building's box, and the ask for a trainee who finished it without one (the CMS read grades that case) -->
+<script src="/js/cm-cms-case-id.js"></script>
 <script src="/js/cm-doc-filing.js"></script>
 <!-- 📁 Case Documents: the whole width, every piece of its text bold and at least 16px (styles only) -->
 <script src="/js/cm-docs-wide.js"></script>
@@ -16027,6 +16032,8 @@ window.addEventListener("error", (ev)=>{ if(state.isAdmin && ev && ev.message &&
 <script src="/js/cm-audit-table.js"></script>
 <!-- 💡 Case Manager's guides: what to check or where to look at a Skill Activity's step, never the answer, fading day by day (beside the 💡 Tip in 🧰 Tools; Day 5's build, step 1) -->
 <script src="/js/cm-case-guides.js"></script>
+<!-- 🗂 John Doe's file as the CMS holds it: the Worker's hourly read of LSH CaseWorX grades the 🗂 CMS Case File's fields (after cm-cms-file.js) -->
+<script src="/js/cm-cms-read.js"></script>
 <!-- 🎨 Readable contrast: darker orange behind white step numbers, darker agenda day label (styles only) -->
 <script src="/js/cm-contrast.js"></script>
 <!-- 🔠 Readable text beside the slides: day cards, slide bar, Practice hub and Lab, Tips, Knowledge Check options bold and at least 16px (styles only) -->
@@ -16042,6 +16049,8 @@ window.addEventListener("error", (ev)=>{ if(state.isAdmin && ev && ev.message &&
 <script src="/js/cm-case-debrief.js"></script>
 <!-- 🔁 the daily loop: lessons → Case Profile → the one Skill Building → Action Plan → optional side exercises → Knowledge Check (saved places follow their slides by key, cm-slide-keys.js) -->
 <script src="/js/cm-day-loop.js"></script>
+<!-- 📂 the Backup Drive required on Day 1: its activities open 🔗 Link Backup until the folder is linked; 🏅 Scores' 📂 Drive link column -->
+<script src="/js/cm-drive-required.js"></script>
 <!-- ✨ the lesson decks take the Portal's elevated look: the blue-gold frame, crisp titles, mono tags, navy buttons (design only, no slide content) -->
 <script src="/js/cm-deck-elite.js"></script>
 <!-- 🎨 calmer slides: navy carries the structure, the orange a small accent (after cm-deck-elite.js) -->
@@ -16052,6 +16061,8 @@ window.addEventListener("error", (ev)=>{ if(state.isAdmin && ev && ev.message &&
 <script src="/js/cm-full-name.js"></script>
 <!-- 🟡 the orange buttons go gold, as on the LSH Training Portal: a gold gradient with navy words (design only; borders, labels and the slides keep their orange) -->
 <script src="/js/cm-gold-buttons.js"></script>
+<!-- 📐 every grader's rubric on the 🏅 Scorecard: 🗂 CMS Grading, 📂 Backup Grading, 🧪 Practice Lab grading, one graded-activity card each (after cm-cms-file.js, cm-cms-read.js) -->
+<script src="/js/cm-grade-cards.js"></script>
 <!-- 💡 the rules of the lesson cards the decks replaced, as a Tip pop-up on the Skill Activity that practiced each one -->
 <script src="/js/cm-lesson-tips.js"></script>
 <!-- 🧩 every lesson slide in separate, spaced blocks; the Ready check centred on its sheet (styles only) -->

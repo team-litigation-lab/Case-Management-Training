@@ -172,7 +172,7 @@ const SOURCES = [
       return f.days.filter(x => x.pct != null).map(x => ({name: `Day ${x.n}: the CMS case file`, pct: x.pct,
         note: x.areas.filter(a => a.pct != null).map(a => `${a.a.label} ${a.pct}%`).join(" · ") + (x.missing ? ` · ${x.missing} entr${x.missing === 1 ? "y" : "ies"} missing` : " · complete")})); }},
   {id: "bd", icon: "📂", label: "Backup Drive", about: "Your Backup Drive, graded automatically: Day 1's folder structure, then each day's Backup File Maintenance, read from your Drive itself (where each document is, whether every file is named by the firm's naming convention, what was moved and put back). File names are 12 of the 60 points graded each day. 🔗 Link Backup's 📤 Submit for grading is graded on four measures (🎯 Accuracy, 🔍 Attention to detail, 📋 Following instructions, ⚖️ Compliance). 70% passes.", dims: ["pc"], how: "Read from the Drive by the Worker: the share of the day's checks that pass.",
-    items: c => { const out = [], s = c.data["drive-setup"], g = c.data["drive-grades"] || {};
+    items: c => { const out = [], s = c.data["drive-setup"] || (window.cmGradeCards && cmGradeCards.driveSetup(c)), g = c.data["drive-grades"] || (window.cmGradeCards && cmGradeCards.driveGrades(c)) || {};   // (or the Worker's report of the drive: js/cm-grade-cards.js)
       if(s && typeof s.score === "number") out.push({name: "Day 1: the firm's folders", day: 1, pct: num(s.score), at: s.at || null, src: "saved", g: s, note: s.ok ? `Built on attempt ${s.attempts || 1}` : "Not built yet"});
       // (📂 built on the Training Portal's Backup Drive instead — /simulators/drive.html?program=CM, saved there as the "Backup Drive
       // Setup" simulator result, simresults:<id>: Day 1 from it, and not counted again under 🧰 Portal Simulators)
@@ -705,9 +705,9 @@ function cardHtml(r, me){
       ${pills.map(([l, v, f]) => `<span class="bs-pt-k ${MODEL.mtone(v)}" title="${E(f)}">${E(l)} <b>${mpct(v)}</b></span>`).join("")}
       <span class="bs-pt-k bs-pt-r ${rtone}" title="Pass = Final ≥ ${MODEL.PASS}% and the safety gate at 100%">${m.tier ? E(m.tier.label) + " · " : ""}<b>${E(MODEL.STATUS[m.status])}</b></span></div>
     ${focusHtml(m)}
-    <div class="bs-pt-wrap">${daysTable(m, r.c, r, me)}${window.cmRubric ? profileTable(r.sc) : ""}${!me && window.cmCompliance ? cmCompliance.html(r) : ""}${!me && window.cmSendProgress ? cmSendProgress.cardHtml(r) : ""}
+    <div class="bs-pt-wrap">${daysTable(m, r.c, r, me)}${window.cmGradeCards ? cmGradeCards.html(r, me) : ""}${window.cmRubric ? profileTable(r.sc) : ""}${!me && window.cmCompliance ? cmCompliance.html(r) : ""}${!me && window.cmSendProgress ? cmSendProgress.cardHtml(r) : ""}
       <details class="bs-pt-src bs-pt-how"><summary>▸ How this is scored (the 100-point model, the CMS case file, every graded item)</summary>
-        ${modelTable(m)}${window.cmCmsFile ? cmCmsFile.html(cmCmsFile.compute(r.c), me) : ""}
+        ${modelTable(m)}${window.cmCmsFile && !(window.cmGradeCards && cmGradeCards.hasCms(r.c)) ? cmCmsFile.html(cmCmsFile.compute(r.c), me) : ""}
         ${sheetHtml(Object.assign(detailSheet(r.sc, me ? "" : r.name), {id: "detail-" + domId(r.id)}))}
         <p class="sc-how">${E(HOW_MODEL)}</p></details>
     </div></div>`;

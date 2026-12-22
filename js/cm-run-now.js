@@ -7,12 +7,14 @@
      🩺 Test the AI connection            studioTestAI             (✏️ Content Studio, index.html)
      🌙 Grade every Backup Drive now      cmDriveWork.gradeNow     (🔗 Trainee Drives → 🏅 Grade now, for each linked trainee:
                                                                    what the nightly run does, the AI written-work grading too)
+     🗂 Read every John Doe file          cmCmsRead.runNow         (the Worker's hourly read of the CMS, js/cm-cms-read.js)
      ↻ Refresh the data                   cmScorecard.refresh      (🏅 Scorecard → ↻ Refresh)
      ↻ Refresh trainee feedback           loadTraineeFeedbackAdmin (💬 Trainee Feedback → ↻ Refresh)
      ↻ Refresh activity submissions       daLoadReview             (Activities review → ↻ Refresh)
      ✨ Draft AI feedback for all new      daDraftAll               (Activities review → ✨ Draft feedback for all new)
    and, for the trainee picked in the menu:
      🏅 Grade their Backup Drive now      cmDriveWork.gradeNow     (🔗 Trainee Drives → 🏅 Grade now)
+     🗂 Read their John Doe file          cmCmsRead.readFor        (the CMS read, for this trainee now)
      📂 Grade Days 2–5 from their Drive   driveGradeFor            (👥 Trainee Audit → the trainee → 🏅 Grade now)
      🔄 Check their Drive for folders     driveCheckFor            (👥 Trainee Audit → the trainee → 🔄 Check now)
      ↻ Refresh their work                 loadTraineeWork          (👥 Trainee Audit → the trainee → ↻ Refresh work)
@@ -44,6 +46,8 @@ const LIST = [
   {id: "studio", label: "🩺 Test the AI connection", fn: "studioTestAI", where: "✏️ Content Studio → 🩺 Test AI connection",
     done: () => String((state && state.studioMsg) || "AI connection tested."), ok: () => !/^❌|fail|couldn|error/i.test(String((state && state.studioMsg) || ""))},
   {id: "drives", label: "🌙 Grade every Backup Drive now", fn: "cmDriveWork.gradeNow", where: "🔗 Trainee Drives → 🏅 Grade now, for every linked trainee (the nightly run, on demand)", all: true},
+  {id: "cms", label: "🗂 Read every John Doe file from the CMS", fn: "cmCmsRead.runNow", where: "the Worker's hourly read of each trainee's John Doe case in LSH CaseWorX (js/cm-cms-read.js), on demand",
+    done: r => window.cmCmsRead ? cmCmsRead.runText(r) : "✓ The CMS files were read."},
   {id: "refresh", label: "↻ Refresh the data", fn: "cmScorecard.refresh", alt: "refreshAdminData", where: "🏅 Scorecard → ↻ Refresh",
     done: () => "↻ Reading every trainee's records again…"},
   {id: "tfb", label: "↻ Refresh trainee feedback", fn: "loadTraineeFeedbackAdmin", where: "💬 Trainee Feedback → ↻ Refresh",
@@ -57,6 +61,8 @@ const LIST = [
     done: (r, id) => { const p = driveRep(id); return p.checkErr ? `❌ ${nameOf(id)}: ${p.checkErr}` : `✓ ${nameOf(id)}'s Days 2–5 graded from their Drive.`; }, ok: (r, id) => !driveRep(id).checkErr},
   {id: "check", one: true, label: "🔄 Check their Drive for missing folders", fn: "driveCheckFor", where: "👥 Trainee Audit → the trainee → 🔄 Check now",
     done: (r, id) => { const p = driveRep(id); return p.checkErr ? `❌ ${nameOf(id)}: ${p.checkErr}` : `✓ ${nameOf(id)}'s Drive checked: ${(p.missing || []).length ? `${p.missing.length} folder${p.missing.length === 1 ? "" : "s"} missing` : "no folder missing"}.`; }, ok: (r, id) => !driveRep(id).checkErr},
+  {id: "cmsone", one: true, label: "🗂 Read their John Doe file from the CMS", fn: "cmCmsRead.readFor", where: "the hourly CMS read, for this trainee now",
+    done: (r, id) => `✓ ${nameOf(id)}'s CMS file: ${r && r.status === "graded" ? `${r.caseId || "the case"} graded ${r.pct == null ? "(nothing due yet)" : r.pct + "%"}` : (r && r.why) || "read"}.`},
   {id: "twork", one: true, label: "↻ Refresh their work", fn: "loadTraineeWork", where: "👥 Trainee Audit → the trainee → ↻ Refresh work", args: id => [id, true],
     done: (r, id) => `✓ ${nameOf(id)}'s work read again.`}
 ];
