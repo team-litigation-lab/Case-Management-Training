@@ -3026,7 +3026,9 @@ MODULES.forEach(d => d.lessons.forEach(l => {
   const said = (window.CM_CF_SCRIPTS || {})[b.id] || {}, sc = {};
   vs.forEach((v, j) => {
     const x = deckPage(b, v) ? {talk: deckPage(b, v).notes} : per[v] || {}, h = said[v];
-    sc["p" + (j + 1)] = h ? {why: "", talk: h.say, walk: [], ask: h.ask || "", scenario: x.scenario || ""}
+    // a drawn lesson's slide narrated in the day's video (its `narration`): the script is what the video says, as a deck
+    // page's is its notes; its talking points follow it
+    sc["p" + (j + 1)] = h ? {why: "", talk: h.narration || h.say, walk: h.narration ? [`Talking points: ${h.say}`] : [], ask: h.ask || "", scenario: x.scenario || ""}
       : {why: x.why || "", talk: x.talk || "", walk: x.walk || [], ask: x.ask || "", scenario: x.scenario || ""};
   });
   // lean: a drawn lesson's slides left off the deck (it is one slide), and an activity's (Your Task, with its Skill

@@ -78,7 +78,25 @@
       1742.5,
       1809.3,
       1869.8,
-      1927.9
+      2101.6
+    ],
+    "drawn": [
+      {
+        "lesson": "d4m2-l1",
+        "view": "rules",
+        "title": "4.5 Court Hard Rules, SOL Cutoffs & the Master Calendar",
+        "after": 35,
+        "img": "/decks/day4/drawn/01-d4m2-l1.webp",
+        "start": 1927.9
+      },
+      {
+        "lesson": "d4m2-um",
+        "view": "rules",
+        "title": "4.6 UM/UIM Disputes & Resolution Routes",
+        "after": 35,
+        "img": "/decks/day4/drawn/02-d4m2-um.webp",
+        "start": 2012.2
+      }
     ]
   },
   "say": {
@@ -98,7 +116,8 @@
     "EMC": "E M C",
     "48-hour": "48 hour",
     "100%": "100 percent",
-    "PIP": "P I P"
+    "PIP": "P I P",
+    "SOL": "S O L"
   },
   "slides": [
     {

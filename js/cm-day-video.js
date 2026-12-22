@@ -191,7 +191,7 @@ function open(id){
   o.innerHTML = `<div class="cm-dv-box">
     <div class="cm-dv-head"><h2>🎬 ${E(vid.title)} <span>Video Presentation</span></h2>
       <span class="cm-dv-resume" hidden>Resumed at <b></b> · <button type="button" onclick="cmDayVideo.startOver()">↺ Start over</button></span>
-      <label class="cm-dv-ctl cm-dv-jump">Slide <select class="cm-dv-slide" aria-label="Go to a slide" onchange="cmDayVideo.seek(+this.value)">${vid.chapters.map((c, i) => `<option value="${i}">${c.page}. ${E(c.title)}</option>`).join("")}</select></label>
+      <label class="cm-dv-ctl cm-dv-jump">Slide <select class="cm-dv-slide" aria-label="Go to a slide" onchange="cmDayVideo.seek(+this.value)">${vid.chapters.map((c, i) => `<option value="${i}">${c.page ? c.page + ". " : ""}${E(c.title)}</option>`).join("")}</select></label>
       <button type="button" class="cm-dv-ctl cm-dv-skip" onclick="cmDayVideo.skip(-10)" title="Back 10 seconds (←)" aria-label="Back 10 seconds">⏪ 10s</button>
       <button type="button" class="cm-dv-ctl cm-dv-skip" onclick="cmDayVideo.skip(10)" title="Forward 10 seconds (→)" aria-label="Forward 10 seconds">10s ⏩</button>
       <label class="cm-dv-ctl cm-dv-speed">Speed <select class="cm-dv-rate" aria-label="Playback speed" onchange="cmDayVideo.setRate(this.value)">${RATES.map(r => `<option value="${r}">${r}×</option>`).join("")}</select></label>

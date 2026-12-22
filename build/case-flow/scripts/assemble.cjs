@@ -62,6 +62,15 @@ const ask = (id, f, s) => {
   const hit = BANNED.find(r => r.test(s)); if(hit) errors.push(`${id}.${f}: ${String(s.match(hit)[0]).trim()}`);
 };
 
+// 🎬 NARRATION: a drawn lesson's one slide (The Rules: no Canva page stands in for it) is in its day's narrated video
+// (build/videoslide/dayN.json video.drawn, make_video.py): `narration` is what the voice says there, and Presenter view
+// shows it as the slide's script, as a deck page shows its notes. Spoken prose, by the read-aloud rules above.
+const narration = (b, v, s) => {
+  if(s === undefined) return;
+  if(b.kind !== "lesson" || v !== "rules") return errors.push(`${b.id}.${v}.narration: only a drawn lesson's The Rules slide is narrated in the day's video`);
+  if(isPoints(s)) return errors.push(`${b.id}.${v}.narration: spoken prose, not talking points`);
+  say(b.id, `${v}.narration`, s);
+};
 // one file per Case Flow day as taught (a block sits in the day its Case Phase is taught on), merged
 const J = {};
 for (const day of CF.days) {
@@ -74,7 +83,7 @@ for (const day of CF.days) for (const m of day.modules) for (const b of m.blocks
   seen.add(b.id);
   const c = J[b.id]; if(!c){ errors.push(`${b.id}: no script`); continue; }
   const vs = viewsOf(b);
-  for (const v of vs) { const x = c[v]; if(!x){ errors.push(`${b.id}.${v}: no script for this slide`); continue; } say(b.id, `${v}.say`, x.say); ask(b.id, `${v}.ask`, x.ask); }
+  for (const v of vs) { const x = c[v]; if(!x){ errors.push(`${b.id}.${v}: no script for this slide`); continue; } say(b.id, `${v}.say`, x.say); ask(b.id, `${v}.ask`, x.ask); narration(b, v, x.narration); }
   if(c.job) errors.push(`${b.id}.job: no lesson has an On the Job slide any more; take its script out`);
   if(c.steps) errors.push(`${b.id}.steps: no lesson has a Milestone Steps slide any more; fold its points into the rules (or theory) script and take "steps" out`);
   // a CM Red Flag no slide of the lesson has room for is spoken, not drawn (the copy's redFlag.spoken): its point is in the talking points for The Rules
@@ -87,7 +96,7 @@ for (const day of CF.days) for (const m of day.modules) for (const b of m.blocks
   // Why It Matters opens The Theory where a lesson has one: no slide, so no script of its own (its points lead the theory's)
   if(c.why && !vs.includes("why")) errors.push(`${b.id}.why: Why It Matters opens The Theory in this lesson, it is no slide of its own; put its points first in the theory script and take "why" out`);
   for (const v of Object.keys(c)) if(!vs.includes(v) && !b.brief && !b.compact && v !== "why") errors.push(`${b.id}.${v}: the block has no such slide`);
-  out[b.id] = Object.fromEntries(vs.filter(v => c[v]).map(v => [v, c[v].ask ? {say: c[v].say.trim(), ask: c[v].ask.trim()} : {say: c[v].say.trim()}]));
+  out[b.id] = Object.fromEntries(vs.filter(v => c[v]).map(v => [v, Object.assign({say: c[v].say.trim()}, c[v].ask ? {ask: c[v].ask.trim()} : {}, c[v].narration ? {narration: c[v].narration.trim()} : {})]));
 }
 for (const id of Object.keys(J)) if(!seen.has(id)) errors.push(`${id}: no such block`);
 const n = Object.values(out).reduce((a, x) => a + Object.keys(x).length, 0), nBlocks = Object.keys(out).length;

@@ -128,7 +128,7 @@ async function workerChecks() {
             return { h264, head, src: vid.getAttribute('src'), track: !!vid.querySelector('track[kind=captions]'), cc: !!o.querySelector('.cm-dv-cc') && (vid.textTracks[0] || {}).mode === 'hidden', ready: vid.readyState, dur: Math.round(vid.duration || 0), n, t: Math.round(vid.currentTime), on: on ? on.textContent : null, side: !!o.querySelector('.cm-dv-chapters, .cm-dv-main > nav'), full: Math.round(o.querySelector('.cm-dv-stage').getBoundingClientRect().width) >= Math.round(o.querySelector('.cm-dv-main').getBoundingClientRect().width) - 1, box: o.querySelector('.cm-dv-box').getBoundingClientRect().bottom <= innerHeight + 1 };
         });
         if (v && !v.cc) fail(`the captions should be in the strip under the video (the track hidden), not drawn over the slide: ${JSON.stringify(v)}`);
-        if (!v || v.n !== inVideo.length || !v.track) fail(`the viewer: ${JSON.stringify(v)}`);
+        if (!v || v.n !== inVideo.length + (notes.video.drawn || []).length || !v.track) fail(`the viewer (a chapter per page and per drawn lesson slide): ${JSON.stringify(v)}`);
         else {
             // the file is served whole, as a video, whatever browser runs the check
             if (v.head.status !== 200 || !/video\/mp4/.test(v.head.type) || v.head.size < 1e6) fail(`the video file isn't served as an mp4: ${JSON.stringify(v.head)}`);
