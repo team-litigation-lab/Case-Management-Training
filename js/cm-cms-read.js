@@ -96,7 +96,8 @@ F.compute = function(c){
   R.days.forEach(rd => {
     const x = res.days.find(y => y.n === rd.n); if(!x) return;
     const old = id => (x.areas.find(a => a.a.id === id) || {items: []}).items;
-    const keep = {open: old("open").filter(i => /Case ID logged/i.test(i.name || "")), docs: old("docs")};
+    // (the documents alone: an activity worked in the Doc Hub is graded under 🧪, not again here as rows with no name)
+    const keep = {open: old("open").filter(i => /Case ID logged/i.test(i.name || "")), docs: old("docs").filter(i => i.doc)};
     const by = {};
     (rd.items || []).forEach(i => { (by[i.area] = by[i.area] || []).push(Object.assign({}, i, {fromCms: true, act: "", text: i.name})); });
     x.areas = AREAS.filter(a => by[a.id] || (keep[a.id] && keep[a.id].length)).map(a => {
