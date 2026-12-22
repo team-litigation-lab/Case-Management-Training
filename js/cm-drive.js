@@ -443,7 +443,8 @@ function dayRecord(g){
     : nm ? {got:Number(nm.got) || 0, max:Number(nm.max) || 0, wrong:wrongOf((rule() || {}).report).charged} : null;
   const issues = (Array.isArray(g.issues) ? g.issues : notesOf(namesFirst(rows))).slice(0, 4).map(t=>String(t).slice(0, 300));
   const dims = g.dims && typeof g.dims === "object" ? g.dims : null;   // 📐 compliance, attention to detail, organization, naming (worker.js DRIVE_DIMS)
-  return Object.assign({score:g.score, passed:g.passed, at:g.at, issues}, names ? {names} : {}, dims ? {dims} : {});
+  const filings = g.filings && typeof g.filings === "object" ? g.filings : null;   // 📂 the day's filings in short (worker-drive-filings.js filingsBrief)
+  return Object.assign({score:g.score, passed:g.passed, at:g.at, issues}, names ? {names} : {}, dims ? {dims} : {}, filings ? {filings} : {});
 }
 /* 🏷 The trainee is told, once, when the names to fix are not the ones they were last told about: after a grade or
    ✓ Check my drive (which ends in a grade). What they were told is remembered on this browser, per trainee; where
@@ -484,7 +485,7 @@ function gradesHTML(){
   return `<div class="drv-grades"><div class="drv-g-h">🏅 Graded as you go</div>
     ${setup ? `<div class="drv-g-row"><b>Day 1 · the firm's folders</b>${pill(setup.score, !!setup.ok)}<small>${setup.ok ? `Built on attempt ${setup.attempts}.` : `${(setup.problems || []).length} thing${(setup.problems || []).length === 1 ? "" : "s"} to fix.`}</small></div>` : ""}
     ${days.map(n=>{ const x = g[n], notes = notesOf(namesFirst(x.rows));   // the 🏷 File names note first: the six shown never drop it
-      return `<div class="drv-g-row"><b>Day ${n} · Backup File Maintenance</b>${pill(x.score, x.passed)}
+      return `<div class="drv-g-row"><b>Day ${n} · ${n === "1" ? "📂 Day 1 filings" : "Backup File Maintenance"}</b>${pill(x.score, x.passed)}
         <small>${(x.rows || []).map(r=>`${r.got === r.max ? "✓" : "○"} ${esc(r.label)} ${r.got}/${r.max}`).join(" · ")}</small>
         ${notes.length ? `<ul>${notes.slice(0, 6).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div>`; }).join("")}
     <p class="drv-meta">${weightLine()} Graded from your Drive itself, every time you check it or file a document${D.gradedAt ? ` · last graded ${new Date(D.gradedAt).toLocaleString()}` : ""}. Your Case Notes are graded with the rest of the activity.</p>
