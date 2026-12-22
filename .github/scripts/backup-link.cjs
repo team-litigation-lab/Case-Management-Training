@@ -49,7 +49,7 @@ const failures = []; const fail = (m) => failures.push(m);
     const r = await fetch('/api/drive', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()), body: JSON.stringify({ action: 'standard' }) });
     const std = (await r.json()).standard;
     const card = h.querySelector('.bkl-card').getBoundingClientRect();
-    return { steps, tree, std, paste: !!h.querySelector('[data-bkl-link]'), drive: !!h.querySelector('.bkl-drive'), submit: !!h.querySelector('[data-bkl-submit]'), ms: h.querySelectorAll('[data-bkl-m]').length, off: !!h.querySelector('.bkl-off'), card: { top: card.top, bottom: card.bottom, left: card.left, right: card.right }, sideways: document.documentElement.scrollWidth - innerWidth };
+    return { steps, tree, std, paste: !!h.querySelector('[data-bkl-link]'), pasteInFoot: !!h.querySelector('.bkl-foot .bkl-paste [data-bkl-link]'), drive: !!h.querySelector('.bkl-drive'), submit: !!h.querySelector('[data-bkl-submit]'), ms: h.querySelectorAll('[data-bkl-m]').length, off: !!h.querySelector('.bkl-off'), card: { top: card.top, bottom: card.bottom, left: card.left, right: card.right }, sideways: document.documentElement.scrollWidth - innerWidth };
   });
   if (!d) fail('🔗 Link Backup opened nothing');
   else {
@@ -66,7 +66,10 @@ const failures = []; const fail = (m) => failures.push(m);
     d.configured = !!d.std.configured;
     if (d.card.top < 0 || d.card.bottom > 768 + 1 || d.card.left < 0 || d.card.right > 1366 + 1) fail(`the dialog does not fit 1366×768: ${JSON.stringify(d.card)}`);
     if (d.card.right - d.card.left < 1366 * 0.95 || d.card.bottom - d.card.top < 768 * 0.95) fail(`the dialog does not use the whole screen: ${JSON.stringify(d.card)}`);
-    if (!d.drive) fail('no 📂 Open my Backup Drive ↗ in the dialog');
+    // the paste box takes 📂 Open my Backup Drive ↗'s place in the foot bar until the folder is linked; one of them is always there
+    if (!d.drive && !d.paste) fail('no 📂 Open my Backup Drive ↗, and no paste box in its place, in the dialog');
+    if (d.paste && !d.pasteInFoot) fail('the paste box is not in the foot bar, where 📂 Open my Backup Drive ↗ was');
+    if (d.paste && d.drive) fail('the paste box and 📂 Open my Backup Drive ↗ are both shown: the box takes the button\'s place until the folder is linked');
     if (!d.submit) fail('no 📤 Submit for grading in the dialog');
     if (d.ms !== 4) fail(`the dialog shows ${d.ms} measures, not four`);
     if (d.sideways > 1) fail(`the page scrolls sideways by ${d.sideways}px`);

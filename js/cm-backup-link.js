@@ -8,6 +8,8 @@
    · the linking, step by step (make "LSH Case Backups", Share it as Editor with the platform's address, copy its link,
      paste it here and 🔗 Link my folder): the link itself goes through the Backup Drive panel (CMDrive.linkFolder),
      so its errors and what it links are said there;
+   · the paste box in the foot bar, in 📂 Open my Backup Drive ↗'s place until the folder is linked (the owner: that
+     button's spot "should be where trainees paste their drive links"); linked, the button is back there;
    · the firm's case folder structure, numbered and nested, from the Worker (action "standard"), never a copy here;
    · 📤 Submit for grading: the Worker reads the drive as it is (action "grade": the folders made by hand are found in it,
      worker-drive-found.js) and the result is scored here on four measures, each 0–100 (measure()):
@@ -185,7 +187,9 @@ function paint(){
     : linked ? `<p class="bkl-status bkl-ok">✓ Your Backup Drive is linked${D.folderName ? `: <b>${E(D.folderName)}</b>` : ""}. Keep its folders exactly to the structure below, then 📤 Submit for grading.</p>`
     : `<p class="bkl-status bkl-todo">Your Backup Drive isn't linked yet. It takes two minutes: follow the steps below.</p>`;
   const addr = sa ? `<code class="bkl-sa">${E(sa)}</code> <button type="button" class="bkl-mini" data-copy="${E(sa)}" onclick="CMDrive.copy(this)">📋 Copy</button>` : "the platform's address (shown in 📂 My Backup Drive)";
-  const pasteBox = mine && !off && !linked ? `<div class="bkl-paste"><input type="url" aria-label="Your Google Drive folder's link" placeholder="https://drive.google.com/drive/folders/…" value="${E(url)}" oninput="CMBackupLink.input(this.value)" onkeydown="if(event.key==='Enter')CMBackupLink.link()"><button type="button" class="bkl-go" data-bkl-link onclick="CMBackupLink.link()">🔗 Link my folder</button></div><p class="bkl-msg" data-bkl-msg role="status"></p>` : "";
+  // the paste box sits in the foot bar, where 📂 Open my Backup Drive ↗ is once the folder is linked (the owner: that spot
+  // "should be where trainees paste their drive links"), so it is always in view however long the steps run
+  const pasteBox = mine && !off && !linked ? `<div class="bkl-paste"><label for="bklUrl">🔗 Paste your Drive folder's link</label><input id="bklUrl" type="url" placeholder="https://drive.google.com/drive/folders/…" value="${E(url)}" oninput="CMBackupLink.input(this.value)" onkeydown="if(event.key==='Enter')CMBackupLink.link()"><button type="button" class="bkl-go" data-bkl-link onclick="CMBackupLink.link()">🔗 Link my folder</button><span class="bkl-msg" data-bkl-msg role="status"></span></div>` : "";
   host.innerHTML = `<div class="bkl-back" onclick="if(event.target===this)CMBackupLink.close()"><div class="bkl-card" role="dialog" aria-modal="true" aria-labelledby="bklTitle">
     <div class="bkl-head"><h2 id="bklTitle">🔗 Link your Backup Drive</h2><button type="button" class="bkl-x" aria-label="Close" onclick="CMBackupLink.close()">✕</button></div>
     ${status}
@@ -197,11 +201,10 @@ function paint(){
           <li>Right-click the folder → <b>Share → Share</b>. In “Add people”, paste ${addr}.</li>
           <li>Set the role to <b>Editor</b> (not Viewer or Commenter) and press <b>Send</b>. The platform works in this folder only, nothing else in your Drive.</li>
           <li>Open the folder and copy its link from the browser's address bar. It looks like <code>https://drive.google.com/drive/folders/…</code></li>
-          <li>Paste the link ${pasteBox ? "in the box below" : "in 📂 My Backup Drive"} and press <b>🔗 Link my folder</b>.</li>
+          <li>Paste the link ${pasteBox ? "in the box at the bottom of this window" : "in 📂 My Backup Drive"} and press <b>🔗 Link my folder</b>.</li>
           <li>Inside <b>${E(root)}</b>, build the firm's folders by hand, exactly as the structure shows: every folder named, numbered, nested and in order. Then press <b>📤 Submit for grading</b>: it is graded on accuracy, attention to detail, following instructions and compliance.</li>
           <li>From then on, each document you file in LSH CaseWorX lands in its folder here too, under the name you filed it with.</li>
         </ol>
-        ${pasteBox}
       </div>
       <div class="bkl-col">
         <h3>🗂 The firm's case file structure</h3>
@@ -212,7 +215,7 @@ function paint(){
         ${gradeHTML()}
       </div>
     </div>
-    <div class="bkl-foot"><button type="button" class="bkl-mini bkl-drive" onclick="CMBackupLink.openDrive()" title="Open your case's Backup Drive folder in a new tab">📂 Open my Backup Drive ↗</button>${mine && !off ? `<button type="button" class="bkl-mini" onclick="CMBackupLink.panel()">⚙️ Backup Drive panel</button>` : ""}<button type="button" class="bkl-go bkl-submit" data-bkl-submit onclick="CMBackupLink.submit()" ${busy ? "disabled" : ""}>${busy ? "Grading…" : "📤 Submit for grading"}</button><button type="button" class="bkl-mini" onclick="CMBackupLink.close()">Close</button></div>
+    <div class="bkl-foot">${pasteBox || `<button type="button" class="bkl-mini bkl-drive" onclick="CMBackupLink.openDrive()" title="Open your case's Backup Drive folder in a new tab">📂 Open my Backup Drive ↗</button>`}${mine && !off ? `<button type="button" class="bkl-mini bkl-panel" onclick="CMBackupLink.panel()">⚙️ Backup Drive panel</button>` : ""}<button type="button" class="bkl-go bkl-submit" data-bkl-submit onclick="CMBackupLink.submit()" ${busy ? "disabled" : ""}>${busy ? "Grading…" : "📤 Submit for grading"}</button><button type="button" class="bkl-mini" onclick="CMBackupLink.close()">Close</button></div>
   </div></div>`;
   if(had){ const b = host.querySelector(".bkl-x"); if(b) try{ b.focus(); }catch(e){} }
 }
@@ -254,9 +257,12 @@ const st = document.createElement("style"); st.id = "cm-backup-link"; st.textCon
 #cmBackupLink .bkl-steps b{font-weight:900;}
 #cmBackupLink .bkl-steps li{margin:0 0 7px;}
 #cmBackupLink code{background:#ECEEF6;color:#1E2340;font-weight:700;border-radius:4px;padding:1px 5px;font-size:14px;word-break:break-all;}
-#cmBackupLink .bkl-paste{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
-#cmBackupLink .bkl-paste input{flex:1 1 240px;min-width:0;padding:8px 10px;border:1px solid #C9CCDA;border-radius:8px;font-size:15px;}
-#cmBackupLink .bkl-msg{margin:6px 0 0;color:#B42318;font-weight:600;font-size:15px;min-height:1em;}
+#cmBackupLink .bkl-paste{display:flex;align-items:center;gap:8px;flex:1 1 520px;flex-wrap:wrap;margin-right:auto;}
+#cmBackupLink .bkl-paste label{font-size:16px;font-weight:800;color:#1E2340;white-space:nowrap;}
+#cmBackupLink .bkl-paste input{flex:1 1 260px;min-width:0;padding:9px 12px;border:2px solid #1E2340;border-radius:8px;font-size:16px;font-weight:700;color:#1E2340;}
+#cmBackupLink .bkl-paste input:focus{outline:3px solid #DB8437;outline-offset:1px;}
+#cmBackupLink .bkl-msg{flex:1 1 100%;margin:0;color:#B42318;font-weight:700;font-size:16px;}
+#cmBackupLink .bkl-msg:empty{display:none;}
 #cmBackupLink .bkl-go{background:#1E2340;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:15px;}
 #cmBackupLink .bkl-mini{background:#fff;color:#1E2340;border:2px solid #1E2340;border-radius:8px;padding:5px 10px;font-weight:700;cursor:pointer;font-size:14px;}
 #cmBackupLink .bkl-root{font-size:17px;font-weight:900;margin-bottom:4px;}
@@ -265,8 +271,8 @@ const st = document.createElement("style"); st.id = "cm-backup-link"; st.textCon
 #cmBackupLink .bkl-tree li{padding-top:3px;padding-bottom:3px;font-weight:900;color:#1E2340;}
 #cmBackupLink .bkl-tree small{display:block;color:#2E3350;font-size:16px;font-weight:700;margin-left:24px;}
 #cmBackupLink .bkl-note{color:#2E3350;font-weight:700;}
-#cmBackupLink .bkl-foot{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid #E4E6EF;}
-#cmBackupLink .bkl-foot .bkl-mini,#cmBackupLink .bkl-foot .bkl-go{font-size:16px;padding:9px 16px;}
+#cmBackupLink .bkl-foot{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid #E4E6EF;}
+#cmBackupLink .bkl-foot .bkl-mini,#cmBackupLink .bkl-foot .bkl-go{white-space:nowrap;font-size:16px;padding:9px 16px;}
 #cmBackupLink .bkl-go:disabled{opacity:.6;cursor:wait;}
 #cmBackupLink .bkl-submit{background:#A85A17;}
 #cmBackupLink .bkl-submit:hover:not(:disabled){background:#1E2340;}
