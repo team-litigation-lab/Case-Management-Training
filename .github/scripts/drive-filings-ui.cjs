@@ -89,6 +89,16 @@ const failures = []; const fail = (m) => failures.push(m);
   const opened = await page.evaluate(() => ({ view: state.view, open: !!(document.querySelector('.gc-sec[data-gc="backup"] details.gc-day[data-day="2"]') || {}).open }));
   if (opened.view !== 'scorecard' || !opened.open) fail(`clicking Day 2's chip should open 🏅 My Performance at 📂 Backup Grading, Day 2 open: ${JSON.stringify(opened)}`);
 
+  // Day 1's chip opens Day 1, not the last graded day, and keeps it open when the card is redrawn (the records read after the
+  // card is first drawn redraw it: js/cm-rank-share.js load → render)
+  await page.evaluate(() => { goto('dashboard'); });
+  await page.waitForFunction(() => !!document.querySelector('.module-card .cm-ddc[data-day="1"]'), null, { timeout: 20000 }).catch(() => {});
+  await page.evaluate(() => { const c = document.querySelector('.module-card .cm-ddc[data-day="1"]'); if (c) c.click(); });
+  await page.waitForFunction(() => { const d = document.querySelector('.gc-sec[data-gc="backup"] details.gc-day[data-day="1"]'); return d && d.open; }, null, { timeout: 20000 }).catch(() => {});
+  await page.evaluate(() => typeof render === 'function' && render()); await page.waitForTimeout(600);
+  const one1 = await page.evaluate(() => { const q = n => !!(document.querySelector(`.gc-sec[data-gc="backup"] details.gc-day[data-day="${n}"]`) || {}).open; return { view: state.view, d1: q(1), d2: q(2) }; });
+  if (one1.view !== 'scorecard' || !one1.d1 || one1.d2) fail(`clicking Day 1's chip should open 📂 Backup Grading at Day 1 (not Day 2), and keep it open after a redraw: ${JSON.stringify(one1)}`);
+
   /* ---------- the trainer: 🏅 Scores ---------- */
   await page.evaluate(() => { state.isAdmin = true; state.adminPreview = false; state.adminData = null; state.driveReportsAt = 0; state.driveReports = {}; cmScorecard.refresh(); goto('scorecard'); });
   await page.waitForFunction(() => !!document.querySelector('#scx-scores table td.gs-name'), null, { timeout: 30000 }).catch(() => {});

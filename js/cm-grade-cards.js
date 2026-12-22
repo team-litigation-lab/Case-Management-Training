@@ -200,6 +200,9 @@ function driveCards(c){
 }
 
 /* ---------- 🗂 the CMS file ---------- */
+// the day's points as 🏅 Scores and the feedback count them: the read's items and the documents filed (js/cm-cms-read.js ptsPct)
+const dayPts = (rd, d) => { const its = rd && rd.areas ? [].concat(...rd.areas.map(a => a.items)) : null; if(!its || !its.length) return {earned: d.earned, due: d.due};
+  let due = 0, earned = 0; its.forEach(i => { const w = Number(i.pts) || 5; due += w; earned += w * (Number(i.pct) || 0) / 100; }); return {earned, due}; };
 const caseIdSaved = c => { const v = (c.data || {})["cms-case-id"]; return v && v.id ? String(v.id) : ""; };
 function cmsCards(c, me){
   const res = window.cmCmsFile ? cmCmsFile.compute(c) : null, R = res && res.cms;
@@ -214,8 +217,8 @@ function cmsCards(c, me){
         wait: i.pct == null ? "still to do" : "", note: plain(me ? (i.noteMe || i.note) : i.note), where: i.screen}); });
     if(docs && docs.items.length) rows.push(head(`📤 Documents filed: the course's own check (${docs.pct == null ? "none due yet" : docs.pct + "%"})`),
       ...docs.items.map(i => ({crit: i.name, pts: null, earned: i.pct, wait: i.pct == null ? "still to do" : "", note: plain(i.note), pctRow: true})));
-    out.push({day: d.n, icon: "🗂", kind: "CMS", title: `Day ${d.n}: John Doe's file by the end of the day`, score: d.pct != null ? d.pct : rd && rd.pct,
-      pts: d.due ? `${r1(d.earned)} / ${d.due} points` : "", at: R.readAt || R.at, rows, sub: d.closed ? "day passed: a missing item counts 0" : "day open: an item still to do counts 0 until it is in the file"});
+    out.push({day: d.n, icon: "🗂", kind: "CMS", title: `Day ${d.n}: John Doe's file by the end of the day`, score: rd && rd.pct != null ? rd.pct : d.pct,
+      pts: (p => p.due ? `${r1(p.earned)} / ${p.due} points` : "")(dayPts(rd, d)), at: R.readAt || R.at, rows, sub: d.closed ? "day passed: a missing item counts 0" : "day open: an item still to do counts 0 until it is in the file"});
   });
   return {res, R, out};
 }
@@ -278,13 +281,13 @@ function html(r, me){
   try{
     const {res, R, out: cms} = cmsCards(c, me), byCms = {}; cms.forEach(k => (byCms[k.day] = byCms[k.day] || []).push(k));
     // (the section's score: its day cards' points, a still-to-do item counting 0)
-    const cmsPct = (s => s.length ? Math.round(s.reduce((a, b) => a + b, 0) / s.length) : res ? res.pct : null)(cms.map(k => k.score).filter(fin));
+    const cmsPct = res && res.pct != null ? res.pct : (s => s.length ? Math.round(s.reduce((a, b) => a + b, 0) / s.length) : null)(cms.map(k => k.score).filter(fin));   // (the 🗂 CMS file % column's own number)
     out += section("cms", "🗂 CMS Grading", cmsHead(c, me, R, res) + (cms.length ? daysHtml(byCms, lastDay(byCms)) : ""), cmsPct,
       "John Doe's file graded against what a correct file holds by each day: each item's points, earned of due.");
   }catch(e){}
   try{
     const dc = driveCards(c), byDr = {}; dc.forEach(k => (byDr[k.day] = byDr[k.day] || []).push(k)); const g = dc.filter(k => !k.muted && k.score != null);
-    out += section("backup", "📂 Backup Grading", linkLine(c, me) + daysHtml(byDr, lastDay(byDr)), g.length ? Math.round(g.reduce((a, k) => a + k.score, 0) / g.length) : null,
+    out += section("backup", "📂 Backup Grading", linkLine(c, me) + daysHtml(byDr, byDr[window.cmGcBackupDay] ? window.cmGcBackupDay : lastDay(byDr)), g.length ? Math.round(g.reduce((a, k) => a + k.score, 0) / g.length) : null,
       "Read from the Drive itself, each day's rows with their points; the trainer's rows once scored.");
   }catch(e){}
   try{
