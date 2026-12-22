@@ -39,15 +39,23 @@ async function serverUp(port){
   for (let i = 0; i < 60; i++) { try { await fetch(`http://localhost:${port}/`); return true; } catch (e) { await new Promise((r) => setTimeout(r, 250)); } }
   return false;
 }
+// (a port something else already answers on, e.g. another checkout's test server, is skipped: the checks would otherwise
+// run against that other server and fail, or pass, on its pages)
+const portBusy = async (port) => { try { await fetch(`http://localhost:${port}/`); return true; } catch (e) { return false; } };
+const ports = [];
 if (mode === 'browser' && !given) {
+  let next = 8787;
   for (let i = 0; i < WORKERS; i++) {
-    const port = 8787 + i, log = path.join(process.env.RUNNER_TEMP || '/tmp', `server-${port}.log`);
-    logs.push(log);
-    servers.push(spawn(process.execPath, [path.join(DIR, 'server.mjs'), String(port)], { stdio: ['ignore', fs.openSync(log, 'w'), fs.openSync(log, 'a')] }));
-    if (!(await serverUp(port))) { console.error(`The test server on port ${port} did not start.`); process.exit(1); }
+    while (await portBusy(next)) next++;
+    const port = next++, log = path.join(process.env.RUNNER_TEMP || '/tmp', `server-${port}.log`);
+    logs.push(log); ports.push(port);
+    const child = spawn(process.execPath, [path.join(DIR, 'server.mjs'), String(port)], { stdio: ['ignore', fs.openSync(log, 'w'), fs.openSync(log, 'a')] });
+    let exited = false; child.on('exit', () => { exited = true; });
+    servers.push(child);
+    if (!(await serverUp(port)) || exited) { console.error(`The test server on port ${port} did not start (see ${log}).`); process.exit(1); }
   }
 }
-const baseOf = (lane) => given || `http://localhost:${8787 + lane}/`;
+const baseOf = (lane) => given || `http://localhost:${ports[lane]}/`;
 if (mode === 'browser') {
   const rank = (c) => { const k = SLOW.indexOf(c.file); return k < 0 ? SLOW.length : k; };
   checks.sort((a, b) => rank(a) - rank(b) || a.file.localeCompare(b.file));
