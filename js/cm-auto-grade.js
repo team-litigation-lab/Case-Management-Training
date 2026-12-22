@@ -40,7 +40,8 @@ const isAdmin = () => !!state.isAdmin && !state.adminPreview;
 const audience = () => !!document.body && document.body.classList.contains("audience-mode");
 const typing = () => typeof isTyping === "function" && isTyping();
 const visible = () => document.visibilityState !== "hidden";
-const today = () => new Date().toISOString().slice(0, 10);
+// the course's day (Eastern, as the Time In counts it: js/checkin.js, worker.js etNow), not UTC's, which turns over mid-afternoon
+const today = () => { const p = new Intl.DateTimeFormat("en-CA", {timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"}).formatToParts(new Date()), g = t => (p.find(x => x.type === t) || {}).value; return `${g("year")}-${g("month")}-${g("day")}`; };
 const t = s => Date.parse(s || "") || 0;
 
 /* ---------- 1. the AI grades that didn't come back ---------- */
