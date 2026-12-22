@@ -11161,17 +11161,12 @@ async function loadAdminLedger(){
   const all = await sharedGetMany(keys);
   const records = [];
   for(let i = 0; i < keys.length; i++){
-    const key = keys[i];
     const rec = all[i];
     if(!rec) continue;
-    const badName = rec.name && !cleanName(rec.name);
-    const badBatch = rec.batch && !cleanBatch(rec.batch);
-    if(badName || badBatch){
-      if(badName) rec.name = "Invalid name (" + String(rec.id||"").slice(0,30) + ")";
-      if(badBatch) rec.batch = "";
-      rec.flaggedInvalidInput = true;
-      try{ await sharedSet(key, rec); }catch(e){ /* repair is best-effort */ }
-    }
+    // A name or batch the sign-in form wouldn't take ("Fay Smith, Jr", from the Portal) is shown as it is (escaped where it is
+    // drawn) and only flagged on screen: opening Admin never writes the record (it used to overwrite the real name).
+    // (not enumerable: a record saved back from this list never carries the flag)
+    if((rec.name && !cleanName(rec.name)) || (rec.batch && !cleanBatch(rec.batch))) Object.defineProperty(rec, "unusualInput", {value: true, enumerable: false});
     records.push(rec);
   }
   state.adminData = records;
@@ -11872,7 +11867,7 @@ function renderAdminRow(rec, day, practice){
     <div class="audit-row ${expanded?"expanded":""}">
       <div class="admin-row-grid" style="display:grid;grid-template-columns:minmax(180px,1fr) auto;gap:12px;align-items:center;padding:14px 18px;">
         <div style="min-width:0;overflow:hidden;">
-          <b class="admin-name" title="${esc(String(rec.name||"Unnamed").slice(0,200))}" style="color:var(--navy);font-size:13.5px;">${esc(String(rec.name||"Unnamed").slice(0,60))}${String(rec.name||"").length>60?"…":""}</b>${rec.archived?' <span style="font-size:10px;color:var(--ink-soft);">(archived)</span>':''}${rec.flaggedInvalidInput?' <span style="font-size:10px;color:var(--danger);font-weight:700;">⚠ invalid input removed</span>':''}${renderDriveChip(rec)}
+          <b class="admin-name" title="${esc(String(rec.name||"Unnamed").slice(0,200))}" style="color:var(--navy);font-size:13.5px;">${esc(String(rec.name||"Unnamed").slice(0,60))}${String(rec.name||"").length>60?"…":""}</b>${rec.archived?' <span style="font-size:10px;color:var(--ink-soft);">(archived)</span>':''}${rec.flaggedInvalidInput?' <span style="font-size:10px;color:var(--danger);font-weight:700;">⚠ invalid input removed</span>':''}${rec.unusualInput?' <span style="font-size:10px;color:var(--danger);font-weight:700;" title="The name or Batch ID has characters the sign-in form wouldn\'t take. Nothing was changed.">⚠ unusual name or batch</span>':''}${renderDriveChip(rec)}
           <div class="admin-id" style="font-size:10.5px;color:var(--ink-soft);font-family:'IBM Plex Mono';">${esc(String(rec.id).slice(0,48))}${rec.batch?` · ${esc(batchShow(rec.batch))}`:''}</div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:520px;">
