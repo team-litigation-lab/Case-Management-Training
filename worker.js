@@ -149,6 +149,8 @@ function kvOf(env) {
 
 const JSON_HEADERS = { "Content-Type": "application/json", "Cache-Control": "no-store" };
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: JSON_HEADERS });
+// A request's JSON body as an object: {} for a body that isn't JSON, and for JSON that isn't an object (`null` read a field off null: a 500)
+const bodyOf = async (r) => { const v = await r.json().catch(() => null); return v && typeof v === "object" ? v : {}; };
 const enc = new TextEncoder();
 
 /* ---------- tokens: "<role>.<subject>.<expiry>.<hmac>" ---------- */
@@ -2095,7 +2097,7 @@ export default {
       if (path === "/api/auth/status") return json({ secure, portalOnly: portalOnly(env), portalSecret: !!portalSecret(env) });
       if (path === "/api/auth/admin") {
         if (!secure) return json({ error: "not-configured" }, 501);
-        const { passphrase } = await request.json().catch(() => ({}));
+        const { passphrase } = await bodyOf(request);
         await new Promise((r) => setTimeout(r, 400)); // slow down guessing
         const given = normPass(passphrase), want = normPass(adminPass(env));
         if (!given || !want || !safeEqual(given, want)) return json({ error: "Incorrect password" }, 401);
@@ -2122,7 +2124,7 @@ export default {
       };
       if (path === "/api/auth/trainee") {
         if (!secure) return json({ error: "not-configured" }, 501);
-        const { name, batch, id } = await request.json().catch(() => ({}));
+        const { name, batch, id } = await bodyOf(request);
         if (!name || !batch) return json({ error: "Name and batch are required" }, 400);
         const { newId, rawId, altId, legacyId } = candidateIds(name, batch);
         let own = null, ownUid = "", redirected = false;
@@ -2155,7 +2157,7 @@ export default {
         // Single sign-on is on, but this Worker has no PORTAL_SSO_SECRET, so no ticket can be checked and nobody
         // can be signed in. Say which setting is missing rather than letting it read as an expired link.
         if (!portalSecret(env)) return json({ error: "This program isn't connected to the LSH Training Portal yet. Please tell your administrator: PORTAL_SSO_SECRET needs to be set on this program's Worker, to the same value as the Portal's.", code: "portal-secret-missing" }, 503);
-        const { ticket } = await request.json().catch(() => ({}));
+        const { ticket } = await bodyOf(request);
         const why = {};
         const who = await readPortalTicket(env, ticket, why);
         if (!who) return json({ error: why.r === "signature"
@@ -2228,7 +2230,7 @@ export default {
       if (!tok) return json({ error: "Sign-in required" }, 401);
       // 🚫 a trainee whose access the Portal closed: their own record only, shown not approved, so the page closes; nothing else
       if (tok.role === "t" && (await blockedIds(env))[tok.id]) {
-        const b = await request.clone().json().catch(() => ({}));
+        const b = await bodyOf(request.clone());
         if (path === "/api/storage/get" && b.key === `trainee:${tok.id}`) {
           const rec = JSON.parse((await kvOf(env).get(b.key)) || "null");
           return json({ value: rec ? JSON.stringify(Object.assign({}, rec, { approved: false, rejected: true })) : null });
@@ -2286,7 +2288,7 @@ export default {
          a trainee's status to grade it, and can read nothing else of their Google account. */
       if (path === "/api/drive") {
         if (!env.LSH_KV) return json({ error: "Storage (LSH_KV) isn't bound to this Worker, so the Backup Drive can't keep its link.", code: "NO_STORAGE" }, 503);
-        const b = await request.json().catch(() => ({}));
+        const b = await bodyOf(request);
         const action = String(b.action || "status");
         const mine = tok.role === "t" ? tok.id : "";
         if (DRIVE_WORK_ACTIONS.includes(action)) return await driveWorkApi(env, driveWorkDeps(), tok, b);   // ✍ written work, AI grades, overrides
@@ -2458,7 +2460,7 @@ export default {
       }
 
       if (path === "/api/checkin") {
-        const b = await request.json().catch(() => ({}));
+        const b = await bodyOf(request);
         const id = tok.role === "t" ? tok.id : (!secure && typeof b.id === "string" ? b.id.slice(0, 100) : "");
         if (!id) return json({ ok: false, error: "Trainees only" }, 403);
         return json(await checkIn(kvOf(env), id, b.training));
@@ -2469,7 +2471,7 @@ export default {
       /* ---------- 🤖 the AI check (Admin → ⚙ Settings, js/cm-ai-check.js): the latest result ({latest: true}), or run it now ---------- */
       if (path === "/api/ai-check") {
         if (tok.role !== "a") return json({ error: "Only a trainer can run the AI check." }, 403);
-        const b = await request.json().catch(() => ({}));
+        const b = await bodyOf(request);
         if (b && b.latest) return json(await aiCheckLatest(env));
         const r = await aiCheckSave(env, await aiCheckRun(env), "trainer");
         return json(Object.assign({}, r, await aiCheckLatest(env)));
@@ -2500,14 +2502,14 @@ export default {
       }
 
       /* ---------- 🔁 a trainer's Reset Knowledge Check (js/cm-kc-reset.js; kcResetApi) ---------- */
-      if (path === "/api/kc-reset") { const r = await kcResetApi(env, tok, await request.json().catch(() => ({}))); return json(r.body, r.status); }
+      if (path === "/api/kc-reset") { const r = await kcResetApi(env, tok, await bodyOf(request)); return json(r.body, r.status); }
       /* ---------- 👥 two accounts of one trainee merged: a dry run unless confirmed (worker-account-repair.js) ---------- */
-      if (path === "/api/account-merge") { const r = await accountMergeApi(env, accountMergeDeps(), tok, await request.json().catch(() => ({}))); return json(r.body, r.status); }
+      if (path === "/api/account-merge") { const r = await accountMergeApi(env, accountMergeDeps(), tok, await bodyOf(request)); return json(r.body, r.status); }
       /* ---------- 🛠 one account's missing KC scores restored from its own snapshot and work-log: a dry run unless confirmed ---------- */
-      if (path === "/api/kc-restore") { const r = await kcRestoreApi(env, accountMergeDeps(), tok, await request.json().catch(() => ({}))); return json(r.body, r.status); }
+      if (path === "/api/kc-restore") { const r = await kcRestoreApi(env, accountMergeDeps(), tok, await bodyOf(request)); return json(r.body, r.status); }
 
       /* ---------- storage ---------- */
-      const body = await request.json().catch(() => ({}));
+      const body = await bodyOf(request);
       if (path.startsWith("/api/share/")) return await shareAdmin(kvOf(env), tok, path, body, trainerWho(tok), (p) => listAll(env, p));   // 🔗 a trainer's links
       const key = String(body.key || "");
       if (path === "/api/storage/get") {
