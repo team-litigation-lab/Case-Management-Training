@@ -1,1067 +1,1163 @@
 WEBVTT
 
-00:00:00.800 --> 00:00:04.680
+00:00:00.800 --> 00:00:05.024
 Welcome to Day 3 of Case Management Training with Legal Support Help.
 
-00:00:05.030 --> 00:00:10.257
-Today we cover two phases of the case: first lien negotiations and reduction,
+00:00:05.374 --> 00:00:09.645
+Today covers two phases where money is won or lost for the client:
 
-00:00:10.257 --> 00:00:11.750
-and then disbursement.
+00:00:09.645 --> 00:00:13.139
+lien negotiation and reduction, and then disbursement.
 
-00:00:12.100 --> 00:00:16.485
-Throughout the day, our sample case is John Doe versus Robert Smith,
+00:00:13.489 --> 00:00:15.473
+The principle behind both is simple.
 
-00:00:16.485 --> 00:00:19.580
-the same file you're working on in the platform.
+00:00:15.823 --> 00:00:20.251
+A settlement isn't really the client's money until every claim against it is
 
-00:00:19.930 --> 00:00:21.770
+00:00:20.251 --> 00:00:22.757
+resolved and every dollar is accounted for.
+
+00:00:23.107 --> 00:00:24.451
 Let's start with liens.
 
-00:00:22.120 --> 00:00:25.360
-Once a case settles, lienholders want to be paid in full.
+00:00:24.801 --> 00:00:29.180
+When a case settles, the health plans and providers that paid for treatment will
 
-00:00:25.710 --> 00:00:29.970
-But the attorney has legal arguments that can push them to accept less,
+00:00:29.180 --> 00:00:30.603
+want to be repaid in full.
 
-00:00:29.970 --> 00:00:32.790
-and every dollar saved goes back to the client.
+00:00:30.953 --> 00:00:34.964
+But the attorney has legal doctrines that can push them to accept less.
 
-00:00:33.140 --> 00:00:37.904
-The Common Fund Doctrine says a lienholder collecting from money our attorney worked
+00:00:35.314 --> 00:00:39.788
+The Common Fund Doctrine says a lienholder who benefits from money the attorney
 
-00:00:37.904 --> 00:00:40.740
-to recover should share the cost of recovering it.
+00:00:39.788 --> 00:00:43.015
+worked to recover should share the cost of recovering it.
 
-00:00:41.090 --> 00:00:43.570
-That's exactly what happened on our file.
-
-00:00:43.920 --> 00:00:50.312
-Peach State Health Plan asserted 1,860 dollars and accepted 1,240 dollars,
-
-00:00:50.312 --> 00:00:53.680
-a one third procurement cost reduction.
-
-00:00:54.030 --> 00:00:57.154
+00:00:43.365 --> 00:00:46.843
 The Made Whole Doctrine says that in many jurisdictions,
 
-00:00:57.154 --> 00:01:00.948
-a lienholder collects nothing until the client is fully compensated,
+00:00:46.843 --> 00:00:51.440
+a lienholder collects nothing until the client has been fully compensated,
 
-00:01:00.948 --> 00:01:02.510
+00:00:51.440 --> 00:00:53.179
 pain and suffering included.
 
-00:01:02.860 --> 00:01:07.601
-And comparative fault cuts a lien by the same share the client's recovery was cut,
+00:00:53.529 --> 00:00:57.895
+And comparative fault says that if the client's recovery was cut for their share of
 
-00:01:07.601 --> 00:01:09.740
-the slide's example being 20 percent.
+00:00:57.895 --> 00:01:00.419
+fault, the lien should be cut by the same share.
 
-00:01:10.090 --> 00:01:12.090
-You can name these doctrines.
+00:01:00.769 --> 00:01:01.985
+Why does this matter?
 
-00:01:12.440 --> 00:01:15.240
-Which one to argue is always Atty. Thorne's call.
+00:01:02.335 --> 00:01:05.706
+Every dollar a lien is reduced goes straight to the client.
 
-00:01:17.790 --> 00:01:20.390
+00:01:06.056 --> 00:01:09.832
+Your job is to spot when a doctrine may apply and gather the proof.
+
+00:01:10.182 --> 00:01:13.458
+Which argument to make, and whether to accept a reduction,
+
+00:01:13.458 --> 00:01:15.153
+is always the attorney's call.
+
+00:01:17.703 --> 00:01:20.177
 Not every lien comes from a medical provider.
 
-00:01:20.740 --> 00:01:23.980
-Sometimes a lawyer who came before us wants to be paid.
+00:01:20.527 --> 00:01:24.581
+Sometimes a lawyer who handled the case before us claims part of the fee.
 
-00:01:24.330 --> 00:01:27.490
+00:01:24.931 --> 00:01:27.725
 Quantum Meruit means as much as he has deserved.
 
-00:01:27.840 --> 00:01:30.974
-It's how the law values work when there's no valid contract,
+00:01:28.075 --> 00:01:32.126
+It's how the law values work when there's no valid contract to enforce,
 
-00:01:30.974 --> 00:01:34.160
+00:01:32.126 --> 00:01:35.606
 typically when a lawyer is dismissed before the case settles.
 
-00:01:34.510 --> 00:01:38.615
-Personal injury fees are usually contingent, a percentage of the win,
+00:01:35.956 --> 00:01:40.468
+Personal injury fees are usually contingent, a percentage of the recovery,
 
-00:01:38.615 --> 00:01:41.590
-so a dismissed lawyer can't claim that percentage.
+00:01:40.468 --> 00:01:44.127
+so a dismissed lawyer generally can't claim that percentage.
 
-00:01:41.940 --> 00:01:45.180
-Instead, they file a lien for the work actually done.
+00:01:44.477 --> 00:01:49.277
+Instead, they assert a lien for the reasonable value of the work they actually did.
 
-00:01:45.530 --> 00:01:50.075
-The law balances two rights: the client can fire their lawyer at any time,
+00:01:49.627 --> 00:01:51.291
+The law balances two rights.
 
-00:01:50.075 --> 00:01:53.330
-and the lawyer deserves pay for the value they added.
+00:01:51.641 --> 00:01:56.329
+The client can fire their lawyer at any time, and the lawyer deserves fair pay for
 
-00:01:53.680 --> 00:01:56.960
-Our file shows why you check the facts behind any such claim.
+00:01:56.329 --> 00:01:58.787
+the benefit they added before being let go.
 
-00:01:57.310 --> 00:02:05.240
-On October 14th, 2026, Vance and Kettering Injury Law sent a charging lien demanding
-
-00:02:05.240 --> 00:02:09.110
-half the fee, 6,666 dollars and 67 cents.
-
-00:02:09.460 --> 00:02:12.641
-But the agreement was signed by John's mother, not John,
-
-00:02:12.641 --> 00:02:16.561
-and their own time record showed an intake call and a welcome letter,
-
-00:02:16.561 --> 00:02:17.300
-nothing more.
-
-00:02:17.650 --> 00:02:21.053
-It was logged and routed to Atty. Thorne the same day,
-
-00:02:21.053 --> 00:02:24.330
-and on his instruction those funds were put on hold.
-
-00:02:24.680 --> 00:02:30.600
-On October 19th, 2026, they withdrew the lien in writing and claimed no fee.
-
-00:02:33.150 --> 00:02:35.190
-Here's the mindset for this phase.
-
-00:02:35.540 --> 00:02:39.578
-Half of a case manager's job is getting money from the insurance company,
-
-00:02:39.578 --> 00:02:42.620
-and the other half is protecting it from the providers.
-
-00:02:42.970 --> 00:02:46.410
-The pro rata argument shows a provider that the pie is fixed.
-
-00:02:46.760 --> 00:02:50.178
-If they won't come down, the slide's example is 30 percent,
-
-00:02:50.178 --> 00:02:53.480
-the settlement may stall, and nobody gets paid for years.
-
-00:02:53.830 --> 00:02:56.150
-Our file makes the math real.
-
-00:02:56.500 --> 00:03:01.377
-Had John recovered only Keystone's 10,000 dollar BI limit,
-
-00:03:01.377 --> 00:03:07.852
-after the fee and costs just 6,179 dollars and 92 cents would have been left,
-
-00:03:07.852 --> 00:03:11.300
-against 7,965 dollars of unreduced liens.
-
-00:03:11.650 --> 00:03:15.206
-Shared pro rata, the liens would have taken all of it,
-
-00:03:15.206 --> 00:03:18.170
-and John would have walked away with nothing.
-
-00:03:18.520 --> 00:03:20.640
-That's why this lesson matters.
-
-00:03:20.990 --> 00:03:24.670
-The Made Whole argument applies only where state law allows.
-
-00:03:25.020 --> 00:03:29.769
-Peach State is a fully insured plan, so state law governs its reduction,
-
-00:03:29.769 --> 00:03:32.540
-and that analysis belongs to Atty. Thorne.
-
-00:03:32.890 --> 00:03:37.886
-And never send a check without a signed payoff letter stating it's full and final
-
-00:03:37.886 --> 00:03:39.490
-satisfaction of all liens.
-
-00:03:39.840 --> 00:03:44.515
-Before Riverton Spine and Rehab's reduced 4,580 dollars goes out,
-
-00:03:44.515 --> 00:03:46.960
-that letter has to be in the file.
-
-00:03:49.510 --> 00:03:53.230
-Before you ask anyone for a discount, make sure the bill is right.
-
-00:03:53.580 --> 00:03:58.305
-Some providers upcode, billing a more complex service than they gave,
-
-00:03:58.305 --> 00:04:02.140
-or unbundle, splitting one service into several charges.
-
-00:04:02.490 --> 00:04:05.690
-If the bill is wrong, you're not negotiating, you're correcting.
-
-00:04:06.040 --> 00:04:09.160
-So cross reference the records against the billing statement.
-
-00:04:09.510 --> 00:04:13.110
-The slide's example is a Level 3 visit billed as a Level 5.
-
-00:04:13.460 --> 00:04:16.700
-That's a correction you demand, not a favor you ask for.
-
-00:04:17.050 --> 00:04:18.890
-Then hunt for duplicates.
-
-00:04:19.240 --> 00:04:21.120
-Our file has a real one.
-
-00:04:21.470 --> 00:04:26.520
-Riverton Spine and Rehab billed 34 lines at 185 dollars each,
-
-00:04:26.520 --> 00:04:30.990
-6,290 dollars, but the attendance log shows 33 visits.
-
-00:04:31.340 --> 00:04:34.820
-May 4th, 2026 was billed twice.
-
-00:04:35.170 --> 00:04:42.205
-The audit took the bill to 6,105 dollars, and only then did negotiation start,
-
-00:04:42.205 --> 00:04:44.370
-ending at 4,580 dollars.
-
-00:04:44.720 --> 00:04:48.000
-Once the bill is clean, bring in the Common Fund Doctrine.
-
-00:04:48.350 --> 00:04:52.070
-The attorney did the work and paid the costs that created the money.
-
-00:04:52.420 --> 00:04:57.312
-Under the one third rule, lienholders in many states reduce their claim by their
-
-00:04:57.312 --> 00:04:58.780
-share of fees and costs.
-
-00:04:59.130 --> 00:05:04.450
-That's how Peach State's 1,860 dollars became 1,240.
-
-00:05:07.000 --> 00:05:10.160
-Now the tool that ties it all together: the net sheet.
-
-00:05:10.510 --> 00:05:14.448
-When a case recovers from both BI and UM, as ours does,
-
-00:05:14.448 --> 00:05:17.670
-we use one combined sheet, for three reasons.
-
-00:05:18.020 --> 00:05:20.340
-First, avoiding double dipping.
-
-00:05:20.690 --> 00:05:25.910
-Carriers audit our files, so we show exactly where every dollar came from and pay
-
-00:05:25.910 --> 00:05:27.650
-liens without mixing funds.
-
-00:05:28.000 --> 00:05:33.288
-On our file, the BI stream is 10,000 dollars and the UM stream is 30,000,
-
-00:05:33.288 --> 00:05:39.229
-and costs and liens are allocated to each stream in proportion to its share of the
-
-00:05:39.229 --> 00:05:41.040
-gross, 25 and 75 percent.
-
-00:05:41.390 --> 00:05:43.630
-Second, fee transparency.
-
-00:05:43.980 --> 00:05:49.668
-The fee can be structured differently for a third party BI policy than a first party
-
-00:05:49.668 --> 00:05:52.580
-UM/UIM policy, so we track each separately.
-
-00:05:52.930 --> 00:05:57.810
-On John's file, the retainer's one third pre-suit fee applies to both.
-
-00:05:58.160 --> 00:06:01.120
-Third, protecting the final aggregate net.
-
-00:06:01.470 --> 00:06:06.396
-Side by side, the client sees how his coverages stacked up and how negotiation grew
-
-00:06:06.396 --> 00:06:06.990
-his check.
-
-00:06:07.340 --> 00:06:16.524
-For John, that's 20,359 dollars and 92 cents: 5,089 dollars and 98 cents from BI and
-
-00:06:16.524 --> 00:06:20.460
-15,269 dollars and 94 cents from UM.
-
-00:06:23.010 --> 00:06:25.290
-So what are the two streams?
-
-00:06:25.640 --> 00:06:28.825
-Stream one is third party Bodily Injury, or BI,
-
-00:06:28.825 --> 00:06:31.400
-paid by the at fault driver's insurer.
-
-00:06:31.750 --> 00:06:35.860
-On our file, that's Keystone Mutual, Robert Smith's carrier,
-
-00:06:35.860 --> 00:06:37.710
-with a 10,000 dollar limit.
-
-00:06:38.060 --> 00:06:42.087
-Your focus is exhausting that limit first, because that's usually a legal
-
-00:06:42.087 --> 00:06:44.900
-prerequisite before the first party coverage opens.
-
-00:06:45.250 --> 00:06:48.810
-Keystone tendered its limit on August 12th, 2026.
-
-00:06:49.160 --> 00:06:56.000
-Stream two is first party Uninsured or Underinsured Motorist coverage, UM/UIM.
-
-00:06:56.350 --> 00:07:01.342
-The slide points to the client's own policy or a resident relative's household
-
-00:07:01.342 --> 00:07:01.790
-policy.
-
-00:07:02.140 --> 00:07:08.100
-John owns no car and has no policy of his own, so his UM comes from two places.
-
-00:07:08.450 --> 00:07:14.089
-As a passenger, he reaches Harbor Point's 20,000 dollar Host UM on Kevin Alvarez's
-
-00:07:14.089 --> 00:07:14.570
-Escape.
-
-00:07:14.920 --> 00:07:18.806
-And as a resident relative of his mother, Margaret Doe,
-
-00:07:18.806 --> 00:07:22.622
-he reaches Cardinal State's 10,000 dollar Relative UM,
-
-00:07:22.622 --> 00:07:24.600
-which stacks behind Host UM.
-
-00:07:24.950 --> 00:07:30.401
-UM triggers only when BI is exhausted, or when the tortfeasor has no insurance at
-
-00:07:30.401 --> 00:07:30.670
-all.
-
-00:07:31.020 --> 00:07:36.060
-Order matters: BI, then Host UM, then Relative UM.
-
-00:07:38.610 --> 00:07:42.690
-Here's what the net sheet looks like: our LSH corporate net sheet.
-
-00:07:43.040 --> 00:07:46.160
-It reads top to bottom, the way the money flows.
-
-00:07:46.510 --> 00:07:51.062
-The reference is Keystone Mutual Insurance, and the rest of the template we fill in
-
-00:07:51.062 --> 00:07:51.830
-with our file.
-
-00:07:52.180 --> 00:07:57.075
-Section one, the settlement recovery summary: a gross of 40,000 dollars from
-
-00:07:57.075 --> 00:07:59.780
-Keystone, Harbor Point and Cardinal State.
-
-00:08:00.130 --> 00:08:03.770
-Section two, attorney fees and advanced case expenses.
-
-00:08:04.120 --> 00:08:07.360
-The template shows 33.33 percent.
-
-00:08:07.710 --> 00:08:13.150
-John's fee is one third, 13,333 dollars and 33 cents.
-
-00:08:13.500 --> 00:08:19.370
-His case costs total 486 dollars and 75 cents, including the police report,
-
-00:08:19.370 --> 00:08:24.380
-medical records and billing, certified mail, MRI images on disc,
-
-00:08:24.380 --> 00:08:26.180
-and postage and copies.
-
-00:08:26.530 --> 00:08:30.372
-Every line on the template, from filing fees to file storage,
-
-00:08:30.372 --> 00:08:32.450
-gets checked, even if it's empty.
-
-00:08:32.800 --> 00:08:37.480
-Section three, the medical provider ledger, is where your lien work lands.
-
-00:08:37.830 --> 00:08:40.953
-For each medical provider you track charges, PIP,
-
-00:08:40.953 --> 00:08:45.670
-health and med pay payments, adjustments, balance owed and your max offer.
-
-00:08:46.020 --> 00:08:49.580
-John's PIP went to his emergency room and ambulance bills.
-
-00:08:49.930 --> 00:08:55.442
-His urgent care, MRI and orthopedic visits were paid by Harbor Point's med pay,
-
-00:08:55.442 --> 00:09:00.187
-while Riverton Spine and Rehab's chiro and PT, treated under an LOP,
-
-00:09:00.187 --> 00:09:02.490
-carry the balance you negotiated.
-
-00:09:02.840 --> 00:09:06.238
-Below it sits the non-medical provider ledger, for pharmacy,
-
-00:09:06.238 --> 00:09:08.560
-counseling, equipment and transportation.
-
-00:09:08.910 --> 00:09:12.510
-That's where Riverton Drug's 312 dollars and 40 cents goes.
-
-00:09:12.860 --> 00:09:15.740
-John paid it himself, so nothing is owed.
-
-00:09:16.090 --> 00:09:20.010
-His E A P counseling with Stonebridge goes there too, at no charge.
-
-00:09:20.360 --> 00:09:21.920
-Neither one is a lien.
-
-00:09:24.470 --> 00:09:29.430
-When a case has both BI and UM, the order of steps is everything.
-
-00:09:29.780 --> 00:09:33.900
-First, secure the BI tender in writing from the at fault carrier.
-
-00:09:34.250 --> 00:09:39.090
-Keystone tendered its 10,000 dollar limit on August 12th, 2026.
-
-00:09:39.440 --> 00:09:44.819
-Second, before John signs any BI release, send a formal Consent to Settle to the UM
-
-00:09:44.819 --> 00:09:47.800
-carriers, to protect their subrogation rights.
-
-00:09:48.150 --> 00:09:52.443
-We sent requests to Harbor Point and Cardinal State on August 13th,
-
-00:09:52.443 --> 00:09:55.710
-and their consents came in on August 24th and 26th.
-
-00:09:56.060 --> 00:10:01.380
-Only then was the Limited Release signed, on August 28th, 2026.
-
-00:10:01.730 --> 00:10:05.970
-Settling BI without those consents could have cost John the whole UM stack.
-
-00:10:06.320 --> 00:10:10.172
-Third, negotiate medical bills once, against the combined value,
-
-00:10:10.172 --> 00:10:12.640
-not provider by provider for each policy.
-
-00:10:12.990 --> 00:10:17.777
-Our combined value is 40,000 dollars, and that's what Peach State and Riverton Spine
-
-00:10:17.777 --> 00:10:19.430
-and Rehab negotiated against.
-
-00:10:19.780 --> 00:10:24.672
-Fourth, fill out both sides of the net sheet together and confirm the client's net
-
-00:10:24.672 --> 00:10:26.820
-matches our software ledger exactly.
-
-00:10:27.170 --> 00:10:32.010
-On our file, that's 20,359 dollars and 92 cents.
-
-00:10:34.560 --> 00:10:37.760
-If you take one thing from this section, take this.
-
-00:10:38.110 --> 00:10:41.350
-Your job isn't data entry, it's financial engineering.
-
-00:10:41.700 --> 00:10:45.660
-When you pair a third party BI recovery with first party UM coverage,
-
-00:10:45.660 --> 00:10:48.300
-you grow the pool the client can recover from.
-
-00:10:48.650 --> 00:10:50.810
-The slide calls it doubling.
-
-00:10:51.160 --> 00:10:57.331
-On John's file, two UM layers added 30,000 dollars on top of a 10,000 dollar BI
-
-00:10:57.331 --> 00:10:57.800
-limit.
-
-00:10:58.150 --> 00:11:02.187
-Tracking those streams cleanly on one dual net sheet protects the firm,
-
-00:11:02.187 --> 00:11:06.508
-keeps the medical liens clear, and gets the client every dollar he's legally
-
-00:11:06.508 --> 00:11:07.190
-entitled to.
-
-00:11:07.540 --> 00:11:09.380
-Then there are firm costs.
-
-00:11:09.730 --> 00:11:14.687
-The slide lists police report fees, medical records retrieval and expert witness
-
-00:11:14.687 --> 00:11:16.050
-retainers as examples.
-
-00:11:16.400 --> 00:11:22.542
-John's costs were 486 dollars and 75 cents, including a 25 dollar police report and
-
-00:11:22.542 --> 00:11:26.760
-214 dollars and 75 cents for medical records and billing.
-
-00:11:27.110 --> 00:11:31.092
-Costs are totaled for the whole case, then taken out as one line or split
-
-00:11:31.092 --> 00:11:31.910
-proportionally.
-
-00:11:32.260 --> 00:11:38.268
-We split ours by share of gross: 121 dollars and 69 cents to BI,
-
-00:11:38.268 --> 00:11:41.460
-and 365 dollars and 6 cents to UM.
-
-00:11:41.810 --> 00:11:44.730
-Now, with the money calculated, let's get it out the door.
-
-00:11:47.280 --> 00:11:50.200
-Which brings us to our second phase, disbursement.
-
-00:11:50.550 --> 00:11:54.430
-This is where money leaves the trust account, so mistakes are hard to undo.
-
-00:11:54.780 --> 00:11:59.220
-On our file, disbursement happened on October 22nd, 2026.
-
-00:11:59.570 --> 00:12:01.810
-Keep four objectives in mind.
-
-00:12:02.160 --> 00:12:05.404
-Accuracy means every payment matches what was approved,
-
-00:12:05.404 --> 00:12:08.000
-the figures on the net sheet you just built.
-
-00:12:08.350 --> 00:12:13.350
-Compliance means following every local, state and federal regulation that applies.
-
-00:12:13.700 --> 00:12:18.380
-Fraud prevention means spotting red flags before funds go out, not after.
-
-00:12:18.730 --> 00:12:21.130
-Remember the Vance and Kettering lien.
-
-00:12:21.480 --> 00:12:24.957
-A claim that didn't add up arrived days before disbursement,
-
-00:12:24.957 --> 00:12:28.840
-and the funds it targeted were held until Atty. Thorne resolved it.
-
-00:12:29.190 --> 00:12:33.656
-The slide then lists compliance a second time, about meeting statutory requirements
-
-00:12:33.656 --> 00:12:36.830
-like the Statute of Limitations before the demand went out.
-
-00:12:37.180 --> 00:12:41.455
-On John's file, the demand went to Keystone on July 20th,
-
-00:12:41.455 --> 00:12:46.405
-2026, well ahead of the limitation date docketed for February 6th,
-
-00:12:46.405 --> 00:12:46.780
-2028.
-
-00:12:47.130 --> 00:12:51.661
-Disbursement is your last checkpoint, so confirm that everything that should have
-
-00:12:51.661 --> 00:12:54.010
-been done earlier is actually in the file.
-
-00:12:56.560 --> 00:13:00.160
-So how does a payment actually move through the office?
-
-00:13:00.510 --> 00:13:03.270
-Think of four stages, each feeding the next.
-
-00:13:03.620 --> 00:13:05.540
-Verification comes first.
-
-00:13:05.890 --> 00:13:10.575
-You pull files marked Ready for Payment and confirm every condition precedent is
-
-00:13:10.575 --> 00:13:14.850
-met, meaning everything that must happen before money moves has happened.
-
-00:13:15.200 --> 00:13:20.633
-On our file, that meant all three carrier checks had been received and every lien
-
-00:13:20.633 --> 00:13:25.865
-was resolved, including the Vance and Kettering hold released on October 19th,
-
-00:13:25.865 --> 00:13:26.200
-2026.
-
-00:13:26.550 --> 00:13:28.310
-Next is documentation.
-
-00:13:28.660 --> 00:13:33.460
-Gather invoices and receipts and make sure they're readable and match the claim.
-
-00:13:33.810 --> 00:13:35.250
-Then authorization.
-
-00:13:35.600 --> 00:13:39.920
-The release of funds is signed off, and the packet goes to finance and accounting.
-
-00:13:40.270 --> 00:13:45.447
-Our funds cleared on October 20th, and John signed his Settlement Statement on
-
-00:13:45.447 --> 00:13:46.310
-October 21st.
-
-00:13:46.660 --> 00:13:48.780
-Finally, reconciliation.
-
-00:13:49.130 --> 00:13:53.370
-Once you confirm the funds were received, update the case file to show Paid.
-
-00:13:53.720 --> 00:13:59.640
-After John's disbursement on October 22nd, 2026, the trust ledger went to zero.
-
-00:13:59.990 --> 00:14:04.279
-That last step keeps the whole team looking at the same accurate picture of the
-
-00:14:04.279 --> 00:14:04.550
-case.
-
-00:14:04.900 --> 00:14:08.620
-Next, let's look at what goes into that documentation packet.
-
-00:14:11.170 --> 00:14:14.090
-Here's what belongs in the packet before money is released.
-
-00:14:14.440 --> 00:14:17.000
-Each item answers a simple question.
-
-00:14:17.350 --> 00:14:18.670
-Who's getting paid?
-
-00:14:19.020 --> 00:14:22.580
-That's proof of identity, a valid ID for the payee.
-
-00:14:22.930 --> 00:14:24.610
-Who asked for the payment?
-
-00:14:24.960 --> 00:14:29.593
-That's the payment request form, signed by the beneficiary or an authorized
-
-00:14:29.593 --> 00:14:30.520
-representative.
-
-00:14:30.870 --> 00:14:32.830
-What exactly are we paying for?
-
-00:14:33.180 --> 00:14:38.300
-That's the verified invoices, with dates, service descriptions and tax IDs.
-
-00:14:38.650 --> 00:14:44.390
-On our file, Riverton Spine and Rehab's invoice has to match what was audited and
-
-00:14:44.390 --> 00:14:47.650
-agreed, not the 6,290 dollars it first billed.
-
-00:14:48.000 --> 00:14:49.320
-Where is the money going?
-
-00:14:49.670 --> 00:14:54.071
-That's the banking information, and the slide pairs it with updating the case file
-
-00:14:54.071 --> 00:14:56.110
-to Paid once the payment goes through.
-
-00:14:56.460 --> 00:15:02.140
-And finally, W-9 and other tax forms where they apply, which is for vendor payments.
-
-00:15:02.490 --> 00:15:05.530
-If any one of these is missing, the packet isn't ready.
-
-00:15:05.880 --> 00:15:10.174
-It's far easier to hold a payment for a missing document than to pull back money
-
-00:15:10.174 --> 00:15:12.160
-that already went to the wrong place.
-
-00:15:12.510 --> 00:15:15.430
-Which brings us to the challenges you'll run into.
-
-00:15:17.980 --> 00:15:21.500
-Even with a good checklist, a few problems come up again and again.
-
-00:15:21.850 --> 00:15:24.170
-The first is incomplete paperwork.
-
-00:15:24.520 --> 00:15:26.560
-Use a Kickback Protocol.
-
-00:15:26.910 --> 00:15:29.950
-Tell the client exactly what's missing and give a deadline.
-
-00:15:30.300 --> 00:15:34.591
-A vague request just leaves the file sitting while the client waits for money that's
-
-00:15:34.591 --> 00:15:35.460
-already been won.
-
-00:15:35.810 --> 00:15:40.260
-The second is a change of circumstance, when something about the payment changes
-
-00:15:40.260 --> 00:15:42.930
-along the way, like a new address or payee name.
-
-00:15:43.280 --> 00:15:47.713
-Per the slide, that needs a signature from the beneficiary or an authorized
-
-00:15:47.713 --> 00:15:48.600
-representative.
-
-00:15:48.950 --> 00:15:54.019
-On our file, Keystone's adjuster asked whether Peach State should be added as a
-
-00:15:54.019 --> 00:15:55.430
-payee on the BI check.
-
-00:15:55.780 --> 00:15:59.460
-That went to Atty. Thorne, and the payee stayed unchanged.
-
-00:15:59.810 --> 00:16:02.450
-Changes like that are never yours to decide alone.
-
-00:16:02.800 --> 00:16:05.120
-The third is duplicate payments.
-
-00:16:05.470 --> 00:16:09.510
-Before you click Approve, cross reference the invoice number in the system.
-
-00:16:09.860 --> 00:16:14.382
-It's the same discipline that caught Riverton Spine and Rehab's double billed May
-
-00:16:14.382 --> 00:16:14.940
-4th visit.
-
-00:16:15.290 --> 00:16:19.130
-A few seconds of checking can save hours of clawing money back.
-
-00:16:21.680 --> 00:16:22.680
-The money is out.
-
-00:16:23.030 --> 00:16:24.550
-Can we close the file?
-
-00:16:24.900 --> 00:16:25.900
-Not yet.
-
-00:16:26.250 --> 00:16:30.719
-Before any case is marked Archived, the case manager confirms that the key document
-
-00:16:30.719 --> 00:16:31.850
-sets are in the file.
-
-00:16:32.200 --> 00:16:35.160
-The first is the net sheet, the money trail.
-
-00:16:35.510 --> 00:16:38.350
-It's the final accounting of every dollar that moved.
-
-00:16:38.700 --> 00:16:41.420
-Behind it, you need three things.
-
-00:16:41.770 --> 00:16:46.170
-An itemized list of every check, ACH or wire transfer.
-
-00:16:46.520 --> 00:16:50.441
-On our file, that starts with the three carrier checks:
-
-00:16:50.441 --> 00:16:54.077
-Keystone's check number 0048213 for 10,000 dollars,
-
-00:16:54.077 --> 00:16:57.000
-then Harbor Point's and Cardinal State's.
-
-00:16:57.350 --> 00:17:02.758
-You also need the transaction IDs, the bank confirmation numbers for each payment,
-
-00:17:02.758 --> 00:17:04.670
-so any payment can be traced.
-
-00:17:05.020 --> 00:17:10.159
-And a zero balance confirmation, a report showing the approved budget minus the
-
-00:17:10.159 --> 00:17:11.980
-total disbursed equals zero.
-
-00:17:12.330 --> 00:17:16.403
-That zero tells a later reviewer that nothing is outstanding and the remaining
-
-00:17:16.403 --> 00:17:17.970
-balance has been de obligated.
-
-00:17:18.320 --> 00:17:23.489
-For John, the trust ledger reached zero dollars after the October 22nd,
-
-00:17:23.489 --> 00:17:24.800
-2026 disbursement.
-
-00:17:25.150 --> 00:17:28.790
-If you don't get to zero, the case isn't ready to close.
-
-00:17:29.140 --> 00:17:30.980
-Find the difference first.
-
-00:17:33.530 --> 00:17:36.010
-The net sheet shows where the money went.
-
-00:17:36.360 --> 00:17:39.880
-The next set proves it got there and did what it was meant to do.
-
-00:17:40.230 --> 00:17:44.631
-That's proof of delivery or completion, evidence the funds were used for their
-
-00:17:44.631 --> 00:17:45.590
-intended purpose.
-
-00:17:45.940 --> 00:17:50.223
-The most basic piece is a signed acknowledgment of receipt,
-
-00:17:50.223 --> 00:17:55.740
-John's own signature confirming he received his 20,359 dollars and 92 cents.
-
-00:17:56.090 --> 00:17:58.930
-That protects the firm if questions come up later.
-
-00:17:59.280 --> 00:18:02.348
-If a disbursement paid for construction or repairs,
-
-00:18:02.348 --> 00:18:07.160
-you'd also need a signed Certificate of Completion or a final inspection report.
-
-00:18:07.510 --> 00:18:11.823
-John's settlement didn't pay for repairs, and the Civic's repair ran on Margaret's
-
-00:18:11.823 --> 00:18:15.190
-separate property damage claim, so that item doesn't apply here.
-
-00:18:15.540 --> 00:18:19.066
-And when you pay providers, you need provider lien waivers,
-
-00:18:19.066 --> 00:18:23.668
-signed documents saying they've been paid in full and waive any future claims
-
-00:18:23.668 --> 00:18:25.580
-against the client or the claim.
-
-00:18:25.930 --> 00:18:31.058
-On our file, that's Riverton Spine and Rehab at its reduced 4,580 dollars,
-
-00:18:31.058 --> 00:18:35.770
-and Peach State's 1,240 dollars needs the same written confirmation.
-
-00:18:36.120 --> 00:18:38.560
-This ties back to the final payoff letter.
-
-00:18:38.910 --> 00:18:41.110
-Paying a provider isn't enough.
-
-00:18:41.460 --> 00:18:43.740
-You need it in writing that they're done.
-
-00:18:46.290 --> 00:18:49.490
-The next set is compliance and identity verification.
-
-00:18:49.840 --> 00:18:54.600
-In other words, proving on paper that we paid the right people the right way.
-
-00:18:54.950 --> 00:18:56.430
-It has two items.
-
-00:18:56.780 --> 00:19:02.455
-First, updated W-9 and tax documents, so the most recent tax information is on file
-
-00:19:02.455 --> 00:19:04.780
-for any ten ninety-nine reporting.
-
-00:19:05.130 --> 00:19:08.290
-Check that what's in the file is current before you close it.
-
-00:19:08.640 --> 00:19:12.160
-Second, the duplication of benefits final review.
-
-00:19:12.510 --> 00:19:16.885
-This is a signed statement from the beneficiary confirming he didn't receive double
-
-00:19:16.885 --> 00:19:20.470
-funding from another source, like insurance, after the case started.
-
-00:19:20.820 --> 00:19:23.420
-Why does that matter on John's file?
-
-00:19:23.770 --> 00:19:26.850
-Because his care was paid from several directions.
-
-00:19:27.200 --> 00:19:32.589
-Harbor Point's PIP paid 10,000 dollars on the emergency room and ambulance bills,
-
-00:19:32.589 --> 00:19:37.113
-its med pay paid 5,000 dollars more, Peach State paid the injection,
-
-00:19:37.113 --> 00:19:40.440
-and Riverton Spine and Rehab treated under an LOP.
-
-00:19:40.790 --> 00:19:45.110
-With that many payers, the file has to show that no expense was paid twice.
-
-00:19:45.460 --> 00:19:47.940
-It's the same principle as the net sheet.
-
-00:19:48.290 --> 00:19:52.010
-Every dollar should come from one clear source, and the file should prove it.
-
-00:19:54.560 --> 00:19:58.760
-Next is the document people tend to skip, the internal closing memo.
-
-00:19:59.110 --> 00:20:02.402
-It's a one page summary you write for the internal file,
-
-00:20:02.402 --> 00:20:06.870
-and it's the first thing anyone reads if they open this case years from now.
-
-00:20:07.220 --> 00:20:11.500
-John's closing memo was dated October 30th, 2026.
-
-00:20:11.850 --> 00:20:13.650
-It should cover three things.
-
-00:20:14.000 --> 00:20:17.880
-First, a case summary, how it started versus how it ended.
-
-00:20:18.230 --> 00:20:23.262
-For John, that's a file that opened with a 14 day treatment gap and a 3,500 dollar
-
-00:20:23.262 --> 00:20:27.435
-opening offer from Keystone, and ended with all three policy limits,
-
-00:20:27.435 --> 00:20:29.030
-40,000 dollars, recovered.
-
-00:20:29.380 --> 00:20:31.500
-Second, discrepancy notes.
-
-00:20:31.850 --> 00:20:35.610
-If the final payout differs from the first estimate, explain why.
-
-00:20:35.960 --> 00:20:38.840
-The slide's example about a change order is general.
-
-00:20:39.190 --> 00:20:46.563
-On our file, you'd explain why Riverton Spine and Rehab's claimed 6,290 dollars
-
-00:20:46.563 --> 00:20:51.510
-became 6,105 after audit and 4,580 after negotiation.
-
-00:20:51.860 --> 00:20:56.940
-Third, exception reports, documenting any policy waivers granted along the way.
-
-00:20:57.290 --> 00:21:00.796
-If a rule was bent for a good reason, write the reason down now,
-
-00:21:00.796 --> 00:21:02.330
-while you still remember it.
-
-00:21:04.880 --> 00:21:08.920
-The last piece of reconciliation is the retention and disposition schedule.
-
-00:21:09.270 --> 00:21:12.830
-Once a case closes, the paperwork doesn't just sit forever.
-
-00:21:13.180 --> 00:21:18.044
-It's organized under a retention policy, and each document type has its own timeline
-
-00:21:18.044 --> 00:21:19.260
-and its own end step.
-
-00:21:19.610 --> 00:21:22.290
-The slide's table is a general example.
-
-00:21:22.640 --> 00:21:27.160
-Financial records are kept 7 years as the standard and then digitally deleted.
-
-00:21:27.510 --> 00:21:32.150
-Eligibility documents are kept 3 to 5 years and then archived or moved off site.
-
-00:21:32.500 --> 00:21:36.540
-Correspondence is kept 3 years and then purged from the active server.
-
-00:21:36.890 --> 00:21:41.538
-Our training file follows the firm's schedule: the closed file is kept 7 years from
-
-00:21:41.538 --> 00:21:45.290
-closing, so don't apply the slide's shorter periods to John's file.
-
-00:21:45.640 --> 00:21:47.400
+00:01:59.137 --> 00:02:00.588
 Why does this matter to you?
 
-00:21:47.750 --> 00:21:51.879
-Because how you file things at closing decides whether the right documents can be
+00:02:00.938 --> 00:02:05.765
+If a prior attorney lien is missed, the client's funds can be tied up in a dispute,
 
-00:21:51.879 --> 00:21:55.550
-found while they must be kept, and cleared out properly once they don't.
+00:02:05.765 --> 00:02:08.789
+or the firm can end up paying it out of its own fee.
 
-00:21:55.900 --> 00:21:59.980
-Filing it right at closing is the final step in handling a case well.
+00:02:09.139 --> 00:02:13.363
+So treat every such claim as something to verify, not something to pay.
 
-00:22:02.530 --> 00:22:04.730
-That brings us to the end of Day 3.
+00:02:13.713 --> 00:02:17.510
+Log it the day it arrives and route it to the attorney the same day.
 
-00:22:05.080 --> 00:22:10.000
-Today we learned how to protect the client's settlement through lien negotiations,
+00:02:17.860 --> 00:02:21.579
+Request the signed fee agreement and the prior firm's time records,
 
-00:22:10.000 --> 00:22:14.440
-using legal doctrines, billing audits, and a combined BI and UM net sheet.
+00:02:21.579 --> 00:02:24.409
+and check who signed and what work was really done.
 
-00:22:14.790 --> 00:22:17.343
-Then we followed that money through disbursement,
+00:02:24.759 --> 00:02:29.154
+Hold the disputed amount in trust until the attorney resolves it in writing.
 
-00:22:17.343 --> 00:22:21.720
-from the workflow and the documentation packet to the final reconciliation that lets
+00:02:31.704 --> 00:02:33.496
+Here's the mindset for this phase.
 
-00:22:21.720 --> 00:22:22.710
-a case be archived.
+00:02:33.846 --> 00:02:37.970
+Half of a case manager's job is getting money from the insurance company,
 
-00:22:23.060 --> 00:22:25.999
-Review your notes on John Doe versus Robert Smith tonight,
+00:02:37.970 --> 00:02:41.078
+and the other half is protecting it from the providers.
 
-00:22:25.999 --> 00:22:30.052
-because these are the steps that make sure the client keeps every dollar they're
+00:02:41.428 --> 00:02:43.049
+A settlement is a fixed pie.
 
-00:22:30.052 --> 00:22:30.660
+00:02:43.399 --> 00:02:47.773
+Every dollar paid to a lienholder is a dollar the client doesn't take home.
+
+00:02:48.123 --> 00:02:50.533
+The pro rata argument makes that visible.
+
+00:02:50.883 --> 00:02:55.638
+You show the provider the total settlement and everything being claimed against it,
+
+00:02:55.638 --> 00:02:58.502
+and you explain that if the bills don't come down,
+
+00:02:58.502 --> 00:03:03.142
+by 30 percent in the slide's example, the settlement may not work for the client,
+
+00:03:03.142 --> 00:03:05.262
+and nobody gets paid for a long time.
+
+00:03:05.612 --> 00:03:08.705
+Most providers prefer a reduced, certain payment now.
+
+00:03:09.055 --> 00:03:12.823
+The Made Whole argument applies only where state law allows it,
+
+00:03:12.823 --> 00:03:17.846
+and whether a health plan is governed by state or federal law can change the answer,
+
+00:03:17.846 --> 00:03:20.298
+so that analysis belongs to the attorney.
+
+00:03:20.648 --> 00:03:22.675
+Then the rule that protects everything else.
+
+00:03:23.025 --> 00:03:28.043
+Never send a check without a signed final payoff letter stating that acceptance is
+
+00:03:28.043 --> 00:03:30.491
+full and final satisfaction of the lien.
+
+00:03:30.841 --> 00:03:35.152
+Without it, a provider can cash the reduced check and still come after the client
+
+00:03:35.152 --> 00:03:36.004
+for the balance.
+
+00:03:36.354 --> 00:03:40.514
+Best practice: get every reduction in writing, have the attorney approve it,
+
+00:03:40.514 --> 00:03:43.415
+and match the letter to the check before it goes out.
+
+00:03:45.965 --> 00:03:49.293
+Before you ask anyone for a discount, make sure the bill is right.
+
+00:03:49.643 --> 00:03:54.009
+Some providers upcode, billing a more complex service than they gave,
+
+00:03:54.009 --> 00:03:58.817
+or unbundle, splitting one service into several charges so the total climbs.
+
+00:03:59.167 --> 00:04:02.281
+If the bill is wrong, you're not negotiating, you're correcting.
+
+00:04:02.631 --> 00:04:03.890
+That difference matters.
+
+00:04:04.240 --> 00:04:07.778
+A correction is something you demand, not a favor you ask for,
+
+00:04:07.778 --> 00:04:11.088
+and it should come off before any reduction is calculated.
+
+00:04:11.438 --> 00:04:16.131
+So cross reference the medical records against the billing statement, line by line.
+
+00:04:16.481 --> 00:04:20.924
+If the record shows a Level 3 office visit and the bill says Level 5,
+
+00:04:20.924 --> 00:04:23.564
+document it and ask for a corrected bill.
+
+00:04:23.914 --> 00:04:28.625
+Then hunt for duplicate charges, especially overlapping dates between a hospital
+
+00:04:28.625 --> 00:04:32.511
+stay and the separate physician groups who bill for the same days.
+
+00:04:32.861 --> 00:04:36.595
+Keep a visit log next to the ledger so a double entry stands out.
+
+00:04:36.945 --> 00:04:39.928
+You'll see this on the John Doe file in the practice,
+
+00:04:39.928 --> 00:04:42.235
+where one therapy visit was billed twice.
+
+00:04:42.585 --> 00:04:45.679
+Once the bill is clean, bring in the Common Fund Doctrine.
+
+00:04:46.029 --> 00:04:50.183
+The attorney did the work and advanced the costs that created the fund,
+
+00:04:50.183 --> 00:04:54.981
+so in many states lienholders reduce their claim by their share of fees and costs,
+
+00:04:54.981 --> 00:04:56.269
+often about one third.
+
+00:04:56.619 --> 00:04:59.733
+Always confirm the rule that applies with the attorney.
+
+00:05:02.283 --> 00:05:05.035
+Now the tool that ties it all together, the net sheet.
+
+00:05:05.385 --> 00:05:08.751
+Think of it as the client's financial story on one page:
+
+00:05:08.751 --> 00:05:10.975
+what came in, what went out, and why.
+
+00:05:11.325 --> 00:05:16.521
+When a case recovers from both a third party BI policy and the client's own UM
+
+00:05:16.521 --> 00:05:19.986
+coverage, use one combined sheet, for three reasons.
+
+00:05:20.336 --> 00:05:22.235
+First, avoiding double dipping.
+
+00:05:22.585 --> 00:05:24.291
+Carriers audit settlement files.
+
+00:05:24.641 --> 00:05:27.834
+You have to show exactly where every dollar came from,
+
+00:05:27.834 --> 00:05:31.618
+and allocate costs and liens to each source in a consistent way,
+
+00:05:31.618 --> 00:05:34.220
+usually by each stream's share of the gross.
+
+00:05:34.570 --> 00:05:39.391
+Mixing funds invites disputes and can make it look like a loss was paid twice.
+
+00:05:39.741 --> 00:05:41.405
+Second, fee transparency.
+
+00:05:41.755 --> 00:05:47.085
+A fee agreement can treat a third party BI recovery and a first party UM/UIM
+
+00:05:47.085 --> 00:05:52.976
+recovery differently, so track each one separately and apply exactly what the signed
+
+00:05:52.976 --> 00:05:53.958
+retainer says.
+
+00:05:54.308 --> 00:05:56.889
+Third, protecting the final aggregate net.
+
+00:05:57.239 --> 00:06:02.230
+Showing both streams side by side lets the client see how their coverages stacked up
+
+00:06:02.230 --> 00:06:04.429
+and how negotiation grew their check.
+
+00:06:04.779 --> 00:06:07.858
+Best practice: build the sheet from source documents,
+
+00:06:07.858 --> 00:06:12.449
+have a second person check the math, and get the attorney's approval before the
+
+00:06:12.449 --> 00:06:13.611
+client ever sees it.
+
+00:06:16.161 --> 00:06:17.633
+So what are the two streams?
+
+00:06:17.983 --> 00:06:21.297
+Stream one is third party Bodily Injury, or BI,
+
+00:06:21.297 --> 00:06:23.977
+paid by the at fault driver's insurer.
+
+00:06:24.327 --> 00:06:27.406
+Your focus is exhausting that policy limit first,
+
+00:06:27.406 --> 00:06:32.306
+because that's usually a legal prerequisite before first party coverage opens.
+
+00:06:32.656 --> 00:06:36.740
+Get the limit confirmed in writing, usually with a declarations page,
+
+00:06:36.740 --> 00:06:39.227
+and calendar every step toward the tender.
+
+00:06:39.577 --> 00:06:45.742
+Stream two is first party Uninsured or Underinsured Motorist coverage, UM/UIM.
+
+00:06:46.092 --> 00:06:50.828
+It comes from the client's own policy, or from a resident relative's household
+
+00:06:50.828 --> 00:06:55.564
+policy, and sometimes from the policy on the vehicle the client was riding in.
+
+00:06:55.914 --> 00:06:59.647
+Never assume a client has no UM just because they don't own a car.
+
+00:06:59.997 --> 00:07:04.221
+Ask who they live with and whose car they were in, and request every policy.
+
+00:07:04.571 --> 00:07:07.873
+UM triggers only when the BI policy is exhausted,
+
+00:07:07.873 --> 00:07:11.377
+or when the at fault driver has no insurance at all.
+
+00:07:11.727 --> 00:07:13.135
+Why does the order matter?
+
+00:07:13.485 --> 00:07:18.708
+A UM claim opened too early is premature, and stacking rules vary by state and by
+
+00:07:18.708 --> 00:07:21.933
+policy wording, so the attorney decides the order.
+
+00:07:22.283 --> 00:07:25.852
+You'll see this on the John Doe file in the practice:
+
+00:07:25.852 --> 00:07:29.152
+three layers, BI, then Host UM, then Relative UM.
+
+00:07:31.702 --> 00:07:36.011
+Here's what a combined net sheet looks like: the LSH corporate net sheet.
+
+00:07:36.361 --> 00:07:39.127
+It reads top to bottom, the way the money flows,
+
+00:07:39.127 --> 00:07:41.375
+and that's the principle to hold on to.
+
+00:07:41.725 --> 00:07:44.967
+Every number on it should trace back to a document in the file.
+
+00:07:45.317 --> 00:07:48.135
+Section one is the settlement recovery summary,
+
+00:07:48.135 --> 00:07:51.312
+the gross amount from each carrier, listed by source.
+
+00:07:51.662 --> 00:07:55.161
+Section two is attorney fees and advanced case expenses.
+
+00:07:55.511 --> 00:07:59.452
+The fee comes from the signed retainer, not from memory,
+
+00:07:59.452 --> 00:08:03.041
+and the template shows 33.33 percent as an example.
+
+00:08:03.391 --> 00:08:08.532
+Below it sits every cost line, from filing fees and process servers to medical
+
+00:08:08.532 --> 00:08:10.773
+records, postage and file storage.
+
+00:08:11.123 --> 00:08:15.368
+Check every line, even the empty ones, and back each cost with a receipt.
+
+00:08:15.718 --> 00:08:20.497
+An unsupported cost is one the client can fairly question, and so can an auditor.
+
+00:08:20.847 --> 00:08:25.049
+Section three is the medical provider ledger, where your lien work lands.
+
+00:08:25.399 --> 00:08:29.009
+For each provider you track total charges, PIP payments,
+
+00:08:29.009 --> 00:08:32.103
+health insurance payments, med pay, adjustments,
+
+00:08:32.103 --> 00:08:34.423
+the balance owed and your max offer.
+
+00:08:34.773 --> 00:08:39.239
+That max offer is an internal number the attorney approves before you negotiate,
+
+00:08:39.239 --> 00:08:41.472
+and it's never shared with the provider.
+
+00:08:41.822 --> 00:08:45.656
+Keep a separate place for non-medical expenses like pharmacy,
+
+00:08:45.656 --> 00:08:49.993
+counseling, equipment and transportation, and note who paid each one.
+
+00:08:50.343 --> 00:08:54.170
+A bill the client already paid, or a service that was never charged,
+
+00:08:54.170 --> 00:08:57.041
+isn't a lien and shouldn't reduce the client's net.
+
+00:08:57.391 --> 00:08:58.650
+Why be this careful?
+
+00:08:59.000 --> 00:09:02.627
+Because the net sheet becomes the settlement statement the client signs.
+
+00:09:02.977 --> 00:09:05.928
+If a line is wrong, the client's check is wrong,
+
+00:09:05.928 --> 00:09:10.294
+and fixing it after disbursement is slow, costly and damaging to trust.
+
+00:09:10.644 --> 00:09:14.400
+Update the sheet every time a lien changes, date each version,
+
+00:09:14.400 --> 00:09:16.703
+and keep the earlier ones in the file.
+
+00:09:19.253 --> 00:09:23.498
+When a case has both BI and UM, the order of steps is everything.
+
+00:09:23.848 --> 00:09:27.539
+First, secure the BI tender in writing from the at fault carrier.
+
+00:09:27.889 --> 00:09:29.766
+A verbal offer isn't a tender.
+
+00:09:30.116 --> 00:09:33.091
+Second, before the client signs any BI release,
+
+00:09:33.091 --> 00:09:36.889
+send a formal Consent to Settle request to every UM carrier,
+
+00:09:36.889 --> 00:09:39.737
+so they can protect their subrogation rights.
+
+00:09:40.087 --> 00:09:40.770
+Why?
+
+00:09:41.120 --> 00:09:46.400
+In many states, if the client releases the at fault driver without the UM carrier's
+
+00:09:46.400 --> 00:09:51.616
+consent, the UM carrier can deny the claim, and the whole UM recovery can be lost.
+
+00:09:51.966 --> 00:09:55.080
+Calendar the response deadline, follow up in writing,
+
+00:09:55.080 --> 00:09:59.134
+and don't let a release be signed until every consent is in the file.
+
+00:09:59.484 --> 00:10:05.046
+Third, negotiate medical bills once, against the combined value of all the policies,
+
+00:10:05.046 --> 00:10:07.761
+not provider by provider for each policy.
+
+00:10:08.111 --> 00:10:11.206
+One negotiation is cleaner, gives you more leverage,
+
+00:10:11.206 --> 00:10:13.765
+and keeps a provider from being paid twice.
+
+00:10:14.115 --> 00:10:16.077
+Fourth, run the aggregate math.
+
+00:10:16.427 --> 00:10:21.077
+Fill out both sides of the net sheet together, and confirm the client's net matches
+
+00:10:21.077 --> 00:10:23.318
+the firm's software ledger to the penny.
+
+00:10:23.668 --> 00:10:27.029
+You'll see this on the John Doe file in the practice:
+
+00:10:27.029 --> 00:10:30.644
+every UM consent was in before the BI release was signed.
+
+00:10:33.194 --> 00:10:35.775
+If you take one thing from this section, take this.
+
+00:10:36.125 --> 00:10:39.496
+Your job isn't data entry, it's financial engineering.
+
+00:10:39.846 --> 00:10:44.288
+When you pair a third party BI recovery with first party UM coverage,
+
+00:10:44.288 --> 00:10:47.249
+you grow the pool the client can recover from.
+
+00:10:47.599 --> 00:10:49.284
+Sometimes it doubles, or more.
+
+00:10:49.634 --> 00:10:54.274
+That only happens because someone asked the right coverage questions early and kept
+
+00:10:54.274 --> 00:10:55.671
+the order of steps clean.
+
+00:10:56.021 --> 00:10:59.860
+Tracking both streams on one dual net sheet protects the firm,
+
+00:10:59.860 --> 00:11:04.750
+keeps the medical liens clear, and gets the client every dollar they're legally
+
+00:11:04.750 --> 00:11:05.493
 entitled to.
 
-00:22:31.010 --> 00:22:31.850
+00:11:05.843 --> 00:11:09.522
+Then there are firm costs, things like police report fees,
+
+00:11:09.522 --> 00:11:13.011
+medical records retrieval and expert witness retainers.
+
+00:11:13.361 --> 00:11:16.625
+The rule is simple: costs must be deducted accurately.
+
+00:11:16.975 --> 00:11:21.487
+Total them for the whole case, then take them out either as one line or split
+
+00:11:21.487 --> 00:11:26.234
+proportionally across both accounts, and use the same method all the way through.
+
+00:11:26.584 --> 00:11:30.979
+Whichever method you use has to match the retainer and the attorney's approval.
+
+00:11:31.329 --> 00:11:32.395
+Why does it matter?
+
+00:11:32.745 --> 00:11:36.613
+Charging a client for a cost they don't owe is an ethics problem,
+
+00:11:36.613 --> 00:11:40.361
+and missing a cost leaves the firm absorbing money it advanced.
+
+00:11:40.711 --> 00:11:43.506
+Keep a receipt for every cost from the day it's paid.
+
+00:11:43.856 --> 00:11:46.928
+Now, with the money calculated, let's get it out the door.
+
+00:11:49.478 --> 00:11:52.166
+Which brings us to our second phase, disbursement.
+
+00:11:52.516 --> 00:11:56.548
+This is where money leaves the trust account, so mistakes are hard to undo.
+
+00:11:56.898 --> 00:12:00.615
+Client funds held in trust are governed by strict ethics rules,
+
+00:12:00.615 --> 00:12:03.624
+and a misdirected payment can mean a bar complaint,
+
+00:12:03.624 --> 00:12:05.453
+not just an awkward phone call.
+
+00:12:05.803 --> 00:12:07.552
+Keep four objectives in mind.
+
+00:12:07.902 --> 00:12:11.141
+Accuracy means every payment matches what was approved,
+
+00:12:11.141 --> 00:12:14.793
+the figures on the final net sheet the attorney signed off on.
+
+00:12:15.143 --> 00:12:19.688
+Compliance means following every local, state and federal rule that applies,
+
+00:12:19.688 --> 00:12:22.439
+including your state's trust accounting rules.
+
+00:12:22.789 --> 00:12:27.226
+Fraud prevention means spotting red flags before funds go out, not after.
+
+00:12:27.576 --> 00:12:30.943
+A last minute claim from someone you've never heard from,
+
+00:12:30.943 --> 00:12:35.551
+a request to change bank details by email, a payee name that doesn't match the
+
+00:12:35.551 --> 00:12:36.024
+invoice.
+
+00:12:36.374 --> 00:12:40.961
+Stop, verify by phone using a number you already have, and tell the attorney.
+
+00:12:41.311 --> 00:12:46.338
+The slide lists compliance a second time, about meeting statutory requirements like
+
+00:12:46.338 --> 00:12:49.609
+the Statute of Limitations before the demand goes out.
+
+00:12:49.959 --> 00:12:54.546
+Disbursement is your last checkpoint, so confirm that everything that should have
+
+00:12:54.546 --> 00:12:57.490
+happened earlier is actually documented in the file.
+
+00:13:00.040 --> 00:13:02.792
+So how does a payment actually move through the office?
+
+00:13:03.142 --> 00:13:07.067
+Think of four stages, each one feeding the next, and none of them skipped.
+
+00:13:07.417 --> 00:13:09.017
+Verification comes first.
+
+00:13:09.367 --> 00:13:13.985
+You pull files marked Ready for Payment and confirm every condition precedent is
+
+00:13:13.985 --> 00:13:18.199
+met, meaning everything that must happen before money moves has happened.
+
+00:13:18.549 --> 00:13:22.036
+Settlement funds received and cleared, releases signed,
+
+00:13:22.036 --> 00:13:27.107
+every lien resolved in writing, and any disputed amount either released or still
+
+00:13:27.107 --> 00:13:27.424
+held.
+
+00:13:27.774 --> 00:13:29.395
+Next is documentation.
+
+00:13:29.745 --> 00:13:33.969
+Gather invoices and receipts, and make sure they're readable and match the claim.
+
+00:13:34.319 --> 00:13:35.599
+Then authorization.
+
+00:13:35.949 --> 00:13:38.631
+The attorney signs off on the release of funds,
+
+00:13:38.631 --> 00:13:43.023
+the client signs the settlement statement, and the packet goes to finance and
+
+00:13:43.023 --> 00:13:43.651
+accounting.
+
+00:13:44.001 --> 00:13:46.689
+Never disburse against funds that haven't cleared.
+
+00:13:47.039 --> 00:13:48.831
+Finally, reconciliation.
+
+00:13:49.181 --> 00:13:53.897
+Once you confirm each payment was received, update the case file to show Paid,
+
+00:13:53.897 --> 00:13:57.586
+and check that the trust ledger for the case is back to zero.
+
+00:13:57.936 --> 00:13:59.280
+Why a fixed workflow?
+
+00:13:59.630 --> 00:14:01.251
+Because it separates duties.
+
+00:14:01.601 --> 00:14:05.616
+The person who prepares a payment isn't the only one who approves it,
+
+00:14:05.616 --> 00:14:08.641
+and that's how firms catch errors and prevent fraud.
+
+00:14:08.991 --> 00:14:12.319
+Next, let's look at what goes into that documentation packet.
+
+00:14:14.869 --> 00:14:17.984
+Here's what belongs in the packet before money is released.
+
+00:14:18.334 --> 00:14:20.553
+Each item answers a simple question.
+
+00:14:20.903 --> 00:14:22.055
+Who's getting paid?
+
+00:14:22.405 --> 00:14:25.477
+That's proof of identity, a valid ID for the payee.
+
+00:14:25.827 --> 00:14:27.171
+Who asked for the payment?
+
+00:14:27.521 --> 00:14:31.894
+That's the payment request form, signed by the beneficiary or an authorized
+
+00:14:31.894 --> 00:14:32.769
+representative.
+
+00:14:33.119 --> 00:14:34.889
+What exactly are we paying for?
+
+00:14:35.239 --> 00:14:40.061
+That's the verified invoices, with dates, service descriptions and tax IDs.
+
+00:14:40.411 --> 00:14:44.433
+The amount must match the audited, reduced figure in the payoff letter,
+
+00:14:44.433 --> 00:14:45.680
+not the original bill.
+
+00:14:46.030 --> 00:14:47.438
+Where is the money going?
+
+00:14:47.788 --> 00:14:52.506
+That's the banking information, confirmed directly with the payee and never taken
+
+00:14:52.506 --> 00:14:57.340
+only from an email, and the slide pairs it with updating the case file to Paid once
+
+00:14:57.340 --> 00:14:58.796
+the payment goes through.
+
+00:14:59.146 --> 00:15:04.479
+And finally, W-9 and other tax forms where they apply, which is for vendor payments.
+
+00:15:04.829 --> 00:15:09.736
+Best practice is a written checklist in every file, initialed as each item comes in.
+
+00:15:10.086 --> 00:15:13.009
+If any one item is missing, the packet isn't ready.
+
+00:15:13.359 --> 00:15:17.691
+It's far easier to hold a payment for a missing document than to pull back money
+
+00:15:17.691 --> 00:15:19.695
+that already went to the wrong place.
+
+00:15:20.045 --> 00:15:22.775
+Which brings us to the challenges you'll run into.
+
+00:15:25.325 --> 00:15:28.973
+Even with a good checklist, a few problems come up again and again.
+
+00:15:29.323 --> 00:15:31.393
+The first is incomplete paperwork.
+
+00:15:31.743 --> 00:15:33.279
+Use a Kickback Protocol.
+
+00:15:33.629 --> 00:15:37.959
+Tell the client exactly what's missing, in writing, and give a clear deadline.
+
+00:15:38.309 --> 00:15:43.071
+A vague request just leaves the file sitting while the client waits for money that's
+
+00:15:43.071 --> 00:15:46.075
+already been won, and that frustration damages trust.
+
+00:15:46.425 --> 00:15:51.155
+The second is a change of circumstance, when something about the payment changes
+
+00:15:51.155 --> 00:15:54.230
+along the way, like a new address, a new payee name,
+
+00:15:54.230 --> 00:15:56.537
+or a request to add someone to a check.
+
+00:15:56.887 --> 00:16:01.711
+Any change needs a signature from the beneficiary or an authorized representative,
+
+00:16:01.711 --> 00:16:04.652
+and it goes to the attorney before anything moves.
+
+00:16:05.002 --> 00:16:08.096
+Changes like that are never yours to decide alone,
+
+00:16:08.096 --> 00:16:11.253
+and a sudden change is also a classic fraud signal.
+
+00:16:11.603 --> 00:16:13.523
+The third is duplicate payments.
+
+00:16:13.873 --> 00:16:17.915
+Before you click Approve, cross reference the invoice number in the system,
+
+00:16:17.915 --> 00:16:20.934
+and check whether another source already paid that bill.
+
+00:16:21.284 --> 00:16:24.100
+It's the same discipline you used auditing the bills.
+
+00:16:24.450 --> 00:16:28.098
+A few seconds of checking can save hours of clawing money back,
+
+00:16:28.098 --> 00:16:30.530
+and sometimes that money never comes back.
+
+00:16:33.080 --> 00:16:34.147
+The money is out.
+
+00:16:34.497 --> 00:16:35.777
+Can we close the file?
+
+00:16:36.127 --> 00:16:36.959
+Not yet.
+
+00:16:37.309 --> 00:16:42.309
+Before any case is marked Archived, the case manager confirms that four key document
+
+00:16:42.309 --> 00:16:43.559
+sets are in the file.
+
+00:16:43.909 --> 00:16:49.011
+The principle is that a closed file must answer any question about the money without
+
+00:16:49.011 --> 00:16:50.651
+relying on anyone's memory.
+
+00:16:51.001 --> 00:16:53.721
+The first set is the net sheet, the money trail,
+
+00:16:53.721 --> 00:16:56.441
+the final accounting of every dollar that moved.
+
+00:16:56.791 --> 00:16:58.668
+Behind it, you need three things.
+
+00:16:59.018 --> 00:17:03.541
+An itemized list of every check, ACH or wire transfer, in and out.
+
+00:17:03.891 --> 00:17:08.258
+The transaction IDs, the bank confirmation numbers for each payment,
+
+00:17:08.258 --> 00:17:10.120
+so any payment can be traced.
+
+00:17:10.470 --> 00:17:15.337
+And a zero balance confirmation, a report showing the approved budget minus the
+
+00:17:15.337 --> 00:17:17.062
+total disbursed equals zero.
+
+00:17:17.412 --> 00:17:21.944
+That zero tells a later reviewer that nothing is outstanding and nothing is still
+
+00:17:21.944 --> 00:17:22.895
+sitting in trust.
+
+00:17:23.245 --> 00:17:24.311
+Why does it matter?
+
+00:17:24.661 --> 00:17:29.694
+Money left in a trust account with no explanation is one of the most common problems
+
+00:17:29.694 --> 00:17:33.408
+auditors find, and it can become an ethics issue for the firm.
+
+00:17:33.758 --> 00:17:36.851
+If you don't get to zero, the case isn't ready to close.
+
+00:17:37.201 --> 00:17:40.508
+Find the difference first, document it, and tell the attorney.
+
+00:17:43.058 --> 00:17:44.893
+The net sheet shows where the money went.
+
+00:17:45.243 --> 00:17:48.443
+The next set proves it got there and did what it was meant to do.
+
+00:17:48.793 --> 00:17:53.207
+That's proof of delivery or completion, evidence the funds were used for their
+
+00:17:53.207 --> 00:17:54.169
+intended purpose.
+
+00:17:54.519 --> 00:17:57.885
+The most basic piece is a signed acknowledgment of receipt,
+
+00:17:57.885 --> 00:18:01.537
+the client's own signature confirming they received their funds.
+
+00:18:01.887 --> 00:18:05.400
+It protects the firm if questions come up months or years later,
+
+00:18:05.400 --> 00:18:07.541
+and it closes the loop with the client.
+
+00:18:07.891 --> 00:18:10.997
+If a disbursement paid for construction or repairs,
+
+00:18:10.997 --> 00:18:15.869
+you'd also need a signed Certificate of Completion or a final inspection report.
+
+00:18:16.219 --> 00:18:18.965
+Most personal injury disbursements won't need one,
+
+00:18:18.965 --> 00:18:21.382
+but check before you mark it not applicable.
+
+00:18:21.732 --> 00:18:25.126
+And when you pay providers, you need provider lien waivers,
+
+00:18:25.126 --> 00:18:29.555
+signed documents saying they've been paid in full and waive any future claims
+
+00:18:29.555 --> 00:18:31.396
+against the client or the claim.
+
+00:18:31.746 --> 00:18:32.429
+Why?
+
+00:18:32.779 --> 00:18:37.147
+Without a waiver, a provider that accepted a reduced payment can still send the
+
+00:18:37.147 --> 00:18:41.736
+balance to collections, and the client gets a bill for something the firm told them
+
+00:18:41.736 --> 00:18:42.400
+was settled.
+
+00:18:42.750 --> 00:18:45.097
+This ties back to the final payoff letter.
+
+00:18:45.447 --> 00:18:47.196
+Paying a provider isn't enough.
+
+00:18:47.546 --> 00:18:51.689
+You need it in writing that they're done, and that writing belongs in the file
+
+00:18:51.689 --> 00:18:52.751
+before you close it.
+
+00:18:55.301 --> 00:18:58.672
+The next set is compliance and identity verification.
+
+00:18:59.022 --> 00:19:03.054
+In other words, proving on paper that we paid the right people the right way.
+
+00:19:03.404 --> 00:19:04.641
+It has two items.
+
+00:19:04.991 --> 00:19:11.105
+First, updated W-9 and tax documents, so the most recent tax information is on file
+
+00:19:11.105 --> 00:19:13.610
+for any ten ninety-nine reporting.
+
+00:19:13.960 --> 00:19:16.968
+Check that what's in the file is current before you close it.
+
+00:19:17.318 --> 00:19:21.121
+An outdated tax ID or name can mean incorrect reporting,
+
+00:19:21.121 --> 00:19:26.621
+notices from the tax authorities, and time spent fixing it long after the case is
+
+00:19:26.621 --> 00:19:26.961
+over.
+
+00:19:27.311 --> 00:19:30.361
+Second, the duplication of benefits final review.
+
+00:19:30.711 --> 00:19:35.167
+This is a signed statement from the beneficiary confirming they didn't receive
+
+00:19:35.167 --> 00:19:38.080
+double funding from another source, like insurance,
+
+00:19:38.080 --> 00:19:39.394
+after the case started.
+
+00:19:39.744 --> 00:19:40.896
+Why does that matter?
+
+00:19:41.246 --> 00:19:44.807
+When care is paid from several directions, such as PIP,
+
+00:19:44.807 --> 00:19:48.239
+med pay, health insurance and a letter of protection,
+
+00:19:48.239 --> 00:19:53.290
+it's easy for one bill to be paid twice, or for a payer to claim a right to be
+
+00:19:53.290 --> 00:19:54.131
+repaid later.
+
+00:19:54.481 --> 00:19:59.332
+Best practice is to lay every payer side by side against every bill and make sure
+
+00:19:59.332 --> 00:20:01.308
+each charge has one clear source.
+
+00:20:01.658 --> 00:20:03.898
+It's the same principle as the net sheet.
+
+00:20:04.248 --> 00:20:07.811
+Every dollar should come from one source, and the file should prove it.
+
+00:20:10.361 --> 00:20:14.563
+Next is the document people tend to skip, the internal closing memo.
+
+00:20:14.913 --> 00:20:18.992
+It's a one page summary the case manager writes for the internal file,
+
+00:20:18.992 --> 00:20:23.361
+and it's the first thing anyone reads if they open the case years from now.
+
+00:20:23.711 --> 00:20:27.466
+Write it as if the reader knows nothing about the case, because they won't.
+
+00:20:27.816 --> 00:20:29.288
+It should cover three things.
+
+00:20:29.638 --> 00:20:34.036
+First, a case summary, a brief look at how it started versus how it ended:
+
+00:20:34.036 --> 00:20:37.958
+the opening problems, the key turning points and the final result.
+
+00:20:38.308 --> 00:20:39.972
+Second, discrepancy notes.
+
+00:20:40.322 --> 00:20:44.141
+If the final payout differs from the first estimate, explain why.
+
+00:20:44.491 --> 00:20:48.578
+The slide's example about a change order comes from another industry,
+
+00:20:48.578 --> 00:20:50.059
+but the idea is the same.
+
+00:20:50.409 --> 00:20:54.709
+Explain why a bill went down after an audit, or why a lien was reduced,
+
+00:20:54.709 --> 00:20:57.193
+and point to the document that proves it.
+
+00:20:57.543 --> 00:21:02.298
+Third, exception reports, documenting any policy waivers granted along the way,
+
+00:21:02.298 --> 00:21:03.623
+and who approved them.
+
+00:21:03.973 --> 00:21:07.386
+If a rule was bent for a good reason, write the reason down now,
+
+00:21:07.386 --> 00:21:08.879
+while you still remember it.
+
+00:21:09.229 --> 00:21:12.664
+A missing explanation can look like a mistake, or worse,
+
+00:21:12.664 --> 00:21:15.117
+during an audit or a malpractice review.
+
+00:21:17.667 --> 00:21:22.062
+The last piece of reconciliation is the retention and disposition schedule.
+
+00:21:22.412 --> 00:21:25.633
+Once a case closes, the paperwork doesn't just sit forever.
+
+00:21:25.983 --> 00:21:31.411
+It's organized under a retention policy, and each document type has its own timeline
+
+00:21:31.411 --> 00:21:32.767
+and its own end step.
+
+00:21:33.117 --> 00:21:35.571
+The slide's table is a general example.
+
+00:21:35.921 --> 00:21:40.955
+Financial records are kept 7 years as the standard and then digitally deleted.
+
+00:21:41.305 --> 00:21:46.468
+Eligibility documents are kept 3 to 5 years and then archived or moved off site.
+
+00:21:46.818 --> 00:21:51.063
+Correspondence is kept 3 years and then purged from the active server.
+
+00:21:51.413 --> 00:21:55.953
+Always follow your firm's written schedule and your state's rules for client files
+
+00:21:55.953 --> 00:21:58.112
+and trust records, which can be longer.
+
+00:21:58.462 --> 00:21:59.678
+Why does this matter?
+
+00:22:00.028 --> 00:22:04.337
+Keep too little and the firm can't defend itself in a complaint or an audit.
+
+00:22:04.687 --> 00:22:08.850
+Keep too much, too loosely, and you're holding private medical and financial
+
+00:22:08.850 --> 00:22:10.767
+information longer than you should.
+
+00:22:11.117 --> 00:22:15.483
+Best practice: tag each document by type when you file it at closing,
+
+00:22:15.483 --> 00:22:20.355
+record its disposal date, and never destroy anything under a litigation hold.
+
+00:22:20.705 --> 00:22:24.907
+Filing it right at closing is the final step in handling a case well.
+
+00:22:27.457 --> 00:22:29.377
+That brings us to the end of Day 3.
+
+00:22:29.727 --> 00:22:33.076
+Today we learned how to protect the client's settlement:
+
+00:22:33.076 --> 00:22:37.561
+knowing the doctrines that reduce liens, auditing bills before negotiating,
+
+00:22:37.561 --> 00:22:41.269
+and building one clear net sheet across every recovery stream.
+
+00:22:41.619 --> 00:22:44.645
+Then we followed that money through disbursement,
+
+00:22:44.645 --> 00:22:49.832
+from the workflow and the documentation packet to the final reconciliation that lets
+
+00:22:49.832 --> 00:22:51.005
+a case be archived.
+
+00:22:51.355 --> 00:22:55.899
+In the practice, you'll put these habits to work on John Doe versus Robert Smith.
+
+00:22:56.249 --> 00:22:59.727
+Remember, every dollar you protect is a dollar the client keeps.
+
+00:23:00.077 --> 00:23:00.866
 Thank you.
 

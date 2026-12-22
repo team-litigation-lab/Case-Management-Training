@@ -65,13 +65,17 @@ def caption_lines(sentence, limit=84):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--deck", required=True)
+    ap.add_argument("--deck", help="the deck exported as PDF")
+    ap.add_argument("--pages", help="instead of --deck: a folder of the deck's page pictures named by page number (decks/dayN: 01.webp, 02.webp, …)")
     ap.add_argument("--notes", required=True)
     ap.add_argument("--voice", help="a Piper voice (.onnx)")
     ap.add_argument("--clone", help="instead of --voice: a 10-30 s recording of the narrator; their voice is cloned "
                     "with Chatterbox (pip install chatterbox-tts; slow without a GPU)")
     ap.add_argument("--turbo", help="instead of --voice: a 10-30 s recording of the narrator, spoken by Chatterbox Turbo "
                     "in that voice with natural intonation (no Piper step, no revoice.py): about 2 s of compute per 1 s of speech on a CPU")
+    ap.add_argument("--kokoro", help="instead of --voice: a Kokoro voice (af_heart): a natural, human-sounding narrator, free and offline "
+                    "(pip install kokoro-onnx; kokoro-v1.0.onnx and voices-v1.0.bin in --kokoro-model). About 1 s of compute per 2.5 s of speech on a CPU")
+    ap.add_argument("--kokoro-model", default=os.environ.get("KOKORO_DIR", "."), help="the folder with kokoro-v1.0.onnx and voices-v1.0.bin")
     ap.add_argument("--out", required=True)
     ap.add_argument("--name", default=None)
     ap.add_argument("--rate", type=float, default=1.0, help="speaking speed: 1.1 is 10%% faster")
@@ -81,8 +85,10 @@ def main():
     ap.add_argument("--web", action="store_true", help="also write <name>-web.mp4: 1280x720, small enough for the course site (< 25 MB)")
     a = ap.parse_args()
 
-    if not (a.voice or a.clone or a.turbo):
-        ap.error("give --voice or --clone")
+    if not (a.voice or a.clone or a.turbo or a.kokoro):
+        ap.error("give --voice, --kokoro, --clone or --turbo")
+    if not (a.deck or a.pages):
+        ap.error("give --deck or --pages")
 
     spec = json.load(open(a.notes, encoding="utf-8"))
     say = spec.get("say", {})
@@ -98,8 +104,15 @@ def main():
 
     print("Rendering pages…", flush=True)
     first, last = slides[0]["page"], slides[-1]["page"]
-    subprocess.run(["pdftoppm", "-f", str(first), "-l", str(last), "-scale-to-x", "1920", "-scale-to-y", "1080",
-                    "-png", a.deck, str(out / "pages" / "p")], check=True)
+    if a.pages:   # the page pictures, each made a 1920x1080 PNG like a PDF page
+        for s in slides:
+            src = next(iter(sorted(Path(a.pages).glob(f"{s['page']:02}.*"))), None)
+            if not src: sys.exit(f"{a.pages}: no picture for page {s['page']}")
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-vf", "scale=1920:1080:flags=lanczos",
+                            str(out / "pages" / f"p-{s['page']:02}.png")], check=True)
+    else:
+        subprocess.run(["pdftoppm", "-f", str(first), "-l", str(last), "-scale-to-x", "1920", "-scale-to-y", "1080",
+                        "-png", a.deck, str(out / "pages" / "p")], check=True)
     pngs = sorted((out / "pages").glob("p-*.png"))
     by_page = {int(re.search(r"-(\d+)\.png$", p.name).group(1)): p for p in pngs}
 
@@ -118,6 +131,18 @@ def main():
         def synth(text):
             torch.manual_seed(len(text))   # the same sentence is spoken the same way on every rebuild
             wav = model.generate(text).squeeze(0).numpy()
+            return (np.clip(wav, -1, 1) * 32767).astype("<i2").tobytes()
+    elif a.kokoro:
+        import numpy as np
+        from kokoro_onnx import Kokoro
+        km = Path(a.kokoro_model)
+        model = Kokoro(str(km / "kokoro-v1.0.onnx"), str(km / "voices-v1.0.bin"))
+        rate = 24000
+        voice_id = f"kokoro:{a.kokoro}:{a.rate}"
+
+        def synth(text):
+            wav, sr = model.create(text, voice=a.kokoro, speed=a.rate, lang="en-us")
+            if sr != rate: sys.exit(f"Kokoro spoke at {sr} Hz, not {rate}")
             return (np.clip(wav, -1, 1) * 32767).astype("<i2").tobytes()
     elif a.clone:
         os.environ.setdefault("TQDM_DISABLE", "1")
