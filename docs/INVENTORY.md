@@ -180,7 +180,7 @@ None.
 
 `/api/account-merge` · `/api/ai` · `/api/ai-check` · `/api/auth/admin` · `/api/auth/portal` · `/api/auth/refresh` · `/api/auth/status` · `/api/auth/tool-ticket` · `/api/auth/trainee` · `/api/checkin` · `/api/claude` · `/api/cms-file` · `/api/drive` · `/api/kc-reset` · `/api/kc-restore` · `/api/ranking` · `/api/share/get` · `/api/storage/delete` · `/api/storage/get` · `/api/storage/get-many` · `/api/storage/list` · `/api/storage/set` · `/api/version` · `/blueprint.pdf` · `/report` · `/report.html` · `/version`
 
-## Node checks (93)
+## Node checks (94)
 
 | Check | What it covers |
 |---|---|
@@ -198,6 +198,7 @@ None.
 | `auto-grade-drive.cjs` | A Backup Drive with something new is graded within the hour, with no one pressing Grade now: the hourly scheduled run picks only the drives whose trainee did something since it last looked, keeps to the run's budget and carries on the next hour; its 07:00 UTC firing is the nightly run |
 | `batch-fix.cjs` | A Batch ID corrected on the Portal reaches the trainee's record (a merged account), and nothing else changes |
 | `batch-id.cjs` | Batch IDs are B + MMDDYY (the page and the Worker read them the same way; older codes keep working) |
+| `blocked-keys.cjs` | 🚫 A trainee the Portal blocked (access:blocked) leaves every list here with every key of theirs, the ones with more after the id too (actup:<id>:<file>, orphan:<id>:<ms>, backup:<id>:<ts>[:redirects]); another trainee's keys stay |
 | `case-guides.cjs` | fewer extra tasks: each day's side exercises at most the owner's plan; the 💡 Case Manager's guides sit on kept activities, fade day by day and never give away a figure, date or document id from the answer key |
 | `case-title.mjs` | The case title reads "John Doe VS Robert Smith" everywhere a trainee sees it (no "John Doe v. Robert Smith" or "Doe v. Smith" in the pages, the scripts or the Case Flow sources) |
 | `check-case-dates.mjs` | Case Flow dates roll forward exactly (weekdays, the two-year SOL, holidays; no date left behind) |

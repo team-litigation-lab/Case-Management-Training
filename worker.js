@@ -877,8 +877,11 @@ async function blockedIds(env, fresh) {
   }
   return BLOCKED.ids;
 }
-// the trainee id a key belongs to (trainee:<id>, progress:<id>, checkin:<day>:<id>…): its last part
-const keyTrainee = (k) => String(k).slice(String(k).lastIndexOf(":") + 1);
+// the trainee id a key belongs to (trainee:<id>, progress:<id>, checkin:<day>:<id>…): its last part; but where more follows
+// the id (actup:<id>:<file>, an activity upload; orphan:<id>:<ms>, a device's unsaved work; backup:<id>:<ts>[:redirects|:fresh],
+// Account Repair's copies), its second part: those are the blocked trainee's too
+const ID_SECOND = /^(actup|orphan|backup):([^:]+):/;
+const keyTrainee = (k) => { const m = ID_SECOND.exec(String(k)); return m ? m[2] : String(k).slice(String(k).lastIndexOf(":") + 1); };
 // (listAll's keys, without any of a blocked trainee's)
 async function withoutBlocked(env, keys) {
   const b = await blockedIds(env);
