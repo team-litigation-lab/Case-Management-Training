@@ -172,7 +172,7 @@ const st = document.createElement("style"); st.id = "cm-activity-why"; st.textCo
 .cfx-task1 .cfx-rat{margin:10px 0;padding:10px 14px;border-radius:12px;background:#FFF8F0;border:1px solid rgba(219,132,55,.45);border-left:5px solid #DB8437;}
 .cfx-task1 .cfx-rat-h{margin:0 0 6px;font:800 16px/1.3 var(--font-ui,'Inter',sans-serif);color:#1E2340;letter-spacing:.02em;text-transform:uppercase;}
 .cfx-task1 .cfx-rat-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px;margin:0;}
-.cfx-task1 .cfx-rat-g dt{font:800 16px/1.3 var(--font-ui,'Inter',sans-serif);color:#B4621F;margin:0 0 2px;}
+.cfx-task1 .cfx-rat-g dt{font:800 16px/1.3 var(--font-ui,'Inter',sans-serif);color:#8A4A12;margin:0 0 2px;}
 .cfx-task1 .cfx-rat-g dd{margin:0;font:700 16px/1.4 var(--font-ui,'Inter',sans-serif);color:#1E2340;}
 @media (max-width:900px){.cfx-task1 .cfx-rat-g{grid-template-columns:1fr;}}
 `;

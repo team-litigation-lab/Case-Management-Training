@@ -6240,7 +6240,7 @@ function openRouteFromHash(){
 const newTabUrl = (hash)=> location.pathname + (location.search ? location.search + "&" : "?") + "nt=1" + hash;   // ?nt=1: this tab opens the page it was asked for
 function openRouteInNewTab(hash){ window.open(newTabUrl(hash), "_blank"); }
 window.addEventListener("hashchange", ()=>{
-  if(!(state.traineeId || state.isAdmin) || ["login","pendingApproval","registrationDenied"].includes(state.view)) return;
+  if(!(state.traineeId || state.isAdmin || state.adminPreview) || ["login","pendingApproval","registrationDenied"].includes(state.view)) return;
   if(location.hash && location.hash!==routeHash()) openRouteFromHash();
 });
 const TAB_SYNC_KEYS = {"day-progress":"progress","practice-progress":"practiceProgress","lab-attempts-global":"labAttemptsGlobal","lab-attempts-by-day":"labAttemptsByDay","admin-unlocked-days":"adminUnlockedDays","admin-unlocked-copies":"adminUnlockedCopies",
@@ -10543,7 +10543,7 @@ function buildAndSavePdf(title, subtitle, bodyLines, filenameBase){
   let y = 118;
   doc.setTextColor(27,30,46);
   doc.setFont("helvetica","normal"); doc.setFontSize(10);
-  doc.text(`Trainee: ${state.traineeName || "—"}`, marginX, y);
+  doc.text(state.traineeName ? `Trainee: ${state.traineeName}` : "Trainer copy", marginX, y);   // a trainer's download (speaker notes) is no trainee's
   doc.text(`Date: ${new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"})}`, pageW-marginX, y, {align:"right"});
   y += 20;
 
@@ -10567,7 +10567,7 @@ function buildAndSavePdf(title, subtitle, bodyLines, filenameBase){
 
   doc.setFontSize(8); doc.setTextColor(110,116,140);
   doc.text("LSH Case Management Training — generated from this trainee's saved activity.", marginX, pageH-30);
-  doc.save(`${filenameBase}_${(state.traineeName||"trainee").replace(/\s+/g,"_")}.pdf`);
+  doc.save(state.traineeName ? `${filenameBase}_${state.traineeName.replace(/\s+/g,"_")}.pdf` : `${filenameBase}.pdf`);
   toast("Downloaded");
 }
 
@@ -16027,6 +16027,8 @@ window.addEventListener("error", (ev)=>{ if(state.isAdmin && ev && ev.message &&
 <script src="/js/cm-audit-table.js"></script>
 <!-- 💡 Case Manager's guides: what to check or where to look at a Skill Activity's step, never the answer, fading day by day (beside the 💡 Tip in 🧰 Tools; Day 5's build, step 1) -->
 <script src="/js/cm-case-guides.js"></script>
+<!-- 🎨 Readable contrast: darker orange behind white step numbers, darker agenda day label (styles only) -->
+<script src="/js/cm-contrast.js"></script>
 <!-- ⚡ every score fills in by itself: an AI grading that didn't come back is sent again with backoff, and the trainer's Scorecard keeps itself current -->
 <script src="/js/cm-auto-grade.js"></script>
 <!-- ✨ the day cards wear the LSH frame: navy along the top fading to gold at the bottom, as on the Portal's cards -->

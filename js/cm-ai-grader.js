@@ -188,9 +188,9 @@ function view(id){
   const ev = evidenceLines(id);
   const box = graded && !editing[id] ? resultHtml(id, r)
     : `<div class="aig-form aig-auto">
-        <p class="aig-lab">Your work is checked automatically against the guide: John Doe's file in the CMS, the reference you log below, the documents you filed, and your calls and notes.</p>
+        <p class="aig-lab">Your work is checked automatically against the guide: John Doe's file in the CMS, any reference you logged, the documents you filed, and your calls and notes.</p>
         ${ev.length ? `<ul class="aig-ev">${ev.map(x => `<li><b>${E(x.h)}</b>${x.t ? `<span>${E(x.t)}</span>` : ""}</li>`).join("")}</ul>`
-          : `<p class="aig-empty">Nothing is recorded for this activity yet. Do the task, log your work below, then press Submit.</p>`}
+          : `<p class="aig-empty">Nothing is recorded for this activity yet. Do the task, then press Submit.</p>`}
         <div class="aig-row"><span class="aig-st" id="cfaig_st_${E(id)}" role="status" aria-live="polite">${busy[id] ? "⏳ Checking your work… this takes a few seconds." : ""}</span>
           <button type="button" class="btn aig-go" onclick="CMAIGrader.submit('${E(id)}')"${busy[id] ? " disabled" : ""}>Submit →</button></div>
       </div>`;
@@ -335,6 +335,8 @@ if(window.cmCaseFlow && typeof cmCaseFlow.logWork === "function"){
   const __log = cmCaseFlow.logWork;
   cmCaseFlow.logWork = function(blockId){
     const r = __log.apply(this, arguments);
+    // what the grader will read now includes the reference: redraw its list (it said "Nothing is recorded" beside ✓ Logged)
+    try{ const box = document.querySelector(`[data-aig="${CSS.escape(blockId)}"]`); if(box && !busy[blockId] && !syncing){ const html = view(blockId); if(html) box.outerHTML = html; } }catch(e){}
     try{ if(!syncing && logged(blockId) && !busy[blockId] && !(G.blocks[blockId] && typeof G.blocks[blockId].score === "number")) setTimeout(() => auto(blockId), 0); }catch(e){}
     return r;
   };

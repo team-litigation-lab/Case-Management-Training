@@ -60,7 +60,9 @@ function submit(){
   const w = forBlock && where(forBlock); if(!w) return say("Open CaseWorX from the activity's 🚀 Launch to hand it in.");
   if(!document.body.classList.contains("cm-tf-split") && typeof window.cmToolSplit === "function") cmToolSplit(true);   // the grader beside CaseWorX
   cmCaseFlow.mode(forBlock, "check");
-  const here = typeof state === "object" && state.view === "day" && state.dayId === w.d.id && typeof cmCaseFlow.blockAt === "function"
+  // the activity is on screen on its day's slide, or in the 🧪 Practice Lab (which draws it in the same #lessonSlideWrap):
+  // re-opening it there would navigate, and navigating closes CaseWorX
+  const here = typeof state === "object" && ((state.view === "day" && state.dayId === w.d.id) || state.view === "practice") && typeof cmCaseFlow.blockAt === "function"
     && document.querySelector(`#lessonSlideWrap [data-launch="${CSS.escape(forBlock)}"], #lessonSlideWrap .cfx-check`);
   if(!here && typeof cmCaseFlow.openBlock === "function") cmCaseFlow.openBlock(w.d.id, w.i);
 }
