@@ -871,7 +871,8 @@ function slideBody(view, l, d){
   const {block: b, day, mod} = l.cf, c = copyOf(b);
   const dp = deckPage(b, view);
   if(dp) return `<figure class="cfx-deckpage"><img src="${E(dp.img)}" alt="${E(dp.title)}: ${E(String(dp.notes).slice(0, 220))}" width="1600" height="900" decoding="async"></figure>`;
-  if(DRIVE_LATER.has(b.id) && window.CMDrive && CMDrive.dayOpened) CMDrive.dayOpened(Number(b.id.charAt(1)));   // a day's Backup File Maintenance: Day 2 lays its drill, and the day is graded
+  if(DRIVE_LATER.has(b.id) && window.CMDrive && CMDrive.dayOpened) CMDrive.dayOpened(Number(b.id.charAt(1)));   // a day's Backup File Maintenance: the day is graded
+  if(b.id === "d2m2-files" && window.CMDrive && CMDrive.dayOpened) CMDrive.dayOpened(2, {drill: true});   // Records and Bills (a Day 2 side exercise) lays Day 2's drill
   switch(view){
     case "why": { const ls = leadSplit(c.hook);
       return `<div class="cfx-hero${mfOf(b).redFlag ? " cfx-hero-rf" : ""}"><div class="cfx-hero-text"><span class="cfx-chip">${E(titleCase(b.topic))}</span>${ls ? `<p class="cfx-lead-1">${hl("**" + ls[0] + "**")}</p><p class="cfx-hook">${hl(ls[1])}</p>` : `<p class="cfx-hook">${hl(c.hook)}</p>`}</div>${art(c.image)}</div>${redFlagBox(b, "why")}${strip()}`; }

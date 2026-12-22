@@ -21,8 +21,8 @@ Every topic of the existing *Case Management Training (5-Day)* course, and where
 | `D1#9` | Common Intake Bottlenecks — Overview | ✅ BUILT | d1m2-l1 |
 | `D1#10` | Bottleneck: Incomplete Client Information | ✅ BUILT | d1m1-l1 |
 | `D1#11` | Bottleneck: Delayed Client Follow-Up | ✅ BUILT | d1m2-l1, d1m2-a1, d1m2-kc |
-| `D1#12` | Bottleneck: Conflict Check Delays | ✅ BUILT | d1m1-l1, d1m1-open, d1m1-drive, d1m1-kc, d2-drive, d3-drive, d4-drive, d5-drive |
-| `D1#13` | Bottleneck: Intake Form Errors | ✅ BUILT | d1m1-l1, d1m1-open, d1m1-drive, d2-drive, d3-drive, d4-drive, d5-drive |
+| `D1#12` | Bottleneck: Conflict Check Delays | ✅ BUILT | d1m1-l1, d1m1-open, d1m1-drive, d1m1-kc, d2m2-files, d2-drive, d3-drive, d4-drive, d5-drive |
+| `D1#13` | Bottleneck: Intake Form Errors | ✅ BUILT | d1m1-l1, d1m1-open, d1m1-drive, d2m2-files, d2-drive, d3-drive, d4-drive, d5-drive |
 | `D1#14` | Bottleneck: Case Eligibility Uncertainty | ✅ BUILT | d1m4-l1 |
 | `D1#15` | Bottleneck: Communication Gaps | ✅ BUILT | d1m1-l1, d2m1-first |
 | `D1#16` | Tools for Case Planning & the PI Case Lifecycle Strategy | ✅ BUILT | d1m1-l1, d1m1-kc, d1m3-a2, d1m4-a1, d2m2-sum |
@@ -125,7 +125,7 @@ Every topic of the existing *Case Management Training (5-Day)* course, and where
 | `D3#15` | Documents that Matter: General Damages Documents (Non-Economic Value) | ✅ BUILT | d2m3-cause, d3m1-pkg, d3m1-a2, d3m1-kc, d4m3-tx |
 | `D3#16` | Documents that Matter: Final Pleading & Release Documents (Closing Phase) | ✅ BUILT | d3m1-pkg, d3m1-a2, d3m2-umw, d3m2-rel |
 | `D3#17` | Skill Building: UM Settlement — The Bad-Faith Arbitrage & the Permanent Deficit | ✅ BUILT | d3m2-l2, d3m2-a2, d3m2-kc |
-| `D3#18` | Lien Negotiations/Reduction: Common Types of Liens | ✅ BUILT | d3m3-l1, d3m3-a1, d3m3-kc |
+| `D3#18` | Lien Negotiations/Reduction: Common Types of Liens | ✅ BUILT | d3m3-l1, d3m3-a1, d3-drive, d3m3-kc |
 | `D3#19` | Key Legal Doctrines Used for Reduction | ✅ BUILT | d3m3-l1, d3m3-a1, d3m3-kc, d4m2-um, d4m2-a3, d4m2-kc |
 | `D3#20` | Quantum Meruit Principle — Prior Attorney Liens | ✅ BUILT | d3m3-l1, d3m3-kc, d3m4-pal |
 | `D3#21` | Increasing the Client's Net | ✅ BUILT | d3m3-l2, d3m3-l3, d3m3-a2, d3m3-kc, d4-drive, d5m5-l1, d5m5-a1 |

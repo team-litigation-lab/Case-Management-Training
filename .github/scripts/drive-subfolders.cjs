@@ -117,16 +117,16 @@ const words = (n) => Array.from({ length: n }, (_, i) => `Line ${i} of the work 
   ok('a written document in the trainee\'s own subfolders is found, matched and graded in the firm folder above it; nested in the wrong one it is told where it belongs; under none it is outside the structure');
 
   /* 2: a case document two levels deep counts for filing */
-  // (the trainee has reached Day 2: its documents open on Day 1, so they never start Day 2 by themselves)
-  store.set('cm:progress:' + tid, JSON.stringify({ data: { 'day-progress': { 12: { done: false } } } }));
-  const rs12 = await put('RS12', 'medical'); await put('RS13', 'medical'); await put('RS15', 'medical'); const rs25 = await put('RS25', 'bills');
-  files.get(rs12).parents = [sub(fid(MED), 'Riverton Urgent Care', '2026')];   // two levels down its own folder
-  files.get(rs25).parents = [sub(fid(MED), 'Misc', 'Old')];                    // two levels down the wrong one
+  // (the trainee has reached Day 3: its lien file's documents open on Days 1 and 2, so they never start Day 3 by themselves)
+  store.set('cm:progress:' + tid, JSON.stringify({ data: { 'day-progress': { 12: { done: true }, 13: { done: false } } } }));
+  const rs13 = await put('RS13', 'medical'); await put('RS40', 'liens'); await put('RS91', 'liens'); const rs23 = await put('RS23', 'bills');
+  files.get(rs13).parents = [sub(fid(MED), 'Riverton Spine & Rehab', '2026')];   // two levels down its own folder
+  files.get(rs23).parents = [sub(fid(MED), 'Misc', 'Old')];                      // two levels down the wrong one
   const hand = make('RS41 Peach State reduction acceptance.pdf', 'application/pdf', sub(fid(LIENS), 'Box', 'Inner'), { body: '%PDF-1.4' });   // filed by hand, deep
   let g = await grade();
-  const d2 = g && g.grades && g.grades[2], back = row(d2, 'Documents backed up');
-  if (!d2 || (back.notes || []).some((x) => /Riverton Urgent Care/.test(x))) fail(`RS12 two levels down 03 Medical Records counts as filed there: ${JSON.stringify(back)}`);
-  if (!(back.notes || []).some((x) => /Summit Imaging's invoice is in 03 Medical Records; it belongs in 04 Bills & Invoices/.test(x))) fail(`RS25 two levels down 03 Medical Records is still misplaced, and says where it belongs: ${JSON.stringify(back.notes)}`);
+  const d3 = g && g.grades && g.grades[3], back = row(d3, 'Lien papers backed up');
+  if (!d3 || (back.notes || []).some((x) => /evaluation and LOP/.test(x))) fail(`RS13 two levels down 03 Medical Records counts as filed there: ${JSON.stringify(back)}`);
+  if (!(back.notes || []).some((x) => /itemized LOP ledger is in 03 Medical Records; it belongs in 04 Bills & Invoices/.test(x))) fail(`RS23 two levels down 03 Medical Records is still misplaced, and says where it belongs: ${JSON.stringify(back.notes)}`);
   const N = g && g.drive && g.drive.naming && g.drive.naming.report;
   if (!N || N.checked < 4) fail(`the names of the documents filed deeper are read too: ${JSON.stringify(N && { checked: N.checked })}`);
   const hf = (rec().handFiled || []).find((h) => h.id === hand);

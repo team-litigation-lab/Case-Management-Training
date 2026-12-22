@@ -38,7 +38,7 @@ The day is one module, on John Doe's one file, and runs the daily loop (`js/cm-d
 4. *Lesson* — Disbursement: the Workflow & the Documentation
 5. *Lesson* — Final Case Reconciliation: the Net Sheet, the Closing Memo & Retention
 6. *Skill Activity* — Completing the Final Dual-Tab Net Sheet (practices: The Net Sheet: Two Recovery Streams & the Master Ledger) — **Skill Building**
-7. *Skill Activity* — Backup File Maintenance: the Pre-Demand Backup Audit (practices: Case Phase: Demand) — **Required: Backup File Maintenance**
+7. *Skill Activity* — Backup File Maintenance: the Lien File Behind the Reductions (practices: Lien Negotiations: Key Legal Doctrines & Prior-Attorney Liens) — **Required: Backup File Maintenance**
 8. *Skill Activity* — Health Subrogation & Statutory Lien Reduction Lab (practices: Lien Negotiations: Key Legal Doctrines & Prior-Attorney Liens) — *side*
 9. *Skill Activity* — Prior-Attorney Charging Lien: Investigation, Escalation & Settlement Hold (practices: Lien Negotiations: Key Legal Doctrines & Prior-Attorney Liens) — *side*
 10. *Skill Activity* — Provider Balance Negotiation Exercises (practices: Increasing the Client's Net: Auditing the Billing) — *side*
@@ -511,66 +511,66 @@ Verified in Final Accounting Check (taught on Case Flow Day 4) and that day's au
 
 ---
 
-### 3.1.7 Backup File Maintenance: the Pre-Demand Backup Audit
+### 3.1.7 Backup File Maintenance: the Lien File Behind the Reductions
 
-> **Skill Activity** · Day 3 — Lien Negotiation & Disbursement · Module 3: Lien Negotiation & Disbursement · scored with Demand Execution Audit (`d3m1`)  
-> **Topic:** Skill Activity — audit the backup against the CMS before the demand goes out  
+> **Skill Activity** · Day 3 — Lien Negotiation & Disbursement · Module 3: Lien Negotiation & Disbursement · scored with Lien Reduction Verification (`d3m3`)  
+> **Topic:** Skill Activity — back up each lien's papers and prove every Lien Tracker figure from the drive before the Reduction Requests go out  
 > **Continuity:** John Doe VS Robert Smith · Atty. Elijah Thorne · $10,000 BI / $20,000 HOST UM / $10,000 REL UM · 14-Day Gap  
-> **Theory extracted from:** `D1#12` Bottleneck: Conflict Check Delays · `D1#13` Bottleneck: Intake Form Errors · LSH firm standard: backup drive folder hierarchy
+> **Theory extracted from:** `D1#12` Bottleneck: Conflict Check Delays · `D1#13` Bottleneck: Intake Form Errors · `D3#18` Lien Negotiations/Reduction: Common Types of Liens · LSH firm standard: backup drive folder hierarchy
 
 #### 1 · Visual Layout Description
 
-A two-column audit sheet: CMS on the left, BACKUP DRIVE on the right, rows linked by green ticks, one row with a red gap. Below it a counter reads 18 OF 18 BACKED UP. In the 03, 04 and 07 folder chips, a current document sits on top of a greyed copy stamped SUPERSEDED. On the right, the Demand Package chip drops into 05 Insurance, Demands & Negotiation with an orange DRAFT FOR AUDIT tag.
+The Doe-John folder tree with 06 Liens & Reimbursement open: three Peach State chips in date order, NOTICE 02/27, INTERIM $3,618.00 greyed and stamped SUPERSEDED-2026-06-24, and CONFIRMED $1,860.00 on top. On the right a LIEN INDEX card sends dashed orange lines to Riverton Spine & Rehab's LOP in 03 Medical Records, its ledger chip $6,290.00 BILLED · $6,105.00 AUDITED in 04 Bills & Invoices, and a GROSS $40,000.00 tender chip in 05 Insurance, Demands & Negotiation. A green ✓ CHECK MY DRIVE stamp at the foot.
 
 #### 2 · Slide Body — the scenario and the task
 
-**Scenario.** 07/17/2026, 3:00 p.m. The pre-demand audit closed on 07/15/2026 and the BI Time-Limited Demand is served on 07/20/2026. Since the last backup, corrected documents have replaced earlier ones: Summit Imaging's corrected-history addendum to the MRI report (07/15/2026), Crescent Pain & Spine's corrected $0.00 patient statement (07/10/2026, replacing the 07/01/2026 statement) and the final Lost Wage Verification Record (07/01/2026, replacing the 06/22/2026 draft worksheet). The demand specialist's draft demand and exhibit packet are on the file for audit.
+**Scenario.** 10/07/2026, 4:00 p.m. Cardinal State tendered its $10,000 limits on 10/06/2026, so the gross is known: $40,000.00. Atty. Thorne held the Reduction Requests until it was; Peach State's goes out for his signature this week and Riverton Spine & Rehab's follows its ledger correction. Each request argues from a figure on the Lien Tracker, and each figure rests on a paper filed in the CMS: Peach State's Notice of Reimbursement Rights (02/27/2026), its Interim Lien Itemization ($3,618.00, 06/10/2026) and its Corrected Itemization & Lien Confirmation ($1,860.00, 06/24/2026); Riverton Spine & Rehab's Initial Evaluation with the Letter of Protection (02/23–02/24/2026) and its Itemized LOP Ledger ($6,290.00 billed, as of 06/30/2026); and the UM correspondence with Cardinal State's tender. No lienholder has been asked to reduce yet.
 
-**Execution prompt.** Audit your Backup Drive against the CMS before the demand goes out, as part of the Final Scrub (Day 2 deck p17), so the demand goes out on the final balance and the corrected records. Open 📂 My Backup Drive and compare its count of backed-up documents with the documents filed in the CMS; for any filed document not on the drive, back it up from 📁 Work From. For each corrected document, put the current version in its folder and keep the version it replaces beside it, renamed with SUPERSEDED and the date of the version that replaced it as the last part of its name: the MRI addendum in 03 Medical Records, Crescent's corrected statement in 04 Bills & Invoices, the final wage record in 07 Wages & Costs. File the draft demand and the exhibit packet so they land in 05 Insurance, Demands & Negotiation, labeled DRAFT as the last part of their names. Run ✓ Check my drive, and record the audit in Case Notes: X of Y backed up, what you replaced and what you labeled.
+**Execution prompt.** Before either Reduction Request goes out, make the lien file whole on your Backup Drive. Open 📂 My Backup Drive and compare it with the CMS; file from 📁 Work From any of the six documents not filed yet, so each copy lands in the folder its kind belongs in: Peach State's three papers in 06 Liens & Reimbursement; Riverton Spine & Rehab's evaluation with its LOP in 03 Medical Records and its Itemized LOP Ledger in 04 Bills & Invoices, where the Specials and the Net Sheet read the charges; the UM correspondence with the tender in 05 Insurance, Demands & Negotiation. The 06/24/2026 corrected itemization replaced the 06/10/2026 interim one: keep the interim beside it, renamed with SUPERSEDED and the replacing version's date as the last part of its name, so no request is ever argued from $3,618.00. Run ✓ Check my drive. Then write the lien index in Case Notes: for each lienholder, the figure the Lien Tracker carries today, the document on the backup that proves it and its folder, and the gross the common-fund argument starts from.
 
 | | |
 |---|---|
 | **Tool / interface** | Backup Drive · CMS → Doc Hub · CMS → Notes → Case Notes |
-| **Expected output** | A backup that matches the CMS document for document, superseded versions kept and labeled, the demand drafts in 05 Insurance, Demands & Negotiation, a clean drive check and the audit recorded in Case Notes. |
+| **Expected output** | Each lien's papers backed up in their folders, the interim itemization kept and labeled SUPERSEDED, a clean drive check, and a lien index in Case Notes that ties every Lien Tracker figure to its document on the drive. |
 
 **Verification checkpoints**
 
-- [ ] Every document filed in the CMS is on the drive: X of Y backed up, with X equal to Y
-- [ ] The MRI addendum, Crescent's corrected $0.00 statement and the final wage record each in its folder as the current version
-- [ ] The 07/01/2026 Crescent statement and the 06/22/2026 wage worksheet kept, renamed SUPERSEDED with the replacing version's date; nothing deleted
-- [ ] The draft demand and the exhibit packet in 05 Insurance, Demands & Negotiation, labeled DRAFT
-- [ ] ✓ Check my drive run with no folder missing
-- [ ] The audit in Case Notes: the count, what was replaced and what was labeled
+- [ ] Peach State's Notice of Reimbursement Rights (02/27/2026), Interim Lien Itemization (06/10/2026) and Corrected Itemization & Lien Confirmation (06/24/2026) in 06 Liens & Reimbursement
+- [ ] Riverton Spine & Rehab's evaluation with the LOP in 03 Medical Records and its Itemized LOP Ledger in 04 Bills & Invoices: the lien's agreement and its charges, each where its kind belongs, not moved into 06
+- [ ] The UM correspondence with Cardinal State's 10/06/2026 tender in 05 Insurance, Demands & Negotiation: the $40,000.00 gross every reduction is argued from
+- [ ] The 06/10/2026 interim itemization kept beside the corrected one, renamed SUPERSEDED with the replacing version's date (2026-06-24); nothing deleted
+- [ ] Every document filed in the CMS is on the drive, and ✓ Check my drive run with no folder missing
+- [ ] The lien index in Case Notes: Peach State $1,860.00, confirmed in writing 06/24/2026 (06); Riverton Spine & Rehab $6,290.00 billed, $6,105.00 audited after the 05/04/2026 duplicate (ledger in 04, LOP in 03); gross $40,000.00 (05); no reduction requested yet
 
 **Best practices & pitfalls**
 
-- Audit the backup before every outgoing package: what the adjuster receives must be on the firm's own drive first.
-- Supersede, never delete: the old version explains why the new one exists.
-- ⚠️ Pitfall: two files with the same name in one folder and no way to tell which is current.
-- ⚠️ Pitfall: leaving the draft demand in 01 Intake & Retainer because it was opened from the Doc Hub's Case Files section.
+- Before a lienholder is asked to reduce, the paper behind its figure is on the backup: a Reduction Request argues from documents, not from memory.
+- A lien's proof can sit in three folders: the lienholder's letters in 06, the provider's charges in 04, its LOP with the evaluation in 03. The lien index ties them together.
+- ⚠️ Pitfall: a Reduction Request worked from the $3,618.00 interim itemization because it was the first Peach State paper found in 06.
+- ⚠️ Pitfall: moving Riverton Spine & Rehab's ledger into 06 because Riverton holds a lien; the Specials and the Net Sheet read its charges in 04.
 
 #### 3 · Knowledge Check & CM Summary
 
-Verified in Demand Execution Audit (taught on Case Flow Day 3) and that day's auto-graded questions.
+Verified in Lien Reduction Verification (taught on Case Flow Day 3) and that day's auto-graded questions.
 
 #### 4 · Assessment Criteria (AI + Trainer Rubric)
 
 | Channel | Weight | Dimension | What is graded |
 |---|---|---|---|
-| 🤖 AI | **20%** | Backup matches the CMS | Every filed document backed up: X of Y with X equal to Y |
-| 🤖 AI | **16%** | Superseded versions | Current versions in their folders; superseded versions kept and labeled with the replacing date |
-| 🤖 AI | **12%** | Demand Package placed | Draft demand and exhibit packet in 05 Insurance, Demands & Negotiation, labeled DRAFT; drive check clean |
-| 🤖 AI | **12%** | File names | Every file on the drive named by the firm's naming convention, with DRAFT or SUPERSEDED and its date as the last part of the name |
-| 🧑‍🏫 Trainer | **25%** | Audit discipline | Works the CMS list one document at a time rather than eyeballing folders |
-| 🧑‍🏫 Trainer | **15%** | Explaining the audit | Case Note states the count and the changes plainly for Atty. Thorne |
+| 🤖 AI | **20%** | Lien papers backed up | All six documents filed in the CMS and on the drive, each in its folder: Peach State's three in 06, Riverton's LOP in 03 and ledger in 04, the tender in 05 |
+| 🤖 AI | **16%** | Superseded itemization | The corrected 06/24/2026 itemization in 06 as the current version; the 06/10/2026 interim kept beside it, labeled SUPERSEDED with the replacing date |
+| 🤖 AI | **12%** | Drive confirmed | Backed up equals filed, and ✓ Check my drive run with no folder missing |
+| 🤖 AI | **12%** | File names | Every file on the drive named by the firm's naming convention, with SUPERSEDED and its date as the last part of the interim's name |
+| 🧑‍🏫 Trainer | **25%** | Lien index | Each lienholder's current figure tied to the document and folder that prove it, the gross beside them, no reduction claimed |
+| 🧑‍🏫 Trainer | **15%** | Findability | Finds Peach State's confirmation and Riverton's ledger on the drive in seconds |
 
 **Composite** = AI × 0.60 + Trainer × 0.40. **UPL is a gate, not a weighting:** giving the client legal advice fails the block's UPL criterion whatever the composite.
 
 #### 5 · Speaker Notes
 
-- Before anyone opens the drive, ask: “If Keystone says it never got the corrected statement, where do we prove which version was current on 07/20?” The labeled backup is the answer.
-- Check the labels: SUPERSEDED with the replacing version's date. A label without a date doesn't tell a colleague which is current.
-- Have two trainees read out their X of Y. A gap is a document the firm can't put its hand on if the CMS is down.
+- Before anyone opens the drive, ask: “Peach State's Reduction Request goes out this week. Which number does it start from, and which paper proves it?” $1,860.00, the 06/24 confirmation; the interim's $3,618.00 is the trap.
+- Watch for trainees who move Riverton's ledger into 06 because Riverton holds a lien: the charges stay in 04, where the Specials and the Net Sheet read them; the lien index points to them.
+- Have two trainees read their lien index aloud. A colleague covering the file on 10/09 should be able to argue either reduction from the backup alone.
 
 ---
 

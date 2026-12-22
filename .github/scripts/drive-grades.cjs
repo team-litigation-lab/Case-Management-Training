@@ -6,9 +6,12 @@
 // right, and each day's grade has to follow what is actually on the drive:
 //   1. The grader's lists are the course's: each day's documents are CF_PACKETS["dN-drive"], each document's folder
 //      is its folder in CM_CF_DOCS (js/cm-case-flow-docs.js).
-//   2. Day 2: the four documents in 03/04; the colleague's misfiled invoice (the drill, laid once) moved to 04; a check.
-//   3. Day 3: backed up equals filed; current versions in their folders, the replaced ones renamed SUPERSEDED with a
-//      date; the draft demand and exhibits labeled DRAFT.
+//   2. Day 2, the pre-demand Backup Audit (d2-drive): backed up equals filed; current versions in their folders, the
+//      replaced ones renamed SUPERSEDED with a date; the draft demand and exhibits labeled DRAFT. The colleague's misfiled
+//      invoice (the drill of Day 2's Records and Bills side exercise, d2m2-files: laid once) counts on its File names row.
+//   3. Day 3, the lien file behind the reductions (d3-drive): each lien paper in its folder, Peach State's interim
+//      itemization kept and labeled SUPERSEDED with a date, backed up equals filed and a clean check. Its documents all
+//      open on earlier days, so Day 3 is graded once the trainee has reached it (their saved "day-progress").
 //   4. Day 4: 06 Liens deleted, found by a check, put back, a clean check after; the day's papers in 06 and 07.
 //   5. Day 5: the litigation file in 09; the final audit, which a client folder moved under 04 Closed Files fails.
 //   6. A trainer grades a trainee from their saved progress; a trainee can't; Unlink keeps the grades.
@@ -107,7 +110,7 @@ global.fetch = async (url, init = {}) => {
   let g = await grade();
   if (Object.keys(g.grades || {}).length) fail(`a day nobody has started was graded: ${JSON.stringify(g.grades)}`);
 
-  /* 2: Day 2 */
+  /* 2: Day 2 — the colleague's invoice (the Records and Bills side exercise lays it) and the pre-demand Backup Audit */
   for (const [d, k] of [['RS12', 'medical'], ['RS13', 'medical'], ['RS15', 'medical'], ['RS25', 'bills']]) await put(d, k);
   const d1 = await call({ action: 'drill', day: 2 }, t), d2 = await call({ action: 'drill', day: 2 }, t);
   const drills = [...files.values()].filter((f) => /colleague/.test(f.name));
@@ -115,11 +118,40 @@ global.fetch = async (url, init = {}) => {
   if (drills[0] && drills[0].parents[0] !== folderId(`${C}/03 Medical Records`)) fail('the misfiled invoice should be in 03 Medical Records');
   // the drill says what the grade asks: move it AND rename it
   if (drills[0] && (!/rename it the firm's way/.test(drills[0].description) || !/04 Bills & Invoices/.test(drills[0].description) || !/move it there and rename it the firm's way/.test(drills[0].text))) fail(`the colleague's invoice should say "move it and rename it the firm's way", in its text and its Drive description: ${drills[0].description}`);
-  moveTo('DOE-01_Doe-John_RS13_2026-07-01.pdf', `${C}/04 Bills & Invoices`);
   g = (await grade()).grades[2];
-  if (!g || g.score >= 70 || row(g, 'Misfile corrected').got !== 0 || row(g, 'Drive confirmed').got !== 0 || row(g, 'Documents backed up').got >= 20) fail(`Day 2 with a record in the bills folder, the misfile left and no check should be low: ${JSON.stringify(g)}`);
-  if (!JSON.stringify(g.rows).includes('belongs in 03 Medical Records')) fail('Day 2 should say where the misplaced evaluation belongs');
-  moveTo('DOE-01_Doe-John_RS13_2026-07-01.pdf', `${C}/03 Medical Records`);
+  if (!g) fail('Day 2 should be graded once its drill is laid');
+  // the audit, half right: the corrected MRI addendum in the bills folder, the MRI report filed and never backed up, an
+  // unlabeled superseded worksheet and an unlabeled draft
+  await put('RS72', 'medical'); await put('RS73', 'bills'); await put('RS95', 'settlement');
+  // a copy lands under the name it was filed with; a label is added in Drive, as a fifth part
+  await put('RS26', 'bills'); rename('DOE-01_Doe-John_RS26_2026-07-01.pdf', 'DOE-01_Doe-John_RS26_2026-07-01_SUPERSEDED-2026-07-10.pdf');
+  await put('RS94', 'settlement');
+  await put('RS33', 'insurance'); rename('DOE-01_Doe-John_RS33_2026-07-01.pdf', 'DOE-01_Doe-John_RS33_2026-07-01_DRAFT.pdf');
+  await put('RS66', 'insurance');
+  filed.push('RS16');   // filed in the CMS, never reached the drive
+  moveTo('DOE-01_Doe-John_RS72_2026-07-01.pdf', `${C}/04 Bills & Invoices`);
+  await check();
+  g = (await grade()).grades[2];
+  const n2 = JSON.stringify(g && g.rows);
+  if (!g || g.score >= 100 || row(g, 'Backup matches the CMS').got >= 20 || row(g, 'Superseded versions').got >= 16 || row(g, 'Demand Package placed').got >= 12
+    || !/not on the drive/.test(n2) || !/SUPERSEDED/.test(n2) || !/label it DRAFT/.test(n2)) fail(`Day 2 with a document not backed up, an unlabeled superseded worksheet and an unlabeled draft should lose points on each row and say why: ${n2}`);
+  if (!n2.includes('belongs in 03 Medical Records')) fail('Day 2 should say where the misplaced MRI addendum belongs');
+  moveTo('DOE-01_Doe-John_RS72_2026-07-01.pdf', `${C}/03 Medical Records`);
+  await put('RS16', 'medical'); filed.pop();
+  rename('DOE-01_Doe-John_RS94_2026-07-01.pdf', 'DOE-01_Doe-John_RS94_2026-07-01_SUPERSEDED.pdf');
+  g = (await grade()).grades[2];
+  if (!g || row(g, 'Superseded versions').got >= 16) fail(`SUPERSEDED with no replacing date beside it (only the name's own filing date) should not pass: ${JSON.stringify(g && g.rows)}`);
+  // four other notes or more, and the 🏷 note is still the first of the day's issues
+  if (!/^🏷/.test((g.issues || [])[0] || '') || g.names.wrong < 1) fail(`Day 2's issues should start with the 🏷 File names note: ${JSON.stringify(g.issues)}`);
+  // a date that is no date doesn't make a label
+  for (const bad of ['SUPERSEDED-1-1-11', 'SUPERSEDED-2026-02-31', 'SUPERSEDED-9999-12-31']) {
+    rename('DOE-01_Doe-John_RS94_2026-07-01_SUPERSEDED.pdf', `DOE-01_Doe-John_RS94_2026-07-01_${bad}.pdf`);
+    if (row((await grade()).grades[2], 'Superseded versions').got >= 16) fail(`"${bad}" is not a date the replacing version could carry, and should not pass the Superseded row`);
+    rename(`DOE-01_Doe-John_RS94_2026-07-01_${bad}.pdf`, 'DOE-01_Doe-John_RS94_2026-07-01_SUPERSEDED.pdf');
+  }
+  rename('DOE-01_Doe-John_RS94_2026-07-01_SUPERSEDED.pdf', 'DOE-01_Doe-John_RS94_2026-07-01_SUPERSEDED-2026-07-01.pdf');
+  rename('DOE-01_Doe-John_RS66_2026-07-01.pdf', 'DOE-01_Doe-John_RS66_2026-07-01_DRAFT.pdf');
+  // the colleague's invoice moved to 04 but still named as it arrived: Day 2's File names row
   moveTo(drills[0].name, `${C}/04 Bills & Invoices`);
   await check();
   g = (await grade()).grades[2];
@@ -139,40 +171,33 @@ global.fetch = async (url, init = {}) => {
   stamp(stamped);
   rename(drills[0].name, 'DOE-01_Doe-John_Invoices_2026-07-01.pdf');
   g = (await grade()).grades[2];
-  if (!g || g.score !== 100 || !g.passed) fail(`Day 2 done right should be 100%: ${JSON.stringify(g)}`);
-  ok('Day 2: the documents in 03 and 04, the colleague\'s misfile moved (laid once) and renamed the firm\'s way, a clean check');
+  if (!g || g.score !== 100 || !g.passed) fail(`Day 2 done right should be 100%, renamed in Drive and all: ${JSON.stringify(g)}`);
+  ok('Day 2: backed up equals filed, superseded versions renamed with their date, drafts labeled — read from the names in Drive; the colleague\'s invoice (laid once) renamed the firm\'s way');
 
-  /* 3: Day 3 */
-  await put('RS72', 'medical'); await put('RS73', 'bills'); await put('RS95', 'settlement');
-  // a copy lands under the name it was filed with; a label is added in Drive, as a fifth part
-  await put('RS26', 'bills'); rename('DOE-01_Doe-John_RS26_2026-07-01.pdf', 'DOE-01_Doe-John_RS26_2026-07-01_SUPERSEDED-2026-07-10.pdf');
-  await put('RS94', 'settlement');
-  await put('RS33', 'insurance'); rename('DOE-01_Doe-John_RS33_2026-07-01.pdf', 'DOE-01_Doe-John_RS33_2026-07-01_DRAFT.pdf');
-  await put('RS66', 'insurance');
-  filed.push('RS16');   // filed in the CMS, never reached the drive
+  /* 3: Day 3 — the lien file behind the reductions. Every one of its papers opens on an earlier day, so in the course
+     backing them up doesn't start it (drive-named-files.cjs checks that, with the course's documents): it is graded once
+     the trainee reaches Day 3 (their saved "day-progress") */
+  await put('RS40', 'liens'); await put('RS90', 'liens');
+  store.set('cm:progress:' + tid, JSON.stringify({ traineeId: tid, data: { 'day-progress': { 12: { done: true }, 13: {} } } }));
+  await put('RS91', 'liens'); await put('RS23', 'medical');
+  filed.push('RS39');   // the UM correspondence filed in the CMS, not yet on the drive
   await check();
   g = (await grade()).grades[3];
   const n3 = JSON.stringify(g && g.rows);
-  if (!g || g.score >= 100 || row(g, 'Backup matches the CMS').got >= 20 || row(g, 'Superseded versions').got >= 16 || row(g, 'Demand Package placed').got >= 12
-    || !/not on the drive/.test(n3) || !/SUPERSEDED/.test(n3) || !/label it DRAFT/.test(n3)) fail(`Day 3 with a document not backed up, an unlabeled superseded worksheet and an unlabeled draft should lose points on each row and say why: ${n3}`);
-  await put('RS16', 'medical'); filed.pop();
-  rename('DOE-01_Doe-John_RS94_2026-07-01.pdf', 'DOE-01_Doe-John_RS94_2026-07-01_SUPERSEDED.pdf');
-  g = (await grade()).grades[3];
-  if (!g || row(g, 'Superseded versions').got >= 16) fail(`SUPERSEDED with no replacing date beside it (only the name's own filing date) should not pass: ${JSON.stringify(g && g.rows)}`);
-  // four other notes or more, and the 🏷 note is still the first of the day's issues
-  if (!/^🏷/.test((g.issues || [])[0] || '') || g.names.wrong < 1) fail(`Day 3's issues should start with the 🏷 File names note: ${JSON.stringify(g.issues)}`);
-  // a date that is no date doesn't make a label
-  for (const bad of ['SUPERSEDED-1-1-11', 'SUPERSEDED-2026-02-31', 'SUPERSEDED-9999-12-31']) {
-    rename('DOE-01_Doe-John_RS94_2026-07-01_SUPERSEDED.pdf', `DOE-01_Doe-John_RS94_2026-07-01_${bad}.pdf`);
-    if (row((await grade()).grades[3], 'Superseded versions').got >= 16) fail(`"${bad}" is not a date the replacing version could carry, and should not pass the Superseded row`);
-    rename(`DOE-01_Doe-John_RS94_2026-07-01_${bad}.pdf`, 'DOE-01_Doe-John_RS94_2026-07-01_SUPERSEDED.pdf');
+  if (!g || g.score >= 100 || row(g, 'Lien papers backed up').got >= 20 || row(g, 'Superseded itemization').got >= 16 || row(g, 'Drive confirmed').got >= 12
+    || !/belongs in 04 Bills & Invoices/.test(n3) || !/SUPERSEDED/.test(n3) || !/filed in the CMS but not on the drive/.test(n3)) fail(`Day 3 with the LOP ledger in 03, the interim itemization unlabeled and the UM correspondence not backed up should lose points on each row and say why: ${n3}`);
+  moveTo('DOE-01_Doe-John_RS23_2026-07-01.pdf', `${C}/04 Bills & Invoices`);
+  await put('RS39', 'insurance'); filed.pop();
+  for (const bad of ['SUPERSEDED', 'SUPERSEDED-2026-02-31']) {
+    rename(byName('DOE-01_Doe-John_RS90_2026-07-01.pdf') ? 'DOE-01_Doe-John_RS90_2026-07-01.pdf' : `DOE-01_Doe-John_RS90_2026-07-01_SUPERSEDED.pdf`, `DOE-01_Doe-John_RS90_2026-07-01_${bad}.pdf`);
+    if (row((await grade()).grades[3], 'Superseded itemization').got >= 16) fail(`"${bad}" carries no replacing date, and should not pass the Superseded itemization row`);
+    rename(`DOE-01_Doe-John_RS90_2026-07-01_${bad}.pdf`, 'DOE-01_Doe-John_RS90_2026-07-01.pdf');
   }
-  rename('DOE-01_Doe-John_RS94_2026-07-01_SUPERSEDED.pdf', 'DOE-01_Doe-John_RS94_2026-07-01_SUPERSEDED-2026-07-01.pdf');
-  rename('DOE-01_Doe-John_RS66_2026-07-01.pdf', 'DOE-01_Doe-John_RS66_2026-07-01_DRAFT.pdf');
+  rename('DOE-01_Doe-John_RS90_2026-07-01.pdf', 'DOE-01_Doe-John_RS90_2026-07-01_SUPERSEDED-2026-07-01.pdf');
   await check();
   g = (await grade()).grades[3];
-  if (!g || g.score !== 100) fail(`Day 3 done right should be 100%, renamed in Drive and all: ${JSON.stringify(g)}`);
-  ok('Day 3: backed up equals filed, superseded versions renamed with their date, drafts labeled — read from the names in Drive');
+  if (!g || g.score !== 100 || !g.passed) fail(`Day 3 done right should be 100%: ${JSON.stringify(g)}`);
+  ok('Day 3: graded once reached; the lien papers in 06, 03, 04 and 05, the interim itemization labeled SUPERSEDED with a date, backed up equals filed, a clean check');
 
   /* 4: Day 4 */
   trash(folderId(`${C}/06 Liens & Reimbursement`));
@@ -182,6 +207,12 @@ global.fetch = async (url, init = {}) => {
   await call({ action: 'rebuild' }, t);
   await check();
   for (const [d, k] of [['RS41', 'liens'], ['RS42', 'liens'], ['RS84', 'liens'], ['RS85', 'liens'], ['RS86', 'liens'], ['RS44', 'settlement'], ['RS74', 'settlement']]) await put(d, k);
+  // the deletion took Day 3's Peach State papers with 06: until they are filed again, Day 3's lien file is short
+  if (row((await grade()).grades[3], 'Lien papers backed up').got >= 20) fail("Day 3's lien papers went with 06 Liens & Reimbursement: its Lien papers row should say so until they are filed again");
+  for (const d of ['RS40', 'RS90', 'RS91']) { await put(d, 'liens'); filed.pop(); }
+  rename('DOE-01_Doe-John_RS90_2026-07-01.pdf', 'DOE-01_Doe-John_RS90_2026-07-01_SUPERSEDED-2026-07-01.pdf');
+  await check();
+  if ((await grade()).grades[3].score !== 100) fail("Day 3 should be whole again once its lien papers are filed again after Day 4's drill");
   g = (await grade()).grades[4];
   if (!g || g.score !== 100) fail(`Day 4 done right should be 100%: ${JSON.stringify(g)}`);
   ok('Day 4: 06 Liens deleted, found by a check, put back and checked clean; the lien papers and the ledger in place');
@@ -205,16 +236,20 @@ global.fetch = async (url, init = {}) => {
   const total = (n) => all[n].rows.reduce((s, r) => s + r.max, 0);
   if (total(2) !== 60 || total(3) !== 60 || total(4) !== 60 || total(5) !== 48 || all[5].score !== Math.round(100 * all[5].rows.reduce((s, r) => s + r.got, 0) / 48)) fail(`the Worker grades 60 points on Days 2, 3 and 4 and 48 on Day 5: ${[2, 3, 4, 5].map(total)}`);
   rename('answer and defenses.pdf', 'DOE-01_Doe-John_RS53_2026-07-01.pdf');
-  // a Day 2 name gone wrong later lowers Day 2, where it belongs, and no other day
-  rename('DOE-01_Doe-John_RS12_2026-07-01.pdf', 'urgent care.pdf');
+  // a Day 2 name gone wrong later lowers Day 2, where it belongs, and no other day; a Day 3 name, Day 3
+  rename('DOE-01_Doe-John_RS72_2026-07-01.pdf', 'mri addendum.pdf');
   all = (await grade()).grades;
   if (all[2].names.wrong !== 1 || all[2].score >= 100 || [3, 4, 5].some((n) => all[n].score !== 100)) fail(`a misnamed Day 2 document should lower Day 2 only: ${JSON.stringify([2, 3, 4, 5].map((n) => [n, all[n].score, all[n].names]))}`);
-  rename('urgent care.pdf', 'DOE-01_Doe-John_RS12_2026-07-01.pdf');
+  rename('mri addendum.pdf', 'DOE-01_Doe-John_RS72_2026-07-01.pdf');
+  rename('DOE-01_Doe-John_RS91_2026-07-01.pdf', 'peach state corrected.pdf');
+  all = (await grade()).grades;
+  if (all[3].names.wrong !== 1 || all[3].score >= 100 || [2, 4, 5].some((n) => all[n].score !== 100)) fail(`a misnamed Day 3 document should lower Day 3 only: ${JSON.stringify([2, 3, 4, 5].map((n) => [n, all[n].score, all[n].names]))}`);
+  rename('peach state corrected.pdf', 'DOE-01_Doe-John_RS91_2026-07-01.pdf');
   if ((await grade()).grades[5].score !== 100) fail('with the names put back every day should be 100% again');
   ok('one wrong name is charged once, on its own day: a misnamed Day 5 file leaves Days 2, 3 and 4 whole; Day 5 is graded out of 48');
 
   /* 6: a trainer, a trainee, Disconnect */
-  store.set('cm:progress:' + tid, JSON.stringify({ traineeId: tid, data: { 'doc-filing': Object.fromEntries(filed.map((d) => [d, { filed: true }])) } }));
+  store.set('cm:progress:' + tid, JSON.stringify({ traineeId: tid, data: { 'day-progress': { 12: { done: true }, 13: {} }, 'doc-filing': Object.fromEntries(filed.map((d) => [d, { filed: true }])) } }));
   const admin = (await auth('/api/auth/admin', { passphrase: 'ci-pass' })).token;
   const gf = await call({ action: 'gradeFor', traineeId: tid }, admin);
   if (gf.status !== 200 || !gf.body.report || !gf.body.report.grades || gf.body.report.grades[5].score !== 100) fail(`a trainer should grade a trainee from their progress: ${JSON.stringify(gf.body).slice(0, 300)}`);

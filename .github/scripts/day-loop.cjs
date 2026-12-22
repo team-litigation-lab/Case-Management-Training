@@ -87,7 +87,7 @@ const BASE = process.argv[2] || 'http://localhost:8787/';
         const c = SL[drive] || {};
         if (c.side) out.push(`${L}: ${drive} is required, not a side exercise ("side" in its copy)`);
         if ((c.steps || []).length < 3) out.push(`${L}: ${drive} should keep its full steps, not the side exercise's two (${(c.steps || []).length})`);
-        if (n === 3 && !/^Compare the files in your Backup Drive against the CMS/.test((c.steps || [])[0] || '')) out.push(`${L}: d3-drive keeps the owner's own five steps`);
+        if (n === 2 && !/^Compare the files in your Backup Drive against the CMS/.test((c.steps || [])[0] || '')) out.push(`${L}: d2-drive (the pre-demand Backup Audit, moved from Day 3) keeps the owner's own five steps`);
       }
       // the side exercises: every other activity, behind one Practice Lab slide
       const sideActs = d.lessons.filter(l => l.cf.block.kind === 'activity' && l.cf.block.id !== main && l.cf.block.id !== drive);

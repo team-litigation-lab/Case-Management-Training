@@ -462,13 +462,15 @@ function tellNames(){
   say(W.n ? `🏷 ${W.words} to fix on your Backup Drive. Open 📂 My Backup Drive: each one is listed with the name it should have.`
           : "🏷 Every name on your Backup Drive is the firm's way now.");
 }
-/* A day's Backup File Maintenance opened: Day 2 lays its drill (the colleague's misfiled invoice) once, then the day is graded. */
+/* A day's Backup File Maintenance opened: the day is graded. Day 2's drill (the colleague's misfiled invoice) is laid
+   once, when the Records and Bills side exercise that works it opens ({drill: true}), not with the day's audit. */
 const opened = {};
-async function dayOpened(n){
-  if(opened[n] || !signedTrainee()) return; opened[n] = true;
+async function dayOpened(n, o){
+  const drill = n === 2 && !!(o && o.drill), k = drill ? "2-drill" : n;
+  if(opened[k] || !signedTrainee()) return; opened[k] = true;
   if(!D) await load();
   if(!D || !D.configured || !D.connected || !D.built) return;
-  if(n === 2 && !(D.drills || []).includes("2")){
+  if(drill && !(D.drills || []).includes("2")){
     try{ D = (await api({action:"drill", day:2})).drive; say("A colleague filed Summit Imaging's invoice in 03 Medical Records on your drive. Find it and move it."); }catch(e){}
   }
   grade(true);
@@ -648,14 +650,14 @@ const weightLine = ()=>{ const N = rule(); if(!N || !N.points) return "";
      "s"       a lesson slide, one row so it costs the slide no size: the label, the pattern, 📋 Copy example and what the
                names count for; with names to fix, that line takes the place of the label and the points;
      "side"    Day 1's slide: a card in the empty corner beside the firm's standard (the label, the pattern, 📋 Copy example);
-     "labels"  from Day 3, the labels that go last, in the Practice Lab line of the task slide (its row has the room). */
+     "labels"  from Day 2 (its pre-demand audit teaches them), the labels that go last, in the Practice Lab line of the task slide (its row has the room). */
 function namingBox(o){
   o = o || {};
   const day = Number(o.day) || 0, N = rule();
   const form = o.labels ? "labels" : o.side ? "side" : o.slide ? "s" : o.compact ? "c" : "";
   const attrs = `data-drv-naming="${day}" data-f="${form}"`;
   if(form === "labels"){
-    const labs = N && day >= 3 ? (N.labels || []) : [];
+    const labs = N && day >= 2 ? (N.labels || []) : [];
     if(!N) want();
     return labs.length ? `<div class="drv-nc-lb" ${attrs}><strong>🏷 A label goes last:</strong>${labs.map(([word, add, what])=>`<code title="${E(what)}">…${E(add)}.pdf</code>`).join("")}</div>`
       : `<div class="drv-nc-lb" ${attrs} hidden></div>`;
@@ -689,7 +691,7 @@ function namingBox(o){
     ${ex.name ? `<div class="drv-nc-ex"><span>Example${mine ? ", with your Case ID" : ""} · ${E(ex.title)}, filed today</span>
       <code>${E(ex.name)}</code><button type="button" class="drv-nc-copy" data-copy="${E(ex.name)}" onclick="CMDrive.copy(this)">📋 Copy</button></div>` : ""}
     ${form === "c" ? "" : `<ul class="drv-nc-parts">${(N.parts || []).map(([p, what])=>`<li><code>${E(p === "ext" ? ".<ext>" : `<${p}>`)}</code> ${E(what)}</li>`).join("")}</ul>`}
-    ${(form !== "c" || day >= 3) && labels ? `<div class="drv-nc-lab"><b>A label is the last part:</b>${labels}</div>` : ""}
+    ${(form !== "c" || day >= 2) && labels ? `<div class="drv-nc-lab"><b>A label is the last part:</b>${labels}</div>` : ""}
     <p class="drv-nc-w">${weightLine()}${form === "c" ? "" : " A copy keeps the name you filed it under in the CMS; rename a file in Google Drive only to add a label, or to fix a name this check reports."}</p>
     ${form === "c" && fixLine() ? `<div class="drv-nc-fixr">${fixLine()}</div>` : ""}
   </div>`;

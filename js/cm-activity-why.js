@@ -44,10 +44,14 @@ const WHY = {
     why: "A client who stops treating and goes silent puts the whole claim at risk. A documented, step-by-step re-engagement protects both him and the firm.",
     risk: "Gaps in care read as recovery to an adjuster, and an undocumented withdrawal exposes the firm to an ethics complaint.",
     builds: "Following a protocol under pressure, and documenting every attempt in the client's own words."},
-  "d2-drive": {
+  "d2m2-files": {
     why: "Records and bills are read by different people for different reasons: liability reads the records, damages read the bills. Each needs its own folder.",
     risk: "A misfiled invoice is missed in the specials total and undervalues the demand, or turns up in front of the wrong reader.",
     builds: "Filing by document type, consistently, and catching misfiles before they matter."},
+  "d2-drive": {
+    why: "Before a demand goes out, the backup must match the CMS document for document, with superseded versions kept and labeled.",
+    risk: "Without an audit, an outdated record or an old balance can be relied on, and the demand goes out on the wrong numbers.",
+    builds: "Version control: keeping the current document in front and the earlier ones labeled, never lost."},
   "d2m3-a1": {
     why: "The 14-day gap before first treatment is the adjuster's first argument. John Doe's own reasons, recorded and corroborated, are the answer.",
     risk: "An unexplained gap lets the carrier say the injury came from something else, and the claim's value drops.",
@@ -62,9 +66,9 @@ const WHY = {
     risk: "One unsupported charge or a defect in service lets the carrier reject the demand and the limits opportunity is lost.",
     builds: "Auditing figures against their sources before anything is sent."},
   "d3-drive": {
-    why: "Before a demand goes out, the backup must match the CMS document for document, with superseded versions kept and labeled.",
-    risk: "Without an audit, an outdated record or an old balance can be relied on, and the demand goes out on the wrong numbers.",
-    builds: "Version control: keeping the current document in front and the earlier ones labeled, never lost."},
+    why: "A Reduction Request argues from figures, and each figure rests on a lienholder's paper. With every lien paper on the backup, anyone covering the file can prove what each lien is.",
+    risk: "A request argued from a superseded itemization, or a lien paper nobody can find, overstates the lien or stalls the reduction, and John Doe's net pays for it.",
+    builds: "Keeping a lien file complete across its folders, and indexing every figure to the document that proves it."},
   "d3m2-a1": {
     why: "Adjusters test every claim with a low offer and a story. Answering with the record, inside counsel's authority, moves the number.",
     risk: "Arguing with opinions, or going past authority, weakens the client's position and can commit the firm to terms counsel never approved.",

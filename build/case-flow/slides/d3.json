@@ -859,31 +859,30 @@
     ]
   },
   "d3-drive": {
-    "image": "documents-audit",
-    "situation": "07/17/2026, 3:00 p.m. The demand is served **on 07/20/2026**, and **three corrected versions** have arrived.",
-    "ownerSteps": true,
+    "image": "lien-scale",
+    "situation": "10/07/2026, 4:00 p.m. The gross is known, **$40,000.00**, and both **Reduction Requests** are about to go out. Every lien paper must be on the backup first.",
     "steps": [
-      "Compare the files in your Backup Drive against the CMS to see what is missing.",
-      "Upload any missing filed documents from the CMS into your Backup Drive.",
-      "Keep the newest version in the main folder, and rename any older version with _SUPERSEDED-[Date].",
-      "Move the draft demand and packet into folder 05 Insurance.",
-      "Run the Check My Drive audit tool and record your completion."
+      "Open My Backup Drive and compare it with the CMS; file from Source Files **any lien document** not filed yet, so each copy lands in its folder.",
+      "Check the folders: Peach State's three papers in 06, Riverton Spine & Rehab's LOP in 03 and its **ledger in 04**, the tender in 05.",
+      "In Google Drive, keep the 06/10/2026 interim itemization beside the corrected one, and rename it with **_SUPERSEDED-[Date]** of the 06/24/2026 version.",
+      "Run **Check my drive**, which should report that no folder is missing.",
+      "In CMS → Notes → Case Notes, write the **lien index**: each lienholder's figure today, the document that proves it and its folder, and the gross."
     ],
-    "deliver": "A backup that **matches the CMS** before the demand goes out",
-    "purpose": "What the adjuster gets must be **on our drive first**",
-    "principle": "**Supersede, never delete**: label the old version",
+    "deliver": "Each lien's papers backed up, and **every figure proved** from the drive",
+    "purpose": "A Reduction Request argues from **papers, not memory**",
+    "principle": "One lien, three folders; **the lien index** ties them",
     "checks": [
-      "**Every filed document** in the CMS is on the drive",
-      "**Current versions** in 03, 04 and 07",
-      "Old versions **labeled SUPERSEDED** with a date",
-      "Demand drafts in **05**, labeled DRAFT",
-      "**✓ Check my drive** clean; audit in Case Notes"
+      "Peach State's three papers in **06 Liens**",
+      "Riverton's LOP in 03, **ledger in 04**",
+      "Interim itemization kept, **labeled SUPERSEDED**",
+      "**Check my drive** clean; backed up equals filed",
+      "**Lien index** in Case Notes: $1,860.00, $6,105.00, $40,000.00"
     ],
     "dos": [
-      "Audit the backup **before every package**"
+      "File the lien papers **before any reduction**"
     ],
     "donts": [
-      "Two files, **one name**, no way to tell"
+      "A request argued **from the interim $3,618.00**"
     ]
   }
 }

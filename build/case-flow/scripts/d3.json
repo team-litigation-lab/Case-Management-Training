@@ -393,14 +393,14 @@
   },
   "d3-drive": {
     "case": {
-      "say": "• 07/17/2026, 3:00 p.m.: pre-demand audit closed Wednesday; the Keystone demand goes out Monday\n• Three documents corrected in two weeks: MRI addendum fixing the history, Crescent's corrected statement to zero, final wage record\n• The specialist's draft demand and exhibit packet are on file for audit\n• Test: if the CMS went down Monday, could every page of the demand come from the backup?"
+      "say": "• 10/07/2026, 4:00 p.m.: Cardinal State tendered its $10,000 on 10/06, so the gross is known: $40,000.00\n• Atty. Thorne held the Reduction Requests until then; Peach State's goes out this week, Riverton Spine & Rehab's after its ledger correction\n• Peach State: notice 02/27, interim itemization $3,618.00 on 06/10, corrected and confirmed $1,860.00 on 06/24\n• Riverton Spine & Rehab: the LOP with its evaluation, the itemized ledger $6,290.00 billed\n• Test: could a colleague argue either reduction from the backup alone?"
     },
     "task": {
-      "say": "• Open My Backup Drive; compare the backed-up count with the CMS; back up any gap from Work From\n• Corrected documents: current version in its folder; old version beside it, renamed SUPERSEDED with the replacing version's date; nothing deleted\n• MRI addendum in Medical Records, Crescent's statement in Bills, final wage record in Wages and Costs\n• Draft demand and exhibit packet in Insurance, Demands and Negotiation, labeled DRAFT\n• Run Check my drive; record the audit in Case Notes; work down the CMS list one document at a time"
+      "say": "• Open My Backup Drive; compare it with the CMS; file any lien document not filed yet from Work From\n• Peach State's three papers in 06 Liens & Reimbursement; Riverton's LOP stays with its evaluation in 03, its ledger in 04 Bills & Invoices\n• Cardinal State's tender, in the UM correspondence, in 05 Insurance, Demands and Negotiation\n• The 06/10 interim itemization kept beside the 06/24 one, renamed SUPERSEDED with the 06/24 date; nothing deleted\n• Run Check my drive; write the lien index in Case Notes"
     },
     "check": {
-      "say": "• X of Y count: both numbers the same\n• Three current versions in Medical Records, Bills, Wages and Costs; every old version kept, labeled SUPERSEDED with a date\n• Draft demand and packet in Insurance, Demands and Negotiation, marked DRAFT; Check my drive clean\n• Case Note: the count, what was replaced and labeled, readable by Atty. Thorne in ten seconds",
-      "ask": "If Keystone says it never saw the corrected Crescent statement, where do we prove which version was current?"
+      "say": "• Peach State's notice, interim and corrected itemizations in 06; the interim labeled SUPERSEDED-2026-06-24\n• Riverton's LOP in 03 and its ledger in 04, not moved into 06 because Riverton holds a lien\n• Backed up equals filed; Check my drive clean\n• Lien index: Peach State $1,860.00 confirmed 06/24; Riverton $6,290.00 billed, $6,105.00 audited; gross $40,000.00; nothing reduced yet",
+      "ask": "Peach State's request goes out this week: which figure does it start from, and which paper on the backup proves it?"
     }
   }
 }

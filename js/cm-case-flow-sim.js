@@ -4,7 +4,7 @@
    Do not edit here: edit the JSON and assemble again. */
 window.CM_CF_SIM = {
  "events": {
-  "d2-drive": {
+  "d2m2-files": {
    "date": "04/24/2026",
    "time": "3:30 p.m.",
    "channel": "alert",
@@ -14,6 +14,20 @@ window.CM_CF_SIM = {
    "body": "Treatment documents filed since 02/20/2026: 4. On the backup drive, Summit Imaging Center's invoice for the 03/13/2026 cervical MRI ($2,395.00) sits in 03 Medical Records. Firm standard: records in 03 Medical Records, bills and invoices in 04 Bills & Invoices, every filed document backed up the day it is filed, and the drive checked.",
    "attachments": [
     "RS25"
+   ]
+  },
+  "d2-drive": {
+   "date": "07/17/2026",
+   "time": "3:00 p.m.",
+   "channel": "memo",
+   "from": "Atty. Elijah Thorne",
+   "to": "Case Manager",
+   "subject": "Backup audit before Monday's demand",
+   "body": "Before the Keystone demand goes out 07/20, audit the backup against the CMS: every filed document in its folder, the corrected MRI addendum, Crescent statement and wage record in place with the versions they replace kept and labeled SUPERSEDED, and the draft demand and exhibit packet in 05 Insurance, Demands & Negotiation marked DRAFT. Count in Case Notes.",
+   "attachments": [
+    "RS72",
+    "RS73",
+    "RS95"
    ]
   },
   "d2m4-wage": {
@@ -449,17 +463,17 @@ window.CM_CF_SIM = {
    ]
   },
   "d3-drive": {
-   "date": "07/17/2026",
-   "time": "3:00 p.m.",
+   "date": "10/07/2026",
+   "time": "4:00 p.m.",
    "channel": "memo",
    "from": "Atty. Elijah Thorne",
    "to": "Case Manager",
-   "subject": "Backup audit before Monday's demand",
-   "body": "Before the Keystone demand goes out 07/20, audit the backup against the CMS: every filed document in its folder, the corrected MRI addendum, Crescent statement and wage record in place with the versions they replace kept and labeled SUPERSEDED, and the draft demand and exhibit packet in 05 Insurance, Demands & Negotiation marked DRAFT. Count in Case Notes.",
+   "subject": "The lien file on the backup before the reductions",
+   "body": "Cardinal State's tender puts the gross at $40,000.00. Before either Reduction Request goes out, every lien paper goes on the backup: Peach State's notice and both itemizations in 06, the 06/10 interim kept and labeled SUPERSEDED; Riverton's LOP in 03, its ledger in 04; the tender in 05. Then the lien index in Case Notes.",
    "attachments": [
-    "RS72",
-    "RS73",
-    "RS95"
+    "RS91",
+    "RS23",
+    "RS39"
    ]
   },
   "d4-drive": {

@@ -422,16 +422,28 @@
       "ask": "An affidavit arrives signed but with no notary seal. What happens, and who is told?"
     }
   },
-  "d2-drive": {
-    "case": {
-      "say": "• 04/24/2026, 3:30 p.m.: John is back in care; two months of treatment paper filed in the CMS\n• Urgent Care first-visit note, Spine and Rehab evaluation with the LOP, Lakeside consult, Summit Imaging MRI invoice\n• A colleague's backup put the Summit invoice in 03 Medical Records\n• July's pre-demand audit totals bills from the bills folder, so the $2,395.00 would be missed"
-    },
+  "d2m2-files": {
     "task": {
-      "say": "• File the four documents in the CMS from Work From, so each copy lands in its backup folder\n• Notes, evaluations, consults go to 03 Medical Records; invoices to 04 Bills & Invoices\n• In Google Drive, move, not copy, the Summit invoice into 04 Bills & Invoices, and rename it by the naming convention on the slide\n• Open My Backup Drive and run Check my drive\n• Write the records-versus-bills rule in two sentences in Case Notes"
+      "say": "• Skill activity, a few minutes: three steps, one entry logged; the assumption it starts from is on the next slide\n• Step 1: In Google Drive, move, don't copy, the Summit invoice from 03 Medical Records into 04 Bills & Invoices; rename it the firm's way\n• Step 2: Open My Backup Drive and run Check my drive: no folder missing\n• Step 3: In CMS › Notes › Case Notes, log in two sentences what belongs in each folder"
+    },
+    "case": {
+      "say": "• Assuming a colleague saved Summit Imaging's $2,395.00 invoice in 03 Medical Records of your Backup Drive, records and bills go back in place\n• Everything before that is taken as done: nobody rebuilds the file to get here\n• What they hand in: the Summit invoice in 04 Bills & Invoices, renamed, and the rule logged"
     },
     "check": {
-      "say": "• Urgent Care note, evaluation and Lakeside consult in 03 Medical Records\n• Summit invoice in 04 Bills & Invoices, once only\n• Dashboard backed-up count matches what was filed; Check my drive shows nothing missing\n• Records say what was done to John; bills say what it cost; kept apart, the Specials add up",
-      "ask": "A bill turns up in the records folder the week before the demand. What else gets checked?"
+      "say": "• Submit: they submit the entry they logged; graded on the three steps under the assumption, not on work the exercise didn't ask for\n• It looks for: Summit invoice in 04, renamed; moved, not copied; Check my drive clean; the rule in two sentences in Case Notes\n• The one thing to watch for: A bill left among the records",
+      "ask": "Where would the Specials audit look for the Summit invoice?"
+    }
+  },
+  "d2-drive": {
+    "case": {
+      "say": "• 07/17/2026, 3:00 p.m.: pre-demand audit closed Wednesday; the Keystone demand goes out Monday\n• Three documents corrected in two weeks: MRI addendum fixing the history, Crescent's corrected statement to zero, final wage record\n• The specialist's draft demand and exhibit packet are on file for audit\n• Test: if the CMS went down Monday, could every page of the demand come from the backup?"
+    },
+    "task": {
+      "say": "• Open My Backup Drive; compare the backed-up count with the CMS; back up any gap from Work From\n• Corrected documents: current version in its folder; old version beside it, renamed SUPERSEDED with the replacing version's date; nothing deleted\n• MRI addendum in Medical Records, Crescent's statement in Bills, final wage record in Wages and Costs\n• Draft demand and exhibit packet in Insurance, Demands and Negotiation, labeled DRAFT\n• Run Check my drive; record the audit in Case Notes; work down the CMS list one document at a time"
+    },
+    "check": {
+      "say": "• X of Y count: both numbers the same\n• Three current versions in Medical Records, Bills, Wages and Costs; every old version kept, labeled SUPERSEDED with a date\n• Draft demand and packet in Insurance, Demands and Negotiation, marked DRAFT; Check my drive clean\n• Case Note: the count, what was replaced and labeled, readable by Atty. Thorne in ten seconds",
+      "ask": "If Keystone says it never saw the corrected Crescent statement, where do we prove which version was current?"
     }
   }
 }

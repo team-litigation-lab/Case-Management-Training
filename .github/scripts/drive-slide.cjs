@@ -8,7 +8,7 @@
 //    so a trainee is never given two different folder tasks.
 // 3. 🏷 the firm's naming convention is shown where the drive is worked on: Day 1's Your Case carries the box, and each later
 //    day's Backup File Maintenance task has it in 📖 Reference (the 📋 Rules & Naming Guide; off the Your Task itself: the Worker's
-//    pattern, a filled example to copy, the labels from Day 3, what the names count for), and the Backup Drive panel lists each wrongly named file with its folder, the name it should have, the
+//    pattern, a filled example to copy, the labels from Day 2, what the names count for), and the Backup Drive panel lists each wrongly named file with its folder, the name it should have, the
 //    differing part marked and what the check can't see, in type no smaller than 14px bold. The box never stays on
 //    "Loading…": a trainee whose own status was refused gets the rule from the Worker's "standard", and is told when neither
 //    could be loaded. With names to fix (the Worker's report: files and folders counted apart, every differing piece
@@ -80,7 +80,7 @@ const failures = []; const fail = (m) => failures.push(m);
         if (box.small.length) fail(`Day 1's 🏷 box has type under 14px bold: ${JSON.stringify(box.small.slice(0, 4))}`);
     }
     // 🏷 each later day's Backup File Maintenance task (every day open, as a trainer opens it, in the 🧪 Practice Lab): its Your Task shows only what to
-    // do, and the box (pattern, example to copy, the labels from Day 3, what the names count for) is in 📖 Reference, its
+    // do, and the box (pattern, example to copy, the labels from Day 2, what the names count for) is in 📖 Reference, its
     // 📋 Rules & Naming Guide (js/cm-sb-task.js)
     for (const n of [2, 3, 4, 5]) {
         const shown = await page.evaluate((n) => { state.isAdmin = true; const d = DAYS.find(d => d.cf && d.cf.n === n);
@@ -95,7 +95,7 @@ const failures = []; const fail = (m) => failures.push(m);
         if (!box) { fail(`Day ${n}'s Backup File Maintenance Reference has no 🏷 naming convention box`); await page.evaluate(() => cmCaseFlow.fullClose()); continue; }
         if (box.pattern !== PATTERN || !NAME.test(box.copy)) fail(`Day ${n}'s 🏷 box should show the pattern and an example to copy: "${box.pattern}" / "${box.copy}"`);
         if (!/12 of the 60 points/.test(box.text)) fail(`Day ${n}'s 🏷 box should say what the names count for (12 of the 60 points the Worker grades each day): "${box.text.slice(0, 200)}"`);
-        if (n >= 3 && (!/_DRAFT\.pdf/.test(box.text) || !/_SUPERSEDED-<YYYY-MM-DD>\.pdf/.test(box.text))) fail(`Day ${n}'s 🏷 box should show the DRAFT and SUPERSEDED labels: "${box.text.slice(0, 300)}"`);
+        if (n >= 2 && (!/_DRAFT\.pdf/.test(box.text) || !/_SUPERSEDED-<YYYY-MM-DD>\.pdf/.test(box.text))) fail(`Day ${n}'s 🏷 box should show the DRAFT and SUPERSEDED labels: "${box.text.slice(0, 300)}"`);
         if (box.small.length) fail(`Day ${n}'s 🏷 box has type under 14px bold: ${JSON.stringify(box.small.slice(0, 4))}`);
         await page.evaluate(() => cmCaseFlow.fullClose());
     }
