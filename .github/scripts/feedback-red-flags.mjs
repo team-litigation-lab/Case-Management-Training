@@ -23,5 +23,8 @@ const q = ctx.redFlags({ name: '🧪 X', improve: ['The callback window was not 
 if (!q || q.quote !== 'The callback window was not set') fails.push(`a flag should quote the finding (before its →): ${JSON.stringify(q)}`);
 const cms = ctx.redFlags({ name: '🗂 CMS case file', status: '9 missing', improve: ['SOL, calendar & tasks: Logistics exact', 'Case notes & logs: GIRP note filed, labelled privileged'] });
 if (cms.length !== 1 || !/incomplete/.test(cms[0].why) || !/2 required entries are missing/.test(cms[0].quote)) fails.push(`the CMS case file's flag should be the file incomplete, with the count: ${JSON.stringify(cms)}`);
+// (the read's own list: the flag names each entry missing or wrong, not only how many)
+const cms2 = ctx.redFlags({ name: '🗂 CMS case file', status: '2 missing or wrong', cmsMissing: 2, improve: [], cmsList: ['✗ Missing: Claim number · Progressive BI — Still to do (CMS: Insurance → BI)', '✗ Wrong: PD note: the Civic is Margaret Doe\'s — The Civic is recorded as the client\'s (CMS: Property Damage → Notes)'] });
+if (cms2.length !== 1 || !/2 required entries are missing or wrong in the CMS file: Claim number · Progressive BI; PD note: the Civic is Margaret Doe's$/.test(cms2[0].quote)) fails.push(`the CMS case file's flag should name each entry missing or wrong: ${JSON.stringify(cms2)}`);
 if (fails.length) { console.error('Feedback red flags check FAILED:\n- ' + fails.join('\n- ')); process.exit(1); }
 console.log('Feedback red flags check passed (each risk flagged and quoted; a note saying it didn\'t happen, and a checklist entry naming the topic, are no flag; the CMS file\'s flag is its missing count; the finding and its fix split at the →).');

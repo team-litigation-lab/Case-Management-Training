@@ -298,8 +298,16 @@ function dayParts(r, d){
       why: trainer ? x.note : `${dims ? dims + " · " : ""}${from}${g.attempts ? ` · attempt ${g.attempts}` : ""}${x.at ? " · " + dTime(x.at) : ""}`, best: [], improve: trainer && x.note && /: /.test(x.note) ? [x.note.replace(/^Your trainer's grade: /, "")] : nm.concat(iss)}); });
   // 🗂 the CMS case file (js/cm-cms-file.js): the day's file, graded against what a correct CMS file holds by then
   try{ if(window.cmCmsFile){ const x = cmCmsFile.compute({rec: r, cf: r.caseFlow || {days: {}}, data}).days.find(y => y.n === n);
-    if(x && x.pct != null){ const miss = []; x.areas.forEach(a => a.items.filter(i => i.pending || i.pct === 0).forEach(i => miss.push(`${a.a.label}: ${clip(i.name || String(i.text || "").replace(/\*\*/g, ""), 120)}`)));
-      out.push({grp: "cmsf", name: "🗂 CMS case file", pct: x.pct, status: x.missing ? `${x.missing} missing` : "Complete", why: x.areas.filter(a => a.pct != null).map(a => `${a.a.label} ${a.pct}%`).join(" · "), best: [], improve: miss.slice(0, 5)}); } } }catch(e){}
+    if(x && x.pct != null){
+      // every entry short of full marks, by name: where it goes in the CMS and what is wrong with it (the trainer sees the
+      // read's own note; a trainee the note written for them, which never gives the answer), none left out
+      const me = typeof state !== "undefined" && !state.isAdmin, miss = [];
+      x.areas.forEach(a => a.items.filter(i => i.pending || (i.pct != null && i.pct < 100)).forEach(i => {
+        const what = clip(i.name || String(i.text || "").replace(/\*\*/g, ""), 140), at = i.screen || i.tabLabel || a.a.label;
+        const n = i.pending ? "still to do" : String((me ? i.noteMe : i.note) || (i.pct === 0 ? "missing" : `${i.pct}% right`));
+        miss.push({t: `${i.pct === 0 && !i.pending ? (i.wrong ? "✗ Wrong" : "✗ Missing") : i.pending ? "○ To do" : "◐ Partly right"}: ${what} — ${clip(n, 220)}${at ? ` (CMS: ${at})` : ""}`, zero: i.pct === 0 || i.pending}); }));
+      miss.sort((a, b) => b.zero - a.zero);
+      out.push({grp: "cmsf", name: "🗂 CMS case file", pct: x.pct, status: x.missing ? `${x.missing} missing or wrong` : "Complete", why: x.areas.filter(a => a.pct != null).map(a => `${a.a.label} ${a.pct}%`).join(" · "), best: [], improve: miss.map(m => m.t), cmsMissing: x.missing || 0, cmsList: miss.filter(m => m.zero).map(m => m.t)}); } } }catch(e){}
   // 💬 the trainer's feedback (sent only), with its 📐 rubric score when the trainer gave one
   const f = fbOf(r, d), rb = f && window.cmRubric && cmRubric.counts(f) ? cmRubric.total(f.rubric) : null;
   if(f) out.push({grp: "fb", name: rb != null ? "📐 Trainer rubric & feedback" : "💬 Trainer feedback", pct: rb, status: f.rating || "Sent", why: clip(f.summary || "", 420), best: (f.strengths || []).map(x => clip(x, 200)), improve: (f.areasToBuild || []).map(x => clip(x, 200))});
@@ -604,8 +612,9 @@ const FLAGS = [
 function redFlags(y){
   const out = [], seen = new Set();
   // (the CMS case file's "to improve" is the list of entries the file lacks: one flag, the file incomplete, with the count)
-  if(/CMS case file/i.test(y.name || "")){ const n = (y.improve || []).length || Number((/(\d+) missing/.exec(y.status || "") || [])[1]) || 0;
-    return n ? [{why: "The client's file is incomplete: anyone who opens it works from missing facts and dates.", quote: `${n} required entr${n === 1 ? "y is" : "ies are"} missing from the CMS file`}] : []; }
+  if(/CMS case file/i.test(y.name || "")){ const n = y.cmsMissing != null ? y.cmsMissing : (y.improve || []).length || Number((/(\d+) missing/.exec(y.status || "") || [])[1]) || 0;
+    const list = (y.cmsList || []).map(t => t.replace(/^\S+ (Missing|Wrong|To do|Partly right): /, "").replace(/ — .*$/, ""));
+    return n ? [{why: "The client's file is incomplete: anyone who opens it works from missing facts and dates.", quote: `${n} required entr${n === 1 ? "y is" : "ies are"} missing or wrong in the CMS file${list.length ? ": " + list.join("; ") : ""}`}] : []; }
   // (a note that says the problem did NOT happen — "Nothing in the record gives legal advice" — is no flag)
   (y.improve || []).concat(y.why ? [y.why] : []).forEach(t => { t = String(t || ""); if(/^\s*(nothing|no |none|never (gave|shared|disclosed))/i.test(t)) return; FLAGS.forEach(([re, why]) => {
     if(seen.has(why) || !re.test(t)) return; seen.add(why); out.push({why, quote: clip(t.split("→")[0].trim(), 140)}); }); });
@@ -640,7 +649,7 @@ function fbRowHtml(y){
     <td class="bs-fb-sc"><b class="${pillTone(y.pct)}">${y.pct != null ? y.pct + "%" : "—"}</b></td>
     <td class="bs-why">${lis(c.why, "—")}</td>
     <td class="bs-best">${lis(c.great, c.none.great)}</td>
-    <td class="bs-imp">${lis(c.wrong, c.none.wrong)}${cms ? `<p class="bs-fb-see">📋 Every missing item is listed in the 🗂 CMS Case File table, under “What the file is missing”.</p>` : ""}</td>
+    <td class="bs-imp">${lis(c.wrong, c.none.wrong)}</td>
     <td class="bs-better">${lis(c.better, c.none.better)}</td>
     <td class="bs-flag">${c.flags.length ? c.flags.map(f => `<p><b>🚩 ${E(f.why)}</b><q>${E(f.quote)}</q></p>`).join("") : "<i>None</i>"}</td></tr>`;
 }
@@ -677,7 +686,7 @@ function dayWhyHtml(x, d, me){
     return `<tr class="bs-fb-it"><th scope="row" class="bs-fb-act"><span class="bs-fb-n">${E(y.name)}</span>${y.status ? `<small>${E(y.status)}</small>` : ""}</th>
     <td class="bs-fb-sc"><b class="${pillTone(y.pct)}">${y.pct != null ? y.pct + "%" : "—"}</b></td>
     <td class="bs-why">${lis(c.why, "—")}</td><td class="bs-best">${lis(c.great, c.none.great)}</td>
-    <td class="bs-imp">${c.wrong.length || !flags ? lis(c.wrong, c.none.wrong) : ""}${flags}${cms ? `<p class="bs-fb-see">📋 Every missing item is listed in the 🗂 CMS Case File table, under “What the file is missing”.</p>` : ""}</td>
+    <td class="bs-imp">${c.wrong.length || !flags ? lis(c.wrong, c.none.wrong) : ""}${flags}</td>
     <td class="bs-better">${lis(c.better, c.none.better)}</td></tr>${fbRow(y)}`; };
   return `<div class="bs-fb-wrap bs-why-wrap"><table class="bs-fb-t bs-why-t"><thead><tr><th>Activity</th><th>Score</th><th>🧾 Why this score</th><th>⭐ What you did great</th><th>❌ What was wrong</th><th>💡 What could have been done better</th></tr></thead>
     <tbody>${xs.map(row).join("")}</tbody></table></div>`;
