@@ -6422,7 +6422,8 @@ async function submitLoginInner(){
     v = clean((document.getElementById("loginNameInput")||{}).value);
   }
   if(!v){ toast("Enter your name to continue."); return; }
-  if(v.length>60 || !/^[\p{L}][\p{L}\p{M} .'\-]*$/u.test(v)){ toast("Enter your name using letters, spaces, hyphens or apostrophes (max 60 characters)."); return; }
+  // (a name from a signed Portal ticket is the Portal's, already checked by the Worker: "Fay Smith, Jr" is let in as it is)
+  if(!(lastEl && lastEl.dataset.portal) && (v.length>60 || !/^[\p{L}][\p{L}\p{M} .'\-]*$/u.test(v))){ toast("Enter your name using letters, spaces, hyphens or apostrophes (max 60 characters)."); return; }
   const isNewSession = !state.traineeId;
   const batchInput = document.getElementById("loginBatchInput");
   const batchVal = batchInput ? batchInput.value.trim() : "";
