@@ -1341,8 +1341,8 @@ function driveReport(id, rec, brief) {
 /* Each day's documents (CF_PACKETS["dN-drive"] in js/cm-case-flow-docs.js) and the course folder each belongs
    in (its `folder` there, DRIVE_HOMES above); .github/scripts/drive-grades.cjs keeps the two the same. */
 const DRIVE_DAY_DOCS = {
-  2: ["RS12", "RS13", "RS15", "RS25"],
-  3: ["RS72", "RS16", "RS73", "RS26", "RS95", "RS94", "RS33", "RS66"],
+  2: ["RS72", "RS16", "RS73", "RS26", "RS95", "RS94", "RS33", "RS66"],
+  3: ["RS40", "RS90", "RS91", "RS13", "RS23", "RS39"],
   4: ["RS41", "RS42", "RS84", "RS85", "RS86", "RS44", "RS74"],
   5: ["RS51", "RS52", "RS53", "RS55", "RS59", "RS69", "RS70"],
 };
@@ -1356,6 +1356,9 @@ const DRIVE_DOC = {
   RS73: ["bills", "Crescent's corrected $0.00 statement", "Bills"], RS26: ["bills", "Crescent's 07/01 statement", "Bills"],
   RS95: ["settlement", "the final lost wage record", "Case Files"], RS94: ["settlement", "the 06/23 lost wage worksheet", "Case Files"],
   RS33: ["insurance", "the draft BI demand", "Others"], RS66: ["insurance", "the demand's exhibit packet", "Others"],
+  RS40: ["liens", "Peach State's notice of reimbursement rights", "Others"], RS90: ["liens", "Peach State's 06/10 interim itemization", "Others"],
+  RS91: ["liens", "Peach State's corrected itemization", "Others"], RS23: ["bills", "Riverton Spine & Rehab's itemized LOP ledger", "Bills"],
+  RS39: ["insurance", "the UM correspondence with the tender", "Others"],
   RS41: ["liens", "Peach State's reduction acceptance", "Others"], RS42: ["liens", "Riverton Spine & Rehab's Payoff Letter", "Others"],
   RS84: ["liens", "Vance & Kettering's charging lien", "Others"], RS85: ["liens", "the prior-attorney lien packet", "Others"],
   RS86: ["liens", "Atty. Thorne's repudiation of the prior-attorney lien", "Others"], RS44: ["settlement", "the Case Cost Ledger", "Case Files"],
@@ -1459,10 +1462,11 @@ const NAME_LABELS = [
   ["DRAFT", "_DRAFT", "a draft that has not gone out"],
   ["SUPERSEDED", "_SUPERSEDED-<YYYY-MM-DD>", "a version a newer one replaced, with the replacing version's date"],
 ];
-/* The course documents that carry a label on the drive (Day 3 teaches them, Day 5's final audit reads them again),
-   and for a superseded one the version that replaced it: it is superseded once that version is on the drive too. */
-const LABEL_DOCS = { RS33: "DRAFT", RS66: "DRAFT", RS26: "SUPERSEDED", RS94: "SUPERSEDED" };
-const SUPERSEDED_BY = { RS26: "RS73", RS94: "RS95" };
+/* The course documents that carry a label on the drive (Day 2's pre-demand audit teaches them, Day 3's lien file labels
+   Peach State's interim itemization the same way, Day 5's final audit reads them again), and for a superseded one the
+   version that replaced it: it is superseded once that version is on the drive too. */
+const LABEL_DOCS = { RS33: "DRAFT", RS66: "DRAFT", RS26: "SUPERSEDED", RS94: "SUPERSEDED", RS90: "SUPERSEDED" };
+const SUPERSEDED_BY = { RS26: "RS73", RS94: "RS95", RS90: "RS91" };
 const DRILL_TYPE = fileType(DRIVE_DOC.RS25[2]);          // the colleague's file is Summit Imaging's invoice (RS25's category)
 /* File names are one row of each graded day: NAMING_POINTS of the NAMING_OF points of the day's automated rubric rows.
    The Worker grades all 60 of them on Days 2, 3 and 4 and 48 on Day 5 (NAMING_OF_DAY), so there the row is 12 of 48. */
@@ -1486,7 +1490,7 @@ const wordsShape = (s) => /^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/.test(String(s));
 const labelShape = (s) => s === "DRAFT" || (/^SUPERSEDED-\d{4}-\d{2}-\d{2}$/.test(String(s)) && realDay(String(s).slice(11)));
 const looseKey = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 const nearType = (s) => FILE_TYPES.find((t) => looseKey(t) === looseKey(s)) || "";
-/* SUPERSEDED with the replacing version's date beside it, as Day 3's own row has always read it (any of the ways a
+/* SUPERSEDED with the replacing version's date beside it, as the audit's own row has always read it (any of the ways a
    date is written; a label in the convention's own form is one of them). The date has to follow the label: every
    name already carries its filing date, so "a date somewhere in the name" would pass a label with no date at all.
    And it has to be a date: a real day, 2020 to next year. Comes back as YYYY-MM-DD, or "" when there is none. */
@@ -1587,7 +1591,7 @@ function nameCheck(name, ctx = {}) {
   if (name.length > 200) {
     say(0, "parts", name, wantName, "The name is longer than 200 characters. The firm's names are short: the Case ID, the client (Last-First), the Type and the date, joined by underscores.");
   } else if (need === "SUPERSEDED" && k === 6 && /^superseded$/i.test(parts[4]) && want.label) {
-    // the label the way Day 3's row has always accepted it (_SUPERSEDED_<date>): one piece too many, and the reason is the underscore
+    // the label the way the audit's Superseded row has always accepted it (_SUPERSEDED_<date>): one piece too many, and the reason is the underscore
     say(0, "parts", name, wantName, `The label is one piece, last: _${want.label}, with a hyphen before the date and not an underscore.`);
   } else if (k < 4 || k > 5) {
     say(0, "parts", name, wantName, `The name has ${split.parts.length} piece${split.parts.length === 1 ? "" : "s"} between underscores. The firm's names have four, joined by underscores: the Case ID, the client (Last-First), the Type and the date${want.label ? ", then the label" : ""}.`);
@@ -1840,8 +1844,8 @@ function cleanCheck(rec, since) {
    document in its folder, the structure kept whole) and naming convention (every file named the firm's way). */
 const DRIVE_DIMS = {
   "Backup matches the CMS": "compliance", "Drive confirmed": "compliance", "Final audit": "compliance",
-  "Misfile corrected": "detail", "Superseded versions": "detail", "Demand Package placed": "detail", "Missing folder found": "detail",
-  "Documents backed up": "organization", "Papers backed up": "organization", "Litigation file backed up": "organization", "Folder restored": "organization",
+  "Misfile corrected": "detail", "Superseded versions": "detail", "Demand Package placed": "detail", "Missing folder found": "detail", "Superseded itemization": "detail",
+  "Documents backed up": "organization", "Papers backed up": "organization", "Litigation file backed up": "organization", "Folder restored": "organization", "Lien papers backed up": "organization",
   "File names": "naming" };
 /* The Case Flow days a trainee has reached (their saved progress, "day-progress": day ids 12–15 are Days 2–5): a day
    reached is graded every night whether or not anything of it is on the drive yet (nothing there scores what it earns: 0). */
@@ -1857,19 +1861,24 @@ function gradeDay(n, rec, S, filed, N) {
   const rows = [], drills = rec.drills || {};
   const lastPut = (ids) => (rec.saved || []).filter((s) => ids.includes(s.docId)).reduce((m, s) => (s.at > m ? s.at : m), "");
   if (n === 2) {
-    rows.push(gradeRow("Documents backed up", 20, placed(S, DRIVE_DAY_DOCS[2])));
-    const d = drills[2], w = d && S.where(d.id);
-    rows.push(gradeRow("Misfile corrected", 16, [!d ? { ok: false, why: "The colleague's misfiled Summit invoice arrives in 03 Medical Records when Day 2's backup activity opens." }
-      : !w ? { ok: false, why: "The colleague's Summit invoice is gone from the drive: move a misfiled document, never delete it." }
-      : w.path === DRIVE_HOMES.bills ? { ok: true } : { ok: false, why: `The colleague's Summit invoice is still in ${w.path == null ? "a folder outside the structure" : shortPath(w.path)}; move it into 04 Bills & Invoices.` }]));
-    rows.push(gradeRow("Drive confirmed", 12, [cleanCheck(rec, lastPut(DRIVE_DAY_DOCS[2]))]));
-  } else if (n === 3) {
+    // the pre-demand Backup Audit (d2-drive): backed up equals filed, the corrected versions current, the replaced ones
+    // labeled SUPERSEDED with the replacing date, the demand drafts in 05 labeled DRAFT. (The colleague's misfiled
+    // invoice, drills[2], is the Records and Bills side exercise's: its name still counts on Day 2's File names row.)
     rows.push(gradeRow("Backup matches the CMS", 20, backedUp(S, filed).concat(filed.length ? [] : [{ ok: false, why: "Nothing is filed in the CMS yet." }])));
     const sup = SUPERSEDED_BY;
     rows.push(gradeRow("Superseded versions", 16, placed(S, ["RS72", "RS73", "RS95", "RS26", "RS94"], (d, c) => sup[d] && !SUPERSEDED_OK(c.name)
       ? { ok: false, why: `${DRIVE_DOC[d][1]} is still called "${clip(c.name, 80)}": keep it beside ${DRIVE_DOC[sup[d]][1]}, renamed with SUPERSEDED and that version's date.` } : null)));
     rows.push(gradeRow("Demand Package placed", 12, placed(S, ["RS33", "RS66"], (d, c) => /draft/i.test(c.name) ? null
-      : { ok: false, why: `${DRIVE_DOC[d][1]} is called "${clip(c.name, 80)}": label it DRAFT.` }).concat([cleanCheck(rec, lastPut(DRIVE_DAY_DOCS[3]))])));
+      : { ok: false, why: `${DRIVE_DOC[d][1]} is called "${clip(c.name, 80)}": label it DRAFT.` }).concat([cleanCheck(rec, lastPut(DRIVE_DAY_DOCS[2]))])));
+  } else if (n === 3) {
+    // the lien file behind the reductions (d3-drive): each lien's papers in their folders, Peach State's interim
+    // itemization kept beside the corrected one and labeled SUPERSEDED, backed up equals filed and a clean check
+    rows.push(gradeRow("Lien papers backed up", 20, placed(S, DRIVE_DAY_DOCS[3])));
+    const sup = SUPERSEDED_BY;
+    rows.push(gradeRow("Superseded itemization", 16, placed(S, ["RS91", "RS90"], (d, c) => sup[d] && !SUPERSEDED_OK(c.name)
+      ? { ok: false, why: `${DRIVE_DOC[d][1]} is still called "${clip(c.name, 80)}": keep it beside ${DRIVE_DOC[sup[d]][1]}, renamed with SUPERSEDED and that version's date.` } : null)));
+    const backed = backedUp(S, filed);
+    rows.push(gradeParts("Drive confirmed", 12, [backed.length ? backed : [{ ok: false, why: "Nothing is filed in the CMS yet." }], [cleanCheck(rec, lastPut(DRIVE_DAY_DOCS[3]))]]));
   } else if (n === 4) {
     const drill = liensDrill(rec), found = drill.missingAt != null;   // 🗂 kept for good, not only in the logs
     rows.push(gradeRow("Missing folder found", 12, [found ? { ok: true } : { ok: false, why: "No ✓ Check my drive has reported 06 Liens & Reimbursement missing: delete it in Google Drive (the drill), then run the check." }]));
@@ -1908,7 +1917,7 @@ function gradeDay(n, rec, S, filed, N) {
 }
 /* A day is graded once the trainee has started it: one of its documents on the drive, or its drill begun. `docs`: the
    course's documents (courseDocs), so a document the course opens on an earlier day never starts a later one
-   (startsDay: RS16 opens on Day 2, so backing it up then doesn't start Day 3; that day waits for daysReached). */
+   (startsDay: RS13 opens on Day 1, so backing it up then doesn't start Day 3; that day waits for daysReached). */
 function dayStarted(n, rec, docs) {
   if ((rec.saved || []).concat(rec.handFiled || []).some((s) => DRIVE_DAY_DOCS[n].includes(s.docId) && knownFor(s) && startsDay(docs, s.docId, n))) return true;   // (🔎 or filed by hand, known for certain)
   if (n === 2 && rec.drills && rec.drills[2]) return true;

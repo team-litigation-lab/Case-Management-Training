@@ -71,7 +71,8 @@ global.fetch = async (url, init = {}) => {
   }
   if (grades[4]) fail('Day 4, not reached and not started, should not be graded');
   // 2. the four measures
-  const WANT = { 2: ['compliance', 'detail', 'organization', 'naming'], 3: ['compliance', 'detail', 'naming'], };
+  // (Day 2's rows are the pre-demand Backup Audit's, Day 3's the lien file's: d2-drive and d3-drive)
+  const WANT = { 2: ['compliance', 'detail', 'naming'], 3: ['compliance', 'detail', 'organization', 'naming'], };
   Object.entries(WANT).forEach(([n, ks]) => { const d = (grades[n] || {}).dims || {};
     ks.forEach((k) => { if (typeof d[k] !== 'number' || d[k] < 0 || d[k] > 100) fail(`Day ${n}'s grade should carry its ${k} measure as a percentage: ${JSON.stringify(d)}`); }); });
   if (!failures.length) ok('each day carries compliance, attention to detail, organization and naming convention');

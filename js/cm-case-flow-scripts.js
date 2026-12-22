@@ -582,16 +582,16 @@ window.CM_CF_SCRIPTS = {
    "say": "• Submit: they submit the entry they logged; graded on the two steps under the assumption, not on work the exercise didn't ask for\n• It looks for: PSH-55017742 and GRP-41208 entered for Peach State; Position: after PIP/MedPay, before LOP; Flag dated before any demand is drafted\n• The one thing to watch for: Finding the lien at disbursement"
   }
  },
- "d2-drive": {
+ "d2m2-files": {
   "task": {
-   "say": "• File the four documents in the CMS from Work From, so each copy lands in its backup folder\n• Notes, evaluations, consults go to 03 Medical Records; invoices to 04 Bills & Invoices\n• In Google Drive, move, not copy, the Summit invoice into 04 Bills & Invoices, and rename it by the naming convention on the slide\n• Open My Backup Drive and run Check my drive\n• Write the records-versus-bills rule in two sentences in Case Notes"
+   "say": "• Skill activity, a few minutes: three steps, one entry logged; the assumption it starts from is on the next slide\n• Step 1: In Google Drive, move, don't copy, the Summit invoice from 03 Medical Records into 04 Bills & Invoices; rename it the firm's way\n• Step 2: Open My Backup Drive and run Check my drive: no folder missing\n• Step 3: In CMS › Notes › Case Notes, log in two sentences what belongs in each folder"
   },
   "case": {
-   "say": "• 04/24/2026, 3:30 p.m.: John is back in care; two months of treatment paper filed in the CMS\n• Urgent Care first-visit note, Spine and Rehab evaluation with the LOP, Lakeside consult, Summit Imaging MRI invoice\n• A colleague's backup put the Summit invoice in 03 Medical Records\n• July's pre-demand audit totals bills from the bills folder, so the $2,395.00 would be missed"
+   "say": "• Assuming a colleague saved Summit Imaging's $2,395.00 invoice in 03 Medical Records of your Backup Drive, records and bills go back in place\n• Everything before that is taken as done: nobody rebuilds the file to get here\n• What they hand in: the Summit invoice in 04 Bills & Invoices, renamed, and the rule logged"
   },
   "check": {
-   "say": "• Urgent Care note, evaluation and Lakeside consult in 03 Medical Records\n• Summit invoice in 04 Bills & Invoices, once only\n• Dashboard backed-up count matches what was filed; Check my drive shows nothing missing\n• Records say what was done to John; bills say what it cost; kept apart, the Specials add up",
-   "ask": "A bill turns up in the records folder the week before the demand. What else gets checked?"
+   "say": "• Submit: they submit the entry they logged; graded on the three steps under the assumption, not on work the exercise didn't ask for\n• It looks for: Summit invoice in 04, renamed; moved, not copied; Check my drive clean; the rule in two sentences in Case Notes\n• The one thing to watch for: A bill left among the records",
+   "ask": "Where would the Specials audit look for the Summit invoice?"
   }
  },
  "d2m2-kc": {
@@ -835,7 +835,7 @@ window.CM_CF_SCRIPTS = {
    "say": "• Submit: they submit the entry they logged; graded on the two steps under the assumption, not on work the exercise didn't ask for\n• It looks for: Two packages, HP-26-7741 and CS-26-20355; Exhaustion on page one of each; Response deadline left blank; nothing served\n• The one thing to watch for: Re-sending the BI demand with new addressees"
   }
  },
- "d3-drive": {
+ "d2-drive": {
   "task": {
    "say": "• Open My Backup Drive; compare the backed-up count with the CMS; back up any gap from Work From\n• Corrected documents: current version in its folder; old version beside it, renamed SUPERSEDED with the replacing version's date; nothing deleted\n• MRI addendum in Medical Records, Crescent's statement in Bills, final wage record in Wages and Costs\n• Draft demand and exhibit packet in Insurance, Demands and Negotiation, labeled DRAFT\n• Run Check my drive; record the audit in Case Notes; work down the CMS list one document at a time"
   },
@@ -1033,6 +1033,18 @@ window.CM_CF_SCRIPTS = {
   },
   "check": {
    "say": "• Submit: they submit the entry they logged; graded on the two steps under the assumption, not on work the exercise didn't ask for\n• It looks for: Correction first: $6,290.00 – $185.00 = $6,105.00; Signed Payoff Letter: full and final; Net Sheet recomputed: net $20,359.92\n• The one thing to watch for: Agreeing on the phone because it sounds good"
+  }
+ },
+ "d3-drive": {
+  "task": {
+   "say": "• Open My Backup Drive; compare it with the CMS; file any lien document not filed yet from Work From\n• Peach State's three papers in 06 Liens & Reimbursement; Riverton's LOP stays with its evaluation in 03, its ledger in 04 Bills & Invoices\n• Cardinal State's tender, in the UM correspondence, in 05 Insurance, Demands and Negotiation\n• The 06/10 interim itemization kept beside the 06/24 one, renamed SUPERSEDED with the 06/24 date; nothing deleted\n• Run Check my drive; write the lien index in Case Notes"
+  },
+  "case": {
+   "say": "• 10/07/2026, 4:00 p.m.: Cardinal State tendered its $10,000 on 10/06, so the gross is known: $40,000.00\n• Atty. Thorne held the Reduction Requests until then; Peach State's goes out this week, Riverton Spine & Rehab's after its ledger correction\n• Peach State: notice 02/27, interim itemization $3,618.00 on 06/10, corrected and confirmed $1,860.00 on 06/24\n• Riverton Spine & Rehab: the LOP with its evaluation, the itemized ledger $6,290.00 billed\n• Test: could a colleague argue either reduction from the backup alone?"
+  },
+  "check": {
+   "say": "• Peach State's notice, interim and corrected itemizations in 06; the interim labeled SUPERSEDED-2026-06-24\n• Riverton's LOP in 03 and its ledger in 04, not moved into 06 because Riverton holds a lien\n• Backed up equals filed; Check my drive clean\n• Lien index: Peach State $1,860.00 confirmed 06/24; Riverton $6,290.00 billed, $6,105.00 audited; gross $40,000.00; nothing reduced yet",
+   "ask": "Peach State's request goes out this week: which figure does it start from, and which paper on the backup proves it?"
   }
  },
  "d3m3-kc": {
@@ -1762,13 +1774,13 @@ window.CM_CF_SCRIPTS = {
   },
   "2": {
    "agenda": {
-    "say": "• Welcome back; today is the Day 2 deck: pre-demand, the BI demand and the BI settlement\n• Part 1 opens on John Doe's Case Profile: what changed on his file since yesterday\n• Then the lessons: the pre-demand audit, the gap record and causation, the demand, negotiations, the UM/UIM safety check, the settlement documents\n• Part 2, the daily loop: one Skill Building: the Specials, wages and gap record, then the BI demand served\n• Then 📁 Backup File Maintenance, required: today's documents filed the firm's way; then update the Action Plan\n• Then 4 short skill activities in a 20-minute Practice Lab: every trainee works all 4; then the Knowledge Check: 70% opens Day 3"
+    "say": "• Welcome back; today is the Day 2 deck: pre-demand, the BI demand and the BI settlement\n• Part 1 opens on John Doe's Case Profile: what changed on his file since yesterday\n• Then the lessons: the pre-demand audit, the gap record and causation, the demand, negotiations, the UM/UIM safety check, the settlement documents\n• Part 2, the daily loop: one Skill Building: the Specials, wages and gap record, then the BI demand served\n• Then 📁 Backup File Maintenance, required: the backup audited before the demand; then update the Action Plan\n• Then 5 short skill activities in a 25-minute Practice Lab: every trainee works all 5; then the Knowledge Check: 70% opens Day 3"
    },
    "profile": {
     "say": "• First, before the lessons: John Doe's Case Profile, The Case So Far\n• Treatment is complete: MMI 06/12/2026, Specials $42,984.00, the gap still to be explained from his documents\n• Then into today's lessons; after them, the Skill Building: the BI demand"
    },
    "lab": {
-    "say": "• Practice Lab: 4 short skill activities, each one an assumption and one entry to log in the CMS\n• The gap call with John Doe, the strategy session with Atty. Thorne\n• The offer, the release\n• About 20 minutes: time for all 4, about five minutes each; then the Ready check"
+    "say": "• Practice Lab: 5 short skill activities, each one an assumption and one entry to log in the CMS\n• The strategy session with Atty. Thorne, the records and bills on the backup, the gap call with John Doe\n• The offer, the release\n• About 25 minutes: time for all 5, about five minutes each; then the Ready check"
    },
    "plan": {
     "say": "• Step 4: update the Action Plan: where the demand stands and the next deadline\n• A lighter touch today: the trainees write it, you spot-check two plans"
@@ -1780,7 +1792,7 @@ window.CM_CF_SCRIPTS = {
   },
   "3": {
    "agenda": {
-    "say": "• Welcome back; today is the Day 3 deck: lien negotiation and disbursement\n• Part 1 opens on John Doe's Case Profile: what changed on his file since yesterday\n• Then the lessons: the lien doctrines and prior-attorney liens, increasing the client's net, the Net Sheet, disbursement, final reconciliation\n• Part 2, the daily loop: one Skill Building, the final Net Sheet: liens, ledger, then the disbursement\n• Then 📁 Backup File Maintenance, required; then update the Action Plan\n• Then 4 short skill activities in a 26-minute Practice Lab: time for all 4; then the Knowledge Check: 70% opens Day 4"
+    "say": "• Welcome back; today is the Day 3 deck: lien negotiation and disbursement\n• Part 1 opens on John Doe's Case Profile: what changed on his file since yesterday\n• Then the lessons: the lien doctrines and prior-attorney liens, increasing the client's net, the Net Sheet, disbursement, final reconciliation\n• Part 2, the daily loop: one Skill Building, the final Net Sheet: liens, ledger, then the disbursement\n• Then 📁 Backup File Maintenance, required: the lien file on the backup before the reductions; then update the Action Plan\n• Then 4 short skill activities in a 26-minute Practice Lab: time for all 4; then the Knowledge Check: 70% opens Day 4"
    },
    "profile": {
     "say": "• First, before the lessons: John Doe's Case Profile, The Case So Far\n• Track A settled at $40,000 gross; the liens and the provider balance still to resolve\n• Then into today's lessons; after them, the Skill Building: the final Net Sheet"

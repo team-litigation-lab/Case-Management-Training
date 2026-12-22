@@ -21,7 +21,7 @@
 (function(){
 "use strict";
 const TIPS = {
-  "d1m3-a1": ["d1m3-l1"], "d3-drive": ["d3m1-pkg"], "d3m2-a1": ["d3m2-l1"], "d3m2-rel": ["d3m2-umw"],
+  "d1m3-a1": ["d1m3-l1"], "d2-drive": ["d3m1-pkg"], "d3m2-a1": ["d3m2-l1"], "d3m2-rel": ["d3m2-umw"],
   // the drawn lessons whose topic is on the Canva decks' pages (the owner: no lesson repeats a deck), retired:
   "d2m2-a1": ["d2m2-pip", "d1m4-emc", "d1m1-l2", "d2m2-sum"],
   "d2m2-a2": ["d2m2-l2", "d1m1-upl", "d1m2-l2", "d1m4-tcare"], "d2m4-a2": ["d2m4-l2"], "d3m3-a2": ["d3m3-l3"],

@@ -215,7 +215,7 @@ export function gradeFound(F, ctx) {
     problems.push(F.rank[p] === 2 ? `"${got}" is the firm's "${want}": the spaces, the hyphen and the capitals count, because a drive everybody shares is spelled one way.`
       : `"${got}" is read as the firm's "${want}"${/^\d/.test(want) ? ": the number in front is part of the name, it is what keeps the case in order" : ": the client folder is last name first, so a drive of clients sorts by surname"}.`); });
   // Day 1's documents: those that open on Day 1, but not one a later day's backup drill files (DRIVE_DAY_DOCS: Day 1 now
-  // teaches through treatment, so a few of Day 2's drive documents open on Day 1 and are still graded on Day 2)
+  // teaches through treatment, so a few of a later day's drive documents open on Day 1 and are graded on that day: Day 3's lien file)
   const filing = hand.filter((h) => docs[h.docId] && docs[h.docId].day === 1 && !later[h.docId]).map((h) => {
     const ok = h.path === h.home, n = names[h.id] || null;
     return { docId: h.docId, title: (docs[h.docId] || {}).title || h.docId, name: h.name, folder: h.path == null ? "outside the firm's folders" : F.names[h.path] || leaf(h.path) || "the top folder",
@@ -287,8 +287,8 @@ export const knownFor = (h) => !!h && h.by !== "type" && h.by !== "name";
    before the document was re-rendered is one of its versions: known by its bytes, worker-drive-versions.js.) */
 export const credited = (h) => !!h && (knownFor(h) || (h.by === "type" && !h.other));
 /* The day a course document opens on (CM_CF_DOCS `day`); 0 when it isn't known. A document the course opens before the
-   day whose drive packet grades it (Day 1 teaches through treatment: RS12 opens on Day 1, graded on Day 2; RS16 opens
-   on Day 2, graded on Day 3) never starts that later day: the trainee has it open a day early, and the day is graded
+   day whose drive packet grades it (Day 1 teaches through treatment: Peach State's lien papers and RS13 open on Day 1,
+   graded on Day 3) never starts that later day: the trainee has it open a day early, and the day is graded
    once their progress reaches it (daysReached). */
 export const opensOn = (docs, docId) => Number(((docs || {})[docId] || {}).day) || 0;
 export const startsDay = (docs, docId, n) => { const o = opensOn(docs, docId); return !o || o >= n; };

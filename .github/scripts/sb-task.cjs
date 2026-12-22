@@ -1,6 +1,7 @@
 // @check browser — 🎯 Your Task on a Skill Building activity, in the 🧪 Practice Lab: one column, one instruction card (📂 Your Case, ✅ What to do, steps in full sentences), one foot bar (🚀 Launch LSH CaseWorX & Google Drive · Submit →; the task's tools, 📁 Source Files among them, in 📖 Reference; no per-step tool pills, no floating CMS · Drive card), the rules in 📖 Reference
 // js/cm-sb-task.js and the Your Task in js/cm-case-flow.js, drawn on the 🧪 Practice Lab page (js/cm-task-lab.js: the deck keeps
-// one card per activity, its ▶ Start in the Practice Lab opens the lab). On Day 3's Backup File Maintenance (d3-drive) and Day 1's
+// one card per activity, its ▶ Start in the Practice Lab opens the lab). On Day 2's Backup File Maintenance (d2-drive, the pre-demand
+// Backup Audit; Day 3's, d3-drive, the lien file, gets the same layout checks) and Day 1's
 // the Case Plan (d1m4-a2; the PD sort it used was cut with the extra tasks): no Purpose/Principle sidebar, no 🏷 naming bar or _DRAFT/_SUPERSEDED labels and no
 // points badge on the page; no ↗ pills beside the steps and no #cm-sb-dock card; the steps are the owner's five sentences;
 // the task's tools (js/cm-task-card.js: off the bar, in 📖 Reference under 🧰 This task's tools) hold the Source Files, which open their list, and Submit → turns the Your Task into the AI Grader. 📖 Reference opens with the
@@ -12,7 +13,7 @@ const { chromium } = require('playwright');
 const signIn = require('./sign-in.cjs');
 const BASE = process.argv[2] || 'http://localhost:8787/';
 const failures = []; const fail = (m) => failures.push(m);
-const D3 = [
+const AUDIT = [   // d2-drive: the owner's five steps (the pre-demand Backup Audit, on Day 2 since it moved from Day 3)
   'Compare the files in your Backup Drive against the CMS to see what is missing.',
   'Upload any missing filed documents from the CMS into your Backup Drive.',
   'Keep the newest version in the main folder, and rename any older version with _SUPERSEDED-[Date].',
@@ -30,7 +31,7 @@ const D3 = [
   // the Drive tab is opened with window.open: counted, not opened
   await page.evaluate(() => { window.__opened = []; window.open = (u) => { window.__opened.push(String(u)); return null; }; });
 
-  // Day 3 is opened as a trainer presents it (a new trainee's Day 3 is still locked); Day 1 as the trainee.
+  // Days 2 and 3 are opened as a trainer presents them (a new trainee's later days are still locked); Day 1 as the trainee.
   // The deck has one card for the activity; its ▶ Start in the Practice Lab opens the Your Task on the 🧪 Practice page
   const deckCard = (n, id) => page.evaluate(([n, id]) => { state.isAdmin = n > 1; const d = DAYS.find(d => d.cf && d.cf.n === n); goto('day', d.id); state.dayViewMode = 'slides';
     const ss = buildDaySlides(d), k = ss.findIndex(s => s.type === 'topic' && d.lessons[s.lessonIndex].cf.block.id === id);
@@ -49,7 +50,7 @@ const D3 = [
     return page.evaluate(([n, id, view]) => { state.isAdmin = n > 1; return cmTaskLab.openView(id, view); }, [n, id, view]);
   };
 
-  for (const [n, id] of [[3, 'd3-drive'], [1, 'd1m4-a2']]) {
+  for (const [n, id] of [[2, 'd2-drive'], [3, 'd3-drive'], [1, 'd1m4-a2']]) {
     if (!await go(n, id, 'task')) { fail(`Day ${n}: ▶ Start did not open ${id}'s Your Task in the 🧪 Practice Lab`); continue; }
     await page.waitForTimeout(600);
     const s = await page.evaluate(() => {
@@ -78,22 +79,22 @@ const D3 = [
     if (!s.footInside) fail(`${id}: the foot bar is not inside the Your Task card`);
     if (s.small.length) fail(`${id}: type under 16px bold: ${JSON.stringify(s.small)}`);
     if (s.steps.some(t => /\bX of Y\b/.test(t) || !/[.?!]$/.test(t))) fail(`${id}: every step should be a full sentence: ${JSON.stringify(s.steps)}`);
-    if (id === 'd3-drive') {
-      if (JSON.stringify(s.steps) !== JSON.stringify(D3)) fail(`d3-drive's steps should be the owner's five: ${JSON.stringify(s.steps)}`);
-      if (!/Source Files \(\d+ Documents?\)/.test(s.stash)) fail(`d3-drive: the task's tools should hold 📁 Source Files (N Documents): "${s.stash.slice(0, 200)}"`);
+    if (id === 'd2-drive') {
+      if (JSON.stringify(s.steps) !== JSON.stringify(AUDIT)) fail(`d2-drive's steps should be the owner's five: ${JSON.stringify(s.steps)}`);
+      if (!/Source Files \(\d+ Documents?\)/.test(s.stash)) fail(`d2-drive: the task's tools should hold 📁 Source Files (N Documents): "${s.stash.slice(0, 200)}"`);
       // Source Files opens its list, from 📖 Reference's 🧰 This task's tools
       await page.click('#app .cfx-ref-open'); await page.waitForTimeout(300);
       await page.click('.cfx-ref .cfx-ref-tools .cfx-docs summary');
-      if (!await page.evaluate(() => { const p = document.querySelector('.cfx-ref .cfx-ref-tools .cfx-docs[open] .cfx-docs-pop'); return !!p && p.getBoundingClientRect().height > 20; })) fail('d3-drive: 📁 Source Files (in 📖 Reference) does not open its list');
+      if (!await page.evaluate(() => { const p = document.querySelector('.cfx-ref .cfx-ref-tools .cfx-docs[open] .cfx-docs-pop'); return !!p && p.getBoundingClientRect().height > 20; })) fail('d2-drive: 📁 Source Files (in 📖 Reference) does not open its list');
       await page.evaluate(() => cmCaseFlow.fullClose());
 
       // 📖 Reference: the Rules & Naming Guide
       await page.click('#app .cfx-ref-open'); await page.waitForTimeout(300);
       const ref = await page.evaluate(() => { const r = document.querySelector('.cfx-ref .cfx-guide'); return r ? { t: r.textContent, copy: !!r.querySelector('.drv-nc-copy, [data-drv-naming]') } : null; });
-      if (!ref) fail('d3-drive: 📖 Reference has no 📋 Rules & Naming Guide');
+      if (!ref) fail('d2-drive: 📖 Reference has no 📋 Rules & Naming Guide');
       else {
-        if (!/Purpose/.test(ref.t) || !/Principle/.test(ref.t)) fail(`d3-drive: the guide should hold the Purpose and the Principle: "${ref.t.slice(0, 160)}"`);
-        if (!ref.copy) fail('d3-drive: the guide should hold the naming convention (its 📋 Copy example)');
+        if (!/Purpose/.test(ref.t) || !/Principle/.test(ref.t)) fail(`d2-drive: the guide should hold the Purpose and the Principle: "${ref.t.slice(0, 160)}"`);
+        if (!ref.copy) fail('d2-drive: the guide should hold the naming convention (its 📋 Copy example)');
       }
       await page.evaluate(() => cmCaseFlow.fullClose());
 
@@ -106,14 +107,21 @@ const D3 = [
 
       // 📤 Submit for grading, in the CaseWorX window an activity's 🚀 Launch opened (js/cm-cms-submit.js): the Your Task
       // in the lab turns into the AI Grader beside it; CaseWorX opened any other way has no Submit
-      await go(3, 'd3-drive', 'task'); await page.waitForTimeout(400);
-      await page.evaluate(() => cmCaseFlow.tool('cms', 'd3-drive')); await page.waitForTimeout(600);
+      await go(2, 'd2-drive', 'task'); await page.waitForTimeout(400);
+      await page.evaluate(() => cmCaseFlow.tool('cms', 'd2-drive')); await page.waitForTimeout(600);
       if (!await page.$('#cm-toolframe .cm-tf-submit')) fail('the CaseWorX window an activity opened has no 📤 Submit for grading');
       else { await page.click('#cm-toolframe .cm-tf-submit'); await page.waitForTimeout(600);
         if (!await page.evaluate(() => !!document.querySelector('#app .ctl-page .cf-card.cfx-check [data-aig]'))) fail('📤 Submit for grading did not open the AI Grader in the 🧪 Practice Lab'); }
       await page.evaluate(() => { closeToolFrame(); openTool('cms', 'split'); }); await page.waitForTimeout(400);
       if (await page.$('#cm-toolframe .cm-tf-submit')) fail('CaseWorX opened from the 🧰 Tools menu (no activity) shows 📤 Submit for grading');
       await page.evaluate(() => { closeToolFrame(); cmCaseFlow.clearModes && cmCaseFlow.clearModes(); });
+    } else if (id === 'd3-drive') {
+      // the lien file: its own steps (five, Days 2–3's most), and the Rules & Naming Guide in 📖 Reference
+      if (s.steps.length < 3 || s.steps.length > 5 || !/lien/i.test(s.steps.join(' '))) fail(`d3-drive's steps should be the lien file's own (3–5): ${JSON.stringify(s.steps)}`);
+      await page.click('#app .cfx-ref-open'); await page.waitForTimeout(300);
+      const ref = await page.evaluate(() => { const r = document.querySelector('.cfx-ref .cfx-guide'); return r ? { t: r.textContent, copy: !!r.querySelector('.drv-nc-copy, [data-drv-naming]') } : null; });
+      if (!ref || !/Purpose/.test(ref.t) || !ref.copy) fail(`d3-drive: 📖 Reference should open with the 📋 Rules & Naming Guide, its Purpose and the naming convention: ${JSON.stringify(ref && ref.t.slice(0, 160))}`);
+      await page.evaluate(() => cmCaseFlow.fullClose());
     } else {
       // 🚀 Launch, as a trainee with no linked Drive: the CMS beside the lab and the Backup Drive panel to link it
       await page.evaluate(() => { window.__opened = []; });

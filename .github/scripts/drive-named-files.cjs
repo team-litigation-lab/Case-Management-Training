@@ -160,12 +160,13 @@ async function endToEnd(M, fail) {
         const T = await trainee();
         const i1 = make(CN('Others', '2026-11-02'), T.dir(INS), 'ins one'), i2 = make(CN('Others', '2026-11-03'), T.dir(INS), 'ins two');
         const l1 = make(CN('Others', '2026-11-02'), T.dir(LIENS), 'lien one'), l2 = make(CN('Others', '2026-11-03'), T.dir(LIENS), 'lien two');
-        const inv = make('LSH-2026-MVA-000041_Doe-John_Invoices_2026-11-02.PDF', T.dir(BILLS), 'summit invoice');      // only RS25 is an invoice: a graded Day 2 document
+        const inv = make('LSH-2026-MVA-000041_Doe-John_Invoices_2026-11-02.PDF', T.dir(BILLS), 'summit invoice');      // only RS25 is an invoice (Day 2's Records and Bills side exercise)
         const g = await T.grade();
         const h = T.by(), id = (x) => (h[x] || {}).docId;
         const late = [i1, i2, l1, l2].map(id).filter((d) => ['RS33', 'RS66', 'RS41', 'RS42'].includes(d));
         if (late.length) fail(`(2) Day 1's papers named the firm's way should be Day 1's documents, not ${late.join(', ')}: ${[i1, i2, l1, l2].map(id)}`);
-        if ([i1, i2, l1, l2].map(id).join() !== 'RS28,RS29,RS40,RS90') fail(`(2) the earliest-opened documents should be accounted for first: ${[i1, i2, l1, l2].map(id)}`);
+        // (in 06, Peach State's notice and itemizations are Day 3's lien file: the audit memo, of no drive packet, comes first)
+        if ([i1, i2, l1, l2].map(id).join() !== 'RS28,RS29,RS92,RS40') fail(`(2) the earliest-opened documents should be accounted for first: ${[i1, i2, l1, l2].map(id)}`);
         if (id(inv) !== 'RS25' || (h[inv] || {}).by !== 'type') fail(`(2) the Invoices file in 04 should be read as Summit's invoice, by its Type only: ${JSON.stringify(h[inv])}`);
         const started = Object.keys((g && g.grades) || {});
         if (started.length) fail(`(2) a document known by its Type and folder alone should not start a day: Day ${started.join(', ')} graded`);
@@ -234,13 +235,14 @@ async function endToEnd(M, fail) {
     {
         const T = await trainee([2]);
         const alt = (d) => Buffer.concat([docBytes(d), Buffer.from('\n% drawn again for case year 2027\n')]);
-        const f = { RS12: make(CN('Medical-Records', '2026-11-16'), T.dir(MED), alt('RS12')), RS13: make(CN('Medical-Records', '2026-11-17'), T.dir(MED), alt('RS13')),
-            RS15: make(CN('Medical-Records', '2026-11-18'), T.dir(MED), alt('RS15')), RS25: make(CN('Invoices', '2026-11-16'), T.dir(BILLS), alt('RS25')) };
+        // (Day 2's pre-demand audit: the MRI addendum and report in 03, Crescent's corrected statement and the one it replaced in 04)
+        const f = { RS72: make(CN('Medical-Records', '2026-11-16'), T.dir(MED), alt('RS72')), RS16: make(CN('Medical-Records', '2026-11-17'), T.dir(MED), alt('RS16')),
+            RS73: make(CN('Bills', '2026-11-16'), T.dir(BILLS), alt('RS73')), RS26: make(CN('Bills', '2026-11-15', 'SUPERSEDED-2026-11-16'), T.dir(BILLS), alt('RS26')) };
         const g = await T.grade(), h = T.by();
         const wrong = Object.entries(f).filter(([d, x]) => (h[x] || {}).docId !== d || h[x].by !== 'type' || !h[x].other).map(([d, x]) => `${d}→${JSON.stringify(h[x] && [h[x].docId, h[x].by, h[x].other])}`);
         if (wrong.length) fail(`(14) course documents in other bytes, named the firm's way in their folders, should be read by their Type, over other bytes: ${wrong.join(' ')}`);
-        const r = row(g, 2, 'Documents backed up');
-        if (!r || r.got !== 0 || r.notes.filter((x) => /isn't the course's file of it: back up the course's own file/.test(x)).length !== 4) fail(`(14) Day 2 "Documents backed up" should credit none, and say of each to back up the course's own file: ${JSON.stringify(r && { got: r.got, max: r.max, notes: r.notes })}`);
+        const r = row(g, 2, 'Superseded versions');   // (RS72, RS73 and RS26 are of its documents; RS16 is not)
+        if (!r || r.got !== 0 || r.notes.filter((x) => /isn't the course's file of it: back up the course's own file/.test(x)).length !== 3) fail(`(14) Day 2 "Superseded versions" should credit none, and say of each to back up the course's own file: ${JSON.stringify(r && { got: r.got, max: r.max, notes: r.notes })}`);
     }
 
     /* 15: a document known for certain (its bytes) whose name carries the CMS's counter (2026-11-16-2, _3, _2_DRAFT) is
@@ -375,31 +377,32 @@ async function endToEnd(M, fail) {
             for (const sha of (log.status === 0 ? log.stdout.split('\n').filter(Boolean) : [])) { const b = cp.spawnSync('git', ['cat-file', 'blob', `${sha}:documents/${file}`], { cwd: ROOT, maxBuffer: 1 << 28 }); if (b.status === 0 && md5(b.stdout) === h) return { body: b.stdout }; }
             return { body: Buffer.alloc(docBytes(d).length, 7), extra: { md5: h } }; };
         const put = (name, dir, d) => { const w = was(d); return w ? make(name, dir, w.body, w.extra) : null; };
-        const T = await trainee([2]);
+        const T = await trainee([3]);
         const f = { RS12: put(CN('Medical-Records', '2026-11-12'), T.dir(MED), 'RS12'), RS13: oldOf('RS13') ? put('RS13 spine evaluation.pdf', T.dir(MED), 'RS13') : make(CN('Medical-Records', '2026-11-13'), T.dir(MED), docBytes('RS13')),
             RS15: oldOf('RS15') ? put('scan0004.pdf', T.dir(MED), 'RS15') : make(CN('Medical-Records', '2026-11-14'), T.dir(MED), docBytes('RS15')), RS25: make(CN('Invoices', '2026-11-12'), T.dir(BILLS), docBytes('RS25')) };
         const g = await T.grade(), h = T.by();
         const wrong = Object.entries(f).filter(([d, x]) => (h[x] || {}).docId !== d || !M.credited(h[x]) || !M.knownFor(h[x])).map(([d, x]) => `${d}→${JSON.stringify(h[x])}`);
         if (wrong.length) fail(`(22) each earlier version of a re-rendered document should be that document, for certain: ${wrong.join(' ')}`);
-        const r = row(g, 2, 'Documents backed up');
-        if (!r || r.got !== r.max) fail(`(22) Day 2 "Documents backed up" should be full with earlier versions of its documents in their folders: ${JSON.stringify(r && { got: r.got, max: r.max, notes: r.notes })}`);
-        const U = await trainee([2]);
-        const junk = make(CN('Medical-Records', '2026-11-12'), U.dir(MED), Buffer.alloc(docBytes('RS12').length, 9));   // RS12's size, no version's bytes
+        // (RS13, Riverton's evaluation, is of Day 3's lien file: its earlier version is placed there)
+        const r = row(g, 3, 'Lien papers backed up');
+        if (!r || r.notes.some((x) => /evaluation and LOP/.test(x)) || r.got === 0) fail(`(22) Day 3 "Lien papers backed up" should credit an earlier version of RS13 in its folder: ${JSON.stringify(r && { got: r.got, max: r.max, notes: r.notes })}`);
+        const U = await trainee([3]);
+        const junk = make(CN('Medical-Records', '2026-11-12'), U.dir(MED), Buffer.alloc(docBytes('RS13').length, 9));   // RS13's size, no version's bytes
         const gu = await U.grade();
-        if (!(U.by()[junk] || {}).other || (row(gu, 2, 'Documents backed up') || {}).got !== 0) fail(`(22) bytes that are no version of any document earn nothing: ${JSON.stringify(U.by()[junk])}`);
+        if (!(U.by()[junk] || {}).other || (row(gu, 3, 'Lien papers backed up') || {}).got !== 0) fail(`(22) bytes that are no version of any document earn nothing: ${JSON.stringify(U.by()[junk])}`);
     }
 
     /* 23: a drive filed correctly, by hand, day after day: every reached day's packet rows and names full, Day 1 100%,
        and a day not reached is never started (whichever days the trainee has reached) */
     {
-        const PACK = { 1: ['RS05', 'RS07', 'RS06'], 2: ['RS12', 'RS13', 'RS15', 'RS25'], 3: ['RS72', 'RS16', 'RS73', 'RS26', 'RS95', 'RS94', 'RS33', 'RS66'], 4: ['RS41', 'RS42', 'RS84', 'RS85', 'RS86', 'RS44', 'RS74'], 5: ['RS51', 'RS52', 'RS53', 'RS55', 'RS59', 'RS69', 'RS70'] };
+        const PACK = { 1: ['RS05', 'RS07', 'RS06'], 2: ['RS72', 'RS16', 'RS73', 'RS26', 'RS95', 'RS94', 'RS33', 'RS66'], 3: ['RS40', 'RS90', 'RS91', 'RS13', 'RS23', 'RS39'], 4: ['RS41', 'RS42', 'RS84', 'RS85', 'RS86', 'RS44', 'RS74'], 5: ['RS51', 'RS52', 'RS53', 'RS55', 'RS59', 'RS69', 'RS70'] };
         const LONG = { Medical: 'Medical Records', Police: 'Police Report', PD: 'Property Damage', Litigation: 'Litigation Documents', Intake: 'Intake Documents' };
         const HOME = { intake: '01 Intake & Retainer', police: '02 Police, Witness & Video', medical: MED, bills: BILLS, insurance: INS, liens: LIENS, settlement: WAGES, property: '08 Property Damage', litigation: LIT };
-        const ROWS = { 2: ['Documents backed up'], 3: ['Superseded versions'], 4: [], 5: ['Litigation file backed up'] };
+        const ROWS = { 2: ['Superseded versions'], 3: ['Lien papers backed up', 'Superseded itemization'], 4: [], 5: ['Litigation file backed up'] };
         for (const k of [1, 2, 3, 4, 5]) {
             const T = await trainee([2, 3, 4, 5].filter((n) => n <= k), false);
             for (let n = 1; n <= k; n++) PACK[n].forEach((d, i) => {
-                const label = d === 'RS33' || d === 'RS66' ? 'DRAFT' : d === 'RS26' || d === 'RS94' ? `SUPERSEDED-2026-11-1${n}` : '';
+                const label = d === 'RS33' || d === 'RS66' ? 'DRAFT' : d === 'RS26' || d === 'RS94' || d === 'RS90' ? `SUPERSEDED-2026-11-1${n}` : '';
                 make(CN((LONG[docs[d].cms] || docs[d].cms).replace(/[^A-Za-z0-9]+/g, '-'), `2026-11-1${n}`, label), T.dir(HOME[docs[d].folder]), docBytes(d));
             });
             const g = await T.grade(), days = Object.keys((g && g.grades) || {}).join();
@@ -417,15 +420,16 @@ async function endToEnd(M, fail) {
        empty, and never earns on bytes nobody could check; a copy with no checksum beside its checked twin is one document */
     {
         const T = await trainee([2]);
-        const a = make(CN('Medical-Records', '2026-11-12'), T.dir(MED), docBytes('RS12'), { noMd5: true });
-        const b = make('RS13 evaluation.pdf', T.dir(MED), docBytes('RS13'), { noSize: true });
-        const c = make('RS15 consult.pdf', T.dir(MED), docBytes('RS15'), { noSize: true, noMd5: true });
-        const d = make(CN('Invoices', '2026-11-12'), T.dir(BILLS), docBytes('RS25'), { noSize: true });
+        const a = make(CN('Medical-Records', '2026-11-12'), T.dir(MED), docBytes('RS72'), { noMd5: true });
+        const b = make('RS16 MRI report.pdf', T.dir(MED), docBytes('RS16'), { noSize: true });
+        const c = make('RS73 corrected statement.pdf', T.dir(BILLS), docBytes('RS73'), { noSize: true, noMd5: true });
+        const d = make(CN('Bills', '2026-11-11', 'SUPERSEDED-2026-11-12'), T.dir(BILLS), docBytes('RS26'), { noSize: true });
         const g = await T.grade(), h = T.by();
         const got = [a, b, c, d].map((x) => (h[x] || {}).docId + '/' + (h[x] || {}).by).join();
-        if (got !== 'RS12/type,RS13/code,RS15/code,RS25/content') fail(`(24) files Drive gave no checksum or size for should still be read: ${got}`);
-        const r = row(g, 2, 'Documents backed up');
-        if (!r || r.got !== r.max) fail(`(24) with no checksum the Type reading is credited (nothing to set against it): ${JSON.stringify(r && { got: r.got, max: r.max, notes: r.notes })}`);
+        if (got !== 'RS72/type,RS16/code,RS73/code,RS26/content') fail(`(24) files Drive gave no checksum or size for should still be read: ${got}`);
+        // (Day 2's Superseded versions: of its five, the three here credited; only the two not on the drive are said)
+        const r = row(g, 2, 'Superseded versions');
+        if (!r || r.notes.length !== 2 || r.notes.some((x) => !/isn't on the drive/.test(x))) fail(`(24) with no checksum the Type reading is credited (nothing to set against it): ${JSON.stringify(r && { got: r.got, max: r.max, notes: r.notes })}`);
     }
 
     readable(false);
@@ -433,11 +437,11 @@ async function endToEnd(M, fail) {
     /* 4: a document the platform already copied there is accounted for: a hand file is the next one (Day 2 reached, so its packet first) */
     {
         const T = await trainee([2]);
-        const r = await call({ action: 'put', docFolder: 'medical', name: CN('Medical-Records', '2026-11-02'), b64: Buffer.from('%PDF-1.4 platform RS12').toString('base64url'), docId: 'RS12' }, T.t);
-        if (r.status !== 200) fail(`(4) the platform's copy of RS12 couldn't be filed: ${r.text.slice(0, 200)}`);
+        const r = await call({ action: 'put', docFolder: 'medical', name: CN('Medical-Records', '2026-11-02'), b64: Buffer.from('%PDF-1.4 platform RS72').toString('base64url'), docId: 'RS72' }, T.t);
+        if (r.status !== 200) fail(`(4) the platform's copy of RS72 couldn't be filed: ${r.text.slice(0, 200)}`);
         const hand = make(CN('Medical-Records', '2026-11-03'), T.dir(MED), 'a hand upload');
         await T.grade();
-        if ((T.by()[hand] || {}).docId !== 'RS13') fail(`(4) with RS12 already copied by the platform, a Medical-Records file filed by hand should be RS13: ${JSON.stringify(T.by()[hand])}`);
+        if ((T.by()[hand] || {}).docId !== 'RS16') fail(`(4) with RS72 already copied by the platform, a Medical-Records file filed by hand should be RS16: ${JSON.stringify(T.by()[hand])}`);
     }
 
     /* 5: the CMS's counter names (-2 on the date, _2 after it before a label) are the firm's names */
@@ -455,18 +459,18 @@ async function endToEnd(M, fail) {
        packet document (never an earlier-opened one the course never asks to back up), and every packet row is full */
     {
         const T = await trainee([2, 3, 4, 5]);
-        const PACK = { 1: ['RS05', 'RS07', 'RS06'], 2: ['RS12', 'RS13', 'RS15', 'RS25'], 3: ['RS72', 'RS16', 'RS73', 'RS26', 'RS95', 'RS94', 'RS33', 'RS66'], 4: ['RS41', 'RS42', 'RS84', 'RS85', 'RS86', 'RS44', 'RS74'], 5: ['RS51', 'RS52', 'RS53', 'RS55', 'RS59', 'RS69', 'RS70'] };
+        const PACK = { 1: ['RS05', 'RS07', 'RS06'], 2: ['RS72', 'RS16', 'RS73', 'RS26', 'RS95', 'RS94', 'RS33', 'RS66'], 3: ['RS40', 'RS90', 'RS91', 'RS13', 'RS23', 'RS39'], 4: ['RS41', 'RS42', 'RS84', 'RS85', 'RS86', 'RS44', 'RS74'], 5: ['RS51', 'RS52', 'RS53', 'RS55', 'RS59', 'RS69', 'RS70'] };
         const LONG = { Medical: 'Medical Records', Police: 'Police Report', PD: 'Property Damage', Litigation: 'Litigation Documents', Intake: 'Intake Documents' };
         const HOME = { intake: '01 Intake & Retainer', police: '02 Police, Witness & Video', medical: MED, bills: BILLS, insurance: INS, liens: LIENS, settlement: WAGES, property: '08 Property Damage', litigation: LIT };
         const fileOf = {};
         for (const n of [1, 2, 3, 4, 5]) for (const d of PACK[n]) {
-            const label = d === 'RS33' || d === 'RS66' ? 'DRAFT' : d === 'RS26' || d === 'RS94' ? `SUPERSEDED-2026-11-1${n}` : '';
+            const label = d === 'RS33' || d === 'RS66' ? 'DRAFT' : d === 'RS26' || d === 'RS94' || d === 'RS90' ? `SUPERSEDED-2026-11-1${n}` : '';
             fileOf[d] = make(CN((LONG[docs[d].cms] || docs[d].cms).replace(/[^A-Za-z0-9]+/g, '-'), `2026-11-1${n}`, label), T.dir(HOME[docs[d].folder]), 'a scan of ' + d);
         }
         const g = await T.grade(), h = T.by();
         const wrong = Object.entries(fileOf).filter(([d, x]) => (h[x] || {}).docId !== d).map(([d, x]) => `${d}→${(h[x] || {}).docId}`);
         if (wrong.length) fail(`(8) each drive packet file named the firm's way should be its packet document: ${wrong.join(' ')}`);
-        [[2, 'Documents backed up'], [3, 'Superseded versions'], [4, 'Papers backed up'], [5, 'Litigation file backed up']].forEach(([n, label]) => {
+        [[2, 'Superseded versions'], [3, 'Lien papers backed up'], [3, 'Superseded itemization'], [4, 'Papers backed up'], [5, 'Litigation file backed up']].forEach(([n, label]) => {
             const r = row(g, n, label);
             if (!r || r.got !== r.max) fail(`(8) Day ${n} "${label}" should be full with every packet document in its folder: ${JSON.stringify(r && { got: r.got, max: r.max, notes: r.notes })}`);
         });

@@ -24,10 +24,10 @@
   },
   "2": {
     "agenda": {
-      "say": "• Welcome back; today is the Day 2 deck: pre-demand, the BI demand and the BI settlement\n• Part 1 opens on John Doe's Case Profile: what changed on his file since yesterday\n• Then the lessons: the pre-demand audit, the gap record and causation, the demand, negotiations, the UM/UIM safety check, the settlement documents\n• Part 2, the daily loop: one Skill Building: the Specials, wages and gap record, then the BI demand served\n• Then 📁 Backup File Maintenance, required: today's documents filed the firm's way; then update the Action Plan\n• Then 4 short skill activities in a 20-minute Practice Lab: every trainee works all 4; then the Knowledge Check: 70% opens Day 3"
+      "say": "• Welcome back; today is the Day 2 deck: pre-demand, the BI demand and the BI settlement\n• Part 1 opens on John Doe's Case Profile: what changed on his file since yesterday\n• Then the lessons: the pre-demand audit, the gap record and causation, the demand, negotiations, the UM/UIM safety check, the settlement documents\n• Part 2, the daily loop: one Skill Building: the Specials, wages and gap record, then the BI demand served\n• Then 📁 Backup File Maintenance, required: the backup audited before the demand; then update the Action Plan\n• Then 5 short skill activities in a 25-minute Practice Lab: every trainee works all 5; then the Knowledge Check: 70% opens Day 3"
     },
     "lab": {
-      "say": "• Practice Lab: 4 short skill activities, each one an assumption and one entry to log in the CMS\n• The gap call with John Doe, the strategy session with Atty. Thorne\n• The offer, the release\n• About 20 minutes: time for all 4, about five minutes each; then the Ready check"
+      "say": "• Practice Lab: 5 short skill activities, each one an assumption and one entry to log in the CMS\n• The strategy session with Atty. Thorne, the records and bills on the backup, the gap call with John Doe\n• The offer, the release\n• About 25 minutes: time for all 5, about five minutes each; then the Ready check"
     },
     "wrap": {
       "say": "• 07/20/2026: Specials audited; Atty. Thorne approved a policy-limits demand to Keystone\n• Discuss what must be true before the Time-Limited Demand goes out\n• Cover: every record and bill included, numbers matching the audit, a clear reasonable deadline, proof of receipt, Atty. Thorne's sign-off\n• One missing page lets Keystone argue it never had a fair chance to settle\n• Next: the $40,000 gross meets the bills, and how it gets split",
@@ -42,7 +42,7 @@
   },
   "3": {
     "agenda": {
-      "say": "• Welcome back; today is the Day 3 deck: lien negotiation and disbursement\n• Part 1 opens on John Doe's Case Profile: what changed on his file since yesterday\n• Then the lessons: the lien doctrines and prior-attorney liens, increasing the client's net, the Net Sheet, disbursement, final reconciliation\n• Part 2, the daily loop: one Skill Building, the final Net Sheet: liens, ledger, then the disbursement\n• Then 📁 Backup File Maintenance, required; then update the Action Plan\n• Then 4 short skill activities in a 26-minute Practice Lab: time for all 4; then the Knowledge Check: 70% opens Day 4"
+      "say": "• Welcome back; today is the Day 3 deck: lien negotiation and disbursement\n• Part 1 opens on John Doe's Case Profile: what changed on his file since yesterday\n• Then the lessons: the lien doctrines and prior-attorney liens, increasing the client's net, the Net Sheet, disbursement, final reconciliation\n• Part 2, the daily loop: one Skill Building, the final Net Sheet: liens, ledger, then the disbursement\n• Then 📁 Backup File Maintenance, required: the lien file on the backup before the reductions; then update the Action Plan\n• Then 4 short skill activities in a 26-minute Practice Lab: time for all 4; then the Knowledge Check: 70% opens Day 4"
     },
     "lab": {
       "say": "• Practice Lab: 4 short skill activities, each one an assumption and one entry to log in the CMS\n• The two lien reductions, the prior-attorney lien, the BI-alone Net Sheet\n• About 28 minutes: time for all 4, about six minutes each; then the Ready check"

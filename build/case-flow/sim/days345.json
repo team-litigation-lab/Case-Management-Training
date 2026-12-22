@@ -1,17 +1,17 @@
 {
   "events": {
     "d3-drive": {
-      "date": "07/17/2026",
-      "time": "3:00 p.m.",
+      "date": "10/07/2026",
+      "time": "4:00 p.m.",
       "channel": "memo",
       "from": "Atty. Elijah Thorne",
       "to": "Case Manager",
-      "subject": "Backup audit before Monday's demand",
-      "body": "Before the Keystone demand goes out 07/20, audit the backup against the CMS: every filed document in its folder, the corrected MRI addendum, Crescent statement and wage record in place with the versions they replace kept and labeled SUPERSEDED, and the draft demand and exhibit packet in 05 Insurance, Demands & Negotiation marked DRAFT. Count in Case Notes.",
+      "subject": "The lien file on the backup before the reductions",
+      "body": "Cardinal State's tender puts the gross at $40,000.00. Before either Reduction Request goes out, every lien paper goes on the backup: Peach State's notice and both itemizations in 06, the 06/10 interim kept and labeled SUPERSEDED; Riverton's LOP in 03, its ledger in 04; the tender in 05. Then the lien index in Case Notes.",
       "attachments": [
-        "RS72",
-        "RS73",
-        "RS95"
+        "RS91",
+        "RS23",
+        "RS39"
       ]
     },
     "d4-drive": {

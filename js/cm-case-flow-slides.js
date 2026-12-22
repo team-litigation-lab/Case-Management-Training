@@ -3472,24 +3472,22 @@ window.CM_CF_SLIDES = {
    "Finding the lien **at disbursement**"
   ]
  },
- "d2-drive": {
+ "d2m2-files": {
   "image": "medical-visit",
-  "situation": "04/24/2026, 3:30 p.m. Four **treatment documents** are on John Doe's file, and a colleague saved the Summit Imaging bill in **the records folder** of your Drive.",
+  "situation": "Assuming a colleague saved Summit Imaging's **$2,395.00 invoice** in 03 Medical Records of your Backup Drive, put the treatment file's records and bills back in their own folders.",
+  "side": true,
   "steps": [
-   "Open 📁 Source Files and file in the CMS any of the four treatment documents not filed yet, so each copy lands in **its folder on your Drive**.",
-   "In Google Drive, open 03 Medical Records and find the Summit Imaging bill your colleague saved there. **Move it, don't copy it**, into 04 Bills & Invoices.",
-   "Still in Google Drive, rename that bill by the **firm's naming convention**, because your colleague saved it under a name of their own.",
-   "Open 📂 My Backup Drive and run **✓ Check my drive**, which should report that no folder is missing.",
-   "In CMS → Notes → Case Notes, write two sentences: what belongs in the records folder and what in the bills folder, and why a **bill among the records** hurts the damages claim."
+   "In Google Drive, **move, don't copy**, the Summit Imaging invoice from 03 Medical Records into 04 Bills & Invoices, and rename it by the firm's naming convention.",
+   "Open My Backup Drive and run **Check my drive**, which should report that no folder is missing.",
+   "In CMS → Notes → Case Notes, log in two sentences what belongs in each folder, and why a **bill among the records** hurts the Specials."
   ],
-  "deliver": "Records and bills **each in their own folder**, checked",
+  "deliver": "The Summit invoice **in 04 Bills & Invoices**, renamed, and the rule logged",
   "purpose": "The Specials audit reads **the bills folder only**",
   "principle": "Records say what was done; **bills say what it cost**",
   "checks": [
-   "Visit notes, evaluation, consult in **03 Medical Records**",
-   "Summit invoice in **04 Bills & Invoices**, renamed, not twice",
-   "**Backed up equals filed** on the dashboard",
-   "**✓ Check my drive**: no folder missing",
+   "Summit invoice in **04 Bills & Invoices**, renamed",
+   "**Moved, not copied**: none left in 03",
+   "**Check my drive**: no folder missing",
    "The **rule in two sentences** in Case Notes"
   ],
   "dos": [
@@ -4730,7 +4728,7 @@ window.CM_CF_SLIDES = {
    "A UM demand with **no deadline** or check copy"
   ]
  },
- "d3-drive": {
+ "d2-drive": {
   "image": "documents-audit",
   "situation": "07/17/2026, 3:00 p.m. The demand is served **on 07/20/2026**, and **three corrected versions** have arrived.",
   "ownerSteps": true,
@@ -5575,6 +5573,33 @@ window.CM_CF_SLIDES = {
   "donts": [
    "**Agreeing on the phone** because it sounds good",
    "A Payoff Letter **without full-and-final language**"
+  ]
+ },
+ "d3-drive": {
+  "image": "lien-scale",
+  "situation": "10/07/2026, 4:00 p.m. The gross is known, **$40,000.00**, and both **Reduction Requests** are about to go out. Every lien paper must be on the backup first.",
+  "steps": [
+   "Open My Backup Drive and compare it with the CMS; file from Source Files **any lien document** not filed yet, so each copy lands in its folder.",
+   "Check the folders: Peach State's three papers in 06, Riverton Spine & Rehab's LOP in 03 and its **ledger in 04**, the tender in 05.",
+   "In Google Drive, keep the 06/10/2026 interim itemization beside the corrected one, and rename it with **_SUPERSEDED-[Date]** of the 06/24/2026 version.",
+   "Run **Check my drive**, which should report that no folder is missing.",
+   "In CMS → Notes → Case Notes, write the **lien index**: each lienholder's figure today, the document that proves it and its folder, and the gross."
+  ],
+  "deliver": "Each lien's papers backed up, and **every figure proved** from the drive",
+  "purpose": "A Reduction Request argues from **papers, not memory**",
+  "principle": "One lien, three folders; **the lien index** ties them",
+  "checks": [
+   "Peach State's three papers in **06 Liens**",
+   "Riverton's LOP in 03, **ledger in 04**",
+   "Interim itemization kept, **labeled SUPERSEDED**",
+   "**Check my drive** clean; backed up equals filed",
+   "**Lien index** in Case Notes: $1,860.00, $6,105.00, $40,000.00"
+  ],
+  "dos": [
+   "File the lien papers **before any reduction**"
+  ],
+  "donts": [
+   "A request argued **from the interim $3,618.00**"
   ]
  },
  "d3m3-kc": {

@@ -189,7 +189,7 @@ global.fetch = async (url, init = {}) => {
   if (JSON.stringify(two.issues.map((i) => [i.n, i.part, i.got, i.should])) !== JSON.stringify([[3, 'Type', 'medical records', 'Medical-Records'], [99, 'ext', 'PDF', 'pdf']])) fail(`both differing parts should be listed: ${JSON.stringify(two.issues)}`);
   const five = chk('RS_12_Urgent_Care_Note.pdf', { caseId: CASE, date: '2026-11-12', type: 'Medical-Records' });
   if (five.issues.length !== 5 || five.issues.map((i) => i.n).join() !== '1,2,3,4,5') fail(`all five differing parts should be listed: ${JSON.stringify(five.issues)}`);
-  // the Superseded row's own reading of a date (Day 3), bounded the same way
+  // the Superseded row's own reading of a date (Day 2's audit, Day 3's lien file), bounded the same way
   [['a_SUPERSEDED-2026-07-10.pdf', '2026-07-10'], ['a SUPERSEDED 7-10-2026.pdf', '2026-07-10'], ['a_superseded_07.10.26.pdf', '2026-07-10'], ['a_SUPERSEDED_20260710.pdf', '2026-07-10'], ['a_SUPERSEDED-15-07-2026.pdf', '2026-07-15'],
     ['a_SUPERSEDED-1-1-11.pdf', ''], ['a_SUPERSEDED-2026-02-31.pdf', ''], ['a_SUPERSEDED-9999-12-31.pdf', ''], ['a_2026-07-10_SUPERSEDED.pdf', '']]
     .forEach(([n, d]) => { if (R.supersededDate(n) !== d) fail(`"${n}": the date beside SUPERSEDED should read "${d}", not "${R.supersededDate(n)}"`); });
@@ -323,7 +323,7 @@ global.fetch = async (url, init = {}) => {
   ok("a file put in the linked folder by hand is listed and never charged; a file outside the linked folder isn't this drive's");
 
   /* ---------- 5: it counts ---------- */
-  // Day 2: the colleague's invoice arrives named off the convention
+  // Day 2: the colleague's invoice (laid by the Records and Bills side exercise, d2m2-files) arrives named off the convention
   for (const [d, k] of [['RS12', 'medical'], ['RS13', 'medical'], ['RS15', 'medical']]) await put(d, k, nameOf('Medical-Records'));
   await put('RS25', 'bills', nameOf('Invoices'));
   await call({ action: 'drill', day: 2 }, t);
@@ -332,13 +332,11 @@ global.fetch = async (url, init = {}) => {
   await call({ action: 'check' }, t);
   let g = (await grade()).grades[2];
   x = wrongOf((await grade()).drive.naming.report, drill.name);
-  if (!g || row(g, 'File names').max !== R.NAMING_POINTS || row(g, 'File names').got !== Math.floor(12 * 8 / 9) || g.score === 100 || !x || x.want !== nameOf('Invoices') || x.folder !== '04 Bills & Invoices')
+  if (!g || row(g, 'File names').max !== R.NAMING_POINTS || row(g, 'File names').got >= 12 || g.names.wrong !== 1 || !x || x.want !== nameOf('Invoices') || x.folder !== '04 Bills & Invoices')
     fail(`Day 2 with the colleague's invoice moved but not renamed should lose File names points and name the file: ${JSON.stringify(g)} ${JSON.stringify(x)}`);
   if (!row(g, 'File names').notes.length || !/should be named/.test(row(g, 'File names').notes[0])) fail(`the File names row should say what is wrong in one line: ${JSON.stringify(row(g, 'File names'))}`);
   drill.name = nameOf('Invoices');
-  g = (await grade()).grades[2];
-  if (!g || g.score !== 100 || row(g, 'File names').got !== 12 || g.rows.reduce((s, r) => s + r.max, 0) !== R.NAMING_OF) fail(`Day 2 with every name right should be 100% of ${R.NAMING_OF} points: ${JSON.stringify(g)}`);
-  // Day 3: the labels. A superseded version needs its label once the version that replaced it is on the drive
+  // Day 2's pre-demand Backup Audit (d2-drive): the labels. A superseded version needs its label once the version that replaced it is on the drive
   await put('RS26', 'bills', nameOf('Bills', '2026-07-02')); await put('RS33', 'insurance', nameOf('Others', '2026-07-03'));
   rep = await naming();
   if (wrongOf(rep, nameOf('Bills', '2026-07-02'))) fail('Crescent\'s 07/01 statement isn\'t superseded until the corrected one is on the drive');
@@ -354,6 +352,25 @@ global.fetch = async (url, init = {}) => {
   fileOf('RS33').name = nameOf('Others', '2026-07-03').replace('.pdf', '_DRAFT.pdf');
   rep = await naming();
   if (rep.wrong !== 0) fail(`with the labels as the last part every name should pass: ${JSON.stringify(rep.list)}`);
+  // …the rest of the audit's documents, named the firm's way: Day 2 whole
+  await put('RS72', 'medical', nameOf('Medical-Records', '2026-07-05')); await put('RS16', 'medical', nameOf('Medical-Records', '2026-07-06'));
+  await put('RS95', 'settlement', nameOf('Case-Files', '2026-07-05')); await put('RS94', 'settlement', nameOf('Case-Files', '2026-07-03').replace('.pdf', '_SUPERSEDED-2026-07-05.pdf'));
+  await put('RS66', 'insurance', nameOf('Others', '2026-07-04').replace('.pdf', '_DRAFT.pdf'));
+  await call({ action: 'check' }, t);
+  g = (await grade()).grades[2];
+  if (!g || g.score !== 100 || row(g, 'File names').got !== 12 || g.rows.reduce((s, r) => s + r.max, 0) !== R.NAMING_OF) fail(`Day 2 with every name right should be 100% of ${R.NAMING_OF} points: ${JSON.stringify(g)}`);
+  // Day 3, the lien file (d3-drive): reached (its papers open on Days 1 and 2), Peach State's interim itemization labeled
+  store.set('cm:progress:' + tid, JSON.stringify({ traineeId: tid, data: { 'day-progress': { 12: { done: true }, 13: {} } } }));
+  await put('RS40', 'liens', nameOf('Others', '2026-07-06')); await put('RS90', 'liens', nameOf('Others', '2026-07-07'));
+  if (wrongOf(await naming(), nameOf('Others', '2026-07-07'))) fail('Peach State\'s interim itemization isn\'t superseded until the corrected one is on the drive');
+  await put('RS91', 'liens', nameOf('Others', '2026-07-08'));
+  x = wrongOf(await naming(), nameOf('Others', '2026-07-07'));
+  if (!x || x.want !== nameOf('Others', '2026-07-07').replace('.pdf', '_SUPERSEDED-2026-07-08.pdf')) fail(`once the corrected itemization is on the drive, the interim one should be asked for SUPERSEDED and that version's date: ${JSON.stringify(x)}`);
+  fileOf('RS90').name = nameOf('Others', '2026-07-07').replace('.pdf', '_SUPERSEDED-2026-07-08.pdf');
+  await put('RS23', 'bills', nameOf('Bills', '2026-07-06')); await put('RS39', 'insurance', nameOf('Others', '2026-07-09'));
+  await call({ action: 'check' }, t);
+  rep = await naming();
+  if (rep.wrong !== 0) fail(`with the interim itemization labeled every name should pass: ${JSON.stringify(rep.list)}`);
   const grades = (await grade()).grades;
   [2, 3].forEach((n) => { const r = row(grades[n] || {}, 'File names'); if (r.max !== 12 || r.got !== 12) fail(`Day ${n}'s File names row should be 12 of 12 with every name right: ${JSON.stringify(r)}`); });
   if (rule.points !== 12 || rule.of !== 60 || R.NAMING_POINTS !== 12 || R.NAMING_OF !== 60) fail(`the page should be told the weight (12 of 60): ${rule.points} of ${rule.of}`);
@@ -383,9 +400,14 @@ global.fetch = async (url, init = {}) => {
   /* ---------- 8: one wrong name is charged once ---------- */
   const names = async () => { const G = (await grade()).grades; return Object.fromEntries(Object.entries(G).map(([n, g2]) => [n, g2.names])); };
   // a Day 3 document misnamed: Day 3's row, and not Day 2's
-  fileOf('RS73').name = 'crescent corrected.pdf';
+  fileOf('RS91').name = 'peach state corrected.pdf';
   let nm = await names();
   if (nm[2].got !== 12 || nm[2].wrong !== 0 || nm[3].wrong !== 1 || nm[3].got >= 12) fail(`a misnamed Day 3 document should lower Day 3's File names and leave Day 2's whole: ${JSON.stringify(nm)}`);
+  fileOf('RS91').name = nameOf('Others', '2026-07-08');
+  // …and a Day 2 document, Day 2's row and not Day 3's
+  fileOf('RS73').name = 'crescent corrected.pdf';
+  nm = await names();
+  if (nm[3].got !== 12 || nm[3].wrong !== 0 || nm[2].wrong !== 1 || nm[2].got >= 12) fail(`a misnamed Day 2 document should lower Day 2's File names and leave Day 3's whole: ${JSON.stringify(nm)}`);
   fileOf('RS73').name = nameOf('Bills', '2026-07-04');
   // a Day 1 document (it belongs to no graded day) and a retyped folder: the latest started day, and only that one
   fileOf('RS06').name = 'police report.pdf'; files.get(folderId('03 Templates')).name = '03 templates';
@@ -418,14 +440,14 @@ global.fetch = async (url, init = {}) => {
   ok('a Drive name of any length is stored and sent cut to 200 characters');
 
   /* ---------- 6: the Worker's, a trainer's, a presenter's ---------- */
-  fileOf('RS12').name = 'urgent care note.pdf';
+  fileOf('RS72').name = 'urgent care note.pdf';   // (a Day 2 document: the audit's MRI addendum)
   const forged = await call({ action: 'grade', filed, naming: { checked: 99, named: 99, wrong: 0, list: [] }, grades: { 2: { score: 100, passed: true } } }, t);
   if (forged.body.drive.naming.report.wrong !== 1 || forged.body.grades[2].score === 100) fail('a trainee could send their own naming result or grade with the request');
   if ((await call({ action: 'gradeFor', traineeId: tid }, t)).status !== 403) fail("a trainee could grade through the trainer's action");
   store.set('cm:progress:' + tid, JSON.stringify({ traineeId: tid, data: { 'doc-filing': Object.fromEntries(filed.map((d) => [d, { filed: true }])) } }));
   const gf = await call({ action: 'gradeFor', traineeId: tid }, admin);
   const rn = gf.body.report && gf.body.report.naming;
-  if (gf.status !== 200 || !rn || rn.wrong !== 1 || rn.list[0].name !== 'urgent care note.pdf' || rn.list[0].folder !== '03 Medical Records' || rn.list[0].want !== nameOf('Medical-Records')) fail(`a trainer should read each wrongly named file in the report: ${JSON.stringify(rn)}`);
+  if (gf.status !== 200 || !rn || rn.wrong !== 1 || rn.list[0].name !== 'urgent care note.pdf' || rn.list[0].folder !== '03 Medical Records' || rn.list[0].want !== nameOf('Medical-Records', '2026-07-05')) fail(`a trainer should read each wrongly named file in the report: ${JSON.stringify(rn)}`);
   const all = (await call({ action: 'reportAll', traineeIds: [tid] }, admin)).body.reports[tid];
   if (!all || !all.naming || all.naming.wrong !== 1 || all.naming.wrongFiles !== 1 || all.naming.checked !== rn.checked || !all.naming.at) fail('the audit list (reportAll, no Google request) should carry how many names are wrong');
   if (all.naming.list !== undefined || Object.keys(all.naming).some((k) => !['at', 'checked', 'named', 'wrong', 'wrongFiles', 'wrongFolders', 'unscored'].includes(k))) fail(`the audit list should carry the counts and the time only, not each name: ${JSON.stringify(Object.keys(all.naming))}`);
@@ -459,7 +481,8 @@ global.fetch = async (url, init = {}) => {
   await call({ action: 'check' }, t2);
   unstamp();
   let o = await grade2(), g2 = o.grades[2], r2 = o.drive.naming.report;
-  if (!g2 || g2.score !== 100 || g2.names.got !== 12 || g2.names.wrong !== 0 || g2.issues.length) fail(`Day 2 done as it was taught before (manifest names, the invoice moved and not renamed) should still be 100%: ${JSON.stringify(g2)}`);
+  // (Day 2's other rows are its pre-demand audit's, not begun here: the names are what a rule that came afterwards could lower)
+  if (!g2 || g2.names.got !== 12 || g2.names.wrong !== 0 || g2.issues.some((i) => /^🏷/.test(i))) fail(`Day 2 done as it was taught before (manifest names, the invoice moved and not renamed) should keep its File names whole: ${JSON.stringify(g2)}`);
   if (r2.wrong !== 5 || r2.unscored !== 5 || r2.named !== 0 || r2.list.length !== 5 || r2.list.some((y) => y.scored !== false)) fail(`those five names should still be listed for the trainee to rename, none of them charged: ${JSON.stringify(r2).slice(0, 500)}`);
   // no copy of theirs was ever filed in the CMS, so nobody knows their Case ID: the name to copy is empty, not a pattern with a hole
   if (r2.list.some((y) => y.want !== '')) fail(`with no Case ID known the name to copy should be empty: ${JSON.stringify(r2.list.map((y) => y.want))}`);
@@ -469,7 +492,7 @@ global.fetch = async (url, init = {}) => {
   const wantOf = (n) => (wrongOf(r2, n) || {}).want;
   if (wantOf('RS_12_Urgent_Care_Note.pdf') !== name2('Medical-Records') || wantOf('RS_25_Summit_Imaging_Invoice.pdf') !== name2('Invoices') || wantOf(drill2.name) !== name2('Invoices') || r2.list.some((y) => !y.want || /[<>]/.test(y.want)))
     fail(`each listed name should come with a whole name to copy, its Type the document's CMS category: ${JSON.stringify(r2.list.map((y) => [y.name, y.want]))}`);
-  if (o.grades[2].score !== 100 || r2.named !== 1 || r2.unscored !== 5) fail(`Day 2 should still be 100% with those names listed: ${JSON.stringify(o.grades[2])}`);
+  if (o.grades[2].names.got !== 12 || o.grades[2].names.wrong !== 0 || r2.named !== 1 || r2.unscored !== 5) fail(`Day 2's File names should still be whole with those names listed: ${JSON.stringify(o.grades[2])}`);
   // labels the way the old grader accepted them (the old CI's own fixtures), on copies filed before
   await put2('RS26', 'bills', name2('Bills', '2026-07-02')); await put2('RS73', 'bills', name2('Bills', '2026-07-04')); await put2('RS33', 'insurance', name2('Others', '2026-07-03')); await put2('RS66', 'insurance', 'RS_66_Demand_Exhibit_Packet_DRAFT.pdf');
   unstamp();
@@ -480,15 +503,15 @@ global.fetch = async (url, init = {}) => {
   if (!sup || sup.scored !== false || sup.want !== name2('Bills', '2026-07-02').replace('.pdf', '_SUPERSEDED-2026-07-10.pdf')) fail(`a label the old way (_SUPERSEDED_<date>) on a copy filed before should be listed, not charged, with the date it already carries: ${JSON.stringify(sup)}`);
   if (!dr || dr.scored !== false || dr.want !== name2('Others', '2026-07-03').replace('.pdf', '_DRAFT.pdf')) fail(`_DRAFT in the old position on a copy filed before should be listed, not charged: ${JSON.stringify(dr)}`);
   if (!ex || ex.scored !== false || ex.want !== name2('Others').replace('.pdf', '_DRAFT.pdf')) fail(`the exhibit packet under its manifest name should be listed with its whole name, label included: ${JSON.stringify(ex)}`);
-  if (o.grades[3].names.got !== 12 || o.grades[3].names.wrong !== 0 || o.grades[2].score !== 100) fail(`none of that should lower a day: ${JSON.stringify([o.grades[2].names, o.grades[3].names])}`);
+  if (o.grades[2].names.got !== 12 || o.grades[2].names.wrong !== 0) fail(`none of that should lower a day: ${JSON.stringify(o.grades[2].names)}`);
   // what the same trainee files from now on is charged like anybody's
   await put2('RS72', 'medical', name2('Medical-Records', '2026-07-05'));
   if (rec2().saved.find((s) => s.docId === 'RS72').rule !== R.NAME_RULE) fail('a copy filed now should carry the stamp that its name is graded');
   file2('RS72').name = 'mri addendum.pdf';
   o = await grade2();
   const late = wrongOf(o.drive.naming.report, 'mri addendum.pdf');
-  if (!late || late.scored !== true || o.grades[3].names.wrong !== 1 || o.grades[3].names.got >= 12 || !/^🏷/.test(o.grades[3].issues[0])) fail(`a copy filed since, renamed off the convention, should be charged: ${JSON.stringify([late, o.grades[3].names])}`);
-  if (o.grades[2].score !== 100) fail('…and Day 2, already passed, should not move');
+  if (!late || late.scored !== true || o.grades[2].names.wrong !== 1 || o.grades[2].names.got >= 12 || !/^🏷/.test(o.grades[2].issues[0])) fail(`a copy filed since, renamed off the convention, should be charged on its day (the MRI addendum: Day 2's audit): ${JSON.stringify([late, o.grades[2].names])}`);
+  if (o.drive.naming.report.wrong - o.drive.naming.report.unscored !== 1) fail('…and only that copy, none of the names from before');
   ok('never marked down for a name the platform gave or a rule that came afterwards: listed with a whole name to copy, the row left whole; a copy filed since is charged');
 
   if (failures.length) { console.log(`\n${failures.length} failure(s):`); failures.forEach((f, i) => console.log(`${i + 1}. ${f}`)); process.exit(1); }
