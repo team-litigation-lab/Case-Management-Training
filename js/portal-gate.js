@@ -135,7 +135,7 @@ window.portalGate = {
     if(!i.value){ say("Enter the admin password."); return; }
     try{
       var res = await fetch("/api/auth/admin", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({passphrase:i.value})});
-      if(!res.ok){ say("Incorrect password."); return; }
+      if(!res.ok){ var why = res.status === 429 ? ((await res.json().catch(function(){ return {}; })).error || "") : ""; say(why || "Incorrect password."); return; }   // 🔒 429: the lockout's own words
       var j = await res.json();
       setAdminToken(j.token); state.isAdmin = true; goto("dashboard");
     }catch(err){ say("Couldn't reach the server. Please try again."); }
