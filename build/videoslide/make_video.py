@@ -15,12 +15,16 @@ Writes, in --out:
   <name>.srt / <name>.vtt  the captions on their own (for an LMS or YouTube upload)
   audio/slide-NN.wav  each slide's narration, if you want to drop it into PowerPoint or Canva instead
 
-The notes file (dayN.json) is the source: edit a slide's "notes" and run this again. "say" maps a term as it is
+The notes file (dayN.json) is the source: edit a slide's "notes" and run this again. Its "video.drawn" puts the day's drawn
+lesson slides (the lessons no Canva page teaches) in the video too, each after the page it follows: its picture (decks/dayN/drawn/)
+and its narration (the slide's "narration" in build/case-flow/scripts/dN.json, which Presenter view shows as its script). "say" maps a term as it is
 written (captions keep it) to how the voice should say it (PIP -> "P I P").
 """
 import argparse, hashlib, json, os, re, subprocess, sys, wave
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[2]
+WEB_MAX = 25 * 1024 * 1024   # the site serves a video up to 25 MB
 SILENCE_BETWEEN = 0.35   # seconds between sentences
 LEAD_IN = 0.8            # the slide shows before the voice starts
 TAIL = 1.4               # and stays after it stops
@@ -39,6 +43,11 @@ def spoken(text, say):
     for k in sorted(say, key=len, reverse=True):
         text = re.sub(r'(?<![\w/])' + re.escape(k) + r'(?![\w/])', say[k], text)
     return text
+
+
+def said(text, say):
+    """the terms of `say` this text uses (a slide's audio is kept until its own words, or how they are said, change)"""
+    return {k: say[k] for k in sorted(say) if re.search(r'(?<![\w/])' + re.escape(k) + r'(?![\w/])', text)}
 
 
 def ts(t, sep=","):
@@ -83,6 +92,7 @@ def main():
     ap.add_argument("--audio-from", default=None, help="a folder of slide-NN.wav (revoice.py's audio-revoiced): each slide plays "
                     "that narration instead, and is held for its length; the captions are timed from this voice's own run, scaled to fit")
     ap.add_argument("--web", action="store_true", help="also write <name>-web.mp4: 1280x720, small enough for the course site (< 25 MB)")
+    ap.add_argument("--scripts", default=str(ROOT / "build" / "case-flow" / "scripts"), help="the trainer scripts (dN.json): the narration of the drawn slides in video.drawn")
     a = ap.parse_args()
 
     if not (a.voice or a.clone or a.turbo or a.kokoro):
@@ -99,22 +109,40 @@ def main():
     # pages left out of the video ("video": {"skip": [...]}: the Skill Building pages, worked in the platform, not watched)
     skip = set((spec.get("video") or {}).get("skip") or [])
     slides = [s for s in slides if s["page"] not in skip]
+    # the drawn lesson slides (video.drawn), each after the page it follows, narrated from the trainer scripts
+    drawn = (spec.get("video") or {}).get("drawn") or []
+    if drawn:
+        scripts = {}
+        for f in sorted(Path(a.scripts).glob("d*.json")):
+            if re.fullmatch(r"d\d+\.json", f.name): scripts.update(json.load(open(f, encoding="utf-8")))
+        pages = {s["page"] for s in spec["slides"]}
+        for x in drawn:
+            if x["after"] not in pages: sys.exit(f"{a.notes}: video.drawn {x['lesson']} follows page {x['after']}, which is not in the deck")
+            t = ((scripts.get(x["lesson"]) or {}).get(x.get("view", "rules")) or {}).get("narration")
+            if not t: sys.exit(f"{a.scripts}: {x['lesson']}.{x.get('view', 'rules')} has no narration")
+            x["notes"] = t
+        slides = [y for s in slides for y in [s] + [dict(key=x["lesson"], title=x["title"], notes=x["notes"], img=x["img"])
+                                                      for x in drawn if x["after"] == s["page"]]]
     name = a.name or Path(a.notes).stem
     out = Path(a.out); (out / "audio").mkdir(parents=True, exist_ok=True); (out / "pages").mkdir(exist_ok=True)
 
     print("Rendering pages…", flush=True)
-    first, last = slides[0]["page"], slides[-1]["page"]
-    if a.pages:   # the page pictures, each made a 1920x1080 PNG like a PDF page
-        for s in slides:
-            src = next(iter(sorted(Path(a.pages).glob(f"{s['page']:02}.*"))), None)
-            if not src: sys.exit(f"{a.pages}: no picture for page {s['page']}")
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-vf", "scale=1920:1080:flags=lanczos",
-                            str(out / "pages" / f"p-{s['page']:02}.png")], check=True)
-    else:
+    sid = lambda s: s.get("key") or f"{s['page']:02}"   # a slide's name in pages/ and audio/: its page number, or a drawn slide's lesson
+    paged = [s for s in slides if "page" in s]
+    first, last = paged[0]["page"], paged[-1]["page"]
+    by_page = {}
+    for s in slides:   # the page pictures (and the drawn slides' pictures), each made a 1920x1080 PNG like a PDF page
+        src = ROOT / s["img"].lstrip("/") if s.get("img") else next(iter(sorted(Path(a.pages).glob(f"{s['page']:02}.*"))), None) if a.pages else None
+        if src is None and not a.pages: continue
+        if not src or not src.exists(): sys.exit(f"{s.get('img') or a.pages}: no picture for {sid(s)}")
+        by_page[sid(s)] = out / "pages" / f"p-{sid(s)}.png"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-vf", "scale=1920:1080:flags=lanczos", str(by_page[sid(s)])], check=True)
+    if not a.pages:
         subprocess.run(["pdftoppm", "-f", str(first), "-l", str(last), "-scale-to-x", "1920", "-scale-to-y", "1080",
                         "-png", a.deck, str(out / "pages" / "p")], check=True)
-    pngs = sorted((out / "pages").glob("p-*.png"))
-    by_page = {int(re.search(r"-(\d+)\.png$", p.name).group(1)): p for p in pngs}
+        for p in (out / "pages").glob("p-*.png"):
+            m = re.search(r"-(\d+)\.png$", p.name)
+            if m: by_page.setdefault(f"{int(m.group(1)):02}", p)
 
     if a.turbo:
         os.environ.setdefault("TQDM_DISABLE", "1")
@@ -170,16 +198,16 @@ def main():
     gap = b"\x00\x00" * int(rate * SILENCE_BETWEEN)
 
     if a.audio_from:   # every slide plays its converted narration: the video runs at that audio's rate
-        with wave.open(str(Path(a.audio_from) / f"slide-{slides[0]['page']:02}.wav")) as w: out_rate = w.getframerate()
+        with wave.open(str(Path(a.audio_from) / f"slide-{sid(slides[0])}.wav")) as w: out_rate = w.getframerate()
     else: out_rate = rate
     all_pcm = bytearray(); cues = []; chapters = []; concat = []; t = 0.0
     for s in slides:
-        n = s["page"]
-        print(f"  slide {n:02}: {s['title']}", flush=True)
+        n = sid(s)
+        print(f"  slide {n}: {s['title']}", flush=True)
         # Each slide's audio is kept with its caption timings, so a rebuild after editing one slide's notes (or
         # after a long cloned-voice run is cut off) only voices the slides that changed.
-        wav_path = out / "audio" / f"slide-{n:02}.wav"; cue_path = wav_path.with_suffix(".json")
-        key = hashlib.sha1(json.dumps([voice_id, s["notes"], say]).encode()).hexdigest()
+        wav_path = out / "audio" / f"slide-{n}.wav"; cue_path = wav_path.with_suffix(".json")
+        key = hashlib.sha1(json.dumps([voice_id, s["notes"], said(s["notes"], say)]).encode()).hexdigest()   # (only the terms it says: a new term elsewhere keeps it)
         cached = json.loads(cue_path.read_text()) if cue_path.exists() and wav_path.exists() else None
         if cached and cached.get("key") == key:
             with wave.open(str(wav_path)) as w:
@@ -204,14 +232,14 @@ def main():
         if a.audio_from:
             # the converted narration says the same words: its captions are this voice's, stretched to its length
             own = len(pcm) / 2 / rate
-            with wave.open(str(Path(a.audio_from) / f"slide-{n:02}.wav")) as w:
-                if w.getframerate() != out_rate: sys.exit(f"{a.audio_from}: slide-{n:02}.wav is not at {out_rate} Hz like the others")
+            with wave.open(str(Path(a.audio_from) / f"slide-{n}.wav")) as w:
+                if w.getframerate() != out_rate: sys.exit(f"{a.audio_from}: slide-{n}.wav is not at {out_rate} Hz like the others")
                 pcm = bytearray(w.readframes(w.getnframes()))
             k = (len(pcm) / 2 / out_rate) / own
             slide_cues = [(c0 * k, c1 * k, txt) for c0, c1, txt in slide_cues]
         cues += [(t + c0, t + c1, txt) for c0, c1, txt in slide_cues]
         dur = len(pcm) / 2 / out_rate
-        chapters.append((t, t + dur, f"{n}. {s['title']}"))
+        chapters.append((t, t + dur, s["title"] if s.get("key") else f"{s['page']}. {s['title']}"))
         concat.append((by_page[n], t, t + dur))
         all_pcm += pcm; t += dur
 
@@ -227,7 +255,7 @@ def main():
         f"\n[CHAPTER]\nTIMEBASE=1/1000\nSTART={int(c0*1000)}\nEND={int(c1*1000)}\ntitle={ct}\n" for c0, c1, ct in chapters)
     (out / "chapters.txt").write_text(meta, encoding="utf-8")
     # the pages in the video and where each starts: "video.starts" in the notes file, and revoice.py's slide order
-    (out / "slides.json").write_text(json.dumps([{"page": s["page"], "start": round(c0, 1)} for s, (c0, _, _) in zip(slides, chapters)]))
+    (out / "slides.json").write_text(json.dumps([({"lesson": s["key"]} if s.get("key") else {"page": s["page"]}) | {"start": round(c0, 1)} for s, (c0, _, _) in zip(slides, chapters)]))
 
     print(f"Encoding {t/60:.1f} min of video…", flush=True)
     # One looped input per slide, each held for a whole number of frames that ends where its narration ends
@@ -247,11 +275,18 @@ def main():
                     "-c:a", "aac", "-b:a", "128k", "-c:s", "mov_text", "-metadata:s:s:0", "language=eng",
                     "-movflags", "+faststart", str(out / f"{name}.mp4")], check=True)
     if a.web:
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(out / f"{name}.mp4"), "-map", "0:v", "-map", "0:a", "-map_chapters", "0",
-                        "-vf", "scale=1280:720", "-c:v", "libx264", "-preset", "slow", "-crf", "30", "-tune", "stillimage", "-g", "300", "-r", "10",
-                        "-c:a", "aac", "-b:a", "40k", "-ac", "1", "-movflags", "+faststart", str(out / f"{name}-web.mp4")], check=True)
+        # the site serves up to 25 MB: a longer video is encoded again with a lighter voice track and picture until it fits
+        for crf, abr in ((30, "40k"), (32, "32k"), (34, "28k"), (36, "24k")):
+            web = out / f"{name}-web.mp4"
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(out / f"{name}.mp4"), "-map", "0:v", "-map", "0:a", "-map_chapters", "0",
+                            "-vf", "scale=1280:720", "-c:v", "libx264", "-preset", "slow", "-crf", str(crf), "-tune", "stillimage", "-g", "300", "-r", "10",
+                            "-c:a", "aac", "-b:a", abr, "-ac", "1", "-movflags", "+faststart", str(web)], check=True)
+            print(f"  web copy at crf {crf}, voice {abr}: {web.stat().st_size / 1048576:.1f} MB", flush=True)
+            if web.stat().st_size <= WEB_MAX: break
+        else: sys.exit(f"{web} is over 25 MB at the lightest settings: lower the fps")
     print(f"Done: {out / (name + '.mp4')}  ({t/60:.1f} min, {len(slides)} slides)")
-    print("video.starts: " + json.dumps([round(c0, 1) for c0, _, _ in chapters]))
+    print("video.starts: " + json.dumps([round(c0, 1) for s, (c0, _, _) in zip(slides, chapters) if not s.get("key")]))
+    if drawn: print("video.drawn starts: " + json.dumps({s["key"]: round(c0, 1) for s, (c0, _, _) in zip(slides, chapters) if s.get("key")}))
 
 
 if __name__ == "__main__":

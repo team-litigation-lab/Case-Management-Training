@@ -3,12 +3,15 @@
 // "say" map changes only how the voice says a term, never the captions). A note edited after the recording, and not
 // recorded again, is a page whose 🖥 Presenter script and captions say one thing while the voice says another (Day 2
 // pages 23–24 once gave John Doe's figures in the notes while the video gave the deck's example). Each page's cues are
-// the ones that start between its start time in `video.starts` and the next page's.
+// the ones that start between its start time in `video.starts` and the next slide's. A drawn lesson slide in the video
+// (`video.drawn`, with its own start) says its narration (build/case-flow/scripts/dN.json: the slide's `narration`, its
+// script in 🖥 Presenter view) the same way.
 // Usage: node .github/scripts/narration-captions.cjs
 const fs = require('fs');
 const path = require('path');
 const ROOT = process.cwd();
-const failures = []; let pages = 0, days = 0;
+const failures = []; let pages = 0, days = 0, drawnN = 0;
+const SCRIPTS = {}; for (const f of fs.readdirSync(path.join(ROOT, 'build/case-flow/scripts')).filter((x) => /^d\d+\.json$/.test(x))) Object.assign(SCRIPTS, JSON.parse(fs.readFileSync(path.join(ROOT, 'build/case-flow/scripts', f), 'utf8')));
 const words = (t) => String(t || '').toLowerCase().replace(/[’‘]/g, "'").replace(/[“”"]/g, ' ').replace(/[—–]/g, ' ')
   .replace(/[^a-z0-9$%&'+/.,:-]+/g, ' ').replace(/(^|\s)'|'(\s|$)/g, ' ').replace(/[.,:;!?]+(\s|$)/g, ' ').split(/\s+/).filter(Boolean);
 const secs = (s) => { const m = /(?:(\d+):)?(\d+):(\d+)\.(\d+)/.exec(s); return m ? (+(m[1] || 0)) * 3600 + (+m[2]) * 60 + (+m[3]) + +('0.' + m[4]) : NaN; };
@@ -27,15 +30,24 @@ for (let n = 1; n <= 9; n++) {
   const esc = (k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const spoken = (t) => keys.reduce((x, k) => x.replace(new RegExp(`(?<![\\w/])${esc(k)}(?![\\w/])`, 'g'), say[k]), String(t || ''));
   if (narrated.length !== (v.starts || []).length) { failures.push(`day${n}.json: ${narrated.length} narrated pages but ${(v.starts || []).length} start times in video.starts`); continue; }
-  narrated.forEach((s, i) => {
-    pages++;
-    const a = v.starts[i], b = i + 1 < v.starts.length ? v.starts[i + 1] : Infinity;
+  // every slide in the video, in time order: the narrated pages and the drawn lesson slides
+  const items = narrated.map((s, i) => ({ t: v.starts[i], name: `page ${s.page}`, notes: s.notes, what: 'the notes' }));
+  for (const x of v.drawn || []) {
+    const t = ((SCRIPTS[x.lesson] || {})[x.view || 'rules'] || {}).narration;
+    if (!t) { failures.push(`day${n}.json video.drawn ${x.lesson}: build/case-flow/scripts has no narration for its ${x.view || 'rules'} slide`); continue; }
+    if (typeof x.start !== 'number') { failures.push(`day${n}.json video.drawn ${x.lesson}: no start time (record the video)`); continue; }
+    items.push({ t: x.start, name: `drawn slide ${x.lesson}`, notes: t, what: 'the narration in build/case-flow/scripts', drawn: true });
+  }
+  items.sort((x, y) => x.t - y.t);
+  items.forEach((s, i) => {
+    if (s.drawn) drawnN++; else pages++;
+    const a = s.t, b = i + 1 < items.length ? items[i + 1].t : Infinity;
     const said = words(spoken(cues.filter((c) => c.t >= a - 0.05 && c.t < b - 0.05).map((c) => c.text).join(' '))), note = words(spoken(s.notes));
     if (said.join(' ') === note.join(' ')) return;
     let k = 0; while (k < said.length && said[k] === note[k]) k++;
-    failures.push(`day${n}.json page ${s.page}: the notes say "…${note.slice(Math.max(0, k - 3), k + 8).join(' ')}…" where the video says "…${said.slice(Math.max(0, k - 3), k + 8).join(' ')}…"`);
+    failures.push(`day${n}.json ${s.name}: ${s.what} say "…${note.slice(Math.max(0, k - 3), k + 8).join(' ')}…" where the video says "…${said.slice(Math.max(0, k - 3), k + 8).join(' ')}…"`);
   });
 }
 if (!days) failures.push('no day has a narrated video with captions: the files moved?');
 if (failures.length) { console.log(`✗ narration vs captions (${failures.length}):\n  ` + failures.join('\n  ')); process.exit(1); }
-console.log(`Narration: all ${pages} narrated deck pages on ${days} days have notes that say, word for word, what their video's captions say.`);
+console.log(`Narration: all ${pages} narrated deck pages and ${drawnN} drawn lesson slides on ${days} days have notes that say, word for word, what their video's captions say.`);

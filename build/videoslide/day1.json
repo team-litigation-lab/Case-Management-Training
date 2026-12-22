@@ -120,7 +120,89 @@
       2126.3,
       2182.2,
       2232,
-      2275.4
+      3066.8
+    ],
+    "drawn": [
+      {
+        "lesson": "d2m1-l1",
+        "view": "rules",
+        "title": "1.7 LOR Drafting Mechanics & Three-Carrier Notification",
+        "after": 49,
+        "img": "/decks/day1/drawn/01-d2m1-l1.webp",
+        "start": 2275.4
+      },
+      {
+        "lesson": "d2m1-afd",
+        "view": "rules",
+        "title": "1.8 Affidavits on the File: No Other Insurance, Residency, Records & Service",
+        "after": 49,
+        "img": "/decks/day1/drawn/02-d2m1-afd.webp",
+        "start": 2356.8
+      },
+      {
+        "lesson": "d2m1-first",
+        "view": "rules",
+        "title": "1.9 Decision First: Lead Every Note to Atty. Thorne with the Decision Needed",
+        "after": 49,
+        "img": "/decks/day1/drawn/03-d2m1-first.webp",
+        "start": 2436.6
+      },
+      {
+        "lesson": "d1m3-l2",
+        "view": "rules",
+        "title": "1.10 Property Damage: Does It Touch Our Case?",
+        "after": 49,
+        "img": "/decks/day1/drawn/04-d1m3-l2.webp",
+        "start": 2510.9
+      },
+      {
+        "lesson": "d2m2-l1",
+        "view": "rules",
+        "title": "1.11 LOP Issuance Guidelines, Provider Coordination & PIP Limits",
+        "after": 49,
+        "img": "/decks/day1/drawn/05-d2m2-l1.webp",
+        "start": 2590.9
+      },
+      {
+        "lesson": "d2m2-eob",
+        "view": "rules",
+        "title": "1.12 Explanation of Benefits (EOB) & PIP",
+        "after": 49,
+        "img": "/decks/day1/drawn/06-d2m2-eob.webp",
+        "start": 2672.3
+      },
+      {
+        "lesson": "d2m2-lop",
+        "view": "rules",
+        "title": "1.13 Letters of Protection & the Case Manager's Part in Provider Referrals",
+        "after": 49,
+        "img": "/decks/day1/drawn/07-d2m2-lop.webp",
+        "start": 2755.6
+      },
+      {
+        "lesson": "d2m2-cost",
+        "view": "rules",
+        "title": "1.14 Rental & Reimbursement of Costs",
+        "after": 49,
+        "img": "/decks/day1/drawn/08-d2m2-cost.webp",
+        "start": 2835.1
+      },
+      {
+        "lesson": "d1m2-l1",
+        "view": "rules",
+        "title": "1.15 The No Contact Protocol — Steps 1 to 3",
+        "after": 49,
+        "img": "/decks/day1/drawn/09-d1m2-l1.webp",
+        "start": 2910.5
+      },
+      {
+        "lesson": "d1m4-l2",
+        "view": "rules",
+        "title": "1.16 The Action Plan Editor & Attorney Review Routing",
+        "after": 49,
+        "img": "/decks/day1/drawn/10-d1m4-l2.webp",
+        "start": 2992.2
+      }
     ]
   },
   "say": {
@@ -181,7 +263,12 @@
     "UM": "U M",
     "SOL": "S O L",
     "EMS": "E M S",
-    "C5-C6": "C 5 C 6"
+    "C5-C6": "C 5 C 6",
+    "LOR": "L O R",
+    "EOB": "E O B",
+    "$30,000": "30,000 dollars",
+    "$1,860.00": "1,860 dollars",
+    "$3,400.00": "3,400 dollars"
   },
   "slides": [
     {

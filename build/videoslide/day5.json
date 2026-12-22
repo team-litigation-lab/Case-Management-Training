@@ -104,7 +104,49 @@
       2459.6,
       2540,
       2604.3,
-      2664.3
+      3064.5
+    ],
+    "drawn": [
+      {
+        "lesson": "d4m1-l1",
+        "view": "rules",
+        "title": "5.8 Signs of Impasse & Filing Criteria",
+        "after": 41,
+        "img": "/decks/day5/drawn/01-d4m1-l1.webp",
+        "start": 2664.3
+      },
+      {
+        "lesson": "d4m1-l2",
+        "view": "rules",
+        "title": "5.9 From Pre-Lit to Litigation & ADR",
+        "after": 41,
+        "img": "/decks/day5/drawn/02-d4m1-l2.webp",
+        "start": 2748.2
+      },
+      {
+        "lesson": "d5m4-l1",
+        "view": "rules",
+        "title": "5.10 Comparative Negligence & the Liability Counter-Package",
+        "after": 41,
+        "img": "/decks/day5/drawn/03-d5m4-l1.webp",
+        "start": 2830.2
+      },
+      {
+        "lesson": "d5m5-l1",
+        "view": "rules",
+        "title": "5.11 Disbursing a Litigated Recovery: the 40% Tier, Litigation Costs & the Fund",
+        "after": 41,
+        "img": "/decks/day5/drawn/04-d5m5-l1.webp",
+        "start": 2913.1
+      },
+      {
+        "lesson": "d5m6-l1",
+        "view": "rules",
+        "title": "5.12 Dropped Cases: the Case Manager's Close-Out",
+        "after": 41,
+        "img": "/decks/day5/drawn/05-d5m6-l1.webp",
+        "start": 2990.6
+      }
     ]
   },
   "say": {
@@ -124,7 +166,12 @@
     "BI": "B I",
     "UM": "U M",
     "MRI": "M R I",
-    "MMI": "M M I"
+    "MMI": "M M I",
+    "$40,000.00": "40,000 dollars",
+    "$14,713.75": "14,713 dollars and 75 cents",
+    "EMS": "E M S",
+    "$10,000": "10,000 dollars",
+    "$40,000": "40,000 dollars"
   },
   "slides": [
     {

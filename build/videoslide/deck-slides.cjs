@@ -26,8 +26,16 @@ for (const f of fs.readdirSync(__dirname).filter((x) => /^day\d+\.json$/.test(x)
   if (d.video) {
     const inVideo = d.slides;   // the video is the deck, page for page
     if (d.video.starts.length !== inVideo.length) throw new Error(`${f}: video.starts needs one time per slide in the video (${inVideo.length})`);
+    // and the day's drawn lesson slides (the lessons no Canva page teaches), each after the page it follows, with its
+    // own start: a chapter named by the lesson (no page number)
+    const drawn = d.video.drawn || [];
+    for (const x of drawn) {
+      if (!by.has(x.after)) throw new Error(`${f}: video.drawn ${x.lesson} follows page ${x.after}, which is not in the deck`);
+      if (typeof x.start !== "number") throw new Error(`${f}: video.drawn ${x.lesson} has no start: record the video (make_video.py prints it)`);
+    }
     videos[d.day] = { title: d.title, src: d.video.src, captions: d.video.captions,
-      chapters: inVideo.map((s, i) => ({ t: d.video.starts[i], page: s.page, title: s.title })) };
+      chapters: inVideo.map((s, i) => ({ t: d.video.starts[i], page: s.page, title: s.title }))
+        .concat(drawn.map((x) => ({ t: x.start, page: null, lesson: x.lesson, title: x.title }))).sort((a, b) => a.t - b.t) };
   }
 }
 // The Case Debrief (build/debrief/debrief.json, drawn by build/debrief/render.cjs): its video and one chapter per slide,

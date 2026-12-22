@@ -94,7 +94,25 @@
       2077.1,
       2135.5,
       2195.7,
-      2257.8
+      2425.5
+    ],
+    "drawn": [
+      {
+        "lesson": "d2m3-l1",
+        "view": "rules",
+        "title": "2.5 Interview Techniques & UPL Boundaries in Client Investigation",
+        "after": 42,
+        "img": "/decks/day2/drawn/01-d2m3-l1.webp",
+        "start": 2257.8
+      },
+      {
+        "lesson": "d2m3-cause",
+        "view": "rules",
+        "title": "2.6 The Causation Letter: Proving the Collision Caused the Harm",
+        "after": 42,
+        "img": "/decks/day2/drawn/02-d2m3-cause.webp",
+        "start": 2338.9
+      }
     ]
   },
   "say": {
@@ -132,7 +150,8 @@
     "50%": "50 percent",
     "5%": "5 percent",
     "UM": "U M",
-    "C5-C6": "C 5 C 6"
+    "C5-C6": "C 5 C 6",
+    "Dr. Reyes": "Doctor Reyes"
   },
   "slides": [
     {
