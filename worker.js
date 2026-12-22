@@ -30,6 +30,7 @@ import { accountMergeApi, kcRestoreApi, finishPendingMerges } from "./worker-acc
 import { shareGet, shareAdmin, shareKey } from "./worker-share.js";   // 🔗 the 🏆 Rankings & Progress Report as a public, read-only link (share:<token>, /api/share/*)
 import { identity, uidKey, afterMerge, afterMergeProgress, keepMergeStored, orphanWrite, aliasKey, aliasAtSignIn, aliasPlan, aliasApply, kcExtras, scoredAttempt, trainerScoresAt, layTrainerScores } from "./worker-identity.js";   // 🪪 who a sign-in opens (the uid index, merged: redirects) and what keeps a trainee's records whole
 import { certNameOf } from "./worker-cert-name.js";   // 🎓 the name a trainee's own certificate record is issued in: the one the certificate shows
+import { cmsFileApi, cmsFileHourly } from "./worker-cms-file.js";   // 🗂 each trainee's John Doe file read from the CMS every hour and graded (/api/cms-file)
 /* ---------- KV with the "cm:" namespace prefix ---------- */
 const KV_PREFIX = "cm:";
 /* ---------- what the trainer owns in a trainee's records ----------
@@ -1105,6 +1106,7 @@ async function driveRead(env, id) {
 // (✍ never the overrides read with it: they stay in their own key)
 async function driveWrite(env, id, rec) { await kvOf(env).put(driveKey(id), JSON.stringify(rec && typeof rec === "object" ? Object.assign({}, rec, { overrides: undefined }) : rec)); return rec; }
 // ✍ what worker-drive-work.js uses of the Backup Drive and the AI
+const cmsFileDeps = () => ({ json, kvOf, listAll });   // 🗂 worker-cms-file.js
 const driveWorkDeps = () => ({ json, kvOf, listAll, driveRead, driveWrite, driveLinked, driveConfigured, drive, driveMessage, saToken, callGemini, geminiKeyNames, gatewayOn,
   nameCheck, nameHint, fileType, driveCaseId, driveSnapshot, driveNaming, gradeDay, dayStarted, daysReached, filedFromProgress, FOLDER_STANDARD, DRIVE_HOMES, DRIVE_HOME_CATEGORY,
   driveList, FOLDER_WHY, DRIVE_PASS, DRIVE_DOC, DRIVE_DAY_DOCS, CLIENT_FOLDER, LABEL_DOCS, SUPERSEDED_BY, nameAsFiled, labelShape, R2_DOCS, driveFind: (env, id, rec, opts) => driveFind(env, driveWorkDeps(), id, rec, opts),
@@ -2290,6 +2292,8 @@ export default {
         return json({ ticket: await sign({ first, last, b: String(rec.batch || ""), u, p: "tool", exp: Date.now() + 5 * 60 * 1000 }) });
       }
 
+      if (path === "/api/cms-file") return await cmsFileApi(env, cmsFileDeps(), tok, await bodyOf(request));   // 🗂 the John Doe file read from the CMS (worker-cms-file.js)
+
       /* ---------- 🕘 automatic Time In: a trainee's first visit today (see checkIn) ---------- */
       /* ---------- 📂 the trainee's Backup Drive (js/cm-drive.js) ----------
          Their own Google Drive, the firm's folder structure laid out on Day 1 and graded, and a copy of
@@ -2583,6 +2587,7 @@ export default {
     if (String(event && event.cron) === "0 * * * *" && isFinite(t) && t > 0 && new Date(t).getUTCHours() % 2 === 0) {
       try { await aiCheckSave(env, await aiCheckRun(env), "auto"); } catch (e) { console.error(e); }
     }
+    try { await cmsFileHourly(env, cmsFileDeps(), event); } catch (e) { console.error(e); }   // 🗂 every trainee's John Doe file, read from the CMS (kept in cm:cms-read-run, cm:cmsread:<id>)
     try { await (cronRun(event) === "active" ? driveWorkActive : driveWorkNightly)(env, driveWorkDeps()); } catch (e) { console.error(e); }   // the outcome is kept in cm:drivework-run / cm:drivework-active
     try { const f = await finishPendingMerges(env, accountMergeDeps()); if (f.finished.length || f.skipped.length) console.log("merge finish", JSON.stringify(f)); } catch (e) { console.error(e); }   // 👥 a merge's other account removed once it has settled (the trainer's page usually does it first)
   }

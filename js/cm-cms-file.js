@@ -120,10 +120,13 @@ function compute(c){
       else if(r && r.attempts > 0) put("docs", {name: x.title, doc: x.id, pct: 0, note: `Not filed: ${r.attempts} attempt${r.attempts === 1 ? "" : "s"} refused`});
       else if(shut) put("docs", {name: x.title, doc: x.id, pct: 0, note: `Not filed: the firm files it under ${x.cms}`});
       else put("docs", {name: x.title, doc: x.id, pct: null, pending: true, note: `To file under ${x.cms}`}); });
+    // a day reached is graded out of ALL its items, one still to do counting 0, so a file barely started never reads 100%
+    // (an item still to do keeps its "still to do" note); a day not reached yet has no grade
+    const on = reached(n);
     const list = AREAS.filter(a => areas[a.id]).map(a => { const its = areas[a.id], sc = its.filter(i => i.pct != null);
-      return {a, items: its, pct: mean(sc.map(i => i.pct)), graded: sc.length, missing: its.filter(i => i.pending || i.pct === 0).length}; });
+      return {a, items: its, pct: on ? mean(its.map(i => i.pct || 0)) : mean(sc.map(i => i.pct)), graded: sc.length, missing: its.filter(i => i.pending || i.pct === 0).length}; });
     const g = list.filter(x => x.pct != null);
-    return {n, d, closed: shut, reached: reached(n), areas: list, pct: mean(g.map(x => x.pct)), missing: list.reduce((s, x) => s + x.missing, 0)};
+    return {n, d, closed: shut, reached: on, areas: list, pct: mean(g.map(x => x.pct)), missing: list.reduce((s, x) => s + x.missing, 0)};
   });
   const g = days.filter(x => x.pct != null);
   return {days, pct: mean(g.map(x => x.pct)), graded: g.length};

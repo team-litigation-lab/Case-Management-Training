@@ -124,8 +124,10 @@ const PARAPHRASE = 'John Doe called. Someone from an insurance company phoned hi
     check(F.kept && F.kept.caseId === 'LSH-2026-PI-000777' && F.kept.client === 'Doe, John' && F.personal, 'the case the CMS reported is kept on the trainee\'s own record (cms-file, synced with their progress)');
     check(F.open.areas.open === 100, `Day 1's case opened & verified: the ID logged, the CMS's case, the client, the DOL, the IDs matching = 100%: ${JSON.stringify(F.open.areas)}`);
     check(F.open.areas.parties === 80, `Parties & Conflict Check: 4 of 5 Check Your Work items ticked = 80%: ${F.open.areas.parties}`);
-    check(F.open.areas.docs === 75 && F.open.pend > 0, `documents: first time right 100%, two attempts 50% = 75%, the rest still to do while the day is open: ${F.open.areas.docs}, ${F.open.pend} to do`);
-    check(F.shut.pend === 0 && F.shut.pct < F.open.pct && F.shut.areas.docs < 75, `once the day is passed, what was never done counts 0: ${F.open.pct}% → ${F.shut.pct}%`);
+    // an unfinished file is never 100% (the owner: "it should not show 100% if the work is incomplete"): while the day is open the
+    // rest is marked still to do AND counts 0, so the two filed documents (100% and 50%) don't make the area 75%
+    check(F.open.areas.docs < 75 && F.open.areas.docs > 0 && F.open.pend > 0 && F.open.pct < 100, `documents: first time right 100%, two attempts 50%, the rest still to do while the day is open and counted 0 (under 75%): ${F.open.areas.docs}%, ${F.open.pend} to do, the day ${F.open.pct}%`);
+    check(F.shut.pend === 0 && F.shut.pct <= F.open.pct && F.shut.areas.docs < 75, `once the day is passed, what was never done counts 0 and is no longer "to do": ${F.open.pct}% → ${F.shut.pct}%`);
 
     // 5. the trainee's own card: the CMS Case File, the rubric profile, the rubric itself
     // (the page can reload itself once here, as it can while a trainee signs in (.github/scripts/sign-in.cjs). What asked for the

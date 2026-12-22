@@ -32,7 +32,7 @@ const PLACES = [...TABS, ...SECTIONS, ...FIELDS, ...SHORT].sort((a, b) => b.leng
 // the LSH Net Sheet (the course's own workbook, LSH_Net_Sheet.xlsx): its tabs and ledgers
 const NET_SHEET = ['Recovery Ledger', 'Lien Tracker', 'Medical Provider Ledger', 'Master Financial Ledger', 'BI/UM Master Financial Ledger', 'Non-Medical Provider Ledger'];
 // titles that say "CMS" but name no screen
-const NOT_A_PLACE = ['CMS Initialization', 'CMS Countermeasures', 'CMS Intake Record', 'CMS Case Flow', 'CMS Case File', 'CMS Onboarding'];
+const NOT_A_PLACE = ['CMS Initialization', 'CMS Countermeasures', 'CMS Intake Record', 'CMS Case Flow', 'CMS Case File', 'CMS Onboarding', 'CMS Grading'];
 // records outside the CMS that the course names: the case documents, the firm's and the providers' own ledgers and logs,
 // the Canva pages' binder sections, the trainee's own logs
 const RECORDS = ['PIP Log', 'Negotiation Log', 'Trust Ledger', 'Final Ledger', 'Final Itemized Ledger', 'Itemized Ledger', 'Itemized LOP Ledger', 'LOP Ledger',
