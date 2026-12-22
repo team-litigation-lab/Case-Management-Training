@@ -18,7 +18,8 @@ function dayRecord(g) {
   const notes = [].concat(...rows.filter((r) => r && r.label === NAMES_ROW).concat(rows.filter((r) => !r || r.label !== NAMES_ROW)).map((r) => (r && r.notes) || []));
   const issues = (Array.isArray(g.issues) ? g.issues : notes).slice(0, 4).map((t) => String(t).slice(0, 300));
   const dims = g.dims && typeof g.dims === "object" ? g.dims : null;
-  return Object.assign({ score: g.score, passed: g.passed, at: g.at || null, issues }, names ? { names } : {}, dims ? { dims } : {},
+  const filings = g.filings && typeof g.filings === "object" ? g.filings : null;   // 📂 the day's filings in short (worker-drive-filings.js filingsBrief)
+  return Object.assign({ score: g.score, passed: g.passed, at: g.at || null, issues }, names ? { names } : {}, dims ? { dims } : {}, filings ? { filings } : {},
     g.override ? { override: { score: g.override.score, comment: String(g.override.comment || "").slice(0, 300), by: g.override.by || "trainer" } } : {});
 }
 const later = (a, b) => String((a && a.at) || "") > String((b && b.at) || "");

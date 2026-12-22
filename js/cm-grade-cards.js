@@ -128,7 +128,7 @@ function report(c){
 /* the days' grades for 🏅 Scores (js/cm-scorecard.js "bd"), where the trainee's progress hasn't them: the Worker's report */
 function driveGrades(c){
   const g = (report(c) || {}).grades; if(!g || typeof g !== "object") return null;
-  const out = {}; Object.entries(g).forEach(([n, x]) => { if(x && fin(x.score)) out[n] = {score: x.score, passed: !!x.passed, at: x.at || null, names: x.names || null, dims: x.dims || null}; });
+  const out = {}; Object.entries(g).forEach(([n, x]) => { if(x && fin(x.score)) out[n] = {score: x.score, passed: !!x.passed, at: x.at || null, names: x.names || null, dims: x.dims || null, filings: x.filings || null}; });
   return Object.keys(out).length ? out : null;
 }
 function driveSetup(c){
@@ -143,6 +143,19 @@ function linkLine(c, me){
   return on ? `<p class="gc-src">📂 Drive link: <b class="gc-ok">✓ Linked</b>${name ? `: ${url ? `<a href="${E(url)}" target="_blank" rel="noopener noreferrer">${E(name)} ↗</a>` : `<b>${E(name)}</b>`}` : ""}${R.connectedAt ? ` · since ${E(new Date(R.connectedAt).toLocaleDateString())}` : ""}</p>`
     : `<p class="gc-src">📂 Drive link: <b class="gc-no">✗ Not linked</b>${me ? ": 🔗 Link Backup on Day 1 links it, and every practical activity files to it." : ""}</p>`;
 }
+/* 📂 a day's filings row (worker-drive-filings.js): the rubric it was graded with, then each document the course expects filed
+   that day as a row of its own: document · folder · ✓ filed / ◐ to put right / ✗ missing / ○ still to do */
+const docTitle = id => { const d = (window.CM_CF_DOCS || []).find(x => x && x.id === id); return d ? `${d.title} (${id})` : id; };
+function filingRows(x){
+  const f = x.filings || {}, R = f.rubric || {}, M = R.marks || {}, items = f.items || [], per = items.length ? (x.max || R.points || 0) / items.length : 0;
+  const out = [head(`${x.label}: ${f.filed || 0} of ${f.total || items.length} on the Drive · ${x.got} / ${x.max} points${(R.checks || []).length ? ` · each checked: ${R.checks.join(", ")}` : ""}`)];
+  items.forEach(([id, mark, folder, note, share]) => { const m = M[mark] || ["", mark, 0], k = fin(share) ? share : fin(m[2]) ? m[2] : 0;   // (◐: the share of its checks it passed, sent with it)
+    out.push({crit: docTitle(id), pts: r1(per), earned: mark === "todo" ? null : r1(per * k), wait: mark === "todo" ? "still to do" : "", note: `📁 ${folder} · ${m[0]} ${m[1]}${note ? `: ${note}` : ""}`, filing: mark}); });
+  if(R.how) out.push({crit: "How it's scored", pts: null, earned: null, wait: "", note: R.how, noteRow: true});
+  return out;
+}
+const filingRowOf = g => ((g && g.rows) || []).find(x => x && x.filings);
+const checkedSub = g => { const f = filingRowOf(g); return f && f.filings && f.filings.at ? `📂 checked ${when(f.filings.at)}` : ""; };
 function driveCards(c){
   const out = [], R = report(c) || {}, G = R.grades || {}, saved = (c.data || {})["drive-grades"] || {};
   // Day 1: the firm's folders (the setup's grade) and 🔗 Link Backup's 📤 Submit for grading
@@ -154,6 +167,12 @@ function driveCards(c){
   if(lk && fin(lk.score)){ const m = lk.measures || {}, M = [["accuracy", "🎯 Accuracy"], ["detail", "🔍 Attention to detail"], ["instructions", "📋 Following instructions"], ["compliance", "⚖️ Compliance"]];
     out.push({day: 1, icon: "🔗", kind: "Backup", title: "Day 1: Backup Drive submitted for grading", score: lk.score, pts: `${lk.score} / 100`, at: lk.at, sub: `attempt ${lk.attempts || 1} · each measure a share of its checks`,
       rows: M.map(([k, l]) => ({crit: l, pts: 100, earned: fin(m[k]) ? m[k] : null, wait: fin(m[k]) ? "" : "n/a", pctRow: true}))}); }
+  // 📂 Day 1's filings: a grade of its own (worker-drive-filings.js), the folders above being the day's maintenance
+  const g1 = G[1] || G["1"], s1 = saved[1] || saved["1"], f1 = filingRowOf(g1);
+  if(f1) out.push({day: 1, icon: "📂", kind: "Backup", title: "Day 1: 📂 Day 1 filings", score: g1.score, pts: `${f1.got} / ${f1.max}`, at: g1.at || "", rows: filingRows(f1),
+    sub: [f1.filings.todo ? `still to do: ${f1.filings.filed} of ${f1.filings.total} filed` : "", checkedSub(g1)].filter(Boolean).join(" · ")});
+  else if(s1 && fin(s1.score)) out.push({day: 1, icon: "📂", kind: "Backup", title: "Day 1: 📂 Day 1 filings", score: s1.score, pts: s1.filings ? `${s1.filings.filed} of ${s1.filings.total} filed` : "", at: s1.at || "",
+    rows: ((s1 && s1.issues) || []).slice(0, 3).map(x => ({crit: "To put right", pts: null, earned: null, note: plain(x), noteRow: true}))});
   // Days 2–5: each day's Backup File Maintenance (the drive's own rows, then the trainer's)
   [2, 3, 4, 5].forEach(n => {
     const blk = (actsOf(n).find(a => a.kind === "drive") || {}).b, g = G[n] || G[String(n)], sv = saved[n] || saved[String(n)], t = blk ? trOf(c, blk.id) : null, ai = blk ? aiOf(c, blk.id) : null;
@@ -161,7 +180,8 @@ function driveCards(c){
     if(!(g && fin(g.score)) && !(sv && fin(sv.score)) && !t && !ai) { out.push({day: n, muted: true, icon: "📂", kind: "Backup", title, why: "not graded yet"}); return; }
     const rows = [], RA = (blk && blk.rubric && blk.rubric.ai) || [];
     if(g && Array.isArray(g.rows) && g.rows.length){
-      rows.push(head("📂 Checked on your Drive"), ...g.rows.map(x => ({crit: x.label, pts: x.max, earned: x.got, note: (x.notes || []).slice(0, 2).map(plain).join(" · ")})));
+      rows.push(head("📂 Checked on your Drive"), ...g.rows.filter(x => !x.filings).map(x => ({crit: x.label, pts: x.max, earned: x.got, note: (x.notes || []).slice(0, 2).map(plain).join(" · ")})));
+      g.rows.filter(x => x.filings).forEach(x => rows.push(...filingRows(x)));
       const rest = RA.filter(([l]) => !g.rows.some(x => x.label === l));
       if(rest.length) rows.push(head(`🤖 Graded by the AI Grader with the activity's written work${ai ? ` (${ai.score}/100)` : ": not graded yet"}`), ...rest.map(([crit, pts, what]) => ({crit, pts, earned: null, wait: ai ? "in the AI total" : "not graded yet", note: plain(what)})));
     } else if(RA.length){
@@ -173,7 +193,8 @@ function driveCards(c){
     const score = g && fin(g.score) ? g.score : sv && fin(sv.score) ? sv.score : null;
     const got = g && Array.isArray(g.rows) ? g.rows.reduce((a, x) => a + (x.got || 0), 0) : null, max = g && Array.isArray(g.rows) ? g.rows.reduce((a, x) => a + (x.max || 0), 0) : null;
     out.push({day: n, icon: "📂", kind: "Backup", title, score, pts: got != null && max ? `${got} / ${max}` : "", at: (g && g.at) || (sv && sv.at) || "", rows,
-      sub: [score == null ? "" : (score >= 70 ? "Passed" : "Below 70%: not passed yet"), g && g.names && g.names.wrong ? `🏷 ${g.names.wrong} name${g.names.wrong === 1 ? "" : "s"} wrong` : ""].filter(Boolean).join(" · ")});
+      sub: [score == null ? "" : (score >= 70 ? "Passed" : "Below 70%: not passed yet"), g && g.names && g.names.wrong ? `🏷 ${g.names.wrong} name${g.names.wrong === 1 ? "" : "s"} wrong` : "",
+        (f => f && f.todo ? `still to do: ${f.filed} of ${f.total} filed` : "")((g && g.filings) || (sv && sv.filings)), checkedSub(g)].filter(Boolean).join(" · ")});
   });
   return out;
 }
@@ -186,11 +207,14 @@ function cmsCards(c, me){
   if(!R || R.status !== "graded" || !Array.isArray(R.days)) return {res, R, out};
   R.days.forEach(d => {
     const rd = (res.days || []).find(x => x.n === d.n), docs = rd && (rd.areas || []).find(a => a.a.id === "docs");
-    const rows = (d.items || []).map(i => ({crit: me ? (i.hint || i.name) : i.name, pts: i.pts || 5, earned: i.pct == null ? null : fin(i.earned) ? i.earned : r1((i.pts || 5) * i.pct / 100),
-      wait: i.pct == null ? "still to do" : "", note: plain(me ? (i.noteMe || i.note) : i.note), where: i.screen}));
+    // (grouped by the file's tabs: a sub-header row where the tab changes)
+    const rows = [];
+    (d.items || []).forEach((i, k, a) => { if(i.tabLabel && (!k || a[k - 1].tabLabel !== i.tabLabel)) rows.push(head(i.tabLabel));
+      rows.push({crit: me ? (i.hint || i.name) : i.name, pts: i.pts || 5, earned: i.pct == null ? null : fin(i.earned) ? i.earned : r1((i.pts || 5) * i.pct / 100),
+        wait: i.pct == null ? "still to do" : "", note: plain(me ? (i.noteMe || i.note) : i.note), where: i.screen}); });
     if(docs && docs.items.length) rows.push(head(`📤 Documents filed: the course's own check (${docs.pct == null ? "none due yet" : docs.pct + "%"})`),
       ...docs.items.map(i => ({crit: i.name, pts: null, earned: i.pct, wait: i.pct == null ? "still to do" : "", note: plain(i.note), pctRow: true})));
-    out.push({day: d.n, icon: "🗂", kind: "CMS", title: `Day ${d.n}: John Doe's file by the end of the day`, score: rd && rd.pct != null ? rd.pct : d.pct,
+    out.push({day: d.n, icon: "🗂", kind: "CMS", title: `Day ${d.n}: John Doe's file by the end of the day`, score: d.pct != null ? d.pct : rd && rd.pct,
       pts: d.due ? `${r1(d.earned)} / ${d.due} points` : "", at: R.readAt || R.at, rows, sub: d.closed ? "day passed: a missing item counts 0" : "day open: an item still to do counts 0 until it is in the file"});
   });
   return {res, R, out};
@@ -243,7 +267,7 @@ function cardHtml(k){
 function daysHtml(byDay, openDay){
   return Object.keys(byDay).map(Number).sort((a, b) => (a || 9) - (b || 9)).map(n => { const ks = byDay[n], g = ks.filter(k => !k.muted && k.score != null);
     const avg = g.length ? Math.round(g.reduce((a, k) => a + k.score, 0) / g.length) : null;
-    return `<details class="gc-day"${n === openDay ? " open" : ""}><summary><b>${n ? `Day ${n}` : "Other practice"}</b>${n ? `<span>${E(dayTitle(n))}</span>` : ""}
+    return `<details class="gc-day" data-day="${n}"${n === openDay ? " open" : ""}><summary><b>${n ? `Day ${n}` : "Other practice"}</b>${n ? `<span>${E(dayTitle(n))}</span>` : ""}
         <em class="${tone(avg)}">${avg == null ? "nothing graded yet" : avg + "%"}</em><i>${g.length} of ${ks.length} graded</i></summary>${ks.map(cardHtml).join("")}</details>`; }).join("");
 }
 const section = (id, title, inner, score, note) => `<section class="gc-sec" data-gc="${id}"><div class="gc-sec-h"><b>${title}</b>${score === undefined ? "" : `<span class="gc-score ${tone(score)}">${score == null ? "—" : score + "%"}</span>`}${note ? `<small>${E(note)}</small>` : ""}</div><div class="gc-sec-b">${inner}</div></section>`;
@@ -253,7 +277,9 @@ function html(r, me){
   let out = "";
   try{
     const {res, R, out: cms} = cmsCards(c, me), byCms = {}; cms.forEach(k => (byCms[k.day] = byCms[k.day] || []).push(k));
-    out += section("cms", "🗂 CMS Grading", cmsHead(c, me, R, res) + (cms.length ? daysHtml(byCms, lastDay(byCms)) : ""), res ? res.pct : null,
+    // (the section's score: its day cards' points, a still-to-do item counting 0)
+    const cmsPct = (s => s.length ? Math.round(s.reduce((a, b) => a + b, 0) / s.length) : res ? res.pct : null)(cms.map(k => k.score).filter(fin));
+    out += section("cms", "🗂 CMS Grading", cmsHead(c, me, R, res) + (cms.length ? daysHtml(byCms, lastDay(byCms)) : ""), cmsPct,
       "John Doe's file graded against what a correct file holds by each day: each item's points, earned of due.");
   }catch(e){}
   try{

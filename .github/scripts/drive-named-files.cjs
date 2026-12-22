@@ -168,7 +168,7 @@ async function endToEnd(M, fail) {
         // (in 06, Peach State's notice and itemizations are Day 3's lien file: the audit memo, of no drive packet, comes first)
         if ([i1, i2, l1, l2].map(id).join() !== 'RS28,RS29,RS92,RS40') fail(`(2) the earliest-opened documents should be accounted for first: ${[i1, i2, l1, l2].map(id)}`);
         if (id(inv) !== 'RS25' || (h[inv] || {}).by !== 'type') fail(`(2) the Invoices file in 04 should be read as Summit's invoice, by its Type only: ${JSON.stringify(h[inv])}`);
-        const started = Object.keys((g && g.grades) || {});
+        const started = Object.keys((g && g.grades) || {}).filter((n) => n !== '1');   // (📂 Day 1's filings are graded from the start: worker-drive-filings.js)
         if (started.length) fail(`(2) a document known by its Type and folder alone should not start a day: Day ${started.join(', ')} graded`);
         const listed = ((T.rec().naming || {}).list || []).find((x) => /_Invoices_2026-11-02\.PDF$/.test(x.name));
         if (!listed || listed.scored !== false) fail(`(2) the name of a document known by its Type alone should be listed, never charged: ${JSON.stringify(listed)}`);
@@ -306,7 +306,7 @@ async function endToEnd(M, fail) {
         const put = (d, type, date) => make(CN(type, date), T.dir(d === 'RS25' ? BILLS : ['RS05', 'RS06'].includes(d) ? '01 Intake & Retainer' : d === 'RS07' ? '02 Police, Witness & Video' : MED), docBytes(d));
         put('RS05', 'Case-Files', '2026-11-02'); put('RS07', 'Police-Report', '2026-11-02'); put('RS06', 'Case-Files', '2026-11-03');
         ['RS12', 'RS13', 'RS15', 'RS16', 'RS72'].forEach((d, k) => put(d, 'Medical-Records', `2026-11-1${k}`)); put('RS25', 'Invoices', '2026-11-10');
-        const g = await T.grade(), got = Object.keys((g && g.grades) || {}).join();
+        const g = await T.grade(), got = Object.keys((g && g.grades) || {}).filter((n) => n !== '1').join();
         if (!(T.rec().handFiled || []).filter((x) => ['RS16', 'RS72'].includes(x.docId) && x.by === 'content').length) fail(`(17) the MRI and its addendum should be known by their bytes: ${JSON.stringify(T.rec().handFiled)}`);
         if (got !== '2') fail(`(17) a trainee who has reached Day 2 should have Day 2 graded and never Day 3, though the Day 2 MRI and its addendum are backed up: Days ${got}`);
         const why = M.whyUngraded(3, T.rec(), { 3: ['RS72', 'RS16', 'RS73', 'RS26', 'RS95', 'RS94', 'RS33', 'RS66'] });
@@ -405,7 +405,7 @@ async function endToEnd(M, fail) {
                 const label = d === 'RS33' || d === 'RS66' ? 'DRAFT' : d === 'RS26' || d === 'RS94' || d === 'RS90' ? `SUPERSEDED-2026-11-1${n}` : '';
                 make(CN((LONG[docs[d].cms] || docs[d].cms).replace(/[^A-Za-z0-9]+/g, '-'), `2026-11-1${n}`, label), T.dir(HOME[docs[d].folder]), docBytes(d));
             });
-            const g = await T.grade(), days = Object.keys((g && g.grades) || {}).join();
+            const g = await T.grade(), days = Object.keys((g && g.grades) || {}).filter((n) => n !== '1').join();
             if (days !== [2, 3, 4, 5].filter((n) => n <= k).join()) fail(`(23) reached Day ${k}: Days ${[2, 3, 4, 5].filter((n) => n <= k)} should be graded, no other: Days ${days}`);
             const s1 = T.rec().foundSetup || {};
             if (s1.score !== 100) fail(`(23) reached Day ${k}: Day 1 from a drive filed correctly should be 100: ${s1.score} ${JSON.stringify(s1.problems)}`);

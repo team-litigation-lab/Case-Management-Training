@@ -23,6 +23,10 @@ if(typeof window === "undefined" || !window.cmCmsFile) return;
 const F = window.cmCmsFile;
 const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[c]);
 const mean = a => a.length ? Math.round(a.reduce((n, x) => n + x, 0) / a.length) : null;
+// points earned of all points (an item still to do counts 0; an item without points, e.g. a document filed, weighs 5);
+// never rounded up to 100 while a point is missing
+const ptsPct = its => { let t = 0, e = 0; its.forEach(i => { const w = Number(i.pts) || 5; t += w; e += w * (Number(i.pct) || 0) / 100; });
+  if(!t) return null; const p = Math.round(100 * e / t); return p === 100 && e < t ? 99 : p; };
 const S = {res: {}, run: null, at: 0, loading: null, mine: null, mineAt: 0, mineLoading: null, sig: ""};
 const isAdmin = () => typeof state !== "undefined" && !!state.isAdmin;
 const isTrainee = () => typeof state !== "undefined" && !!state.traineeId && !state.isAdmin && !state.adminPreview;
@@ -98,10 +102,10 @@ F.compute = function(c){
     (rd.items || []).forEach(i => { (by[i.area] = by[i.area] || []).push(Object.assign({}, i, {fromCms: true, act: "", text: i.name})); });
     x.areas = AREAS.filter(a => by[a.id] || (keep[a.id] && keep[a.id].length)).map(a => {
       const its = (by[a.id] || []).concat(keep[a.id] || []), sc = its.filter(i => i.pct != null);
-      return {a, items: its, pct: mean(sc.map(i => i.pct)), graded: sc.length, missing: its.filter(i => i.pending || i.pct === 0).length};
+      return {a, items: its, pct: ptsPct(its), graded: sc.length, missing: its.filter(i => i.pending || i.pct === 0).length};
     });
-    const g = x.areas.filter(a => a.pct != null);
-    x.pct = mean(g.map(a => a.pct)); x.missing = x.areas.reduce((s, a) => s + a.missing, 0); x.reached = true;
+    // the day by points over EVERY item (still to do = 0), as the 🗂 CMS Grading card counts it, so the two never differ
+    x.pct = ptsPct([].concat(...x.areas.map(a => a.items))); x.missing = x.areas.reduce((s, a) => s + a.missing, 0); x.reached = true;
     x.closed = x.closed || !!rd.closed;
   });
   const g = res.days.filter(d => d.pct != null);

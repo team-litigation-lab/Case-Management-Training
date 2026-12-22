@@ -25,7 +25,8 @@ import { keyPrint, refused as gatewayRefused, refusalMark, lastRefusal } from ".
 import { viaClaude, claudeOn, claudeModel, claudeMark, claudeFailure } from "./worker-claude.js";   // 🤖 Claude answers first when ANTHROPIC_API_KEY is set
 import { courseDocs, credited, driveFind, knownFor, listedOf, setupOf, startsDay } from "./worker-drive-found.js";
 import { walkDrive, homeFinder, walkNote, walkSettled } from "./worker-drive-walk.js";
-import { driveToProgress, keepNewerDriveGrades } from "./worker-drive-progress.js";   // 📂 the drive grades onto the trainee's progress, where the Scorecard reads them
+import { driveToProgress, keepNewerDriveGrades } from "./worker-drive-progress.js";
+import { dayFilings } from "./worker-drive-filings.js";   // 📂 Day N filings: what the course expects filed by each day, checked on the Drive   // 📂 the drive grades onto the trainee's progress, where the Scorecard reads them
 import { accountMergeApi, kcRestoreApi, finishPendingMerges } from "./worker-account-repair.js";   // 👥 two accounts of one trainee merged on the Worker (/api/account-merge); 🛠 one account's missing KC scores restored (/api/kc-restore)
 import { shareGet, shareAdmin, shareKey } from "./worker-share.js";   // 🔗 the 🏆 Rankings & Progress Report as a public, read-only link (share:<token>, /api/share/*)
 import { identity, uidKey, afterMerge, afterMergeProgress, keepMergeStored, orphanWrite, aliasKey, aliasAtSignIn, aliasPlan, aliasApply, kcExtras, scoredAttempt, trainerScoresAt, layTrainerScores } from "./worker-identity.js";   // 🪪 who a sign-in opens (the uid index, merged: redirects) and what keeps a trainee's records whole
@@ -1110,6 +1111,7 @@ const cmsFileDeps = () => ({ json, kvOf, listAll });   // 🗂 worker-cms-file.j
 const driveWorkDeps = () => ({ json, kvOf, listAll, driveRead, driveWrite, driveLinked, driveConfigured, drive, driveMessage, saToken, callGemini, geminiKeyNames, gatewayOn,
   nameCheck, nameHint, fileType, driveCaseId, driveSnapshot, driveNaming, gradeDay, dayStarted, daysReached, filedFromProgress, FOLDER_STANDARD, DRIVE_HOMES, DRIVE_HOME_CATEGORY,
   driveList, FOLDER_WHY, DRIVE_PASS, DRIVE_DOC, DRIVE_DAY_DOCS, CLIENT_FOLDER, LABEL_DOCS, SUPERSEDED_BY, nameAsFiled, labelShape, R2_DOCS, driveFind: (env, id, rec, opts) => driveFind(env, driveWorkDeps(), id, rec, opts),
+  dayFilings,   // 📂 Day N filings (worker-drive-filings.js)
   driveToProgress: (env, id, rec) => driveToProgress(kvOf(env), id, rec, withDayOverrides, DRIVE_PASS) });   // 🔎 and what worker-drive-found.js read
 /* Linked: a folder of the trainee's own, shared with the service account and pasted in ("link"). A record from the old
    Google sign-in (a sealed refresh token, no linkedAt) is not linked: the trainee shares and pastes once. */
@@ -1686,7 +1688,7 @@ function driveNaming(rec, S, started) {
       : nameHint(c);
     // (a hand file that earns no place, its bytes not the course's file of it, never adds a good name to the row: junk
     // named the firm's way can't make up for the names that are wrong)
-    rows.push({ kind: "file", ok: c.ok, scored, free: !!h && !credited(h), day: tied && days.includes(tied) ? tied : latest, path, folder: label(path), name: f.name, want: c.want, hint, issues: c.issues });
+    rows.push({ kind: "file", fid, ok: c.ok, scored, free: !!h && !credited(h), day: tied && days.includes(tied) ? tied : latest, path, folder: label(path), name: f.name, want: c.want, hint, issues: c.issues });
   });
   // the folders of the structure, by the standard's own names (a missing folder is ✓ Check my drive's to report)
   [[DRIVE_ROOT, rec.rootId, null]].concat(FOLDER_STANDARD.map((p) => [shortPath(p), (rec.folders || {})[p], p])).forEach(([wantName, fid, p]) => {
@@ -1707,7 +1709,9 @@ function driveNaming(rec, S, started) {
   const wrongFiles = wrong.filter((x) => x.kind === "file").length, wrongFolders = wrong.length - wrongFiles;
   // the list is kept to 40, in the drive's order; the names that cost points are kept first
   const keep = new Set(wrong.filter((x) => x.scored).concat(wrong.filter((x) => !x.scored)).slice(0, 40));
-  return { days: byDay, report: { at: new Date().toISOString(), checked: files.length, named: files.length - wrongFiles, wrong: wrong.length, wrongFiles, wrongFolders,
+  // (📂 byFile: each file's name as checked, for the day's filings: worker-drive-filings.js)
+  const byFile = {}; files.forEach((x) => { byFile[x.fid] = { ok: x.ok, scored: !!x.scored, want: x.want || "", parts: (x.issues || []).map((i) => i.part) }; });
+  return { days: byDay, byFile, report: { at: new Date().toISOString(), checked: files.length, named: files.length - wrongFiles, wrong: wrong.length, wrongFiles, wrongFolders,
     unscored: wrong.filter((x) => !x.scored).length,   // of `wrong`: listed for the trainee to rename, and not charged
     list: wrong.filter((x) => keep.has(x)).map((x) => ({ kind: x.kind, folder: clip(x.folder), name: clip(x.name), want: clip(x.want), hint: clip(x.hint), scored: !!x.scored,
       issues: x.issues.slice(0, 8).map((i) => ({ n: i.n, part: i.part, got: clip(i.got), should: clip(i.should) })) })) } };
@@ -1785,7 +1789,7 @@ async function driveSnapshot(env, id, rec, listed) {
   const pathOf = {};
   Object.entries(rec.folders || {}).forEach(([p, fid]) => { if (folders[fid]) pathOf[fid] = p; });
   const homeOf = homeFinder(folders, rec);   // 📂 a file is in the firm's folder nearest above it, at any depth
-  const where = (fid) => (files[fid] ? { name: files[fid].name, created: files[fid].created, path: homeOf(files[fid].parent) } : null);
+  const where = (fid) => (files[fid] ? { id: fid, name: files[fid].name, created: files[fid].created, path: homeOf(files[fid].parent) } : null);
   // a course document's copies, newest first; the first one still in the Drive is the one that counts
   // (🔎 and the course documents the trainee filed by hand, worker-drive-found.js: only one that is credited, and one
   // known for certain before any reading of it, so a file read by its name or Type never stands in for, nor hides
@@ -1859,7 +1863,7 @@ async function daysReached(env, id) {
   } catch (e) { return []; }
 }
 /* The automated rows of each day's rubric, from the Drive. `filed` is every course document filed in the CMS. */
-function gradeDay(n, rec, S, filed, N) {
+function gradeDay(n, rec, S, filed, N, extra) {
   const rows = [], drills = rec.drills || {};
   const lastPut = (ids) => (rec.saved || []).filter((s) => ids.includes(s.docId)).reduce((m, s) => (s.at > m ? s.at : m), "");
   if (n === 2) {
@@ -1905,12 +1909,14 @@ function gradeDay(n, rec, S, filed, N) {
     ]));
   }
   const names = namingRow(N, n);   // 🏷 the names that count on this day: its own documents', and on the latest day whatever belongs to none
+  (extra || []).forEach((r) => rows.push(r));   // 📂 the day's filings (worker-drive-filings.js), before the names row
   rows.push(names);
   const max = rows.reduce((t, r) => t + r.max, 0), got = rows.reduce((t, r) => t + r.got, 0);
-  const score = max ? Math.round((100 * got) / max) : 0;
+  let score = max ? Math.round((100 * got) / max) : 0;
+  if (score >= 100 && rows.some((r) => r.got < r.max)) score = 99;   // never 100% while a row isn't whole
   // 📐 the four measures of a Case Manager's file keeping, each from the rows that show it (DRIVE_DIMS)
   const dims = {};
-  rows.forEach((r) => { const k = DRIVE_DIMS[r.label]; if (!k) return; const x = dims[k] = dims[k] || { got: 0, max: 0 }; x.got += r.got; x.max += r.max; });
+  rows.forEach((r) => { const k = r.dim || DRIVE_DIMS[r.label]; if (!k) return; const x = dims[k] = dims[k] || { got: 0, max: 0 }; x.got += r.got; x.max += r.max; });
   Object.keys(dims).forEach((k) => { dims[k] = dims[k].max ? Math.round((100 * dims[k].got) / dims[k].max) : null; });
   // `names`: the File names row by itself, so the Scorecard and the Batch Sheet can say a lower score is the names';
   // `issues`: what to put right, the 🏷 note first (a list cut short must not be the one that drops it)
@@ -1936,11 +1942,14 @@ async function driveGrade(env, id, rec, filed, listed) {
   // 📂 a drive not read to the end (cut short by the budget) is never graded as if it were: the last grades stand
   if (listed.walk && listed.walk.reason === "budget") { await driveWrite(env, id, rec); return rec.grades; }
   // Day 1's documents are on the drive before any later day starts, and their names are read all the same
-  if (days.length || (rec.saved || []).some((s) => s.id) || (rec.handFiled || []).length) {
+  // (📂 and Day 1's filings are graded from the start: the snapshot is always read)
+  {
     const S = await driveSnapshot(env, id, rec, listed);
     const N = driveNaming(rec, S, days);   // from the snapshot: no request of its own
     rec.naming = N.report;
-    days.forEach((n) => { rec.grades[n] = gradeDay(n, rec, S, filed, N); });
+    const F = await dayFilings(env, { kv: kvOf(env), homes: DRIVE_HOMES }, id, rec, S, N, days);   // 📂 each day's filings
+    if (F.one) rec.grades[1] = F.one;
+    days.forEach((n) => { rec.grades[n] = F.grade(n, (extra) => gradeDay(n, rec, S, filed, N, extra)); });
   }
   rec.gradedAt = new Date().toISOString();
   await driveWrite(env, id, rec);
@@ -2435,6 +2444,8 @@ export default {
             if (!rec.builtAt && !rec.foundAt) { await driveWrite(env, who, rec); return json({ error: walkNote(rec.walk) || (rec.found && rec.found.why) || "The firm's folders aren't built yet (Day 1).", code: "DRIVE_NOT_BUILT", drive: driveStatus(env, rec) }, 400); }
             const filed = action === "grade" ? cleanFiled(b.filed).concat(await filedFromProgress(env, who)).filter((x, i, a) => a.indexOf(x) === i) : await filedFromProgress(env, who);
             await driveGrade(env, who, rec, filed, listed);
+            // (📂 a trainer's Grade now reaches the Scores sheet at once: onto the trainee's progress, as the hourly run does)
+            if (action === "gradeFor") try { await driveToProgress(kvOf(env), who, rec, withDayOverrides, DRIVE_PASS); } catch (e) { /* the next run */ }
             return action === "grade" ? json({ grades: rec.grades, drive: driveStatus(env, rec) }) : json({ grades: rec.grades, report: driveReport(who, rec) });
           }
           if (action === "rebuild") {

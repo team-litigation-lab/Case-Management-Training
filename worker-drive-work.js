@@ -805,12 +805,16 @@ async function gradeStructure(env, D, id, rec, budget) {
   const reached = D.daysReached ? await D.daysReached(env, id) : [], docs = await courseDocs(env, D);
   const days = [2, 3, 4, 5].filter((n) => D.dayStarted(n, rec, docs) || reached.includes(n)), grades = {};
   let N = null;
-  if ((rec.builtAt || rec.foundAt) && (days.length || (rec.saved || []).some((s) => s.id) || (rec.handFiled || []).length)) {
+  // (📂 Day 1's filings are graded from the start, so a linked drive always has its snapshot read: from the listing, no request)
+  if (rec.builtAt || rec.foundAt) {
     if (!budget.take(1)) return false;
     const filed = await D.filedFromProgress(env, id);
     const S = await D.driveSnapshot(env, id, rec, listed);
     N = D.driveNaming(rec, S, days);
-    days.forEach((n) => { grades[n] = D.gradeDay(n, rec, S, filed, N); });
+    // 📂 each day's filings (worker-drive-filings.js): one more row on Days 2–5, Day 1's grade of its own
+    const F = D.dayFilings ? await D.dayFilings(env, { kv: D.kvOf(env), homes: D.DRIVE_HOMES }, id, rec, S, N, days) : null;
+    if (F && F.one) grades[1] = F.one;
+    days.forEach((n) => { grades[n] = F ? F.grade(n, (extra) => D.gradeDay(n, rec, S, filed, N, extra)) : D.gradeDay(n, rec, S, filed, N); });
   }
   const fresh = await D.driveRead(env, id);
   if (!fresh || fresh.rootId !== rec.rootId) return false;
