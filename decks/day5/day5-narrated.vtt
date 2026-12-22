@@ -1,2186 +1,2315 @@
 WEBVTT
 
-00:00:00.800 --> 00:00:05.040
+00:00:00.800 --> 00:00:05.131
 Welcome to Day 5 of Case Management Training with Legal Support Help.
 
-00:00:05.390 --> 00:00:08.670
-Up to now, most of our work has happened outside the courthouse.
+00:00:05.481 --> 00:00:09.170
+Up to now, most of our work has happened outside the courthouse,
 
-00:00:09.020 --> 00:00:11.180
+00:00:09.170 --> 00:00:10.899
+in negotiation with adjusters.
+
+00:00:11.249 --> 00:00:12.977
 Today the case goes inside it.
 
-00:00:11.530 --> 00:00:14.703
-When a claim can't be resolved through negotiation,
+00:00:13.327 --> 00:00:17.196
+When a claim can't be resolved by agreement, it becomes a lawsuit,
 
-00:00:14.703 --> 00:00:18.810
-it becomes a lawsuit, and your job changes in some important ways.
+00:00:17.196 --> 00:00:19.130
+and the rules you work by change.
 
-00:00:19.160 --> 00:00:22.011
-Deadlines get stricter, documents become evidence,
+00:00:19.480 --> 00:00:22.275
+Deadlines stop being requests and become orders.
 
-00:00:22.011 --> 00:00:24.520
-and the client needs more support than ever.
+00:00:22.625 --> 00:00:25.761
+Documents stop being paperwork and become evidence.
 
-00:00:24.870 --> 00:00:28.216
-Our sample case is still John Doe versus Robert Smith,
+00:00:26.111 --> 00:00:29.050
+And the client, who now faces questions under oath,
 
-00:00:28.216 --> 00:00:31.190
-the same file you're working on in the platform.
+00:00:29.050 --> 00:00:31.124
+needs more steady support than ever.
 
-00:00:31.540 --> 00:00:35.936
-Today we follow its litigation road, the one where Keystone wouldn't move and we
+00:00:31.474 --> 00:00:34.849
+Our focus today is the craft behind litigation support:
 
-00:00:35.936 --> 00:00:36.540
-filed suit.
+00:00:34.849 --> 00:00:38.285
+why each step exists, what goes wrong when it's skipped,
 
-00:00:36.890 --> 00:00:41.614
-We'll walk through litigation step by step, spend real time on getting John ready
+00:00:38.285 --> 00:00:41.906
+and the habits strong case managers build so it never does.
 
-00:00:41.614 --> 00:00:45.930
-for his deposition, and build out your toolkit of documents and deadlines.
+00:00:42.256 --> 00:00:45.684
+We'll cover the phases of a lawsuit and your role in each,
 
-00:00:46.280 --> 00:00:50.480
-Then we'll look at how property damage is valued, using Margaret Doe's Civic.
+00:00:45.684 --> 00:00:50.472
+how to prepare a client for a deposition, the core documents and deadlines you'll
 
-00:00:50.830 --> 00:00:52.310
+00:00:50.472 --> 00:00:53.605
+manage every week, and how property damage is valued.
+
+00:00:53.955 --> 00:00:57.987
+You'll practice all of it on the John Doe file in the hands-on activities.
+
+00:00:58.337 --> 00:00:59.596
 Let's get started.
 
-00:00:54.860 --> 00:00:56.820
+00:01:02.146 --> 00:01:03.874
 Here's the road map for today.
 
-00:00:57.170 --> 00:01:00.719
-The first and biggest block is the litigation phase itself,
+00:01:04.224 --> 00:01:07.733
+The first and biggest block is the litigation phase itself:
 
-00:01:00.719 --> 00:01:04.690
-meaning what happens once a lawsuit is filed and where you fit in.
+00:01:07.733 --> 00:01:11.243
+what happens once a lawsuit is filed, and where you fit in.
 
-00:01:05.040 --> 00:01:08.783
+00:01:11.593 --> 00:01:13.662
+The principle to carry through it is simple.
+
+00:01:14.012 --> 00:01:18.065
+Once a court is involved, the calendar and the record control everything.
+
+00:01:18.415 --> 00:01:21.926
 The second block takes a topic you already know from pre-lit,
 
-00:01:08.783 --> 00:01:13.200
-property damage, and asks how it plays out once a case is in litigation.
+00:01:21.926 --> 00:01:26.415
+property damage, and asks how it's measured and argued once a case is in suit.
 
-00:01:13.550 --> 00:01:18.350
-The third item on the agenda is liability disputes and MIA clients.
+00:01:26.765 --> 00:01:31.949
+The third block covers two situations every litigation team faces sooner or later.
 
-00:01:18.700 --> 00:01:21.620
-On our file, you'll see both along the way.
+00:01:32.299 --> 00:01:37.031
+A liability dispute is when the defense says our client caused or shared the blame,
 
-00:01:21.970 --> 00:01:26.635
-The liability dispute is defense counsel's claim that John shares the blame for the
+00:01:37.031 --> 00:01:39.254
+and it shapes what evidence you gather.
 
-00:01:26.635 --> 00:01:31.076
-crash, and the MIA client is the stretch when John himself couldn't be reached,
+00:01:39.604 --> 00:01:42.438
+An MIA client is a client who stops responding,
 
-00:01:31.076 --> 00:01:32.650
-right before his deposition.
+00:01:42.438 --> 00:01:47.263
+and in litigation that can cost the case, because the court won't wait for them.
 
-00:01:33.000 --> 00:01:36.840
-Keep that list in mind, because each part builds on the one before it.
+00:01:47.613 --> 00:01:49.042
+Keep these three in mind.
 
-00:01:39.390 --> 00:01:43.710
-So what actually changes when negotiations break down and we file suit?
+00:01:49.392 --> 00:01:54.004
+Each one builds on the one before, and together they make up the core of litigation
 
-00:01:44.060 --> 00:01:46.260
-Look at how it happened on our file.
+00:01:54.004 --> 00:01:54.448
+support.
 
-00:01:46.610 --> 00:01:52.146
-Keystone held at its offer, the Time-Limited Demand lapsed on August 21st,
+00:01:56.998 --> 00:02:02.133
+So what actually changes when negotiations break down and a case moves into formal
 
-00:01:52.146 --> 00:01:58.431
-2026, and while the BI claim sat unresolved, the whole UM stack behind it was frozen
+00:02:02.133 --> 00:02:02.822
+litigation?
 
-00:01:58.431 --> 00:01:58.730
-too.
+00:02:03.172 --> 00:02:05.775
+The short answer is that the audience changes.
 
-00:01:59.080 --> 00:02:02.851
-Attorney Thorne authorized suit, and on September 10th,
+00:02:06.125 --> 00:02:09.090
+In pre-lit, you're dealing with an adjuster who can bend.
 
-00:02:02.851 --> 00:02:06.760
-2026, the file's status in the CMS changed to Litigation.
+00:02:09.440 --> 00:02:13.399
+In litigation, you're dealing with a court that runs on a structured,
 
-00:02:07.110 --> 00:02:10.230
-And right there, check one thing before you touch the file.
-
-00:02:10.580 --> 00:02:15.820
-The case manager on a litigated file isn't always the person who ran it in pre-lit.
-
-00:02:16.170 --> 00:02:19.730
-In litigation, the case manager is usually the paralegal.
-
-00:02:20.080 --> 00:02:25.280
-On our file, the filing work goes to the Litigation Desk paralegal, Nadia Brooks.
-
-00:02:25.630 --> 00:02:29.608
-So before you transfer the file, log an update or route a call,
-
-00:02:29.608 --> 00:02:33.270
-confirm who's assigned in the CMS and on the Case Profile.
-
-00:02:33.620 --> 00:02:36.544
-From that point on, we're dealing with a court,
-
-00:02:36.544 --> 00:02:39.780
-not an adjuster, and the court runs on a structured,
-
-00:02:39.780 --> 00:02:40.900
+00:02:13.399 --> 00:02:14.432
 mandatory process.
 
-00:02:41.250 --> 00:02:45.810
-Miss a deadline or misfile a document, and the case can be thrown out entirely.
+00:02:14.782 --> 00:02:19.904
+Miss a deadline or misfile a document, and the court can dismiss the client's case
 
-00:02:46.160 --> 00:02:48.800
+00:02:19.904 --> 00:02:21.715
+entirely, sometimes for good.
+
+00:02:22.065 --> 00:02:24.455
+That's not just a bad outcome for the client.
+
+00:02:24.805 --> 00:02:28.858
+It's the kind of mistake that leads to malpractice claims against the firm.
+
+00:02:29.208 --> 00:02:33.283
+Before you touch a newly litigated file, confirm who is assigned to it.
+
+00:02:33.633 --> 00:02:37.951
+Often the litigation paralegal takes over from the pre-lit case manager,
+
+00:02:37.951 --> 00:02:41.910
+and every call, update and deadline has to reach the right person.
+
+00:02:42.260 --> 00:02:44.692
 Notice the point about property damage, too.
 
-00:02:49.150 --> 00:02:54.030
-PD can prove the client was really hurt, or it can become a defense weapon.
+00:02:45.042 --> 00:02:48.785
+Photos and repair estimates can prove how hard the impact was,
 
-00:02:54.380 --> 00:02:59.258
-On our file, the PD is Margaret's Civic, a separate claim we'll come back to at the
+00:02:48.785 --> 00:02:50.717
+which supports the injury claim.
 
-00:02:59.258 --> 00:03:00.140
-end of the day.
+00:02:51.067 --> 00:02:55.628
+But a small repair bill can become the defense's favorite argument that nobody could
 
-00:03:00.490 --> 00:03:04.290
-Now the lifecycle: pleadings, then discovery, then trial prep.
+00:02:55.628 --> 00:02:56.443
+have been hurt.
 
-00:03:04.640 --> 00:03:09.757
-You track service and draft the first files, then gather discovery and prepare the
+00:02:56.793 --> 00:03:00.291
+Either way, it belongs in the file and in front of the attorney.
 
-00:03:09.757 --> 00:03:14.000
-client, then coordinate schedules and bring the medicals up to date.
+00:03:00.641 --> 00:03:03.009
+Now look at the lifecycle across the bottom.
 
-00:03:16.550 --> 00:03:19.630
-Phase one is about getting the lawsuit started the right way.
+00:03:03.359 --> 00:03:07.711
+There are three phases: pleadings, then discovery, then trial preparation.
 
-00:03:19.980 --> 00:03:24.909
-Think of it as two jobs: file on time, and make sure the defendant is truly
+00:03:08.061 --> 00:03:13.139
+In pleadings, your role is to track service timelines and draft the initial files.
 
-00:03:24.909 --> 00:03:25.500
+00:03:13.489 --> 00:03:18.051
+In discovery, you gather the information the other side requests and prepare the
+
+00:03:18.051 --> 00:03:19.249
+client for questions.
+
+00:03:19.599 --> 00:03:24.364
+And in trial prep, you coordinate everyone's schedules and bring the medicals fully
+
+00:03:24.364 --> 00:03:24.996
+up to date.
+
+00:03:25.346 --> 00:03:27.842
+The attorney sets the strategy in every phase.
+
+00:03:28.192 --> 00:03:33.141
+Your job is to make sure nothing the strategy depends on is late, missing or wrong.
+
+00:03:33.491 --> 00:03:35.113
+We'll take each phase in turn.
+
+00:03:37.663 --> 00:03:40.967
+Phase one is about starting the lawsuit the right way,
+
+00:03:40.967 --> 00:03:45.923
+and it comes down to two jobs: file on time, and make sure the defendant is truly
+
+00:03:45.923 --> 00:03:46.473
 notified.
 
-00:03:25.850 --> 00:03:29.570
-The filing piece comes down to the Statute of Limitations.
+00:03:46.823 --> 00:03:48.999
+Start with the Statute of Limitations.
 
-00:03:29.920 --> 00:03:33.462
-On our file, the SOL is docketed for February 6th,
+00:03:49.349 --> 00:03:53.306
+It's the most important deadline in the firm, because once it passes,
 
-00:03:33.462 --> 00:03:39.414
-2028, and because that's a Sunday, the firm sets its own hard date two days earlier,
+00:03:53.306 --> 00:03:56.517
+the claim is gone for good, no matter how strong it was.
 
-00:03:39.414 --> 00:03:40.760
-February 4th, 2028.
+00:03:56.867 --> 00:03:59.449
+The rule of thumb is never to file at the edge.
 
-00:03:41.110 --> 00:03:46.510
-We filed on September 24th, 2026, well ahead of either date.
+00:03:59.799 --> 00:04:04.778
+Calendar the SOL the day the file opens, set an earlier internal target date,
 
-00:03:46.860 --> 00:03:49.860
-That's the habit to build: never file at the edge.
+00:04:04.778 --> 00:04:08.012
+and confirm with your attorney well ahead of time.
 
-00:03:50.210 --> 00:03:51.810
-Next comes service.
+00:04:08.362 --> 00:04:12.568
+Check the governing statute in your state, because the period and the way it's
 
-00:03:52.160 --> 00:03:56.485
-Once the Complaint is filed, the defendant has to be personally served,
+00:04:12.568 --> 00:04:13.269
+counted vary.
 
-00:03:56.485 --> 00:03:58.800
-and you coordinate the process server.
+00:04:13.619 --> 00:04:14.792
+Next is service.
 
-00:03:59.150 --> 00:04:02.390
-For Robert Smith, that was Allied Process Services.
+00:04:15.142 --> 00:04:19.864
+Filing a complaint doesn't bind the defendant until they've been formally served,
 
-00:04:02.740 --> 00:04:04.460
+00:04:19.864 --> 00:04:24.294
+so you coordinate the process server or the sheriff and track every attempt.
+
+00:04:24.644 --> 00:04:25.796
 Then close the loop.
 
-00:04:04.810 --> 00:04:07.850
-Get the signed Affidavit of Service back and filed.
+00:04:26.146 --> 00:04:29.517
+Get the signed Affidavit of Service back and file it right away.
 
-00:04:08.200 --> 00:04:14.400
-Smith was served on October 14th, and the affidavit was filed on October 16th, 2026.
+00:04:29.867 --> 00:04:34.401
+That affidavit is the proof that stops a defendant from later claiming they never
 
-00:04:14.750 --> 00:04:18.630
-That document is what stops a defendant from claiming he never knew.
+00:04:34.401 --> 00:04:35.520
+knew about the suit.
 
-00:04:18.980 --> 00:04:22.580
+00:04:35.870 --> 00:04:38.963
 And if a defendant is dodging service, don't sit on it.
 
-00:04:22.930 --> 00:04:26.330
-Flag it for your attorney, who can ask the court for alternative service.
+00:04:39.313 --> 00:04:44.119
+Flag it to your attorney, who decides whether to ask the court for alternative
 
-00:04:28.880 --> 00:04:32.026
-Discovery is where each side has to show its cards,
+00:04:44.119 --> 00:04:47.015
+service, such as publication or certified mail.
 
-00:04:32.026 --> 00:04:35.541
-and it's where you'll spend most of your litigation time,
+00:04:49.565 --> 00:04:54.401
+Discovery is the formal process where each side has to put its cards on the table,
 
-00:04:35.541 --> 00:04:36.960
+00:04:54.401 --> 00:04:58.235
+and it's where case managers spend most of their litigation time,
+
+00:04:58.235 --> 00:04:59.591
 about 80 percent of it.
 
-00:04:37.310 --> 00:04:39.630
-It starts with paperwork from the defense.
+00:04:59.941 --> 00:05:03.825
+The defense will send written questions, called interrogatories,
 
-00:04:39.980 --> 00:04:42.300
-Interrogatories are written questions.
+00:05:03.825 --> 00:05:07.344
+and demands for documents, called Requests for Production.
 
-00:04:42.650 --> 00:04:45.890
-Requests for Production are demands for actual documents.
+00:05:07.694 --> 00:05:11.321
+The principle here is that discovery answers are sworn evidence.
 
-00:04:46.240 --> 00:04:49.952
-On our file, that packet arrived on December 1st,
+00:05:11.671 --> 00:05:15.233
+Whatever goes into them follows the client for the rest of the case.
 
-00:04:49.952 --> 00:04:53.966
-2026: 25 interrogatories, 30 Requests for Production,
+00:05:15.583 --> 00:05:18.203
+That's why the biggest mistake is the easy one:
 
-00:04:53.966 --> 00:04:58.360
-and 15 Requests for Admission, all served on John by mail.
+00:05:18.203 --> 00:05:21.770
+mailing the packet to the client and asking them to fill it out.
 
-00:04:58.710 --> 00:05:00.070
-Here's the big lesson.
+00:05:22.120 --> 00:05:25.436
+Clients leave things blank, misunderstand legal wording,
 
-00:05:00.420 --> 00:05:04.460
-It's tempting to forward a packet like that to John and ask him to fill it out.
+00:05:25.436 --> 00:05:28.456
+guess at dates, or volunteer things that hurt them.
 
-00:05:04.810 --> 00:05:05.730
-Don't.
+00:05:28.806 --> 00:05:33.171
+And an answer that later turns out to be wrong can be used to attack their honesty
 
-00:05:06.080 --> 00:05:10.920
-Clients get these wrong, leave things blank, or answer in ways that hurt them.
+00:05:33.171 --> 00:05:34.182
+in front of a jury.
 
-00:05:11.270 --> 00:05:16.190
-Instead, set up a dedicated Discovery Intake Meeting, in person or on Zoom.
+00:05:34.532 --> 00:05:39.759
+The better practice is a dedicated Discovery Intake Meeting, in person or by video.
 
-00:05:16.540 --> 00:05:20.638
-Go through every question together, put the answers into the formal template,
+00:05:40.109 --> 00:05:45.093
+Walk through every question together, draft the answers into the formal template,
 
-00:05:20.638 --> 00:05:23.140
-and gather the documents the defense asked for.
+00:05:45.093 --> 00:05:48.539
+and gather the documents requested, such as tax returns,
 
-00:05:23.490 --> 00:05:27.090
-Finally, the client signs a Verification Page under oath.
+00:05:48.539 --> 00:05:51.309
+employment records and prior medical history.
 
-00:05:27.440 --> 00:05:31.484
-That signature means the answers follow John for the rest of the case,
+00:05:51.659 --> 00:05:54.795
+The attorney reviews and approves the final responses.
 
-00:05:31.484 --> 00:05:34.720
-which is exactly why we take the time to get them right.
+00:05:55.145 --> 00:05:58.422
+Last, the client signs a Verification Page under oath,
 
-00:05:37.270 --> 00:05:39.950
+00:05:58.422 --> 00:06:00.243
+swearing the answers are true.
+
+00:06:00.593 --> 00:06:02.833
+Take the time to get it right the first time.
+
+00:06:05.383 --> 00:06:08.029
 The other half of discovery is the deposition.
 
-00:05:40.300 --> 00:05:44.800
-This is an oral interview under oath, with a court reporter taking down every word,
+00:06:08.379 --> 00:06:12.822
+It's an oral interview under oath, with a court reporter taking down every word,
 
-00:05:44.800 --> 00:05:49.355
-and the defense attorney may question your client for hours looking for something to
+00:06:12.822 --> 00:06:17.265
+and the defense attorney may question your client for hours looking for anything
 
-00:05:49.355 --> 00:05:50.060
-trip them up.
+00:06:17.265 --> 00:06:18.320
+that trips them up.
 
-00:05:50.410 --> 00:05:53.873
-On our file, the notice went out on January 20th,
+00:06:18.670 --> 00:06:21.495
+A deposition can shape the value of the whole case,
 
-00:05:53.873 --> 00:05:57.407
-2027, setting John's deposition for February 18th,
+00:06:21.495 --> 00:06:25.262
+so your work here matters a great deal, and it falls into two parts.
 
-00:05:57.407 --> 00:06:00.730
-2027, at 10 in the morning, by videoconference,
-
-00:06:00.730 --> 00:06:02.850
-with Riverton Court Reporting.
-
-00:06:03.200 --> 00:06:05.760
-Your work here falls into two parts.
-
-00:06:06.110 --> 00:06:08.030
+00:06:25.612 --> 00:06:27.169
 The first is logistics.
 
-00:06:08.380 --> 00:06:13.340
-The slide mentions the court reporter, a videographer, and a room or a Zoom link.
+00:06:27.519 --> 00:06:30.272
+You schedule the court reporter and, if needed,
 
-00:06:13.690 --> 00:06:17.864
-For John, it's a video deposition, so the technology has to work,
+00:06:30.272 --> 00:06:33.494
+a videographer, book the room or set up the video link,
 
-00:06:17.864 --> 00:06:21.203
-and the calendars of your attorney, defense counsel,
+00:06:33.494 --> 00:06:37.887
+and line up the calendars of your attorney, defense counsel and the client.
 
-00:06:21.203 --> 00:06:23.450
-and the client all have to line up.
+00:06:38.237 --> 00:06:42.993
+Confirm every one of those details in writing, because a no-show reporter or a
 
-00:06:23.800 --> 00:06:26.160
+00:06:42.993 --> 00:06:47.261
+broken link wastes everyone's day and can mean costs and a reschedule.
+
+00:06:47.611 --> 00:06:49.702
 The second part is the human side.
 
-00:06:26.510 --> 00:06:29.190
-Most clients are scared of depositions.
+00:06:50.052 --> 00:06:52.399
+Most clients are frightened of depositions.
 
-00:06:29.540 --> 00:06:34.994
-So a week ahead, send a preparation packet, and keep the basics in front of them:
+00:06:52.749 --> 00:06:57.477
+Send a preparation packet about a week ahead, and keep the core rules in front of
 
-00:06:34.994 --> 00:06:38.629
-listen carefully, pause before answering, never guess,
+00:06:57.477 --> 00:07:00.221
+them: listen carefully, pause before answering,
 
-00:06:38.629 --> 00:06:40.380
-and always tell the truth.
+00:07:00.221 --> 00:07:02.498
+never guess, and always tell the truth.
 
-00:06:40.730 --> 00:06:44.130
+00:07:02.848 --> 00:07:04.405
+Remember your boundary, too.
+
+00:07:04.755 --> 00:07:08.830
+You support preparation, but the attorney prepares the testimony itself.
+
+00:07:09.180 --> 00:07:11.996
 We'll go much deeper on deposition prep in a few slides.
 
-00:06:46.680 --> 00:06:51.176
-As the case gets close to mediation or trial, your job is to hand your attorney a
+00:07:14.546 --> 00:07:18.962
+As a case nears its end, your job is to hand the attorney a complete,
 
-00:06:51.176 --> 00:06:52.120
-complete picture.
+00:07:18.962 --> 00:07:23.506
+organized picture, whether the case is headed to mediation or to trial.
 
-00:06:52.470 --> 00:06:56.867
-On our file, the court ordered mediation, and it's set for March 18th,
+00:07:23.856 --> 00:07:29.024
+Mediation is a structured settlement meeting run by a neutral mediator who has no
 
-00:06:56.867 --> 00:07:00.951
-2027, with the mediation statement and binder due a week earlier,
+00:07:29.024 --> 00:07:30.619
+power to decide the case.
 
-00:07:00.951 --> 00:07:01.830
-on March 11th.
+00:07:30.969 --> 00:07:35.022
+The mediator's job is to help both sides find a number they can accept.
 
-00:07:02.180 --> 00:07:03.820
-Start with the medicals.
+00:07:35.372 --> 00:07:37.292
+Many courts order it before trial.
 
-00:07:04.170 --> 00:07:09.561
-Litigation can run anywhere from 1 to 3 years, and a lot can change for a client in
+00:07:37.642 --> 00:07:42.751
+Behind the scenes, the mediator usually receives a confidential mediation statement
 
-00:07:09.561 --> 00:07:10.210
-that time.
+00:07:42.751 --> 00:07:45.705
+and a binder ahead of time, often a week before,
 
-00:07:10.560 --> 00:07:13.440
-New doctors, new procedures, new bills.
+00:07:45.705 --> 00:07:48.906
+so calendar that due date and work backward from it.
 
-00:07:13.790 --> 00:07:17.411
-If the file still shows only the treatment from when we filed,
+00:07:49.256 --> 00:07:53.813
+The client normally attends, so prepare them for a long day of waiting and offers
 
-00:07:17.411 --> 00:07:19.630
-the jury sees only part of the injury.
+00:07:53.813 --> 00:07:54.995
+going back and forth.
 
-00:07:19.980 --> 00:07:23.940
-So do a final run and bring every record and bill up to date.
+00:07:55.345 --> 00:07:59.867
+Settlement authority always comes from the attorney and the client, never from you.
 
-00:07:24.290 --> 00:07:26.050
+00:08:00.217 --> 00:08:03.503
+The preparation is the same for mediation or trial.
+
+00:08:03.853 --> 00:08:05.901
+Start with a final run on medicals.
+
+00:08:06.251 --> 00:08:10.368
+Litigation can take one to three years, and clients see new doctors,
+
+00:08:10.368 --> 00:08:12.608
+have procedures and run up new bills.
+
+00:08:12.958 --> 00:08:18.142
+If the file stops at the date of filing, the jury or mediator sees only part of the
+
+00:08:18.142 --> 00:08:19.891
+injury, and the value drops.
+
+00:08:20.241 --> 00:08:21.457
 Next, subpoenas.
 
-00:07:26.400 --> 00:07:31.015
-Witnesses, treating physicians, and police officers don't appear just because we
+00:08:21.807 --> 00:08:27.033
+Witnesses, treating physicians and officers appear because a trial subpoena requires
 
-00:07:31.015 --> 00:07:31.880
-hope they will.
+00:08:27.033 --> 00:08:31.450
+it, not because we hope they will, so you draft and issue them on time.
 
-00:07:32.230 --> 00:07:36.230
-A trial subpoena makes it a legal requirement, and you draft and issue them.
-
-00:07:36.580 --> 00:07:38.140
+00:08:31.800 --> 00:08:33.165
 Finally, the binders.
 
-00:07:38.490 --> 00:07:43.078
-Every exhibit, from medical records to scene photos to property damage estimates,
+00:08:33.515 --> 00:08:38.059
+Every exhibit should be indexed and tabbed so your attorney can find it in seconds.
 
-00:07:43.078 --> 00:07:46.930
-should be indexed and tabbed so your attorney can find it instantly.
+00:08:40.609 --> 00:08:45.857
+Moving into litigation means changing habits, and two traps catch new case managers.
 
-00:07:47.280 --> 00:07:50.400
-Whether it's the mediation binder or a trial binder,
-
-00:07:50.400 --> 00:07:52.800
-nobody has time to go looking for paper.
-
-00:07:55.350 --> 00:07:58.750
-Moving into litigation also means changing some habits.
-
-00:07:59.100 --> 00:08:01.620
-Two traps catch new case managers.
-
-00:08:01.970 --> 00:08:05.690
+00:08:46.207 --> 00:08:50.026
 The first is treating a court deadline like an adjuster's deadline.
 
-00:08:06.040 --> 00:08:09.520
-With an adjuster, a polite request often buys you time.
+00:08:50.376 --> 00:08:53.341
+In pre-lit, a polite request often buys time.
 
-00:08:09.870 --> 00:08:11.950
+00:08:53.691 --> 00:08:55.334
 A court doesn't work that way.
 
-00:08:12.300 --> 00:08:16.334
+00:08:55.684 --> 00:09:00.613
 Miss a discovery deadline, and the judge can bar the client from using key medical
 
-00:08:16.334 --> 00:08:17.220
-evidence at trial.
+00:09:00.613 --> 00:09:03.919
+evidence at trial, which can gut the value of the case.
 
-00:08:17.570 --> 00:08:21.210
+00:09:04.269 --> 00:09:09.282
+The only safe extension is one the attorney arranges and confirms in writing.
+
+00:09:09.632 --> 00:09:13.088
 The second trap is letting the client keep talking to the adjuster.
 
-00:08:21.560 --> 00:08:25.720
+00:09:13.438 --> 00:09:17.470
 Once suit is filed, every contact with the defense goes through the lawyers.
 
-00:08:26.070 --> 00:08:31.461
-On our file, Keystone hired defense counsel, Attorney Grant Mercer of Mercer and
+00:09:17.820 --> 00:09:22.343
+An innocent conversation can produce a statement that's used against the client.
 
-00:08:31.461 --> 00:08:32.270
-Hale, L L P.
+00:09:22.693 --> 00:09:26.295
+So if an adjuster or a defense investigator reaches out,
 
-00:08:32.620 --> 00:08:37.327
-If a Keystone adjuster or a defense investigator reaches out to John,
+00:09:26.295 --> 00:09:31.247
+step in, stop the conversation politely, and tell your attorney the same day.
 
-00:08:37.327 --> 00:08:40.260
-step in, stop it, and tell Attorney Thorne.
+00:09:31.597 --> 00:09:35.525
+To stay ahead, audit your files weekly against three measures:
 
-00:08:40.610 --> 00:08:45.491
-To stay on top of it all, audit your files weekly against three measures:
-
-00:08:45.491 --> 00:08:49.034
+00:09:35.525 --> 00:09:38.883
 a process server confirmed within 48 hours of filing,
 
-00:08:49.034 --> 00:08:54.049
+00:09:38.883 --> 00:09:43.635
 draft discovery responses to your attorney at least 7 days before the court
 
-00:08:54.049 --> 00:08:59.130
-deadline, and a call to every litigation client at least once every 30 days.
+00:09:43.635 --> 00:09:48.449
+deadline, and a call to every litigation client at least once every 30 days,
 
-00:08:59.480 --> 00:09:01.120
-That last one matters.
+00:09:48.449 --> 00:09:50.413
+even when nothing has happened.
 
-00:09:01.470 --> 00:09:04.325
-A client who feels forgotten is a client who drifts,
+00:09:50.763 --> 00:09:55.650
+Litigation is slow, and a client who feels forgotten stops answering just when you
 
-00:09:04.325 --> 00:09:07.510
-and you'll see later today how fast a client can go quiet.
+00:09:55.650 --> 00:09:56.246
+need them.
 
-00:09:10.060 --> 00:09:14.840
-Let's go deeper on depositions, because a client's testimony can shape the outcome
+00:09:58.796 --> 00:10:02.026
+A client's deposition can shape the outcome of the case,
 
-00:09:14.840 --> 00:09:15.540
-of the case.
+00:10:02.026 --> 00:10:05.025
+so preparation starts with the file, not the client.
 
-00:09:15.890 --> 00:09:19.210
-Before any prep meeting, the file gets a careful audit.
+00:10:05.375 --> 00:10:09.791
+The principle is simple: nothing the defense knows should surprise your attorney.
 
-00:09:19.560 --> 00:09:24.165
-What you're hunting for are landmines, anything the defense can use to make the
+00:10:10.141 --> 00:10:13.253
+Before any prep meeting, audit the file for landmines,
 
-00:09:24.165 --> 00:09:27.080
-client look dishonest, so counsel sees them first.
+00:10:13.253 --> 00:10:16.883
+anything the defense can use to make the client look dishonest.
 
-00:09:27.430 --> 00:09:29.590
+00:10:17.233 --> 00:10:19.131
 Start with prior medical history.
 
-00:09:29.940 --> 00:09:35.621
-On our file, John had three chiropractic visits in 2021 for low-back stiffness,
+00:10:19.481 --> 00:10:24.239
+Look through intake notes and records for earlier injuries to the same body parts.
 
-00:09:35.621 --> 00:09:36.700
-which resolved.
+00:10:24.589 --> 00:10:27.341
+The defense will ask, and they usually already know.
 
-00:09:37.050 --> 00:09:41.756
-The defense will ask about them, and John's answers have to be open and accurate so
+00:10:27.691 --> 00:10:31.616
+A client who answers openly about an old injury stays credible.
 
-00:09:41.756 --> 00:09:43.570
-it never looks like he hid them.
+00:10:31.966 --> 00:10:36.467
+A client who seems to hide one can lose the jury's trust in everything else.
 
-00:09:43.920 --> 00:09:48.360
+00:10:36.817 --> 00:10:40.283
+You'll see this on the John Doe file in the practice,
+
+00:10:40.283 --> 00:10:44.860
+where he had three chiropractic visits in 2021 for low-back stiffness.
+
+00:10:45.210 --> 00:10:49.434
 Next, re-read the interrogatory answers the client already signed.
 
-00:09:48.710 --> 00:09:53.383
-What John says out loud has to match what he swore to in writing in his discovery
+00:10:49.784 --> 00:10:53.167
+Spoken testimony has to match sworn written answers,
 
-00:09:53.383 --> 00:09:57.190
-responses, because consistency is what makes a witness believable.
+00:10:53.167 --> 00:10:56.355
+because inconsistency is the defense's best tool.
 
-00:09:57.540 --> 00:10:00.060
-And check the client's public social media.
+00:10:56.705 --> 00:10:59.051
+Then check the client's public social media.
 
-00:10:00.410 --> 00:10:05.264
-If a client claims a serious injury but posts photos of a hike or a night of
+00:10:59.401 --> 00:11:04.510
+A claim of serious injury next to photos of a hike or a night of dancing can cost
 
-00:10:05.264 --> 00:10:08.330
-dancing, your attorney needs to know right away.
+00:11:04.510 --> 00:11:05.204
+real money.
 
-00:10:08.680 --> 00:10:13.200
-Your job is to find these things and flag them, not to decide what to do about them.
+00:11:05.554 --> 00:11:08.438
+Your job is to find these things, document them,
 
-00:10:15.750 --> 00:10:19.440
+00:11:08.438 --> 00:11:10.781
+and flag them to the attorney promptly.
+
+00:11:11.131 --> 00:11:14.139
+Deciding what to do about them is the attorney's call.
+
+00:11:16.689 --> 00:11:20.273
 Once the audit is done, the client comes in, or joins by video,
 
-00:10:19.440 --> 00:10:20.670
+00:11:20.273 --> 00:11:21.467
 for the prep meeting.
 
-00:10:21.020 --> 00:10:23.980
+00:11:21.817 --> 00:11:24.825
 The slide organizes that meeting around three pillars.
 
-00:10:24.330 --> 00:10:28.473
-On our file, Attorney Thorne leads the deposition prep sessions,
+00:11:25.175 --> 00:11:27.522
+Keep the division of roles clear as we go.
 
-00:10:28.473 --> 00:10:32.811
-on February 4th and February 16th, 2027, and you run the logistics,
+00:11:27.872 --> 00:11:31.349
+The attorney leads the substance of deposition preparation.
 
-00:10:32.811 --> 00:10:35.530
-the technology check and the document set.
+00:11:31.699 --> 00:11:35.465
+You run the logistics, the technology check and the document set,
 
-00:10:35.880 --> 00:10:38.760
-Keep that division in mind as we go through the pillars.
+00:11:35.465 --> 00:11:38.419
+and you support the client's comfort and readiness.
 
-00:10:39.110 --> 00:10:41.790
+00:11:38.769 --> 00:11:40.945
 The first pillar is calming the client down.
 
-00:10:42.140 --> 00:10:44.020
+00:11:41.295 --> 00:11:42.853
 Why does that matter so much?
 
-00:10:44.370 --> 00:10:48.447
+00:11:43.203 --> 00:11:47.382
 Because most people's picture of the legal system comes from television,
 
-00:10:48.447 --> 00:10:53.090
-with angry judges and shouting lawyers, and a nervous witness makes more mistakes.
+00:11:47.382 --> 00:11:49.645
+with angry judges and shouting lawyers.
 
-00:10:53.440 --> 00:10:58.160
-The script on the slide goes like this: Mr. Doe, this is not a courtroom drama.
+00:11:49.995 --> 00:11:54.708
+A frightened witness listens poorly, answers too fast and says more than they mean
 
-00:10:58.510 --> 00:11:01.270
-There's no judge, no jury, and no shouting.
+00:11:54.708 --> 00:11:54.881
+to.
 
-00:11:01.620 --> 00:11:05.036
-It's a business meeting where the other side hears your story,
+00:11:55.231 --> 00:11:57.215
+Calm clients make better witnesses.
 
-00:11:05.036 --> 00:11:07.460
-and for John, that meeting happens by video.
+00:11:57.565 --> 00:12:01.789
+The script on the slide is a good model: this is not a courtroom drama.
 
-00:11:07.810 --> 00:11:11.975
+00:12:02.139 --> 00:12:04.763
+There's no judge, no jury and no shouting.
+
+00:12:05.113 --> 00:12:08.163
+It's a business meeting where the other side hears your story.
+
+00:12:08.513 --> 00:12:12.443
 And the line that tends to land best: you can't lose your case today,
 
-00:11:11.975 --> 00:11:14.570
+00:12:12.443 --> 00:12:14.892
 but you can protect it by staying composed.
 
-00:11:17.120 --> 00:11:19.862
-The second pillar is the core of deposition prep:
+00:12:15.242 --> 00:12:19.850
+Reassure, but never promise outcomes or give legal advice about the case.
 
-00:11:19.862 --> 00:11:23.163
-practicing three testifying habits until they're automatic,
+00:12:22.400 --> 00:12:25.447
+The second pillar is the heart of deposition prep:
 
-00:11:23.163 --> 00:11:26.800
+00:12:25.447 --> 00:12:29.042
+practicing a few testifying habits until they're automatic,
+
+00:12:29.042 --> 00:12:33.003
 with mock questions to check whether the client really does them.
 
-00:11:27.150 --> 00:11:30.710
-On our file, that practice belongs to Attorney Thorne.
+00:12:33.353 --> 00:12:38.129
+In most firms the attorney runs that practice, and the case manager never coaches
 
-00:11:31.060 --> 00:11:33.780
-The case manager never coaches testimony.
+00:12:38.129 --> 00:12:39.603
+the content of testimony.
 
-00:11:34.130 --> 00:11:38.764
+00:12:39.953 --> 00:12:44.099
 What you need is to understand the habits, so you can support the sessions and
 
-00:11:38.764 --> 00:11:40.130
-recognize the problems.
+00:12:44.099 --> 00:12:46.119
+recognize when a client is struggling.
 
-00:11:40.480 --> 00:11:43.200
+00:12:46.469 --> 00:12:48.815
 The first habit is the two-second pause.
 
-00:11:43.550 --> 00:11:48.030
+00:12:49.165 --> 00:12:53.411
 After every question, the client silently counts one, two, then answers.
 
-00:11:48.380 --> 00:11:52.420
-That breaks the defense attorney's rhythm and gives our attorney a moment to object.
+00:12:53.761 --> 00:12:57.830
+It breaks the defense attorney's rhythm, gives the client time to think,
 
-00:11:52.770 --> 00:11:55.290
+00:12:57.830 --> 00:13:00.203
+and gives our attorney a moment to object.
+
+00:13:00.553 --> 00:13:02.943
 The second is understanding the liar's trap.
 
-00:11:55.640 --> 00:11:59.968
+00:13:03.293 --> 00:13:07.876
 When the defense asks about prior injuries, they usually already know the answer
 
-00:11:59.968 --> 00:12:01.320
+00:13:07.876 --> 00:13:09.309
 from insurance databases.
 
-00:12:01.670 --> 00:12:03.310
-They're testing honesty.
+00:13:09.659 --> 00:13:11.429
+They're not asking for information.
 
-00:12:03.660 --> 00:12:08.300
-For John, that's exactly why the 2021 low-back visits get handled openly.
+00:13:11.779 --> 00:13:16.729
+They're testing honesty, and a client who passes that test is far harder to attack.
 
-00:12:08.650 --> 00:12:10.810
-The third is to stop talking.
+00:13:17.079 --> 00:13:19.148
+The third habit is to stop talking.
 
-00:12:11.160 --> 00:12:13.680
+00:13:19.498 --> 00:13:21.311
 Short, literal answers only.
 
-00:12:14.030 --> 00:12:17.945
-Asked whether he knows what time it was, the answer is yes or no,
+00:13:21.661 --> 00:13:25.689
+Asked whether they know what time it was, the answer is yes or no,
 
-00:12:17.945 --> 00:12:19.150
+00:13:25.689 --> 00:13:26.909
 not the time itself.
 
-00:12:19.500 --> 00:12:22.380
-Each habit protects the client's credibility.
+00:13:27.259 --> 00:13:31.697
+Each of these habits protects the one thing a plaintiff can't replace: credibility.
 
-00:12:24.930 --> 00:12:28.161
+00:13:34.247 --> 00:13:37.627
 The third pillar is how the client looks and carries themselves,
 
-00:12:28.161 --> 00:12:30.130
+00:13:37.627 --> 00:13:39.687
 and it matters more than people expect.
 
-00:12:30.480 --> 00:12:34.440
-After the deposition, the defense attorney writes an Evaluation Report on the
+00:13:40.037 --> 00:13:45.074
+After the deposition, the defense attorney usually writes an evaluation report on
 
-00:12:34.440 --> 00:12:34.800
-client.
+00:13:45.074 --> 00:13:47.375
+the client for the insurance company.
 
-00:12:35.150 --> 00:12:40.130
-Think of it as a review of John as a witness, and the insurance company leans on it
+00:13:47.725 --> 00:13:51.435
+It's a review of the client as a witness: likable or not,
 
-00:12:40.130 --> 00:12:42.470
-when it decides what the case is worth.
+00:13:51.435 --> 00:13:54.104
+believable or not, how a jury will react.
 
-00:12:42.820 --> 00:12:46.580
-On our file, that report would come from Attorney Mercer to Keystone.
+00:13:54.454 --> 00:13:58.752
+The adjuster leans on that report when deciding what the case is worth,
 
-00:12:46.930 --> 00:12:48.370
-The guidance is simple.
+00:13:58.752 --> 00:14:01.899
+so appearance and demeanor have a real dollar value.
 
-00:12:48.720 --> 00:12:53.600
-Dress as you would for a job interview or a funeral: neat, clean, and respectful.
+00:14:02.249 --> 00:14:03.593
+The standard is simple.
 
-00:12:53.950 --> 00:12:58.950
-And John's deposition is by videoconference, so he's still on camera the whole time.
+00:14:03.943 --> 00:14:08.829
+Dress as you would for a job interview or a funeral: neat, clean and respectful.
 
-00:12:59.300 --> 00:13:01.820
-How he presents himself still counts.
+00:14:09.179 --> 00:14:13.716
+That holds for a video deposition too, because the client is on camera the whole
 
-00:13:02.170 --> 00:13:05.590
-Be clear about what to leave out, too: flashy jewelry,
+00:14:13.716 --> 00:14:14.000
+time.
 
-00:13:05.590 --> 00:13:09.770
+00:14:14.350 --> 00:14:17.441
+Be clear about what to leave out: flashy jewelry,
+
+00:14:17.441 --> 00:14:21.603
 expensive watches, and clothing with political or graphic slogans.
 
-00:13:10.120 --> 00:13:11.200
-Here's why.
+00:14:21.953 --> 00:14:23.660
+The reason is consistency.
 
-00:13:11.550 --> 00:13:14.400
-If a client describes money trouble or serious pain,
+00:14:24.010 --> 00:14:28.967
+If a client describes money trouble or serious pain and shows up in designer labels,
 
-00:13:14.400 --> 00:13:18.455
-and shows up in designer labels, the story and the appearance don't match,
+00:14:28.967 --> 00:14:33.098
+the story and the appearance don't match, and the defense will notice.
 
-00:13:18.455 --> 00:13:19.990
-and the defense will notice.
+00:14:33.448 --> 00:14:37.907
+Give this guidance in writing in the prep packet, kindly and without judgment.
 
-00:13:22.540 --> 00:13:25.220
+00:14:40.457 --> 00:14:42.718
 Now two traps the defense likes to set.
 
-00:13:25.570 --> 00:13:28.850
-The slide frames them as mock drills for the prep session.
+00:14:43.068 --> 00:14:46.340
+The slide frames them as mock drills for the prep session,
 
-00:13:29.200 --> 00:13:33.840
-On our file, Attorney Thorne runs those, and your job is to understand them.
+00:14:46.340 --> 00:14:48.145
+which the attorney usually runs.
 
-00:13:34.190 --> 00:13:36.710
+00:14:48.495 --> 00:14:53.097
+Your job is to understand them so you can recognize them and reinforce the
+
+00:14:53.097 --> 00:14:54.341
+attorney's guidance.
+
+00:14:54.691 --> 00:14:56.675
 The first is the is-that-all trap.
 
-00:13:37.060 --> 00:13:38.620
+00:14:57.025 --> 00:14:58.198
 It sounds harmless.
 
-00:13:38.970 --> 00:13:41.948
+00:14:58.548 --> 00:15:01.406
 The defense attorney lists an injury or two and asks,
 
-00:13:41.948 --> 00:13:43.970
+00:15:01.406 --> 00:15:03.348
 so you only hurt your neck, correct?
 
-00:13:44.320 --> 00:13:47.240
+00:15:03.698 --> 00:15:05.874
 A nervous client says yes just to agree.
 
-00:13:47.590 --> 00:13:52.412
-But that yes can lock them in, and later they can be barred from raising anything
+00:15:06.224 --> 00:15:10.618
+But that yes can lock them in, and later they may be barred from raising other
 
-00:13:52.412 --> 00:13:52.710
-else.
+00:15:10.618 --> 00:15:12.645
+injuries, like the back or shoulder.
 
-00:13:53.060 --> 00:13:55.900
-Think about how that could land on our file.
+00:15:12.995 --> 00:15:14.062
+Why does it work?
 
-00:13:56.250 --> 00:14:01.735
-John's main injury is his neck, but his care also documented numbness into his right
+00:15:14.412 --> 00:15:17.480
+Because injured people focus on what hurts most today,
 
-00:14:01.735 --> 00:14:05.130
-hand, and he had residual right-arm symptoms at MMI.
+00:15:17.480 --> 00:15:20.151
+and forget symptoms that were real but quieter.
 
-00:14:05.480 --> 00:14:07.760
-A quick yes could leave that out.
+00:15:20.501 --> 00:15:23.466
+This is also why the medical record matters so much.
 
-00:14:08.110 --> 00:14:11.188
+00:15:23.816 --> 00:15:27.869
+A complete, current record is the safety net under the client's memory.
+
+00:15:28.219 --> 00:15:31.497
 The better answer is honest and keeps the record open,
 
-00:14:11.188 --> 00:14:15.293
+00:15:31.497 --> 00:15:35.868
 something like: these are the main injuries that come to mind right now,
 
-00:14:15.293 --> 00:14:19.910
+00:15:35.868 --> 00:15:40.785
 but my complete medical records detail everything I've discussed with my doctors.
 
-00:14:22.460 --> 00:14:24.580
+00:15:43.335 --> 00:15:45.255
 The second drill is about silence.
 
-00:14:24.930 --> 00:14:29.415
+00:15:45.605 --> 00:15:50.298
 After the client answers, the defense attorney simply says nothing and lets the
 
-00:14:29.415 --> 00:14:30.210
+00:15:50.298 --> 00:15:51.130
 quiet drag on.
 
-00:14:30.560 --> 00:14:31.440
+00:15:51.480 --> 00:15:52.163
 Why?
 
-00:14:31.790 --> 00:14:34.590
+00:15:52.513 --> 00:15:55.086
 Because most people can't stand an awkward pause,
 
-00:14:34.590 --> 00:14:36.990
+00:15:55.086 --> 00:15:57.291
 and they start filling it with more words.
 
-00:14:37.340 --> 00:14:40.780
-Those extra words are often exactly what the defense was hoping for.
+00:15:57.641 --> 00:16:02.043
+Those extra words are often exactly what the defense was hoping for:
 
-00:14:41.130 --> 00:14:44.857
-Picture John finishing a short answer about his gap in treatment,
+00:16:02.043 --> 00:16:07.156
+a new detail, an exaggeration, or something that contradicts an earlier answer.
 
-00:14:44.857 --> 00:14:46.290
-and then hearing nothing.
+00:16:07.506 --> 00:16:11.175
+The principle is that a complete answer doesn't need decoration.
 
-00:14:46.640 --> 00:14:51.380
-The urge to keep explaining is strong, and every extra sentence is something new for
+00:16:11.525 --> 00:16:14.405
+So the habit is the opposite of what feels natural.
 
-00:14:51.380 --> 00:14:52.960
-Attorney Mercer to question.
+00:16:14.755 --> 00:16:17.907
+Once the client has answered, they look at the attorney,
 
-00:14:53.310 --> 00:14:55.470
-So the habit is the opposite.
+00:16:17.907 --> 00:16:21.902
+or at the camera on a video deposition, and wait for the next question.
 
-00:14:55.820 --> 00:15:00.106
-Once he's answered, he looks at the attorney, or in John's case,
-
-00:15:00.106 --> 00:15:01.780
-at the camera, and waits.
-
-00:15:02.130 --> 00:15:05.744
+00:16:22.252 --> 00:16:25.770
 The phrase on the slide says it well: embrace the awkwardness,
 
-00:15:05.744 --> 00:15:07.610
+00:16:25.770 --> 00:16:27.585
 that's their problem, not yours.
 
-00:15:07.960 --> 00:15:12.440
-This one feels strange the first time, which is why it gets practiced out loud.
+00:16:27.935 --> 00:16:32.608
+This one feels strange the first time, which is why it gets practiced out loud in
 
-00:15:14.990 --> 00:15:17.902
+00:16:32.608 --> 00:16:35.146
+the prep session rather than just explained.
+
+00:16:37.696 --> 00:16:40.991
 The day before the deposition is about removing surprises,
 
-00:15:17.902 --> 00:15:19.910
+00:16:40.991 --> 00:16:43.264
 and there are three things to lock down.
 
-00:15:20.260 --> 00:15:22.180
+00:16:43.614 --> 00:16:44.873
 First, logistics.
 
-00:15:22.530 --> 00:15:26.545
-Confirm the date, the time and the video link with everyone involved:
+00:16:45.223 --> 00:16:50.112
+Confirm the date, the time and the location or video link with everyone involved:
 
-00:15:26.545 --> 00:15:29.570
-John, Attorney Thorne, and Riverton Court Reporting.
+00:16:50.112 --> 00:16:53.009
+the client, the attorney and the court reporter.
 
-00:15:29.920 --> 00:15:31.520
+00:16:53.359 --> 00:16:56.943
+Confirm in writing, and test the link if it's a video deposition.
+
+00:16:57.293 --> 00:16:58.531
 Second, exhibits.
 
-00:15:31.870 --> 00:15:34.956
-Your attorney should have the final medical records,
+00:16:58.881 --> 00:17:03.417
+Make sure the final medical records, invoices and property damage photos are
 
-00:15:34.956 --> 00:15:37.390
-invoices, and photos organized and ready.
+00:17:03.417 --> 00:17:08.251
+organized and ready for your attorney, because nobody should be hunting for paper
 
-00:15:37.740 --> 00:15:40.660
+00:17:08.251 --> 00:17:09.505
+while the clock runs.
+
+00:17:09.855 --> 00:17:12.137
 Third, a backup way to reach the client.
 
-00:15:41.010 --> 00:15:46.275
-This is where our file shows why it matters, and it's the MIA client from today's
+00:17:12.487 --> 00:17:16.455
+Phones get lost, numbers change, and people get stuck in traffic.
 
-00:15:46.275 --> 00:15:46.730
-agenda.
+00:17:16.805 --> 00:17:20.305
+If you can't reach the client on the morning of a deposition,
 
-00:15:47.080 --> 00:15:52.720
-From January 22nd to February 3rd, 2027, John went unreachable.
+00:17:20.305 --> 00:17:24.781
+it can mean a no-show, sanctions or costs, and a damaged relationship with the
 
-00:15:53.070 --> 00:15:55.630
-He'd lost his phone and had a new number.
+00:17:24.781 --> 00:17:25.125
+court.
 
-00:15:55.980 --> 00:16:01.236
-The No Contact Protocol ran, and he was finally reached through his mother,
+00:17:25.475 --> 00:17:30.702
+So keep a current number and a working emergency contact on file, and verify both.
 
-00:16:01.236 --> 00:16:04.670
-Margaret, his emergency contact, on February 3rd,
+00:17:31.052 --> 00:17:35.835
+You'll see on the John Doe file in the practice how a client can go unreachable
 
-00:16:04.670 --> 00:16:05.020
-2027.
+00:17:35.835 --> 00:17:37.409
+right before a deposition.
 
-00:16:05.370 --> 00:16:09.026
-That was just before the first prep session and about two weeks before the
-
-00:16:09.026 --> 00:16:09.570
-deposition.
-
-00:16:09.920 --> 00:16:13.888
-So the day before, make sure you have the client's current number and a working
-
-00:16:13.888 --> 00:16:14.240
-backup.
-
-00:16:14.590 --> 00:16:18.849
+00:17:37.759 --> 00:17:42.481
 None of this is complicated, but skipping it is how good preparation falls apart at
 
-00:16:18.849 --> 00:16:19.670
+00:17:42.481 --> 00:17:43.391
 the last minute.
 
-00:16:22.220 --> 00:16:25.306
+00:17:45.941 --> 00:17:49.068
 This is probably the first question every client asks:
 
-00:16:25.306 --> 00:16:27.020
+00:17:49.068 --> 00:17:50.805
 what are they going to ask me?
 
-00:16:27.370 --> 00:16:29.970
-Clients feel calmer when they know what's coming.
+00:17:51.155 --> 00:17:54.527
+The principle is that clients feel calmer, and testify better,
 
-00:16:30.320 --> 00:16:32.825
-The defense can ask about a broad range of things,
+00:17:54.527 --> 00:17:56.105
+when they know what's coming.
 
-00:16:32.825 --> 00:16:35.280
+00:17:56.455 --> 00:17:59.942
+The defense is allowed to ask about a broad range of things,
+
+00:17:59.942 --> 00:18:02.791
 but the questions usually fall into four buckets.
 
-00:16:35.630 --> 00:16:38.564
-The first is personal background, like work history,
+00:18:03.141 --> 00:18:05.881
+The first is personal background: work history,
 
-00:16:38.564 --> 00:16:40.990
+00:18:05.881 --> 00:18:08.389
 where they've lived, and any past lawsuits.
 
-00:16:41.340 --> 00:16:44.715
-The second is how the crash happened, meaning the lane,
+00:18:08.739 --> 00:18:11.621
+The second is the mechanics of the crash: the lane,
 
-00:16:44.715 --> 00:16:48.580
+00:18:11.621 --> 00:18:15.181
 the speed, the weather, what they saw, and how the impact felt.
 
-00:16:48.930 --> 00:16:52.610
-The third is medical history, before and after the accident.
+00:18:15.531 --> 00:18:20.643
+The third is medical history, both the injuries from this accident and anything they
 
-00:16:52.960 --> 00:16:57.800
+00:18:20.643 --> 00:18:21.313
+had before.
+
+00:18:21.663 --> 00:18:26.484
 The fourth is how the injury has changed daily life, work, hobbies and family.
 
-00:16:58.150 --> 00:16:59.710
-Now look at our file.
+00:18:26.834 --> 00:18:30.936
+Walking a client through these buckets ahead of time takes the fear out of the
 
-00:17:00.060 --> 00:17:03.822
-Attorney Mercer's questions to John focused on four things:
+00:18:30.936 --> 00:18:31.357
+unknown.
 
-00:17:03.822 --> 00:17:07.838
-the gap before his first treatment, the disruption in his care,
+00:18:31.707 --> 00:18:33.435
+It also helps you spot gaps.
 
-00:17:07.838 --> 00:17:10.580
-the 2021 low-back visits, and the seatbelt.
+00:18:33.785 --> 00:18:37.788
+If the file is thin in one bucket, such as prior medical history,
 
-00:17:10.930 --> 00:17:15.293
-You can see how those map onto the buckets: the seatbelt falls under the crash
+00:18:37.788 --> 00:18:40.806
+raise it with the attorney before the deposition,
 
-00:17:15.293 --> 00:17:18.090
-itself, and the other three under medical history.
+00:18:40.806 --> 00:18:41.422
+not after.
 
-00:17:18.440 --> 00:17:23.120
-None of them should surprise John on the day, and none of them should surprise you
+00:18:41.772 --> 00:18:45.316
+The defense's likely topics shouldn't surprise the client on the day,
 
-00:17:23.120 --> 00:17:23.520
-either.
+00:18:45.316 --> 00:18:47.319
+and they shouldn't surprise you either.
 
-00:17:26.070 --> 00:17:30.790
+00:18:49.869 --> 00:18:54.605
 These next slides are the seven golden rules for testifying, written for the client.
 
-00:17:31.140 --> 00:17:32.740
+00:18:54.955 --> 00:18:56.043
 Start with the why.
 
-00:17:33.090 --> 00:17:36.786
+00:18:56.393 --> 00:19:00.344
 The defense is trying to get the client to contradict themselves,
 
-00:17:36.786 --> 00:17:41.050
-lose their temper, or exaggerate, because any of those damages credibility.
+00:19:00.344 --> 00:19:04.843
+lose their temper or exaggerate, because any of those damages credibility,
 
-00:17:41.400 --> 00:17:44.840
+00:19:04.843 --> 00:19:06.910
+and credibility drives case value.
+
+00:19:07.260 --> 00:19:10.289
 Rule one is the foundation: always tell the truth.
 
-00:17:45.190 --> 00:17:47.750
-A case with weak spots can be saved.
+00:19:10.639 --> 00:19:12.837
+A case with weak spots can be managed.
 
-00:17:48.100 --> 00:17:50.820
+00:19:13.187 --> 00:19:15.427
 A case built on a lie usually can't.
 
-00:17:51.170 --> 00:17:55.207
-Prior accidents and prior injuries show up in insurance databases,
+00:19:15.777 --> 00:19:19.529
+Prior accidents and injuries show up in insurance databases,
 
-00:17:55.207 --> 00:17:59.610
-and once a jury catches a plaintiff lying, the case is effectively over.
+00:19:19.529 --> 00:19:23.156
+and once a jury catches a plaintiff lying about one thing,
 
-00:17:59.960 --> 00:18:04.767
-For John, that means the 2021 low-back visits are simply part of the truth,
+00:19:23.156 --> 00:19:24.907
+it stops believing the rest.
 
-00:18:04.767 --> 00:18:05.600
-told plainly.
-
-00:18:05.950 --> 00:18:10.150
+00:19:25.257 --> 00:19:29.865
 Rule two is to pause before answering, the same two seconds we talked about.
 
-00:18:10.500 --> 00:18:13.235
+00:19:30.215 --> 00:19:32.858
 It gives time to think, keeps the record clean,
 
-00:18:13.235 --> 00:18:15.620
-and gives Attorney Thorne room to object.
+00:19:32.858 --> 00:19:34.994
+and gives the attorney room to object.
 
-00:18:15.970 --> 00:18:18.650
+00:19:35.344 --> 00:19:37.285
 Rule three is to answer out loud.
 
-00:18:19.000 --> 00:18:22.280
-A court reporter can't write down a nod, a shrug,
+00:19:37.635 --> 00:19:41.303
+A court reporter can't write down a nod, a shrug or an uh-huh,
 
-00:18:22.280 --> 00:18:25.560
-or an uh-huh, and that's just as true over video.
+00:19:41.303 --> 00:19:43.374
+and that's just as true over video.
 
-00:18:25.910 --> 00:18:29.030
+00:19:43.724 --> 00:19:46.476
+An unclear record can be read the wrong way later.
+
+00:19:46.826 --> 00:19:49.151
 So the answer is yes or no, in words.
 
-00:18:31.580 --> 00:18:33.500
+00:19:51.701 --> 00:19:53.237
 Rule four is never guess.
 
-00:18:33.850 --> 00:18:36.930
+00:19:53.587 --> 00:19:56.510
 The key is the difference between an estimate and a guess.
 
-00:18:37.280 --> 00:18:41.040
+00:19:56.860 --> 00:20:00.124
 An estimate rests on what the client actually saw or felt.
 
-00:18:41.390 --> 00:18:44.470
+00:20:00.474 --> 00:20:02.287
 A guess claims something they couldn't know.
 
-00:18:44.820 --> 00:18:46.180
-Think about John.
+00:20:02.637 --> 00:20:05.692
+A passenger asked how fast the other car was going,
 
-00:18:46.530 --> 00:18:51.534
-He was the front-seat passenger, and Robert Smith's truck came at the Escape from
+00:20:05.692 --> 00:20:08.867
+for example, can only describe what they experienced.
 
-00:18:51.534 --> 00:18:52.090
-the side.
+00:20:09.217 --> 00:20:12.514
+If they throw out a number, the defense will pick it apart,
 
-00:18:52.440 --> 00:18:57.240
-If he's asked how fast Smith was going, he can only describe what he experienced.
+00:20:12.514 --> 00:20:16.705
+and that one bad answer can make the rest of their testimony look careless.
 
-00:18:57.590 --> 00:19:00.437
-Claiming a number he couldn't have seen is a guess,
+00:20:17.055 --> 00:20:20.740
+Teach clients that I don't know and I don't recall are complete,
 
-00:19:00.437 --> 00:19:02.390
-and the defense will pick it apart.
+00:20:20.740 --> 00:20:22.409
+honest answers, not failures.
 
-00:19:02.740 --> 00:19:07.660
-Teach clients that I don't know and I don't recall are complete, honest answers.
-
-00:19:08.010 --> 00:19:10.490
+00:20:22.759 --> 00:20:24.615
 Rule five is to keep it short.
 
-00:19:10.840 --> 00:19:13.760
+00:20:24.965 --> 00:20:27.461
 Answer just the question asked, then stop.
 
-00:19:14.110 --> 00:19:18.793
+00:20:27.811 --> 00:20:32.263
 Asked what day of the week it happened, the slide's answer is a single word,
 
-00:19:18.793 --> 00:19:20.950
-not a story about why you remember.
+00:20:32.263 --> 00:20:34.489
+not a story about why you remember it.
 
-00:19:21.300 --> 00:19:24.620
-Every extra detail is something new the defense can question.
+00:20:34.839 --> 00:20:38.489
+Every extra detail is something new the defense can question,
 
-00:19:24.970 --> 00:19:28.050
+00:20:38.489 --> 00:20:42.497
+compare against the records, or use to open a fresh line of attack.
+
+00:20:42.847 --> 00:20:45.770
 The goal is to give them the smallest target possible.
 
-00:19:30.600 --> 00:19:35.640
+00:20:48.320 --> 00:20:53.120
 Rule six should sound familiar: the silent trap, the same tactic from the drill.
 
-00:19:35.990 --> 00:19:39.278
+00:20:53.470 --> 00:20:57.004
 The defense attorney gets a short answer and then just waits,
 
-00:19:39.278 --> 00:19:41.110
+00:20:57.004 --> 00:20:58.974
 hoping the client starts rambling.
 
-00:19:41.460 --> 00:19:45.780
+00:20:59.324 --> 00:21:03.676
 Once the question is answered, the client sits quietly and waits for the next one.
 
-00:19:46.130 --> 00:19:48.410
+00:21:04.026 --> 00:21:05.925
 Rule seven is about mindset.
 
-00:19:48.760 --> 00:19:53.231
+00:21:06.275 --> 00:21:10.654
 Many clients walk in hoping to prove the other driver was a bad person,
 
-00:19:53.231 --> 00:19:55.120
+00:21:10.654 --> 00:21:12.504
 or to finally hear an apology.
 
-00:19:55.470 --> 00:19:58.470
-On our file, John might feel that strongly.
+00:21:12.854 --> 00:21:17.355
+That's a very human feeling, especially when the other driver was clearly at fault.
 
-00:19:58.820 --> 00:20:02.340
-Robert Smith was cited for failing to stop at the stop sign.
+00:21:17.705 --> 00:21:20.543
+But a deposition isn't the place to argue the case.
 
-00:20:02.690 --> 00:20:05.490
-But the deposition isn't the place to argue that.
+00:21:20.893 --> 00:21:24.498
+It's the defense gathering information and sizing up the witness.
 
-00:20:05.840 --> 00:20:08.040
-It's the defense gathering information.
+00:21:24.848 --> 00:21:28.064
+A client who tries to win there will only look combative,
 
-00:20:08.390 --> 00:20:11.590
-Trying to win the case there will only make John look combative.
+00:21:28.064 --> 00:21:30.885
+and that goes straight into the evaluation report.
 
-00:20:11.940 --> 00:20:14.935
+00:21:31.235 --> 00:21:34.216
 The proof of what happened lives in the evidence,
 
-00:20:14.935 --> 00:20:17.380
-and arguing it is Attorney Thorne's job.
+00:21:34.216 --> 00:21:37.806
+and arguing it is the attorney's job at mediation or trial.
 
-00:20:17.730 --> 00:20:22.123
-John's job is to be polite and calm, and to leave the legal battling to his
+00:21:38.156 --> 00:21:42.814
+The client's job is to be polite and calm, and to leave the legal battling to their
 
-00:20:22.123 --> 00:20:22.650
+00:21:42.814 --> 00:21:43.319
 attorney.
 
-00:20:25.200 --> 00:20:29.840
+00:21:45.869 --> 00:21:50.391
 Here's the client-facing version of the dress code, plus tone and body language.
 
-00:20:30.190 --> 00:20:32.790
+00:21:50.741 --> 00:21:53.323
 The reason behind it is the same as before.
 
-00:20:33.140 --> 00:20:37.990
+00:21:53.673 --> 00:21:58.695
 The insurance company uses the deposition to predict how a real jury will react to
 
-00:20:37.990 --> 00:20:38.700
-this person.
+00:21:58.695 --> 00:22:02.675
+this person, and it sets its settlement value on that prediction.
 
-00:20:39.050 --> 00:20:42.206
+00:22:03.025 --> 00:22:06.082
 On clothing, the target is business casual: clean,
 
-00:20:42.206 --> 00:20:44.730
-respectful, and serious about the claim.
+00:22:06.082 --> 00:22:08.465
+respectful and serious about the claim.
 
-00:20:45.080 --> 00:20:51.280
+00:22:08.815 --> 00:22:13.701
 For men, a collared shirt, slacks or neat jeans without holes, and closed-toe shoes.
 
-00:20:51.630 --> 00:20:56.430
-For women, a professional blouse, slacks, a modest dress, or a neat skirt.
+00:22:14.051 --> 00:22:18.445
+For women, a professional blouse, slacks, a modest dress or a neat skirt.
 
-00:20:56.780 --> 00:21:01.980
-And leave out sweatpants, graphic tees, heavy jewelry, hats, and athletic wear.
+00:22:18.795 --> 00:22:23.019
+Leave out sweatpants, graphic tees, heavy jewelry, hats and athletic wear.
 
-00:21:02.330 --> 00:21:06.450
-Even on a video deposition like John's, what's on camera counts.
+00:22:23.369 --> 00:22:27.785
+On a video deposition, what's on camera still counts, including the background.
 
-00:21:06.800 --> 00:21:09.320
+00:22:28.135 --> 00:22:29.949
 On demeanor, there are two points.
 
-00:21:09.670 --> 00:21:11.350
+00:22:30.299 --> 00:22:31.536
 First, stay calm.
 
-00:21:11.700 --> 00:21:14.498
+00:22:31.886 --> 00:22:35.179
 If the defense gets under the client's skin and they snap,
 
-00:21:14.498 --> 00:21:18.260
+00:22:35.179 --> 00:22:39.609
 the report will say they're easily rattled and will look aggressive to a jury.
 
-00:21:18.610 --> 00:21:21.170
+00:22:39.959 --> 00:22:41.985
 Second, describe the pain honestly.
 
-00:21:21.520 --> 00:21:24.000
+00:22:42.335 --> 00:22:44.362
 Don't downplay it, and don't inflate it.
 
-00:21:24.350 --> 00:21:28.957
+00:22:44.712 --> 00:22:49.112
 A plain, factual account of what the client can and can't do is what sounds
 
-00:21:28.957 --> 00:21:29.510
+00:22:49.112 --> 00:22:49.640
 credible.
 
-00:21:32.060 --> 00:21:36.687
+00:22:52.190 --> 00:22:56.845
 One more thing to prepare the client for, because it catches people off guard:
 
-00:21:36.687 --> 00:21:37.340
+00:22:56.845 --> 00:22:57.502
 objections.
 
-00:21:37.690 --> 00:21:42.300
+00:22:57.852 --> 00:23:02.620
 In the middle of a question, the client's attorney may suddenly say objection,
 
-00:21:42.300 --> 00:21:45.610
+00:23:02.620 --> 00:23:06.044
 followed by a short legal term like form or speculation.
 
-00:21:45.960 --> 00:21:48.840
+00:23:06.394 --> 00:23:08.613
 Clients often think something has gone wrong.
 
-00:21:49.190 --> 00:21:50.190
+00:23:08.963 --> 00:23:09.987
 It's routine.
 
-00:21:50.540 --> 00:21:54.820
-It's simply the lawyer putting a formal flag on the record to protect the witness.
+00:23:10.337 --> 00:23:14.676
+It's the lawyer putting a formal flag on the record to protect the witness and
 
-00:21:55.170 --> 00:21:59.876
-On our file, that's Attorney Thorne protecting John while Attorney Mercer asks the
+00:23:14.676 --> 00:23:16.289
+preserve the issue for later.
 
-00:21:59.876 --> 00:22:00.450
-questions.
-
-00:22:00.800 --> 00:22:05.267
+00:23:16.639 --> 00:23:20.668
 The key instruction is to stop talking the instant the attorney speaks,
 
-00:22:05.267 --> 00:22:06.400
-even mid-sentence.
+00:23:20.668 --> 00:23:22.655
+even mid-sentence, and then listen.
 
-00:22:06.750 --> 00:22:07.750
-Then listen.
-
-00:22:08.100 --> 00:22:10.773
+00:23:23.005 --> 00:23:25.892
 Most of the time, in about 95 percent of cases,
 
-00:22:10.773 --> 00:22:15.380
-the lawyer states the objection and then says the client can go ahead and answer.
+00:23:25.892 --> 00:23:30.745
+the lawyer states the objection and then tells the client they can go ahead and
 
-00:22:15.730 --> 00:22:19.578
-Occasionally, if a question intrudes on private medical or legal rights,
+00:23:30.745 --> 00:23:31.175
+answer.
 
-00:22:19.578 --> 00:22:22.410
+00:23:31.525 --> 00:23:35.556
+Occasionally, if a question intrudes on privileged or private matters,
+
+00:23:35.556 --> 00:23:38.608
 the attorney will instruct the witness not to answer.
 
-00:22:22.760 --> 00:22:26.040
+00:23:38.958 --> 00:23:42.073
 Then the client stays quiet and waits for the next question.
 
-00:22:26.390 --> 00:22:28.630
+00:23:42.423 --> 00:23:45.559
+Explaining this ahead of time prevents panic in the room.
+
+00:23:45.909 --> 00:23:47.615
 That wraps up deposition prep.
 
-00:22:28.980 --> 00:22:31.540
+00:23:47.965 --> 00:23:50.419
 Next, the documents that drive a lawsuit.
 
-00:22:34.090 --> 00:22:36.570
+00:23:52.969 --> 00:23:54.889
 Let's open the litigation toolkit.
 
-00:22:36.920 --> 00:22:38.560
+00:23:55.239 --> 00:23:56.689
 Here's the mindset shift.
 
-00:22:38.910 --> 00:22:42.110
+00:23:57.039 --> 00:23:59.941
 In pre-lit, documents are mostly something we track.
 
-00:22:42.460 --> 00:22:47.621
+00:24:00.291 --> 00:24:05.274
 In litigation, they're evidence, and a missing or misfiled one can put a trial at
 
-00:22:47.621 --> 00:22:47.940
+00:24:05.274 --> 00:24:05.581
 risk.
 
-00:22:48.290 --> 00:22:52.853
-So you need to know the five core documents well enough to spot each one in a file
+00:24:05.931 --> 00:24:10.380
+So you need to know the five core documents well enough to recognize each one in a
 
-00:22:52.853 --> 00:22:53.410
-instantly.
+00:24:10.380 --> 00:24:12.822
+file instantly and know what clock it starts.
 
-00:22:53.760 --> 00:22:55.800
+00:24:13.172 --> 00:24:14.793
 We'll take them one per slide.
 
-00:22:56.150 --> 00:23:00.030
+00:24:15.143 --> 00:24:18.258
 First is the Complaint, which some courts call a Petition.
 
-00:23:00.380 --> 00:23:02.220
-The attorney drafts it.
+00:24:18.608 --> 00:24:20.720
+It's the document that starts the lawsuit.
 
-00:23:02.570 --> 00:23:05.872
+00:24:21.070 --> 00:24:24.424
 It tells what happened, says the defendant was negligent,
 
-00:23:05.872 --> 00:23:07.610
+00:24:24.424 --> 00:24:26.190
 and formally asks for damages.
 
-00:23:07.960 --> 00:23:11.640
-On our file, Attorney Thorne drafted and approved the complaint.
+00:24:26.540 --> 00:24:28.311
+The attorney drafts and signs it.
 
-00:23:11.990 --> 00:23:16.863
-On September 22nd, 2026, you tagged the Litigation Desk paralegal,
+00:24:28.661 --> 00:24:31.741
+Your role is to support it: assemble the filing set,
 
-00:23:16.863 --> 00:23:20.555
-Nadia Brooks, to prepare the filing set around it,
+00:24:31.741 --> 00:24:34.585
+check that names, dates and the court are right,
 
-00:23:20.555 --> 00:23:24.173
-Attorney Thorne signed the set on September 23rd,
+00:24:34.585 --> 00:24:35.829
+and track the filing.
 
-00:23:24.173 --> 00:23:30.227
-and it was e-filed on September 24th, 2026, in the State Court of Riverton County,
+00:24:36.179 --> 00:24:38.269
+Why does the filing date matter so much?
 
-00:23:30.227 --> 00:23:32.590
-Civil Action Number 26-CV-04417.
+00:24:38.619 --> 00:24:43.060
+Because it's the official start of the case, it's the proof that the lawsuit beat
 
-00:23:32.940 --> 00:23:35.420
-Why do you care about that filing date?
+00:24:43.060 --> 00:24:47.281
+the Statute of Limitations, and it starts the clock on serving the defendant.
 
-00:23:35.770 --> 00:23:40.401
-Because it's the kickoff of the whole lawsuit, and it's the date that proves we beat
+00:24:47.631 --> 00:24:50.639
+Record it in the file and on the calendar the same day.
 
-00:23:40.401 --> 00:23:41.890
-the Statute of Limitations.
+00:24:53.189 --> 00:24:57.199
+Second is the Answer, the defense's formal response to the Complaint.
 
-00:23:44.440 --> 00:23:48.600
-Second is the Answer, the defense's formal response to our Complaint.
-
-00:23:48.950 --> 00:23:50.990
+00:24:57.549 --> 00:24:59.405
 Don't be surprised by what's in it.
 
-00:23:51.340 --> 00:23:55.570
+00:24:59.755 --> 00:25:04.755
 The defense will almost always deny liability and list affirmative defenses,
 
-00:23:55.570 --> 00:23:57.740
-often claiming our client was at fault.
+00:25:04.755 --> 00:25:08.374
+often claiming the client was partly or fully at fault.
 
-00:23:58.090 --> 00:24:02.370
-Our file shows exactly that, and this is the liability dispute from today's agenda.
+00:25:08.724 --> 00:25:13.414
+Common ones are comparative negligence, meaning the client shares the blame,
 
-00:24:02.720 --> 00:24:07.400
-On November 12th, 2026, Attorney Grant Mercer filed Robert Smith's Answer.
+00:25:13.414 --> 00:25:16.932
+causation, meaning the injuries came from something else,
 
-00:24:07.750 --> 00:24:10.470
-It denies the claim and pleads three defenses.
+00:25:16.932 --> 00:25:21.190
+like an old condition or a gap in treatment, and failure to mitigate,
 
-00:24:10.820 --> 00:24:15.201
-Comparative negligence: the Escape entered the all-way stop out of turn,
+00:25:21.190 --> 00:25:24.831
+meaning the client didn't take reasonable steps to recover.
 
-00:24:15.201 --> 00:24:16.540
-and John was unbelted.
+00:25:25.181 --> 00:25:27.591
+This is where a liability dispute takes shape.
 
-00:24:16.890 --> 00:24:22.610
-Causation: the gap in treatment, and an MRI the defense calls degenerative.
+00:25:27.941 --> 00:25:30.757
+The principle is to read the Answer as a road map.
 
-00:24:22.960 --> 00:24:26.280
-And failure to mitigate: the disruption in John's care.
+00:25:31.107 --> 00:25:34.726
+Each defense tells you what the other side plans to fight about,
 
-00:24:26.630 --> 00:24:28.710
-Read the Answer as a road map.
+00:25:34.726 --> 00:25:38.062
+and therefore what evidence you need to gather or preserve.
 
-00:24:29.060 --> 00:24:33.100
-It tells you what the defense will fight about, so you know what evidence to gather.
+00:25:38.412 --> 00:25:41.558
+Make a simple list: each defense, and the records,
 
-00:24:33.450 --> 00:24:39.103
-Here, the file already points the way: the doorbell video showing the Escape stopped
+00:25:41.558 --> 00:25:44.577
+photos, video, data or witnesses that answer it.
 
-00:24:39.103 --> 00:24:44.420
-and Smith rolling through, the Escape's event data recorder showing John's belt
+00:25:44.927 --> 00:25:47.999
+Then share it with the attorney, who decides the strategy.
 
-00:24:44.420 --> 00:24:49.939
-buckled, and the MRI reading of no significant degenerative change at the adjacent
+00:25:48.349 --> 00:25:52.467
+You'll work exactly this kind of list on the John Doe file in the practice.
 
-00:24:49.939 --> 00:24:50.410
-levels.
+00:25:52.817 --> 00:25:57.147
+The sooner the evidence is identified, the less likely it is to disappear.
 
-00:24:52.960 --> 00:24:57.160
-Third are Interrogatories, and you've already met them in the discovery phase.
+00:25:59.697 --> 00:26:04.005
+Third are Interrogatories, written questions from one side to the other,
 
-00:24:57.510 --> 00:25:00.802
-They're written questions from one side to the other,
+00:26:04.005 --> 00:26:05.201
+answered under oath.
 
-00:25:00.802 --> 00:25:04.590
-answered under oath, with a strict deadline, usually 30 days.
+00:26:05.551 --> 00:26:08.299
+They come with a strict deadline, often 30 days,
 
-00:25:04.940 --> 00:25:07.581
+00:26:08.299 --> 00:26:11.333
+though you always confirm it under the court's rules.
+
+00:26:11.683 --> 00:26:14.384
 That's why the slide calls them the deadline clock,
 
-00:25:07.581 --> 00:25:09.860
-and the clock starts the moment they arrive.
+00:26:14.384 --> 00:26:16.873
+and the clock starts the moment they're served,
 
-00:25:10.210 --> 00:25:16.370
-On our file, Robert Smith's defense served 25 interrogatories on John on December
+00:26:16.873 --> 00:26:19.256
+not when someone gets around to reading them.
 
-00:25:16.370 --> 00:25:17.130
-1st, 2026.
+00:26:19.606 --> 00:26:22.017
+The principle is to calendar on arrival.
 
-00:25:17.480 --> 00:25:22.120
-Because they came by mail, the responses are due on January 4th, 2027.
+00:26:22.367 --> 00:26:25.399
+Log the date of service, calculate the response date,
 
-00:25:22.470 --> 00:25:25.910
-We'll walk through that math when we get to deadline calculations.
+00:26:25.399 --> 00:26:28.489
+add reminder dates ahead of it, and tell the attorney.
 
-00:25:26.260 --> 00:25:29.700
-So the right move isn't to set the set aside for later.
+00:26:28.839 --> 00:26:32.743
+Then get the client scheduled for a Discovery Intake Meeting right away.
 
-00:25:30.050 --> 00:25:34.869
-As soon as it arrives, get John scheduled to work through the answers in a Discovery
+00:26:33.093 --> 00:26:34.544
+Waiting is the mistake.
 
-00:25:34.869 --> 00:25:35.730
-Intake Meeting.
+00:26:34.894 --> 00:26:39.225
+Answers drafted in a rush are where errors creep in, and those errors are sworn.
 
-00:25:36.080 --> 00:25:39.600
-The earlier you start, the more time there is to get the answers right.
+00:26:39.575 --> 00:26:44.247
+Late answers can lead to motions, court orders and penalties against the client.
 
-00:25:42.150 --> 00:25:44.430
+00:26:44.597 --> 00:26:48.985
+The earlier you start, the more time there is to get the answers right and to the
+
+00:26:48.985 --> 00:26:51.423
+attorney for review well before the deadline.
+
+00:26:53.973 --> 00:26:55.872
 Fourth are Requests for Production.
 
-00:25:44.780 --> 00:25:48.585
+00:26:56.222 --> 00:27:00.089
 Where interrogatories ask questions, these ask for things:
 
-00:25:48.585 --> 00:25:52.980
-medical records, payroll logs, photos, even social media downloads.
+00:27:00.089 --> 00:27:04.755
+medical records, payroll records, photos, even social media downloads.
 
-00:25:53.330 --> 00:25:55.770
+00:27:05.105 --> 00:27:06.791
 This one lands squarely on you.
 
-00:25:56.120 --> 00:25:59.640
-You're responsible for gathering every single item requested.
+00:27:07.141 --> 00:27:10.319
+You're responsible for gathering every item requested.
 
-00:25:59.990 --> 00:26:04.230
-On our file, the same December 1st packet carried 30 of them.
+00:27:10.669 --> 00:27:13.016
+The best practice is to work line by line.
 
-00:26:04.580 --> 00:26:07.989
-In practice, that means working through the requests line by line,
+00:27:13.366 --> 00:27:16.065
+Build a simple tracking list from the requests,
 
-00:26:07.989 --> 00:26:11.037
-checking what the file already holds from the pre-lit work,
+00:27:16.065 --> 00:27:19.223
+note what the file already holds from the pre-lit work,
 
-00:26:11.037 --> 00:26:13.620
-and chasing down the rest, so nothing gets missed.
+00:27:19.223 --> 00:27:22.497
+and chase down the rest in writing, with follow-up dates.
 
-00:26:13.970 --> 00:26:17.490
-And remember, these documents become evidence in the case.
+00:27:22.847 --> 00:27:25.888
+Never hand over anything without the attorney's review,
 
-00:26:17.840 --> 00:26:22.715
-What we hand over, and how completely, matters just as much as the client's written
+00:27:25.888 --> 00:27:28.265
+because some requests may be objectionable.
 
-00:26:22.715 --> 00:26:25.240
-answers, and it's all due on the same date.
+00:27:28.615 --> 00:27:31.389
+And remember that what we produce becomes evidence.
 
-00:26:27.790 --> 00:26:33.070
-The fifth document is the one to fear the most: Requests for Admission, or RFAs.
+00:27:31.739 --> 00:27:34.953
+An incomplete production can lead to motions to compel,
 
-00:26:33.420 --> 00:26:36.685
-These are statements the other side has to either admit or deny,
+00:27:34.953 --> 00:27:37.349
+and records left out may be barred later.
 
-00:26:36.685 --> 00:26:38.980
+00:27:37.699 --> 00:27:41.539
+Getting it right matters just as much as the client's written answers.
+
+00:27:44.089 --> 00:27:49.039
+The fifth document is the one to fear most: Requests for Admission, or RFAs.
+
+00:27:49.389 --> 00:27:53.249
+These are statements the other side asks you to either admit or deny,
+
+00:27:53.249 --> 00:27:55.767
 something like, admit that you were speeding.
 
-00:26:39.330 --> 00:26:40.930
+00:27:56.117 --> 00:27:57.291
 Here's the danger.
 
-00:26:41.280 --> 00:26:45.949
-If RFAs aren't answered by the deadline, they can be deemed admitted,
+00:27:57.641 --> 00:28:00.866
+In many courts, if RFAs aren't answered by the deadline,
 
-00:26:45.949 --> 00:26:48.520
-meaning the court treats them as true.
+00:28:00.866 --> 00:28:05.359
+they can be deemed admitted, meaning the court treats them as true without any
 
-00:26:48.870 --> 00:26:56.310
-Our file has 15 of them, served December 1st, 2026, and due January 4th, 2027.
+00:28:05.359 --> 00:28:05.705
+proof.
 
-00:26:56.660 --> 00:26:59.358
-Now think about the defenses in Smith's Answer,
+00:28:06.055 --> 00:28:07.420
+Think about what that means.
 
-00:26:59.358 --> 00:27:01.540
-like the claim that John was unbelted.
+00:28:07.770 --> 00:28:11.099
+A statement that goes to the heart of a liability defense,
 
-00:27:01.890 --> 00:27:04.508
-If a statement along those lines went unanswered,
+00:28:11.099 --> 00:28:15.632
+such as fault for the crash, could be established simply because a response was
 
-00:27:04.508 --> 00:27:08.730
-John could be treated as having admitted it simply because a response was late.
+00:28:15.632 --> 00:28:15.919
+late.
 
-00:27:09.080 --> 00:27:10.440
-That can end a case.
+00:28:16.269 --> 00:28:19.789
+That can end a case, and it's a classic source of malpractice claims.
 
-00:27:10.790 --> 00:27:14.710
-It's why RFAs get special priority in the KPIs coming up.
+00:28:20.139 --> 00:28:22.955
+So when RFAs arrive, treat them as urgent.
 
-00:27:15.060 --> 00:27:17.620
-When you see one, treat it as urgent.
+00:28:23.305 --> 00:28:27.060
+Calendar the deadline immediately, tell the attorney the same day,
 
-00:27:20.170 --> 00:27:24.490
+00:28:27.060 --> 00:28:29.961
+and track the draft responses until they're served.
+
+00:28:30.311 --> 00:28:34.322
+That's why RFAs get special priority in the KPIs coming up.
+
+00:28:36.872 --> 00:28:41.331
 Now that you know the documents, let's look at the processes you'll run every week.
 
-00:27:24.840 --> 00:27:28.480
+00:28:41.681 --> 00:28:45.307
 Court procedures are rigid, so these have to become routine.
 
-00:27:28.830 --> 00:27:31.430
+00:28:45.657 --> 00:28:47.791
 Process one is service of process.
 
-00:27:31.780 --> 00:27:35.576
+00:28:48.141 --> 00:28:51.979
 Filing means nothing until the defendant is legally notified,
 
-00:27:35.576 --> 00:27:37.940
+00:28:51.979 --> 00:28:54.370
 so you manage service like a pipeline.
 
-00:27:38.290 --> 00:27:42.983
+00:28:54.720 --> 00:28:59.451
 The flowchart shows the steps: get the summons issued and signed by the clerk,
 
-00:27:42.983 --> 00:27:48.036
+00:28:59.451 --> 00:29:04.546
 assign a process server and send the papers, follow up every few days while watching
 
-00:27:48.036 --> 00:27:52.909
-for a defendant who's dodging, and file proof of service once the affidavit comes
+00:29:04.546 --> 00:29:09.519
+for a defendant who's dodging, and file proof of service once the signed affidavit
 
-00:27:52.909 --> 00:27:53.210
-back.
+00:29:09.519 --> 00:29:10.187
+comes back.
 
-00:27:53.560 --> 00:27:58.976
-On our file, the clerk issued the summons when the complaint was filed on September
+00:29:10.537 --> 00:29:13.977
+A case can stall on day one if nobody owns this pipeline,
 
-00:27:58.976 --> 00:28:04.000
-24th, Allied Process Services took the papers, and the affidavit was filed on
+00:29:13.977 --> 00:29:17.235
+and most courts set a deadline for completing service.
 
-00:28:04.000 --> 00:28:05.240
-October 16th, 2026.
+00:29:17.585 --> 00:29:19.996
+Process two is e-filing and docketing.
 
-00:28:05.590 --> 00:28:08.750
-As you'll see shortly, Smith didn't make it easy.
-
-00:28:09.100 --> 00:28:11.020
-Process two is docketing.
-
-00:28:11.370 --> 00:28:15.170
+00:29:20.346 --> 00:29:23.994
 Every filing in the case, from either side, creates a docket entry.
 
-00:28:15.520 --> 00:28:19.800
-Check the docket yourself every week, and don't rely only on email.
+00:29:24.344 --> 00:29:28.973
+Check the docket yourself every week, and don't rely only on email notices.
 
-00:28:20.150 --> 00:28:23.121
+00:29:29.323 --> 00:29:32.354
 If a Motion to Dismiss notice lands in your spam folder,
 
-00:28:23.121 --> 00:28:25.190
+00:29:32.354 --> 00:29:34.465
 the clock is still running against you.
 
-00:28:27.740 --> 00:28:31.420
+00:29:34.815 --> 00:29:38.548
+When you find something new, save it, calendar it and tell the attorney.
+
+00:29:41.098 --> 00:29:44.405
 The third weekly process is subpoenas to third parties.
 
-00:28:31.770 --> 00:28:37.039
-Sometimes a hospital, a phone company, or an employer simply won't release records
+00:29:44.755 --> 00:29:49.911
+Sometimes a hospital, a phone company or an employer simply won't release records
 
-00:28:37.039 --> 00:28:37.810
-voluntarily.
+00:29:49.911 --> 00:29:52.840
+voluntarily, even with a signed authorization.
 
-00:28:38.160 --> 00:28:40.760
-A subpoena gives us the power to require it.
+00:29:53.190 --> 00:29:56.305
+A subpoena gives us the legal power to require it.
 
-00:28:41.110 --> 00:28:43.150
+00:29:56.655 --> 00:29:58.127
 The flow has four steps.
 
-00:28:43.500 --> 00:28:47.930
+00:29:58.477 --> 00:30:02.484
 First, you draft the court-approved form, the Subpoena Duces Tecum,
 
-00:28:47.930 --> 00:28:49.980
-a command to produce documents.
+00:30:02.484 --> 00:30:04.877
+which is a command to produce documents.
 
-00:28:50.330 --> 00:28:54.650
-Second, before it goes to the third party, a copy goes to the defense attorney.
+00:30:05.227 --> 00:30:07.744
+The attorney reviews and signs or approves it.
 
-00:28:55.000 --> 00:28:59.080
-Most states require advance notice, typically 5 to 10 days.
+00:30:08.094 --> 00:30:12.531
+Second, before it goes to the third party, a copy goes to opposing counsel.
 
-00:28:59.430 --> 00:29:02.430
-On our file, that copy would go to Attorney Mercer.
+00:30:12.881 --> 00:30:18.343
+Most states require advance notice, often 5 to 10 days, so check your local rules.
 
-00:29:02.780 --> 00:29:07.420
-Third, a process server formally delivers it to the facility's Registered Agent.
+00:30:18.693 --> 00:30:22.810
+Skipping that notice can get the subpoena thrown out and the records excluded.
 
-00:29:07.770 --> 00:29:10.610
+00:30:23.160 --> 00:30:28.443
+Third, a process server formally delivers it to the facility's Registered Agent or
+
+00:30:28.443 --> 00:30:29.603
+records custodian.
+
+00:30:29.953 --> 00:30:32.214
 And fourth, don't just wait for the records.
 
-00:29:10.960 --> 00:29:15.435
+00:30:32.564 --> 00:30:37.721
 Call the facility's legal or records department about 5 days before the deadline to
 
-00:29:15.435 --> 00:29:18.400
-make sure the records are really being pulled together.
+00:30:37.721 --> 00:30:39.647
+confirm they're being gathered.
 
-00:29:18.750 --> 00:29:23.104
-That follow-up call is often what makes the difference between records that arrive
+00:30:39.997 --> 00:30:44.820
+That follow-up call is often the difference between records that arrive on time and
 
-00:29:23.104 --> 00:29:24.910
-on time and a deadline that slips.
+00:30:44.820 --> 00:30:46.098
+a deadline that slips.
 
-00:29:27.460 --> 00:29:31.689
+00:30:48.648 --> 00:30:53.158
 Good litigation work depends on a clean file, and these three rules keep it that
 
-00:29:31.689 --> 00:29:31.900
+00:30:53.158 --> 00:30:53.384
 way.
 
-00:29:32.250 --> 00:29:36.810
+00:30:53.734 --> 00:30:57.083
 Rule one: once suit is filed, keep pre-lit and lit separate.
 
-00:29:37.160 --> 00:29:40.100
+00:30:57.433 --> 00:31:00.920
 Give the litigation side its own folders for pleadings,
 
-00:29:40.100 --> 00:29:42.880
-discovery sent and received, motions, and subpoenas.
+00:31:00.920 --> 00:31:04.153
+discovery sent and received, motions and subpoenas.
 
-00:29:43.230 --> 00:29:47.832
-On our file, that split belongs at the moment the status changed to Litigation,
+00:31:04.503 --> 00:31:09.443
+Mixing months of adjuster letters in with court filings is how a deadline-bearing
 
-00:29:47.832 --> 00:29:52.550
-so months of pre-lit letters with Keystone never get mixed in with court filings.
+00:31:09.443 --> 00:31:11.394
+document gets buried and missed.
 
-00:29:52.900 --> 00:29:56.380
+00:31:11.744 --> 00:31:14.603
 Rule two: treat the Scheduling Order like the Bible.
 
-00:29:56.730 --> 00:30:02.210
-Ours was entered on December 10th, 2026, at the Case Management Conference.
+00:31:14.953 --> 00:31:19.998
+The court issues it early in the case, and it sets the dates everything else hangs
 
-00:30:02.560 --> 00:30:07.331
-It sets the plaintiff's expert disclosure for March 15th,
+00:31:19.998 --> 00:31:23.258
+on, such as expert disclosures, the end of discovery,
 
-00:30:07.331 --> 00:30:13.274
-2027, mediation completed by March 31st, discovery closing on May 28th,
+00:31:23.258 --> 00:31:24.489
+mediation and trial.
 
-00:30:13.274 --> 00:30:17.040
-and a trial calendar of September 13th, 2027.
+00:31:24.839 --> 00:31:29.812
+Put it at the front of the file, and enter every date on the master calendar with
 
-00:30:17.390 --> 00:30:21.839
-Print it, put it on the front of the file, and enter every date on the master
+00:31:29.812 --> 00:31:31.900
+warnings at 30, 14 and 7 days out.
 
-00:30:21.839 --> 00:30:24.670
-calendar with warnings at 30, 14, and 7 days out.
-
-00:30:25.020 --> 00:30:27.940
+00:31:32.250 --> 00:31:34.725
 Rule three: get every extension in writing.
 
-00:30:28.290 --> 00:30:31.616
-If your attorney agrees on a call to give the defense another week,
+00:31:35.075 --> 00:31:38.684
+If your attorney agrees on a call to give the other side more time,
 
-00:30:31.616 --> 00:30:33.850
-a phone agreement means nothing to the court.
+00:31:38.684 --> 00:31:42.563
+a phone agreement means nothing to the court if there's a dispute later.
 
-00:30:34.200 --> 00:30:36.960
-Send a short confirming email with the new date.
+00:31:42.913 --> 00:31:45.685
+Send a short confirming email with the new date,
 
-00:30:39.510 --> 00:30:42.790
+00:31:45.685 --> 00:31:49.035
+save it to the file, and update the calendar the same day.
+
+00:31:49.385 --> 00:31:52.564
+These three habits protect the client, the attorney and you.
+
+00:31:55.114 --> 00:31:58.634
 Here's how you'll measure your document management, with three habits.
 
-00:30:43.140 --> 00:30:45.620
+00:31:58.984 --> 00:32:01.309
 First, the 48-hour docket rule.
 
-00:30:45.970 --> 00:30:51.142
-Anything that comes in from the court or opposing counsel gets saved into our system
+00:32:01.659 --> 00:32:06.645
+Anything that comes in from the court or opposing counsel gets saved into the case
 
-00:30:51.142 --> 00:30:56.130
-and put on the calendar within 48 hours, so no deadline sits unnoticed in a pile.
+00:32:06.645 --> 00:32:10.171
+management system and put on the calendar within 48 hours.
 
-00:30:56.480 --> 00:31:00.040
-Think of the discovery packet that arrived on our file in December.
+00:32:10.521 --> 00:32:14.895
+The reason is simple: a deadline you don't know about is a deadline you'll miss.
 
-00:31:00.390 --> 00:31:04.030
-It carried a response date that could cost John the case if it slipped.
+00:32:15.245 --> 00:32:19.149
+Documents that sit in a pile or an inbox are how firms get sued.
 
-00:31:04.380 --> 00:31:09.300
-Second, treat Requests for Admission like a structural fire, and you just saw why.
+00:32:19.499 --> 00:32:23.125
+Second, treat Requests for Admission like a structural fire.
 
-00:31:09.650 --> 00:31:14.483
+00:32:23.475 --> 00:32:24.585
+You just saw why.
+
+00:32:24.935 --> 00:32:29.423
 The moment an RFA lands on your desk, the assigned attorney hears about it,
 
-00:31:14.483 --> 00:31:15.450
-that same hour.
+00:32:29.423 --> 00:32:33.852
+that same hour, and the response date goes on the calendar with reminders.
 
-00:31:15.800 --> 00:31:20.040
-On our file, that's Attorney Thorne, and those 15 RFAs.
-
-00:31:20.390 --> 00:31:24.190
+00:32:34.202 --> 00:32:37.573
 Third, review every outstanding subpoena every 10 days.
 
-00:31:24.540 --> 00:31:28.060
-That's your built-in check that third parties are actually complying.
+00:32:37.923 --> 00:32:40.973
+Third parties are slow, and they don't share your deadlines.
 
-00:31:28.410 --> 00:31:32.518
+00:32:41.323 --> 00:32:45.287
+That regular check is your built-in proof that they're actually complying,
+
+00:32:45.287 --> 00:32:48.769
+and it gives you time to escalate to the attorney if they aren't.
+
+00:32:49.119 --> 00:32:53.433
 Together, these three habits turn the rules we just covered into a routine you can
 
-00:31:32.518 --> 00:31:33.570
+00:32:53.433 --> 00:32:54.537
 run without thinking.
 
-00:31:36.120 --> 00:31:38.240
+00:32:57.087 --> 00:32:58.815
 Now we go one level deeper.
 
-00:31:38.590 --> 00:31:40.990
+00:32:59.165 --> 00:33:01.235
 It's not enough to know a document's name.
 
-00:31:41.340 --> 00:31:46.151
+00:33:01.585 --> 00:33:06.366
 A strong litigation case manager knows how each one is built and what can go wrong
 
-00:31:46.151 --> 00:31:46.620
+00:33:06.366 --> 00:33:06.833
 with it.
 
-00:31:46.970 --> 00:31:49.210
+00:33:07.183 --> 00:33:08.953
 So let's take the Complaint apart.
 
-00:31:49.560 --> 00:31:54.339
+00:33:09.303 --> 00:33:13.843
 The attorney handles the legal arguments, and you make sure the facts underneath are
 
-00:31:54.339 --> 00:31:54.680
+00:33:13.843 --> 00:33:14.167
 solid.
 
-00:31:55.030 --> 00:31:57.230
+00:33:14.517 --> 00:33:16.288
 The table shows five sections.
 
-00:31:57.580 --> 00:32:02.412
-The caption names the court, the parties, and the case number,
+00:33:16.638 --> 00:33:19.731
+The caption names the court, the parties and the case number.
 
-00:32:02.412 --> 00:32:06.388
-which for us is the State Court of Riverton County,
+00:33:20.081 --> 00:33:23.452
+Jurisdiction explains why this court can decide the case.
 
-00:32:06.388 --> 00:32:11.220
-John Doe versus Robert Smith, Civil Action Number 26-CV-04417.
+00:33:23.802 --> 00:33:26.938
+The factual allegations tell the story of the incident.
 
-00:32:11.570 --> 00:32:15.210
-Jurisdiction explains why the court can decide the case.
+00:33:27.288 --> 00:33:30.936
+The causes of action name the legal claims, such as negligence.
 
-00:32:15.560 --> 00:32:18.600
-The factual allegations tell the story of the crash.
+00:33:31.286 --> 00:33:34.443
+And the prayer for relief is the request for compensation.
 
-00:32:18.950 --> 00:32:21.710
-The causes of action name the legal claims.
+00:33:34.793 --> 00:33:38.143
+Before it goes to the attorney for signature, run three checks.
 
-00:32:22.060 --> 00:32:24.980
-And the prayer for relief is the demand for compensation.
+00:33:38.493 --> 00:33:43.527
+Is the filing date safely inside the Statute of Limitations, with margin to spare?
 
-00:32:25.330 --> 00:32:28.250
-Before it goes for signature, run three checks.
+00:33:43.877 --> 00:33:48.427
+Is the defendant's exact legal name verified, through the Secretary of State,
 
-00:32:28.600 --> 00:32:32.320
-Is the filing date safely inside the Statute of Limitations?
+00:33:48.427 --> 00:33:50.555
+property records or vehicle records?
 
-00:32:32.670 --> 00:32:37.075
-Is the defendant's legal name verified through the Secretary of State or property
+00:33:50.905 --> 00:33:55.296
+Suing the wrong person, or an individual when the owner is really a business,
 
-00:32:37.075 --> 00:32:37.510
-records?
+00:33:55.296 --> 00:33:59.289
+can mean a dismissed case and a lost claim if the deadline has passed.
 
-00:32:37.860 --> 00:32:43.974
-In John Doe versus Robert Smith, for example, is the defendant Robert Smith himself,
+00:33:59.639 --> 00:34:04.161
+And if the defendant is a business, have you found its Registered Agent for service?
 
-00:32:43.974 --> 00:32:47.540
-or a business like Robert Smith Enterprises, LLC?
+00:34:04.511 --> 00:34:08.458
+Document each check in the file, so anyone can see it was done and how.
 
-00:32:47.890 --> 00:32:50.290
-Getting that wrong is a costly mistake.
-
-00:32:50.640 --> 00:32:54.517
-And if the defendant is a business, have you found their Registered Agent for
-
-00:32:54.517 --> 00:32:54.920
-service?
-
-00:32:57.470 --> 00:33:00.710
+00:34:11.008 --> 00:34:14.080
 Let's revisit written discovery, from both directions.
 
-00:33:01.060 --> 00:33:05.060
-When a discovery packet arrives from the defense, it can't sit in the inbox.
+00:34:14.430 --> 00:34:18.782
+When a discovery packet arrives from the other side, it can't sit in an inbox.
 
-00:33:05.410 --> 00:33:08.170
+00:34:19.132 --> 00:34:21.713
 It gets broken down and calendared right away.
 
-00:33:08.520 --> 00:33:11.120
+00:34:22.063 --> 00:34:24.303
 The flow shows two things happening at once.
 
-00:33:11.470 --> 00:33:15.121
+00:34:24.653 --> 00:34:27.986
 You calculate the due date, typically 30 days from service,
 
-00:33:15.121 --> 00:33:19.577
-and you pull the client file to see what we already gathered in pre-lit,
+00:34:27.986 --> 00:34:32.109
+and you pull the client file to see what was already gathered in pre-lit,
 
-00:33:19.577 --> 00:33:21.310
-so we don't start from zero.
+00:34:32.109 --> 00:34:36.515
+so you don't start from zero or ask the client for something you already have.
 
-00:33:21.660 --> 00:33:24.952
+00:34:36.865 --> 00:34:40.387
 Then you bring the client in for a discovery intake conference,
 
-00:33:24.952 --> 00:33:27.460
-about an hour, to answer the questions together.
+00:34:40.387 --> 00:34:43.295
+about an hour, to work through the answers together,
 
-00:33:27.810 --> 00:33:30.970
-That's the path John's December 1st packet takes.
+00:34:43.295 --> 00:34:45.867
+and the draft goes to the attorney for review.
 
-00:33:31.320 --> 00:33:32.960
+00:34:46.217 --> 00:34:47.455
 Now flip it around.
 
-00:33:33.310 --> 00:33:38.370
-On our file, we served our own discovery on Smith on December 14th,
+00:34:47.805 --> 00:34:51.111
+Our own discovery to the defendant is just as important,
 
-00:33:38.370 --> 00:33:44.412
-2026, by email, with both sides' consent, so his responses are due January 13th,
+00:34:51.111 --> 00:34:55.598
+because it's how we learn what the other side knows and what money is really
 
-00:33:44.412 --> 00:33:44.790
-2027.
+00:34:55.598 --> 00:34:56.189
+available.
 
-00:33:45.140 --> 00:33:50.060
-When we draft our own interrogatories, the slide names three baseline topics.
+00:34:56.539 --> 00:34:59.497
+When the attorney asks you to draft interrogatories,
 
-00:33:50.410 --> 00:33:53.703
-Insurance coverage, including excess and umbrella limits,
+00:34:59.497 --> 00:35:01.659
+the slide names three baseline topics.
 
-00:33:53.703 --> 00:33:56.130
-so we know what money is really available.
+00:35:02.009 --> 00:35:05.763
+Insurance coverage, including excess and umbrella policies.
 
-00:33:56.480 --> 00:34:00.796
-Whether the defendant was working or running an errand for an employer at the time
+00:35:06.113 --> 00:35:10.519
+Whether the defendant was working or running an errand for an employer at the time,
 
-00:34:00.796 --> 00:34:01.480
-of the crash.
+00:35:10.519 --> 00:35:12.961
+which can bring in another source of coverage.
 
-00:34:01.830 --> 00:34:05.790
-And whether they've hired an investigator to follow or film our client.
+00:35:13.311 --> 00:35:17.045
+And whether they've hired an investigator to follow or film the client.
 
-00:34:08.340 --> 00:34:12.540
+00:35:17.395 --> 00:35:22.344
+Calendar the response date on outgoing discovery too, and follow up if it passes.
+
+00:35:24.894 --> 00:35:28.947
 This slide is about something that sounds simple but isn't: counting days.
 
-00:34:12.890 --> 00:34:17.572
+00:35:29.297 --> 00:35:33.646
 In litigation, being one day late can get a case dismissed with prejudice,
 
-00:34:17.572 --> 00:34:19.850
+00:35:33.646 --> 00:35:35.761
 meaning it can never be filed again.
 
-00:34:20.200 --> 00:34:25.358
-The general rule is that you don't count the day of the event that starts the clock,
+00:35:36.111 --> 00:35:38.927
+So you have to know how legal time is calculated.
 
-00:34:25.358 --> 00:34:27.200
-but you do count the last day.
+00:35:39.277 --> 00:35:43.604
+The general rule in most courts is that you don't count the day of the event that
 
-00:34:27.550 --> 00:34:29.630
+00:35:43.604 --> 00:35:46.168
+starts the clock, but you do count the last day.
+
+00:35:46.518 --> 00:35:51.783
+Many rules also move a deadline that lands on a weekend or court holiday to the next
+
+00:35:51.783 --> 00:35:52.598
+business day.
+
+00:35:52.948 --> 00:35:54.697
 Then watch for the mailbox trap.
 
-00:34:29.980 --> 00:34:33.669
+00:35:55.047 --> 00:35:58.438
 When something is served by mail or electronic portal,
 
-00:34:33.669 --> 00:34:37.700
-many states add 3 days, so always confirm your local rules.
+00:35:58.438 --> 00:36:00.573
+many states add 3 days to respond.
 
-00:34:38.050 --> 00:34:42.166
-The matrix shows the chain: filing starts the clock on service,
+00:36:00.923 --> 00:36:03.867
+Always confirm your local rules, because they differ.
 
-00:34:42.166 --> 00:34:47.394
-service starts the clock on the Answer, discovery starts the clock on responses,
+00:36:04.217 --> 00:36:07.234
+The matrix shows how one event triggers the next:
 
-00:34:47.394 --> 00:34:50.530
-and a motion starts the clock on the opposition.
+00:36:07.234 --> 00:36:11.853
+filing starts the clock on service, service starts the clock on the Answer,
 
-00:34:50.880 --> 00:34:52.880
+00:36:11.853 --> 00:36:16.595
+discovery starts the clock on responses, and a motion starts the clock on the
+
+00:36:16.595 --> 00:36:17.273
+opposition.
+
+00:36:17.623 --> 00:36:19.372
 The ranges vary by court.
 
-00:34:53.230 --> 00:34:56.310
-Here's how our file's configured dates work out.
+00:36:19.722 --> 00:36:23.289
+The best practices are to write the calculation into the file,
 
-00:34:56.660 --> 00:35:05.100
-Filed September 24th, 2026, with service due within 120 days, by January 22nd, 2027.
+00:36:23.289 --> 00:36:28.007
+have a second person or the attorney check it, and calendar reminders ahead of the
 
-00:35:05.450 --> 00:35:10.450
-Smith served October 14th, Answer due November 13th, 2026.
+00:36:28.007 --> 00:36:29.215
+date, not just on it.
 
-00:35:10.800 --> 00:35:15.930
-And discovery mailed December 1st: 30 days plus 3 for mail lands on Sunday,
-
-00:35:15.930 --> 00:35:19.898
-January 3rd, so the responses are due Monday, January 4th,
-
-00:35:19.898 --> 00:35:20.240
-2027.
-
-00:35:22.790 --> 00:35:25.830
+00:36:31.765 --> 00:36:34.603
 What happens when a defendant doesn't want to be found?
 
-00:35:26.180 --> 00:35:27.180
-It's common.
+00:36:34.953 --> 00:36:36.553
+It's more common than you'd think.
 
-00:35:27.530 --> 00:35:32.770
-Some people hide, stop answering the door, or even quit their jobs to avoid service.
+00:36:36.903 --> 00:36:40.157
+Some people move without leaving a forwarding address,
 
-00:35:33.120 --> 00:35:35.825
+00:36:40.157 --> 00:36:44.135
+stop answering the door, or even quit their jobs to avoid service.
+
+00:36:44.485 --> 00:36:47.268
 And if they aren't served by the court's deadline,
 
-00:35:35.825 --> 00:35:38.800
+00:36:47.268 --> 00:36:50.330
 the judge can dismiss the case for Want of Prosecution.
 
-00:35:39.150 --> 00:35:41.190
-Our file is the example.
+00:36:50.680 --> 00:36:54.840
+So you need a protocol, and you start it early, not when the deadline is close.
 
-00:35:41.540 --> 00:35:47.665
-Allied Process Services tried Robert Smith at the address on the police report,
+00:36:55.190 --> 00:36:59.420
+Log every failed attempt with the date, time and what the server learned,
 
-00:35:47.665 --> 00:35:51.309
-118 Larkspur Lane, on October 1st, 5th and 8th,
+00:36:59.420 --> 00:37:02.955
+because those notes may later support a request to the court.
 
-00:35:51.309 --> 00:35:54.100
-2026, and all three attempts failed.
-
-00:35:54.450 --> 00:35:56.770
-A neighbor said he had moved in August.
-
-00:35:57.120 --> 00:35:58.840
-So the protocol kicked in.
-
-00:35:59.190 --> 00:36:03.953
+00:37:03.305 --> 00:37:08.281
 Step one on the flowchart is a skip trace, a background search to find where someone
 
-00:36:03.953 --> 00:36:05.030
+00:37:08.281 --> 00:37:09.407
 actually lives now.
 
-00:36:05.380 --> 00:36:11.290
-TraceLine Investigations ran it on October 9th and found Smith at 4410 Quarry Ridge
+00:37:09.757 --> 00:37:14.642
+Step two is varying the server's hours, trying early morning, evening and weekends.
 
-00:36:11.290 --> 00:36:12.500
-Court, Millbrook.
+00:37:14.992 --> 00:37:19.899
+And if those fail, the attorney can ask the court to allow alternative service,
 
-00:36:12.850 --> 00:36:17.010
-Allied served him personally on October 14th, 2026.
+00:37:19.899 --> 00:37:24.123
+like posting on the door, mail, or in some courts even social media.
 
-00:36:17.360 --> 00:36:21.338
-Because the skip trace worked, we never needed the later steps:
+00:37:24.473 --> 00:37:29.065
+You'll see on the John Doe file in the practice how a skip trace found a defendant
 
-00:36:21.338 --> 00:36:25.506
-varying the server's hours to early morning, evening and weekends,
+00:37:29.065 --> 00:37:29.849
+who had moved.
 
-00:36:25.506 --> 00:36:29.169
-and finally asking the court to allow alternative service,
+00:37:30.199 --> 00:37:32.332
+Keep the attorney informed at each step.
 
-00:36:29.169 --> 00:36:32.200
-like social media, posting on the door, or mail.
-
-00:36:34.750 --> 00:36:37.930
+00:37:34.882 --> 00:37:38.157
 Let's take a closer look at the Subpoena Duces Tecum,
 
-00:36:37.930 --> 00:36:41.710
+00:37:38.157 --> 00:37:42.050
 our tool for making reluctant third parties hand over evidence.
 
-00:36:42.060 --> 00:36:44.700
+00:37:42.400 --> 00:37:44.725
 The biggest mistake is asking for too much.
 
-00:36:45.050 --> 00:36:49.183
+00:37:45.075 --> 00:37:49.513
 A subpoena demanding all records of any kind invites a Motion to Quash,
 
-00:36:49.183 --> 00:36:52.210
-with the other side calling it a fishing expedition.
+00:37:49.513 --> 00:37:52.763
+with the other side calling it a fishing expedition,
 
-00:36:52.560 --> 00:36:58.000
-The fix is to be narrow: exactly which records, about which person, for which dates.
+00:37:52.763 --> 00:37:55.763
+and the delay can cost you a discovery deadline.
 
-00:36:58.350 --> 00:37:02.021
+00:37:56.113 --> 00:38:00.136
+The principle is to be narrow and precise: exactly which records,
+
+00:38:00.136 --> 00:38:02.364
+about which person, for which dates.
+
+00:38:02.714 --> 00:38:06.609
 The slide's sample wording, limited to emergency room records,
 
-00:37:02.021 --> 00:37:05.100
+00:38:06.609 --> 00:38:09.876
 triage notes and imaging for the accident date only,
 
-00:37:05.100 --> 00:37:05.870
+00:38:09.876 --> 00:38:10.693
 is the model.
 
-00:37:06.220 --> 00:37:11.580
-On our file, the accident date in a request like that would be February 6th, 2026.
+00:38:11.043 --> 00:38:15.461
+A narrow request is easier to defend, faster for the facility to fill,
 
-00:37:11.930 --> 00:37:14.610
+00:38:15.461 --> 00:38:18.744
+and protects the client's unrelated private history.
+
+00:38:19.094 --> 00:38:21.739
 The workflow ties back to what we covered earlier.
 
-00:37:14.960 --> 00:37:18.240
-Draft the form with the precise list attached as Exhibit A.
+00:38:22.089 --> 00:38:25.478
+Draft the form with the precise list attached as Exhibit A,
 
-00:37:18.590 --> 00:37:22.310
-Give the defense its copy before the third party gets theirs.
+00:38:25.478 --> 00:38:27.316
+and get the attorney's approval.
 
-00:37:22.660 --> 00:37:27.625
+00:38:27.666 --> 00:38:31.591
+Give opposing counsel its copy before the third party gets theirs.
+
+00:38:31.941 --> 00:38:36.879
 Have the process server personally deliver it to the records custodian or Registered
 
-00:37:27.625 --> 00:37:27.980
+00:38:36.879 --> 00:38:37.232
 Agent.
 
-00:37:28.330 --> 00:37:30.410
+00:38:37.582 --> 00:38:39.267
 And don't forget the invoice check.
 
-00:37:30.760 --> 00:37:36.267
-Facilities charge for copies, so track, pay and process those invoices right away to
+00:38:39.617 --> 00:38:44.672
+Facilities charge for copies, so track, pay and log those invoices right away to
 
-00:37:36.267 --> 00:37:37.840
+00:38:44.672 --> 00:38:46.188
 keep the request moving.
 
-00:37:40.390 --> 00:37:43.670
+00:38:48.738 --> 00:38:51.490
 Remember the rule about separating pre-lit from lit?
 
-00:37:44.020 --> 00:37:46.300
+00:38:51.840 --> 00:38:53.803
 This slide shows what that looks like.
 
-00:37:46.650 --> 00:37:48.490
-The point is uniformity.
+00:38:54.153 --> 00:38:56.009
+The principle is uniformity.
 
-00:37:48.840 --> 00:37:52.886
+00:38:56.359 --> 00:39:00.360
 If every litigation file across the firm is set up the same way,
 
-00:37:52.886 --> 00:37:56.680
-anyone can open any file and find what they need in seconds.
+00:39:00.360 --> 00:39:04.112
+anyone can open any file and find what they need in seconds,
 
-00:37:57.030 --> 00:38:00.150
-And this structure goes in place the moment a lawsuit is filed.
+00:39:04.112 --> 00:39:08.113
+whether you're out sick, on vacation, or the file changes hands.
 
-00:38:00.500 --> 00:38:04.980
-The master folder carries the client's name, so for us, Doe, John.
+00:39:08.463 --> 00:39:13.157
+And this structure goes in place the moment a lawsuit is filed, not months later.
 
-00:38:05.330 --> 00:38:09.090
+00:39:13.507 --> 00:39:17.027
+The master folder carries the client's last name and first name.
+
+00:39:17.377 --> 00:39:21.025
 Under it are five sub-folders that follow the life of the case.
 
-00:38:09.440 --> 00:38:12.496
-Pleadings holds the filed Complaint, the summons,
+00:39:21.375 --> 00:39:26.211
+Pleadings holds the filed Complaint, the summons and the Answer with its affirmative
 
-00:38:12.496 --> 00:38:15.240
-and Smith's Answer and affirmative defenses.
+00:39:26.211 --> 00:39:26.729
+defenses.
 
-00:38:15.590 --> 00:38:19.150
-Service documents holds Allied's Affidavit of Service.
+00:39:27.079 --> 00:39:30.855
+Service documents holds the executed Affidavit of Service.
 
-00:38:19.500 --> 00:38:23.895
-Then discovery gets two folders, one for what we sent the defense,
+00:39:31.205 --> 00:39:36.344
+Discovery gets two folders, one for what we sent the defendant and one for what they
 
-00:38:23.895 --> 00:38:27.758
-like our December 14th set, and one for what they sent us,
+00:39:36.344 --> 00:39:39.525
+sent us, along with the client's verified responses.
 
-00:38:27.758 --> 00:38:32.220
-like the December 1st packet, along with John's verified responses.
-
-00:38:32.570 --> 00:38:36.130
+00:39:39.875 --> 00:39:43.139
 And subpoenas holds each subpoena with its proof of service.
 
-00:38:36.480 --> 00:38:39.880
-Notice how the folders mirror the processes we've discussed.
+00:39:43.489 --> 00:39:46.848
+Name every file clearly, with the document and the date,
 
-00:38:40.230 --> 00:38:44.390
+00:39:46.848 --> 00:39:48.887
+and save it as soon as it arrives.
+
+00:39:49.237 --> 00:39:53.311
 File as you go, and the structure does a lot of the organizing for you.
 
-00:38:46.940 --> 00:38:50.598
+00:39:55.861 --> 00:39:59.848
 Let's wrap up the litigation section with three advanced KPIs,
 
-00:38:50.598 --> 00:38:55.140
+00:39:59.848 --> 00:40:04.800
 the standards that separate a solid litigation case manager from a great one.
 
-00:38:55.490 --> 00:38:57.490
+00:40:05.150 --> 00:40:06.899
 The first is zero defaults.
 
-00:38:57.840 --> 00:39:02.490
+00:40:07.249 --> 00:40:12.529
 No discovery or motion deadline ever passes without either a filed response or a
 
-00:39:02.490 --> 00:39:05.280
+00:40:12.529 --> 00:40:15.697
 signed, written extension from opposing counsel.
 
-00:39:05.630 --> 00:39:11.794
-On our file, that means January 4th, 2027 is not negotiable unless Attorney Mercer
+00:40:16.047 --> 00:40:20.291
+A default can mean deemed admissions, barred evidence or a dismissed case,
 
-00:39:11.794 --> 00:39:14.350
-signs off on more time in writing.
+00:40:20.291 --> 00:40:22.298
+and there's no fixing it afterward.
 
-00:39:14.700 --> 00:39:17.700
+00:40:22.648 --> 00:40:25.293
 The second is the 14-day service milestone.
 
-00:39:18.050 --> 00:39:22.939
+00:40:25.643 --> 00:40:30.148
 If a defendant still hasn't been served 14 days after the process server received
 
-00:39:22.939 --> 00:39:24.810
+00:40:30.148 --> 00:40:31.873
 the packet, don't keep waiting.
 
-00:39:25.160 --> 00:39:28.000
-Run a skip trace and update your attorney.
+00:40:32.223 --> 00:40:34.548
+Order a skip trace and update your attorney.
 
-00:39:28.350 --> 00:39:31.750
-That's the same move that found Robert Smith in Millbrook.
+00:40:34.898 --> 00:40:38.439
+Time spent hoping is time lost against the service deadline.
 
-00:39:32.100 --> 00:39:34.460
+00:40:38.789 --> 00:40:40.944
 The third is the clean discovery check.
 
-00:39:34.810 --> 00:39:39.142
+00:40:41.294 --> 00:40:45.795
 Before a draft response goes to your attorney, every blank is filled in and a
 
-00:39:39.142 --> 00:39:41.730
+00:40:45.795 --> 00:40:48.483
 signature-ready verification page is attached.
 
-00:39:42.080 --> 00:39:46.360
-Your attorney's review time should go to substance, not to chasing missing pieces.
+00:40:48.833 --> 00:40:53.050
+Your attorney's review time is expensive, and it should go to substance,
 
-00:39:48.910 --> 00:39:53.030
+00:40:53.050 --> 00:40:54.807
+not to chasing missing pieces.
+
+00:40:55.157 --> 00:40:57.845
+Track these three across your caseload every week.
+
+00:41:00.395 --> 00:41:03.957
 Now the second part of today, property damage in litigation.
 
-00:39:53.380 --> 00:39:56.297
-When someone's negligence damages a house or a car,
+00:41:04.307 --> 00:41:08.018
+When someone's negligence or intentional act harms property,
 
-00:39:56.297 --> 00:39:59.500
+00:41:08.018 --> 00:41:12.471
+whether that's real estate like a house or personal property like a car,
+
+00:41:12.471 --> 00:41:15.934
 the law tries to make the owner whole again financially.
 
-00:39:59.850 --> 00:40:01.610
+00:41:16.284 --> 00:41:17.500
 That's the key idea.
 
-00:40:01.960 --> 00:40:04.040
+00:41:17.850 --> 00:41:19.343
 The goal isn't a windfall.
 
-00:40:04.390 --> 00:40:07.390
+00:41:19.693 --> 00:41:22.552
 It's putting the person back where they were before the incident.
 
-00:40:07.740 --> 00:40:10.940
+00:41:22.902 --> 00:41:26.230
 The table sorts recoverable damages into three kinds.
 
-00:40:11.290 --> 00:40:15.854
+00:41:26.580 --> 00:41:31.038
 Economic, or special, damages are losses you can put a number on,
 
-00:40:15.854 --> 00:40:20.770
+00:41:31.038 --> 00:41:35.839
 like medical bills, lost wages, lost earning capacity and rehab costs.
 
-00:40:21.120 --> 00:40:25.141
+00:41:36.189 --> 00:41:40.524
 Non-economic, or general, damages are real but harder to measure,
 
-00:40:25.141 --> 00:40:29.348
-like pain and suffering, emotional distress, and loss of consortium,
+00:41:40.524 --> 00:41:44.993
+like pain and suffering, emotional distress and loss of consortium,
 
-00:40:29.348 --> 00:40:31.080
-the strain on relationships.
+00:41:44.993 --> 00:41:47.261
+the strain on close relationships.
 
-00:40:31.430 --> 00:40:36.121
+00:41:47.611 --> 00:41:53.010
 And punitive damages exist to punish especially reckless or intentional conduct and
 
-00:40:36.121 --> 00:40:36.630
-deter it.
+00:41:53.010 --> 00:41:56.848
+deter it, and they're only available in limited situations.
 
-00:40:36.980 --> 00:40:38.140
-Now our file.
+00:41:57.198 --> 00:41:58.649
+Why does this matter to you?
 
-00:40:38.490 --> 00:40:41.624
-John's suit pleads medical specials, lost wages,
+00:41:58.999 --> 00:42:03.390
+Because every category has to be proven, and proof comes from the file:
 
-00:40:41.624 --> 00:40:44.170
-future medical, and pain and suffering.
+00:42:03.390 --> 00:42:07.596
+bills, wage records, estimates, photos and the client's own account.
 
-00:40:44.520 --> 00:40:48.080
-But no property damage is pleaded, because John owns no car.
+00:42:07.946 --> 00:42:10.911
+Also check who actually owns the damaged property.
 
-00:40:48.430 --> 00:40:52.179
-The damaged car is his mother Margaret's 2019 Honda Civic,
+00:42:11.261 --> 00:42:15.101
+The owner is the one with the property claim, and it may not be your client.
 
-00:40:52.179 --> 00:40:55.670
-parked at the curb when the Escape was pushed into it.
+00:42:15.451 --> 00:42:18.203
+You'll see this on the John Doe file in the practice.
 
-00:40:56.020 --> 00:40:59.644
-That's her own claim with Keystone, separate from John's lawsuit,
-
-00:40:59.644 --> 00:41:01.540
-and it's the one we'll value next.
-
-00:41:04.090 --> 00:41:06.450
+00:42:20.753 --> 00:42:22.716
 Knowing the categories is one thing.
 
-00:41:06.800 --> 00:41:10.240
+00:42:23.066 --> 00:42:26.885
 The real fight in a property damage case is usually over the number.
 
-00:41:10.590 --> 00:41:14.790
+00:42:27.235 --> 00:42:30.776
 Courts use set formulas, and the first is the lesser-of rule.
 
-00:41:15.140 --> 00:41:18.181
+00:42:31.126 --> 00:42:34.362
 For personal property like a car, compare two figures:
 
-00:41:18.181 --> 00:41:22.741
+00:42:34.362 --> 00:42:39.216
 the cost to repair, and the drop in value, meaning what it was worth before minus
 
-00:41:22.741 --> 00:41:23.980
+00:42:39.216 --> 00:42:40.534
 what it's worth after.
 
-00:41:24.330 --> 00:41:27.090
+00:42:40.884 --> 00:42:43.423
 The award is usually the smaller of the two.
 
-00:41:27.440 --> 00:41:32.298
-The slide's example is a general one: a car worth five thousand dollars with seven
+00:42:43.773 --> 00:42:48.946
+The slide's example: a car worth five thousand dollars with seven thousand dollars
 
-00:41:32.298 --> 00:41:36.800
-thousand dollars in repairs gets capped at its value and treated as totaled.
+00:42:48.946 --> 00:42:52.669
+in repairs gets capped at its value and treated as totaled.
 
-00:41:37.150 --> 00:41:40.390
-On Margaret's Civic, the question was repair or total.
+00:42:53.019 --> 00:42:56.332
+This is also where insurers apply a total-loss threshold,
 
-00:41:40.740 --> 00:41:44.220
-Keystone valued it at 17,600 dollars.
+00:42:56.332 --> 00:42:59.355
+a percentage of value above which they won't repair.
 
-00:41:44.570 --> 00:41:48.955
-The final repair, including a structural supplement,
+00:42:59.705 --> 00:43:02.926
+Check the rule that applies in your state and in the policy.
 
-00:41:48.955 --> 00:41:53.930
-came to 9,255 dollars, which is 52.6 percent of that value.
+00:43:03.276 --> 00:43:05.495
+Best practices follow from the formula.
 
-00:41:54.280 --> 00:41:58.148
-Our file uses 75 percent of value as the total-loss line,
+00:43:05.845 --> 00:43:10.670
+Get written estimates, save every supplement, and keep a pre-loss valuation in the
 
-00:41:58.148 --> 00:42:03.645
-so the Civic was repairable, not a total loss, and Keystone paid the shop for the
+00:43:10.670 --> 00:43:10.965
+file.
 
-00:42:03.645 --> 00:42:04.120
-repair.
+00:43:11.315 --> 00:43:13.491
+Photos from before and after help, too.
 
-00:42:04.470 --> 00:42:08.830
-That's the make-whole principle at work: the owner is restored, not enriched.
+00:43:13.841 --> 00:43:18.598
+And remember the make-whole principle at work: the owner is restored, not enriched.
 
-00:42:11.380 --> 00:42:15.380
+00:43:18.948 --> 00:43:22.532
+Any position the firm takes on value is the attorney's decision.
+
+00:43:25.082 --> 00:43:28.495
 What about something that means far more to the owner than its market price?
 
-00:42:15.730 --> 00:42:20.879
+00:43:28.845 --> 00:43:33.661
 Standard law looks at fair market value, so sentimental value usually doesn't move
 
-00:42:20.879 --> 00:42:21.570
+00:43:33.661 --> 00:43:34.307
 the number.
 
-00:42:21.920 --> 00:42:23.760
+00:43:34.657 --> 00:43:38.689
+That can be hard for a client to hear, so explain it gently and plainly.
+
+00:43:39.039 --> 00:43:40.447
 There's a narrow exception.
 
-00:42:24.110 --> 00:42:27.839
+00:43:40.797 --> 00:43:44.912
 Some jurisdictions allow extra recovery when an item has a unique,
 
-00:42:27.839 --> 00:42:32.584
+00:43:44.912 --> 00:43:50.149
 special value to its owner, but you have to show the defendant knew about that value
 
-00:42:32.584 --> 00:42:35.070
+00:43:50.149 --> 00:43:52.893
 before the incident, or acted intentionally.
 
-00:42:35.420 --> 00:42:38.980
-On Margaret's Civic, the open fight isn't sentimental value.
+00:43:53.243 --> 00:43:57.652
+Check the law in your state, and let the attorney decide whether a claim like that
 
-00:42:39.330 --> 00:42:40.850
-It's two other lines.
+00:43:57.652 --> 00:43:58.512
+is worth making.
 
-00:42:41.200 --> 00:42:47.301
-Loss of Use, 2,016 dollars for the days she had no car and no paid rental,
+00:43:58.862 --> 00:44:03.478
+Beyond sentimental value, watch for other lines that often get disputed,
 
-00:42:47.301 --> 00:42:49.280
-which Keystone disputes.
+00:44:03.478 --> 00:44:06.748
+such as loss of use while the owner had no vehicle,
 
-00:42:49.630 --> 00:42:55.230
-And Diminished Value, the value a car still loses after a proper repair:
+00:44:06.748 --> 00:44:11.299
+and diminished value, the value a car loses even after a proper repair.
 
-00:42:55.230 --> 00:43:01.608
-an independent appraisal says 3,600 dollars, and Keystone's 17c formula offers 792
+00:44:11.649 --> 00:44:16.343
+Document the days without a car, the rental costs, and any independent appraisal.
 
-00:43:01.608 --> 00:43:02.230
-dollars.
+00:44:16.693 --> 00:44:21.243
+And remember, any offer or compromise to resolve a property claim needs the
 
-00:43:02.580 --> 00:43:06.153
-Remember, this is Margaret's claim, not part of John's suit,
+00:44:21.243 --> 00:44:22.517
+attorney's authority.
 
-00:43:06.153 --> 00:43:07.940
-and its outcome is still open.
-
-00:43:08.290 --> 00:43:12.170
-Whatever you'd propose to resolve it needs Attorney Thorne's authority.
-
-00:43:14.720 --> 00:43:17.080
+00:44:25.067 --> 00:44:27.008
 That brings us to the end of Day 5.
 
-00:43:17.430 --> 00:43:20.470
-Today we took John Doe's case into litigation.
+00:44:27.358 --> 00:44:29.726
+Today we took a case inside the courthouse.
 
-00:43:20.820 --> 00:43:23.531
-We saw how the rules change once suit is filed,
+00:44:30.076 --> 00:44:33.055
+We saw why the rules change once suit is filed,
 
-00:43:23.531 --> 00:43:28.202
-how Robert Smith was found and served, and how the Answer turned into a liability
+00:44:33.055 --> 00:44:37.428
+how to start a lawsuit cleanly with timely filing and proper service,
 
-00:43:28.202 --> 00:43:30.740
-dispute over the stop sign and the seatbelt.
+00:44:37.428 --> 00:44:41.041
+and how to keep discovery accurate, verified and on time.
 
-00:43:31.090 --> 00:43:35.510
-We prepared for John's deposition, including the stretch when he went missing,
+00:44:41.391 --> 00:44:46.072
+We prepared a client for a deposition, from the file audit to the golden rules,
 
-00:43:35.510 --> 00:43:38.457
-and built your toolkit of core documents, processes,
+00:44:46.072 --> 00:44:50.693
+and built your toolkit of core documents, processes and deadline calculations.
 
-00:43:38.457 --> 00:43:39.250
-and deadlines.
+00:44:51.043 --> 00:44:53.560
+Then we looked at how property damage is valued.
 
-00:43:39.600 --> 00:43:43.040
-Then we saw how the property damage on Margaret's Civic is valued.
-
-00:43:43.390 --> 00:43:47.671
+00:44:53.910 --> 00:44:57.489
 If there's one idea to take away, it's this: in litigation,
 
-00:43:47.671 --> 00:43:49.630
-the calendar is everything.
+00:44:57.489 --> 00:45:00.097
+the calendar and the record are everything.
 
-00:43:49.980 --> 00:43:52.551
-Review your notes on John Doe versus Robert Smith,
+00:45:00.447 --> 00:45:04.376
+Next, you'll put these principles to work on the John Doe file,
 
-00:43:52.551 --> 00:43:54.300
-and thank you for your work today.
+00:45:04.376 --> 00:45:06.185
+John Doe versus Robert Smith.
+
+00:45:06.535 --> 00:45:08.093
+Thank you for your work today.
 

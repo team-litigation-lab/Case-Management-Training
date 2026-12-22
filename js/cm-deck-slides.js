@@ -1680,152 +1680,152 @@ window.CM_DAY_VIDEOS = {
     "title": "Case Management Training — Day 4"
    },
    {
-    "t": 54.3,
+    "t": 53.6,
     "page": 2,
     "title": "Training Agenda"
    },
    {
-    "t": 98.2,
+    "t": 101.1,
     "page": 3,
     "title": "Introducing the Neutral: Expertise & Background"
    },
    {
-    "t": 157.3,
+    "t": 167.6,
     "page": 4,
     "title": "Introducing the Neutral: Assignment & Selection"
    },
    {
-    "t": 227.5,
+    "t": 238.7,
     "page": 5,
     "title": "Introducing the Neutral: Decision-Making Power"
    },
    {
-    "t": 287.6,
+    "t": 302.7,
     "page": 6,
     "title": "Mediation Logistics & Scheduling"
    },
    {
-    "t": 353,
+    "t": 374.2,
     "page": 7,
     "title": "Preparing Mediation Binders: What a Binder Is"
    },
    {
-    "t": 408.4,
+    "t": 431.7,
     "page": 8,
     "title": "Preparing Mediation Binders: The Roadmap for Settlement"
    },
    {
-    "t": 468.8,
+    "t": 493.8,
     "page": 9,
     "title": "Mediation Binder Section 1: Executive Summary"
    },
    {
-    "t": 526.7,
+    "t": 553.5,
     "page": 10,
     "title": "Mediation Binder Section 2: The Mediation Briefs"
    },
    {
-    "t": 583.9,
+    "t": 613.8,
     "page": 11,
     "title": "Mediation Binder Section 3: Core Pleadings"
    },
    {
-    "t": 647,
+    "t": 675.1,
     "page": 12,
     "title": "Mediation Binder Section 4: Key Evidence & Liability Exhibits"
    },
    {
-    "t": 709.7,
+    "t": 739.2,
     "page": 13,
     "title": "Mediation Binder Section 5: Damages, Financials & Experts"
    },
    {
-    "t": 772.4,
+    "t": 807.4,
     "page": 14,
     "title": "Mediation Binder Section 6: Settlement History & Draft Agreements"
    },
    {
-    "t": 839.9,
+    "t": 875.9,
     "page": 15,
     "title": "Quality Assurance and Logistics Auditor"
    },
    {
-    "t": 898.4,
+    "t": 938.3,
     "page": 19,
     "title": "The Anatomy of a Personal Injury Arbitration"
    },
    {
-    "t": 961.3,
+    "t": 1002.7,
     "page": 20,
     "title": "Arbitration: Operational Mindset"
    },
    {
-    "t": 1022.2,
+    "t": 1063.4,
     "page": 21,
     "title": "Arbitration Track 1: Critical Timelines"
    },
    {
-    "t": 1096.2,
+    "t": 1137.3,
     "page": 22,
     "title": "Arbitration Track 2: Logistics & Setup Protocols"
    },
    {
-    "t": 1160.8,
+    "t": 1205.5,
     "page": 23,
     "title": "Boundaries at Hearings: The Golden Rule"
    },
    {
-    "t": 1220.5,
+    "t": 1267,
     "page": 24,
     "title": "Boundaries at Hearings: The UPL Policy"
    },
    {
-    "t": 1281.1,
+    "t": 1330.5,
     "page": 25,
     "title": "Arbitration Binder Section 1: The Arbitration Submissions"
    },
    {
-    "t": 1350.2,
+    "t": 1403,
     "page": 26,
     "title": "Arbitration Binder Section 2: Core Litigation Pleadings"
    },
    {
-    "t": 1399.1,
+    "t": 1454.8,
     "page": 27,
     "title": "Arbitration Binder Section 3: Liability & Biomechanical Evidence"
    },
    {
-    "t": 1459.2,
+    "t": 1514.8,
     "page": 28,
     "title": "Arbitration Binder Section 4: Medical Damages"
    },
    {
-    "t": 1543,
+    "t": 1597.6,
     "page": 29,
     "title": "Arbitration Binder Section 5: The Prior Medical Shield"
    },
    {
-    "t": 1604.7,
+    "t": 1671.5,
     "page": 30,
     "title": "Arbitration Binder Section 6: Economic Losses & Liens"
    },
    {
-    "t": 1666,
+    "t": 1742.5,
     "page": 33,
     "title": "Mediation Bottlenecks: The Compromise Traps"
    },
    {
-    "t": 1730.6,
+    "t": 1809.3,
     "page": 34,
     "title": "Arbitration Bottlenecks: The Trial-Ready Landmines"
    },
    {
-    "t": 1791.1,
+    "t": 1869.8,
     "page": 35,
     "title": "Case Manager Operational Countermeasures"
    },
    {
-    "t": 1847.4,
+    "t": 1927.9,
     "page": 36,
     "title": "Thank You!"
    }
@@ -1842,202 +1842,202 @@ window.CM_DAY_VIDEOS = {
     "title": "Case Management Training — Day 5"
    },
    {
-    "t": 54.1,
+    "t": 61.3,
     "page": 2,
     "title": "Training Agenda"
    },
    {
-    "t": 98.6,
+    "t": 116.2,
     "page": 3,
     "title": "Case Phases: Litigation — Your Tactical Role"
    },
    {
-    "t": 195.8,
+    "t": 216.9,
     "page": 4,
     "title": "Phase 1: Pleadings & Service"
    },
    {
-    "t": 268.1,
+    "t": 288.8,
     "page": 5,
     "title": "Phase 2: Discovery — Interrogatories & RFPs"
    },
    {
-    "t": 336.5,
+    "t": 364.6,
     "page": 6,
     "title": "Phase 2: Deposition Coordination & Preparation"
    },
    {
-    "t": 405.9,
+    "t": 433.7,
     "page": 7,
     "title": "Phase 3: Trial & Mediation Preparation"
    },
    {
-    "t": 474.6,
+    "t": 519.8,
     "page": 8,
     "title": "The Litigation Mindset: Traps & KPIs"
    },
    {
-    "t": 549.3,
+    "t": 598,
     "page": 9,
     "title": "Deposition Prep: The Pre-Deposition Audit"
    },
    {
-    "t": 615,
+    "t": 675.9,
     "page": 10,
     "title": "Discovery Intake Meeting: Pillar 1, De-escalating Anxiety"
    },
    {
-    "t": 676.3,
+    "t": 741.6,
     "page": 11,
     "title": "Pillar 2: Essential Testimony Guidelines"
    },
    {
-    "t": 744.1,
+    "t": 813.4,
     "page": 12,
     "title": "Pillar 3: Dress Code & Professional Demeanor"
    },
    {
-    "t": 801.7,
+    "t": 879.7,
     "page": 13,
     "title": "Silent Traps — Drill A: The “Is That All?” Trap"
    },
    {
-    "t": 861.7,
+    "t": 942.5,
     "page": 14,
     "title": "Silent Traps — Drill B: The Thoughtful Silence"
    },
    {
-    "t": 914.2,
+    "t": 996.9,
     "page": 15,
     "title": "Checklist: The Day Before the Deposition"
    },
    {
-    "t": 981.4,
+    "t": 1065.1,
     "page": 16,
     "title": "What Will the Defense Attorney Ask Me?"
    },
    {
-    "t": 1045.3,
+    "t": 1129.1,
     "page": 17,
     "title": "The 7 Golden Rules for Testifying: Rules 1–3"
    },
    {
-    "t": 1110.8,
+    "t": 1190.9,
     "page": 18,
     "title": "Golden Rules 4 & 5"
    },
    {
-    "t": 1169.8,
+    "t": 1247.5,
     "page": 19,
     "title": "Golden Rules 6 & 7"
    },
    {
-    "t": 1224.4,
+    "t": 1305.1,
     "page": 20,
     "title": "Professional Presentation: Dress Code & Demeanor"
    },
    {
-    "t": 1291.3,
+    "t": 1371.4,
     "page": 21,
     "title": "What Happens When Your Lawyer Objects?"
    },
    {
-    "t": 1353.3,
+    "t": 1432.2,
     "page": 22,
     "title": "Litigation Toolkit: The Complaint / Petition"
    },
    {
-    "t": 1423.6,
+    "t": 1492.4,
     "page": 23,
     "title": "Core Document: The Answer"
    },
    {
-    "t": 1492.2,
+    "t": 1558.9,
     "page": 24,
     "title": "Core Document: Interrogatories"
    },
    {
-    "t": 1541.3,
+    "t": 1613.2,
     "page": 25,
     "title": "Core Document: Requests for Production"
    },
    {
-    "t": 1587,
+    "t": 1663.3,
     "page": 26,
     "title": "Core Document: Requests for Admission"
    },
    {
-    "t": 1639.4,
+    "t": 1716.1,
     "page": 27,
     "title": "Critical Processes 1 & 2: Service and Docketing"
    },
    {
-    "t": 1706.9,
+    "t": 1780.3,
     "page": 28,
     "title": "Critical Process 3: Third-Party Subpoenas"
    },
    {
-    "t": 1766.7,
+    "t": 1847.8,
     "page": 29,
     "title": "The 3 Golden Rules of File Maintenance"
    },
    {
-    "t": 1838.7,
+    "t": 1914.3,
     "page": 30,
     "title": "KPIs for Document Management"
    },
    {
-    "t": 1895.3,
+    "t": 1976.3,
     "page": 31,
     "title": "Deep-Dive: The Complaint / Petition"
    },
    {
-    "t": 1976.7,
+    "t": 2050.2,
     "page": 32,
     "title": "Written Discovery: Interrogatories, RFPs, and RFAs"
    },
    {
-    "t": 2047.5,
+    "t": 2124.1,
     "page": 33,
     "title": "Master Timeline & Deadline Calculations"
    },
    {
-    "t": 2122,
+    "t": 2191,
     "page": 34,
     "title": "The Process Server & Evading Defendant Protocol"
    },
    {
-    "t": 2193.9,
+    "t": 2254.1,
     "page": 35,
     "title": "Subpoena Duces Tecum: Execution Strategy"
    },
    {
-    "t": 2259.6,
+    "t": 2327.9,
     "page": 36,
     "title": "Litigation File Architecture"
    },
    {
-    "t": 2326.1,
+    "t": 2395.1,
     "page": 37,
     "title": "Advanced KPIs for Litigation Case Managers"
    },
    {
-    "t": 2388.1,
+    "t": 2459.6,
     "page": 39,
     "title": "Property Damage: Types of Damages You Can Recover"
    },
    {
-    "t": 2463.3,
+    "t": 2540,
     "page": 40,
     "title": "Calculating the Value: The “Lesser Of” Rule"
    },
    {
-    "t": 2530.6,
+    "t": 2604.3,
     "page": 41,
     "title": "Calculating the Value: Sentimental or Special Value"
    },
    {
-    "t": 2593.9,
+    "t": 2664.3,
     "page": 42,
     "title": "Thank You!"
    }

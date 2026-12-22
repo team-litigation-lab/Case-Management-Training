@@ -16,8 +16,11 @@ per slide.
   Day 4 pages 16, 17, 18, 31, 32; Day 5 page 38): the
   trainees work those in the room. A page with no entry in the notes file is left out of the video.
   `say` sets how the voice says a term (PIP → "P I P"). The captions keep the term as it is written.
-- The voice is [Piper](https://github.com/rhasspy/piper) `en_US-lessac-high`. It is free and runs offline, so nothing is
-  sent anywhere.
+- The videos on the site are voiced by [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) `af_heart`, a natural,
+  human-sounding narrator (`--kokoro af_heart --pages decks/dayN`: the page pictures stand in for the PDF). It is free and
+  runs offline, so nothing is sent anywhere. Piper `en_US-lessac-high` (`--voice`) also works.
+- Each slide's notes teach the principle, why the process matters and the best practices; John Doe's file comes in at
+  most a sentence, for the practice. `principles/dayN.json` are the drafts they were written from.
 
 ```bash
 pip install piper-tts
