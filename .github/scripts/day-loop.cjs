@@ -114,7 +114,10 @@ const BASE = process.argv[2] || 'http://localhost:8787/';
       state.isAdmin = false; state.slideProgress = state.slideProgress || {}; state.slideProgress[d.id] = deck.length;   // a trainee who has reached the whole day (Back returns to any slide of it)
       goto('day', d.id); if (state.view !== 'day') { out.push(`${L}: the day did not open`); continue; }
       state.dayViewMode = 'slides'; state.maxSlideReached = 9999;
-      const show = async k => { state.lessonSlide = k; render(); await sleep(40); return document.getElementById('lessonSlideWrap'); };
+      // after the draw, two rendering frames: a slide fitted while something on it was still settling is fitted again in
+      // the ResizeObserver at the next frame (js/cm-slide-refit.js), which a busy machine (CI) puts past a fixed 40ms
+      const frame = () => new Promise(res => requestAnimationFrame(() => res()));
+      const show = async k => { state.lessonSlide = k; render(); await sleep(40); await frame(); await frame(); return document.getElementById('lessonSlideWrap'); };
       const tiny = w => [...w.querySelectorAll('.dl-slide *, .dl-side *')].filter(e => !e.children.length && e.textContent.trim() && e.offsetParent !== null && parseFloat(getComputedStyle(e).fontSize) < 16).map(e => e.textContent.trim().slice(0, 30));
       const zoomed = w => [...w.querySelectorAll('*')].some(e => e.style && e.style.zoom && Number(e.style.zoom) < 1);
       // the agenda
