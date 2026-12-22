@@ -158,7 +158,7 @@ window.portalGate = {
       return '<div class="login-shell"><div class="login-card">'+logo
         + '<h1 style="font-size:22px;color:var(--navy);margin:0 0 8px;">Signing you in…</h1>'
         + '<p style="font-size:13.5px;color:var(--ink-soft);margin:0 0 6px;">Opening your training from the LSH Training Portal.</p>'
-        + '<input type="hidden" id="loginLastInput" value="'+esc(p.last)+'"><input type="hidden" id="loginFirstInput" value="'+esc(p.first)+'"><input type="hidden" id="loginBatchInput" value="'+esc(p.batch)+'">'
+        + '<input type="hidden" id="loginLastInput" data-portal="1" value="'+esc(p.last)+'"><input type="hidden" id="loginFirstInput" value="'+esc(p.first)+'"><input type="hidden" id="loginBatchInput" value="'+esc(p.batch)+'">'
         + '<button id="loginSubmitBtn" class="btn btn-primary" style="display:none"></button>'
         + '</div></div>';
     }
