@@ -35,12 +35,22 @@ const tag = String(Date.now()).slice(-6).replace(/\d/g, d => 'abcdefghij'[d]);
         const lab = (n, s) => ({ kind: 'lab', dayId: 10 + n, label: `Day ${10 + n} · Case Flow Day ${n} · Topic — Skill Building`, score: 70, at: '2026-11-0' + n + 'T10:00:00Z', subs: s });
         const tkLab = (n, s) => ({ kind: 'lab', dayId: 10 + n, label: `Day ${10 + n} · Case Flow Day ${n} · Topic — CM Self-Summary`, score: 70, at: '2026-11-0' + n + 'T11:00:00Z', subs: s });
         const rec = { dayProgress: { 11: { score: 100, done: true, takeaway: 80 } } };
-        const data = (finalPassed) => ({ 'drive-setup': { score: 100, ok: true, attempts: 1 }, 'work-log': [lab(1, { accuracy: 80, presence: 80, risk: 60, efficiency: 40 }), tkLab(1, { accuracy: 80, presence: 80, risk: 60, efficiency: 40 })],
+        // Day 1's required work all done (a reached day's undone work counts 0): every activity taught that day graded with these
+        // sub-scores, its Action Plan handed in whole, every document due that day filed first time
+        const CF = window.CM_CASE_FLOW, P = cmCmsFile.plan(), AIDS = [].concat(...CF.sequence.find(x => x.n === 1).phases.map(p => p.blocks));
+        const BLK = {}; CF.days.forEach(d => d.modules.forEach(m => m.blocks.forEach(b => { BLK[b.id] = b; })));
+        const day1 = (subs) => { const blocks = {}, filing = {};
+            AIDS.filter(id => (BLK[id] || {}).kind === 'activity' && !/-drive$/.test(id)).forEach(id => { blocks[id] = { score: 70, subs, at: '2026-11-01T09:00:00Z' }; });
+            (P.days[1] || { docs: [] }).docs.filter(x => !x.old).forEach(x => { filing[x.id] = { filed: true, attempts: 1 }; });
+            return { 'cf-ai-grades': { blocks }, 'doc-filing': filing, 'case-flow': { notes: { 'd1m3-a1': { planAt: 1, planGot: [1, 1, 1, 1, 1, 1] } } } }; };
+        const data = (finalPassed) => Object.assign(day1({ accuracy: 80, presence: 80, risk: 60, efficiency: 40 }), { 'drive-setup': { score: 100, ok: true, attempts: 1 }, 'work-log': [lab(1, { accuracy: 80, presence: 80, risk: 60, efficiency: 40 }), tkLab(1, { accuracy: 80, presence: 80, risk: 60, efficiency: 40 })],
             'net-sheet': { files: { A: { checks: { final: { passed: finalPassed, total: 5 } } } } } });
         const a = S(rec, data(4)), b = S(rec, data(5));
-        const c = S(rec, { 'drive-setup': { score: 100, ok: true, attempts: 1 }, 'work-log': [lab(1, { accuracy: 100, presence: 100, risk: 0, efficiency: 100 }), tkLab(1, { accuracy: 100, presence: 100, risk: 0, efficiency: 100 })] });
+        const c = S(rec, Object.assign(day1({ accuracy: 100, presence: 100, risk: 0, efficiency: 100 }), { 'drive-setup': { score: 100, ok: true, attempts: 1 }, 'work-log': [lab(1, { accuracy: 100, presence: 100, risk: 0, efficiency: 100 }), tkLab(1, { accuracy: 100, presence: 100, risk: 0, efficiency: 100 })] }));
         // 📝 the takeaway is not scored (the owner took the takeaway grades out): its review and its grade on the record count nowhere
-        const tk = S({ dayProgress: { 11: { score: 100, done: true, takeaway: 20 } } }, { 'drive-setup': { score: 100, ok: true, attempts: 1 }, 'work-log': [tkLab(1, { accuracy: 10, presence: 10, risk: 50, efficiency: 10 })] });
+        const tk = S({ dayProgress: { 11: { score: 100, done: true, takeaway: 20 } } }, Object.assign(day1({ accuracy: 100, presence: 100, risk: 100, efficiency: 100 }), { 'drive-setup': { score: 100, ok: true, attempts: 1 }, 'work-log': [tkLab(1, { accuracy: 10, presence: 10, risk: 50, efficiency: 10 })] }));
+        // the same Day 1 with nothing but the Knowledge Check and the folders done: its undone work counts 0, never 100
+        const bare = S(rec, { 'drive-setup': { score: 100, ok: true, attempts: 1 } });
         // 🎲 a random task (resolved late, graded 0) is in no score: the model is the same with it
         const t = S(rec, Object.assign(data(5), { 'task-log': [{ dayId: 11, status: 'resolved', score: 0, submittedAt: '2026-11-02T10:00:00Z', expiresAt: '2026-11-01T10:00:00Z', task: { title: 'Late task' } }] }));
         return { weights: M.DIMS.map(k => k.w), mult: M.MULT, pass: M.PASS, tiers: M.TIERS.map(t => [t.min, t.label]), crit: M.CRIT.map(k => k.id),
@@ -48,6 +58,7 @@ const tag = String(Date.now()).slice(-6).replace(/\d/g, d => 'abcdefghij'[d]);
             b: { final: b.final, status: b.status, tier: b.tier && b.tier.label, gate: [b.gate.met, b.gate.total], dims: b.dims.map(x => x.v) },
             c: { final: c.final, status: c.status, tier: c.tier && c.tier.label, breach: c.gate.breaches.map(x => x.id) },
             tk: { final: tk.final, groups: tk.items.map(x => x.group + ':' + x.name).filter(g => /Takeaway|Self-Summary/.test(g)), comp: tk.days[0].comp && tk.days[0].comp.parts.map(p => p.label), sys: cmScorecard.sources.some(x => x.id === 'tk'), gate: tk.gate.total },
+            bare: bare.days[0].S,
             task: { final: t.final, days: t.days.map(d => d.S), groups: t.items.map(x => x.group).filter(g => /Random|Timeliness/.test(g)) }, rt: cmScorecard.sources.some(x => x.id === 'rt') };
     });
     if (JSON.stringify(unit.weights) !== '[0.25,0.25,0.3,0.2]') fail(`the dimension weights should be 25/25/30/20: ${unit.weights}`);
@@ -55,15 +66,17 @@ const tag = String(Date.now()).slice(-6).replace(/\d/g, d => 'abcdefghij'[d]);
     if (unit.pass !== 80) fail(`the pass mark should be 80: ${unit.pass}`);
     if (JSON.stringify(unit.tiers) !== '[[90,"Exemplary"],[80,"Proficient"],[65,"Developing"],[0,"Needs Improvement"]]') fail(`the 4-tier rubric: ${JSON.stringify(unit.tiers)}`);
     if (JSON.stringify(unit.crit) !== '["upl","priv","date","trust"]') fail(`the critical items: ${unit.crit}`);
-    // Day 1: PC (KC 100, the Backup Drive's folders 100) 100 · NA (risk) 60 · CP (accuracy/presence) 80 · CD (efficiency) 40 → 72; Day 3 (the final disbursement Net Sheet, Track A): CP 80 → 80
+    // Day 1: PC (KC 100, the Backup Drive's folders 100, the documents filed 100) 100 · NA (risk) 60 · CP (accuracy/presence 80,
+    // the Action Plan 100) 90 · CD (efficiency) 40 → 75; Day 3 (the final disbursement Net Sheet, Track A; not reached): CP 80 → 80
+    if (unit.bare == null || unit.bare >= 100) fail(`Day 1 with only its Knowledge Check and the folders done should read under 100 (its undone work counts 0): ${unit.bare}`);
     if (unit.task.final !== unit.b.final || unit.task.groups.length || unit.rt) fail(`a random task should be in no score (the owner removed them): ${JSON.stringify(unit.task)} vs ${unit.b.final}, rt system ${unit.rt}`);
-    if (JSON.stringify(unit.a.days) !== '[72,null,80,null,null]') fail(`day scores should be [72,-,80,-,-]: ${JSON.stringify(unit.a.days)}`);
-    if (unit.a.final !== 76) fail(`Final should be (72×1.0 + 80×1.15) ÷ 2.15 = 76: ${unit.a.final}`);
+    if (JSON.stringify(unit.a.days) !== '[75,null,80,null,null]') fail(`day scores should be [75,-,80,-,-]: ${JSON.stringify(unit.a.days)}`);
+    if (unit.a.final !== 78) fail(`Final should be (75×1.0 + 80×1.15) ÷ 2.15 = 78: ${unit.a.final}`);
     if (unit.a.status !== 'gate' || unit.a.tier !== 'Needs Improvement' || unit.a.gate.join() !== '1,2') fail(`a trust-money check failed should breach the gate (Needs Improvement): ${JSON.stringify(unit.a)}`);
-    if (unit.a.comp !== 100 || unit.a.overall !== 76) fail(`Daily compliance (KC passed, the Backup Drive graded) 100 as a sub-score, and Overall = the Final, 76: ${JSON.stringify(unit.a)}`);
+    if (unit.a.comp !== 100 || unit.a.overall !== 78) fail(`Daily compliance (KC passed, the Backup Drive graded) 100 as a sub-score, and Overall = the Final, 78: ${JSON.stringify(unit.a)}`);
     if (unit.tk.final !== 100 || unit.tk.groups.length || unit.tk.sys || (unit.tk.comp || []).some(l => /Takeaway/.test(l)) || unit.tk.gate !== 1)
         fail(`a takeaway should count nowhere (no grading system, no model item, no Daily compliance part), its review only giving the UPL item: ${JSON.stringify(unit.tk)}`);
-    if (unit.b.final !== 87 || unit.b.status !== 'pass' || unit.b.tier !== 'Proficient' || unit.b.gate.join() !== '2,2') fail(`(72 + 100×1.15) ÷ 2.15 = 87 with the gate met should pass, Proficient: ${JSON.stringify(unit.b)}`);
+    if (unit.b.final !== 88 || unit.b.status !== 'pass' || unit.b.tier !== 'Proficient' || unit.b.gate.join() !== '2,2') fail(`(75 + 100×1.15) ÷ 2.15 = 88 with the gate met should pass, Proficient: ${JSON.stringify(unit.b)}`);
     if (unit.c.final !== 75 || unit.c.status !== 'gate' || unit.c.tier !== 'Needs Improvement' || unit.c.breach.join() !== 'upl') fail(`a takeaway with Risk 0 (UPL) should breach the gate whatever the score (75%, Developing on its own, is Needs Improvement): ${JSON.stringify(unit.c)}`);
 
     // 2. a trainee with graded work: their own card

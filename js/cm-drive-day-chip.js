@@ -42,6 +42,8 @@ function html(n){
 }
 /* 🏅 My Performance at 📂 Backup Grading, Day n open (the card is drawn once the trainee's records are read) */
 function open(n){
+  // (kept for the card's redraws: the records read after it is first drawn redraw it, and it then opens this day, not the last)
+  window.cmGcBackupDay = Number(n);
   if(typeof goto === "function") goto("scorecard");
   const t0 = Date.now();
   (function seek(){

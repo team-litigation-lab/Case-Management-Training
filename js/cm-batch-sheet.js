@@ -303,11 +303,12 @@ function dayParts(r, d){
       // read's own note; a trainee the note written for them, which never gives the answer), none left out
       const me = typeof state !== "undefined" && !state.isAdmin, miss = [];
       x.areas.forEach(a => a.items.filter(i => i.pending || (i.pct != null && i.pct < 100)).forEach(i => {
-        const what = clip(i.name || String(i.text || "").replace(/\*\*/g, ""), 140), at = i.screen || i.tabLabel || a.a.label;
+        // (a trainee sees the item's hint, never its name: the trainer's name carries the answer, "BI: Keystone Mutual, limit $10,000")
+        const what = clip((me ? i.hint || i.tabLabel || a.a.label : i.name) || String(i.text || "").replace(/\*\*/g, ""), 140), at = String(i.screen || i.tabLabel || a.a.label || "").replace(/\s*→\s*/g, " › ");
         const n = i.pending ? "still to do" : String((me ? i.noteMe : i.note) || (i.pct === 0 ? "missing" : `${i.pct}% right`));
-        miss.push({t: `${i.pct === 0 && !i.pending ? (i.wrong ? "✗ Wrong" : "✗ Missing") : i.pending ? "○ To do" : "◐ Partly right"}: ${what} — ${clip(n, 220)}${at ? ` (CMS: ${at})` : ""}`, zero: i.pct === 0 || i.pending}); }));
+        miss.push({t: `${i.pct === 0 && !i.pending ? (i.wrong ? "✗ Wrong" : "✗ Missing") : i.pending ? "○ To do" : "◐ Partly right"}: ${what} — ${clip(n, 220)}${at ? ` (CMS: ${at})` : ""}`, zero: i.pct === 0 && !i.pending}); }));
       miss.sort((a, b) => b.zero - a.zero);
-      out.push({grp: "cmsf", name: "🗂 CMS case file", pct: x.pct, status: x.missing ? `${x.missing} missing or wrong` : "Complete", why: x.areas.filter(a => a.pct != null).map(a => `${a.a.label} ${a.pct}%`).join(" · "), best: [], improve: miss.map(m => m.t), cmsMissing: x.missing || 0, cmsList: miss.filter(m => m.zero).map(m => m.t)}); } } }catch(e){}
+      out.push({grp: "cmsf", name: "🗂 CMS case file", pct: x.pct, status: x.missing ? `${x.missing} missing or wrong` : "Complete", why: x.areas.filter(a => a.pct != null).map(a => `${a.a.label} ${a.pct}%`).join(" · "), best: [], improve: miss.map(m => m.t), cmsMissing: miss.filter(m => m.zero).length, cmsList: miss.filter(m => m.zero).map(m => m.t)}); } } }catch(e){}
   // 💬 the trainer's feedback (sent only), with its 📐 rubric score when the trainer gave one
   const f = fbOf(r, d), rb = f && window.cmRubric && cmRubric.counts(f) ? cmRubric.total(f.rubric) : null;
   if(f) out.push({grp: "fb", name: rb != null ? "📐 Trainer rubric & feedback" : "💬 Trainer feedback", pct: rb, status: f.rating || "Sent", why: clip(f.summary || "", 420), best: (f.strengths || []).map(x => clip(x, 200)), improve: (f.areasToBuild || []).map(x => clip(x, 200))});
@@ -628,7 +629,8 @@ const lis = (xs, none) => xs && xs.length ? `<ul>${xs.map(x => `<li>${E(String(x
 const passMark = () => ((window.cmScorecard || {}).model || {}).PASS || 80;
 const pillTone = p => { const M = (window.cmScorecard || {}).model; return p == null ? "" : M && M.mtone ? M.mtone(p) : tone(p); };
 function fbCols(y){
-  const sp = splitImprove(y.improve), P = passMark(), p = y.pct, noted = (y.best || []).length || (y.improve || []).length;
+  // (the CMS file's lines are whole findings, "where" included: never split at an arrow into fix and advice)
+  const sp = y.cmsList ? {fix: (y.improve || []).slice(), better: []} : splitImprove(y.improve), P = passMark(), p = y.pct, noted = (y.best || []).length || (y.improve || []).length;
   // (the grader's reason, a bullet per part; "attempt 2" and a bare date stay with the part they qualify)
   const why = String(y.why || "").split(/\s+·\s+/).map(t => t.trim()).filter(Boolean)
     .reduce((xs, t) => { if(xs.length && /^(attempt \d|[A-Z][a-z]{2} \d{1,2}, )/.test(t)) xs[xs.length - 1] += " · " + t; else xs.push(t); return xs; }, []);

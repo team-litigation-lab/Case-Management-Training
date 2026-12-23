@@ -450,8 +450,9 @@ const MODEL = (function(){
     // the file grade's own (🗂 CMS Case File), so neither is counted twice here; nor is an item whose score is the activity's
     // AI Grader grade (fromAI), which counts once, under 🧪 Work quality.
     try{ if(window.cmCmsFile) cmCmsFile.compute(c).days.forEach(x => x.areas.forEach(a => { if(a.a.id === "docs" || a.a.id === "open") return;
-      const its = a.items.filter(i => i.pct != null && !i.unworked && !i.fromAI); if(!its.length) return;
-      add(a.a.dim, "🗂 CMS case file", x.n, `CMS file: ${a.a.label}`, mean(its.map(i => i.pct)), `${its.filter(i => i.pct === 100).length} of ${its.length} Check Your Work items in the file`); })); }catch(e){}
+      // (an entry of the CMS read still to do on a day the read covers counts 0, as its own grade counts it)
+      const its = a.items.filter(i => (i.pct != null || (i.fromCms && i.pending && x.reached)) && !i.unworked && !i.fromAI); if(!its.length) return;
+      add(a.a.dim, "🗂 CMS case file", x.n, `CMS file: ${a.a.label}`, mean(its.map(i => i.pct || 0)), `${its.filter(i => i.pct === 100).length} of ${its.length} ${its.some(i => i.fromCms) ? "entries" : "Check Your Work items"} in the file`); })); }catch(e){}
     // 📐 the trainer's rubric on a sent day review (feedback:<id>, trainer-owned): its points per dimension, its critical items
     Object.entries((c.fb && c.fb.days) || {}).forEach(([d, v]) => { if(!(window.cmRubric && cmRubric.counts(v))) return; const day = dn(d), rb = v.rubric;
       cmRubric.DIMS.forEach(k => { const x = rb.dims[k.id]; if(x && typeof x.pts === "number") add(k.id, "📐 Trainer rubric", day, `Trainer's rubric: ${k.label}`, 100 * Math.min(k.pts, x.pts) / k.pts, `${x.pts} of ${k.pts} points · ${cmRubric.tierOf(100 * x.pts / k.pts).label}`); });
@@ -461,7 +462,33 @@ const MODEL = (function(){
     Object.values(((data["net-sheet"] || {}).files) || {}).forEach(f => Object.entries((f && f.checks) || {}).forEach(([st, k]) => { k = nsBest(k); if(!k || !k.total) return;
       add("cp", "📊 Net Sheet", NSD[st] || null, NS_STAGES[st] || st, 100 * k.passed / k.total, `${k.passed} of ${k.total} checks`);
       if(st === "final" || st === "litigation") gate("trust", NSD[st], NS_STAGES[st] || st, k.passed === k.total, k.passed === k.total ? "Every check passed" : `Breach: ${k.total - k.passed} trust-money check${k.total - k.passed === 1 ? "" : "s"} did not pass`); }));
+    undone(c, items, sa).forEach(x => add(x.dim, x.group, x.day, x.name, 0, x.note));
     return {items, crit};
+  }
+  // a day reached: each of its required pieces of work still to do counts 0, so a day never reads 100% with its work undone
+  // (the owner: "it should not show 100% if the work is incomplete"):
+  // a Skill Activity taught that day not handed in to the grader (one handed in whose grading didn't come back is not undone),
+  // an Action Plan not handed in and a document no attempt was made to file (an entry of the CMS read still to do counts 0
+  // in the 🗂 CMS case file above)
+  function undone(c, items, sa){
+    const out = [], CF = window.CM_CASE_FLOW || {}, N = ((window.CM_CF_EXHIBITS || {}).notes) || {}, R = (c.data || {})["case-flow"] || {};
+    const aig = (((c.data || {})["cf-ai-grades"]) || {}).blocks || {}, filing = (c.data || {})["doc-filing"] || {};
+    const blocks = {}; (CF.days || []).forEach(x => (x.modules || []).forEach(m => (m.blocks || []).forEach(b => { if(b && b.id) blocks[b.id] = b; })));
+    const gradedKeys = new Set(sa.map(x => String(x.key || "").replace(/^\d\|/, ""))), gradedIds = new Set(sa.map(x => x.id).filter(Boolean));
+    let cms = null; try{ cms = window.cmCmsFile ? cmCmsFile.compute(c) : null; }catch(e){ cms = null; }
+    cfDays().forEach(d => { const n = d.cf.n, dp = c.rec.dayProgress || {}, x = cms && (cms.days || []).find(y => y.n === n);
+      // (reached as the CMS Case File reads it: the day passed, its Knowledge Check taken, the day started on the record, an
+      // activity of it graded, or the CMS read covering it; a score on another day's item alone doesn't reach a day)
+      if(!(kcPassed(c, d) || fin(kcBest(dp[d.id] || {}, cfDay(c, d))) || dp[d.id] || sa.some(y => y.day === n) || (x && x.reached))) return;
+      const sd = (CF.sequence || []).find(s => s.n === n) || {}, ids = [].concat(...(sd.phases || []).map(ph => ph.blocks || []));
+      ids.forEach(id => { const b = blocks[id]; if(!b || b.kind !== "activity" || /-drive$/.test(id)) return;
+        const t = String(b.title || id).trim(), g = aig[id];
+        if(!(gradedIds.has(id) || gradedKeys.has(titleKey(t)) || (g && g.failed))) out.push({dim: "cp", group: "🧪 Work quality", day: n, name: t, note: "Not done: not handed in to the grader yet"});
+        const req = ((N[id] || {}).plan || {}).required || [];
+        if(req.length && !((R.notes || {})[id] || {}).planAt) out.push({dim: "cp", group: "📝 Action Plan", day: n, name: String((N[id] || {}).title || "Action Plan").replace(/^Notes & Action Plan — /, ""), note: "Not done: the Action Plan isn't handed in yet"}); });
+      if(x) x.areas.forEach(a => a.items.forEach(i => {
+        const r = filing[i.doc]; if(a.a.id === "docs" && i.doc && !(r && r.attempts > 0) && (i.pending || i.pct === 0)) out.push({dim: "pc", group: "🗂 CMS filing", day: n, name: i.name || i.doc, note: "Not filed yet"}); })); });
+    return out;
   }
   // Daily compliance (a sub-score, shown beside the Overall, not part of it): each day reached, its two scored deliverables
   // (Knowledge Check passed, the day's Backup Drive graded; the takeaway is not scored)
@@ -479,7 +506,9 @@ const MODEL = (function(){
         groups.forEach(g => { g.v = Math.round(mean(g.items.map(x => x.pct))); });
         return {k, groups, v: groups.length ? Math.round(mean(groups.map(g => g.v))) : null}; });
       const have = dims.filter(x => x.v != null), ws = have.reduce((n, x) => n + x.k.w, 0);
-      return {d, n, mult: MULT[n] || 1, dims, S: have.length ? Math.round(have.reduce((t, x) => t + x.k.w * x.v, 0) / ws) : null, provisional: have.length > 0 && have.length < DIMS.length,
+      // (never rounded up to 100 while an item of the day is short)
+      let S = have.length ? Math.round(have.reduce((t, x) => t + x.k.w * x.v, 0) / ws) : null; if(S === 100 && its.some(x => x.pct < 100)) S = 99;
+      return {d, n, mult: MULT[n] || 1, dims, S, provisional: have.length > 0 && have.length < DIMS.length,
         crit: ev.crit.filter(x => x.day === n), comp: dayComp(c, d)}; });
     const scored = days.filter(x => x.S != null), msum = scored.reduce((t, x) => t + x.mult, 0);
     const final = scored.length ? Math.round(scored.reduce((t, x) => t + x.S * x.mult, 0) / msum) : null;

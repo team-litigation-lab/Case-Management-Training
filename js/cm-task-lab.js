@@ -45,7 +45,10 @@ function actsOf(d){
 function doneOf(id){
   const r = (window.cmCaseFlow && typeof cmCaseFlow.record === "function" && cmCaseFlow.record()) || {};
   if((r.revealed || {})[id]) return "graded";
-  if((r.work || {})[id] || (r.listen || {})[id]) return "worked";
+  // (worked as the Case Flow counts it, actDone: handed in, not merely opened. Opening 🎧 Transcription Activity leaves a
+  // listen record {plays: 0, answers: []} and a blank notes record: neither is work until its .at / .txAt is set)
+  const L = (r.listen || {})[id], N = (r.notes || {})[id];
+  if((r.work || {})[id] || (L && L.at) || (N && N.txAt) || (r.calls || {})[id] || ((r.ticks || {})[id] || []).some(Boolean)) return "worked";
   return "";
 }
 function roleOf(d, li){
@@ -126,7 +129,7 @@ function pageHtml(){
   body = steps + body + next;
   const kd = kindOf(d, t.li);
   const side = acts.map(([j], n) => { const bb = blockOf(d, j), s = doneOf(bb.id);
-    return `<li><button type="button" data-kind="${kindOf(d, j).kind}" class="${j === t.li ? "on" : ""}${s ? " done" : ""}" onclick="cmTaskLab.open(${d.id},${j})"><span>${s ? "✓" : n + 1}</span>${E(String(title(d.lessons[j])))}</button></li>`; }).join("");
+    return `<li><button type="button" data-kind="${kindOf(d, j).kind}" title="${E(String(title(d.lessons[j])))}" aria-label="Activity ${n + 1}: ${E(String(title(d.lessons[j])))}${s ? " (done)" : ""}" class="${j === t.li ? "on" : ""}${s ? " done" : ""}" onclick="cmTaskLab.open(${d.id},${j})"><span>${s ? "✓" : n + 1}</span><i class="ctl-st">${E(String(title(d.lessons[j])))}</i></button></li>`; }).join("");
   return `<div class="ctl-page" data-kind="${kd.kind}">
     <div class="ctl-top">
       <div class="ctl-h"><small>🧪 Practice Lab · Day ${d.cf.n} · Activity ${k + 1} of ${acts.length}</small><i class="cpi-tag" data-kind="${kd.kind}">${E(kd.label)}</i><b>${E(title(l))}</b></div>
@@ -188,6 +191,7 @@ function openView(id, view){
 }
 window.cmTaskLab = {openView, views: b => viewsOf(b), open, back, start: () => { const d = DAYS.find(x => x.id === state.dayId), sl = d && buildDaySlides(d)[state.lessonSlide || 0]; if(isAct(d, sl)) open(d.id, sl.lessonIndex); }, card: cardHtml, acts: actsOf, kind: kindOf};
 
+const N = "html" + [1, 2, 3, 4, 5, 6, 7, 8].map(i => `:not(#ctlN${i})`).join("") + " body";   // (id-level weight, below)
 const st = document.createElement("style"); st.id = "cm-task-lab"; st.textContent = `
 /* the deck's card */
 .ctl-card .ctl-sheet{text-align:left !important;display:grid !important;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:center;}
@@ -245,6 +249,20 @@ body:has(.ctl-page) #cf-return, body:has(.ctl-page) .nav-back-row{display:none !
 .ctl-next{display:flex;justify-content:flex-end;}
 .ctl-go2{font:800 16px/1 'Inter',sans-serif !important;padding:12px 20px !important;border-radius:999px !important;border:0 !important;background:#1E2340 !important;color:#fff !important;}
 @media (max-width:900px){ .ctl-grid{grid-template-columns:1fr;} .ctl-side{position:static;} }
+.ctl-side .ctl-st{font-style:normal;min-width:0;overflow-wrap:normal;word-break:normal;hyphens:none;}
+/* the lab beside a tool (🗂 LSH CaseWorX or 📤 Submit for grading open the split: the page is half the screen at 1366): the
+   activities stack above the work as a row of numbered chips, the open one named, and the Why card's columns stack, so no
+   word breaks mid-word in a 143px column (id-level weight: js/lsh-academy-ui.js sets the two columns with !important) */
+.ctl-page{container:ctl / inline-size;}
+@container ctl (max-width:900px){
+  ${N} .ctl-page .ctl-grid{grid-template-columns:minmax(0,1fr) !important;gap:10px !important;}
+  ${N} .ctl-page .ctl-side{position:static !important;display:flex !important;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 10px !important;}
+  ${N} .ctl-page .ctl-side > p{margin:0 !important;}
+  ${N} .ctl-page .ctl-side ol{flex-direction:row !important;flex-wrap:wrap;gap:6px !important;}
+  ${N} .ctl-page .ctl-side li > button{width:auto !important;align-items:center;padding:6px 10px !important;}
+  ${N} .ctl-page .ctl-side li > button:not(.on) .ctl-st{display:none !important;}
+  ${N} .ctl-page .cfx-rat-g{grid-template-columns:minmax(0,1fr) !important;}
+}
 `;
 document.head.appendChild(st);
 })();

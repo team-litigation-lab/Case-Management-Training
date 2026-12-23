@@ -73,7 +73,11 @@ async function loadStandard(){
 let isOpen = false, url = "", opener = null, gate = "";
 // (opts.gate: why it opened in an activity's place, said on top: js/cm-drive-required.js, Day 1's activities wait for the link)
 function open(opts){ opener = document.activeElement; isOpen = true; gate = (opts && typeof opts.gate === "string") ? opts.gate : ""; if(!STD) loadStandard(); paint(); setTimeout(()=>{ const b = document.querySelector("#cmBackupLink .bkl-x"); if(b) try{ b.focus(); }catch(e){} }, 0); }
-function close(){ isOpen = false; gate = ""; paint(); const o = opener; opener = null; if(o && o.isConnected && typeof o.focus === "function") try{ o.focus(); }catch(e){} }   // focus back where it was, on 🔗 Link Backup
+// (closed as the gate before a Day 1 activity, the drive still not linked: the trainee dismissed it, so the activity waiting
+// on it (js/cm-drive-required.js state.pending) is dropped, never opened by itself later; once linked, it still opens)
+function close(){ const R = window.cmDriveRequired;
+  try{ if(gate && R && R.state && R.state.pending && (typeof R.needs !== "function" || R.needs() !== false)) R.state.pending = null; }catch(e){}
+  isOpen = false; gate = ""; paint(); const o = opener; opener = null; if(o && o.isConnected && typeof o.focus === "function") try{ o.focus(); }catch(e){} }   // focus back where it was, on 🔗 Link Backup
 function input(v){ url = String(v || ""); }
 function link(){
   const v = String(url || "").trim();
@@ -107,11 +111,13 @@ function measure(D){
   const misplaced = (F && !D.built && F.misplaced) || {}, filing = Array.isArray(S.filing) ? S.filing : [];
   const R = (D.naming && D.naming.report) || null;
   const acc = {pct: pct(here.length, of), issues: missing.map(p => `"${leaf(p)}" is missing${p.includes("/") ? ` from ${leaf(p.slice(0, p.lastIndexOf("/")))}` : ""}.`)};
-  const det = {pct: here.length ? pct(here.length - misnamed.length + (rootOk ? 1 : 0), here.length + 1) : 0,
+  // (Attention to detail and Following instructions are out of the WHOLE standard: a folder missing is neither spelled nor
+  // placed right, so a drive with 2 of the 16 folders can't pass on the two it has)
+  const det = {pct: of ? pct(here.length - misnamed.length + (rootOk ? 1 : 0), of + 1) : 0,
     issues: (rootOk ? [] : [`The linked folder is "${D.folderName}"; the firm names it "${root}".`])
       .concat(misnamed.map(p => `"${names[p]}" should be spelled "${leaf(p)}": the numbers, spaces, hyphens and capitals count.`))};
   const badFile = filing.filter(f => !f.ok), placed = here.filter(p => !misplaced[p]);
-  const ins = {pct: here.length ? pct(placed.length + filing.length - badFile.length, here.length + filing.length) : 0,
+  const ins = {pct: of ? pct(placed.length + filing.length - badFile.length, of + filing.length) : 0,
     issues: Object.keys(misplaced).map(p => `"${names[p] || leaf(p)}" is in ${misplaced[p]}; the standard keeps it in ${p.includes("/") ? leaf(p.slice(0, p.lastIndexOf("/"))) : "the top folder"}.`)
       .concat(badFile.map(f => `${f.title} is in ${f.folder}; it belongs in ${f.home}.`))};
   const checked = R && Number(R.checked) || 0, wrong = R ? Math.max(0, Number(R.wrongFiles != null ? R.wrongFiles : R.wrong) || 0) : 0;

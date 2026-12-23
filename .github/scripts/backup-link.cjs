@@ -5,7 +5,8 @@
 // grading), a paste box for a trainee who has not linked where linking is on, every folder of the firm's standard (the Worker's
 // "standard", in order, nested), 📂 Open my Backup Drive ↗ and 📤 Submit for grading. measure() scores a drive on the four
 // measures (a perfect drive 100; a missing, a misspelled and a misplaced folder and a misnamed file each lower their own
-// measure; no file yet leaves Compliance out); a submit reads the drive (the Worker's "grade"), shows the score and each
+// measure; a folder missing also counts against Attention to detail and Following instructions, so a drive with 2 of the
+// 16 folders fails; no file yet leaves Compliance out); a submit reads the drive (the Worker's "grade"), shows the score and each
 // measure, saves "backup-link-grade" on the trainee's progress, and the 🏅 Scorecard lists it under 📂 Backup Drive.
 // Escape and ✕ close it; nothing scrolls sideways at 1366×768.
 const { chromium } = require('playwright');
@@ -92,13 +93,16 @@ const failures = []; const fail = (m) => failures.push(m);
       perfect: at({ ...base, built: true, lastMissing: [], naming: { report: { checked: 4, wrongFiles: 0 } } }),
       nofiles: at({ ...base, built: true, lastMissing: [] }),
       flawed: at({ ...base, folderName: 'lsh backups', found: { missing: ['02 Firm Administration'], names: { '01 Clients/Doe-John': 'John Doe' }, misplaced: { '01 Clients/Doe-John': 'the top folder' } },
-        setup: { filing: [{ ok: true, nameOk: false, name: 'intake.pdf', title: 'Intake', folder: '01 Intake & Retainer', home: '01 Intake & Retainer' }] }, naming: { report: { checked: 2, wrongFiles: 1 } } })
+        setup: { filing: [{ ok: true, nameOk: false, name: 'intake.pdf', title: 'Intake', folder: '01 Intake & Retainer', home: '01 Intake & Retainer' }] }, naming: { report: { checked: 2, wrongFiles: 1 } } }),
+      // 2 of the firm's 16 folders, both right, no file yet: the folders missing count against every measure, so it can't pass
+      sparse: (() => { const big = Array.from({ length: 16 }, (x, i) => `${String(i + 1).padStart(2, '0')} Folder`); return at({ ...base, standard: big, built: true, lastMissing: big.slice(2) }); })()
     };
   });
   const p = m.perfect, f = m.flawed;
   if (p.score !== 100 || !p.ok || [p.accuracy, p.detail, p.instructions, p.compliance].some(v => v !== 100)) fail(`a perfect drive is not 100 on every measure: ${JSON.stringify(p)}`);
   if (m.nofiles.compliance !== null || m.nofiles.score !== 100) fail(`with no file yet, Compliance should be left out (n/a): ${JSON.stringify(m.nofiles)}`);
   if (!(f.accuracy < 100 && f.detail < 100 && f.instructions < 100 && f.compliance < 100) || f.score >= p.score) fail(`a missing, a misspelled and a misplaced folder and a misnamed file should lower each measure: ${JSON.stringify(f)}`);
+  if (m.sparse.ok || m.sparse.score >= 50 || m.sparse.detail >= 50 || m.sparse.instructions >= 50) fail(`a drive with 2 of the 16 folders should fail, its missing folders counting against Attention to detail and Following instructions too: ${JSON.stringify(m.sparse)}`);
 
   // 📤 Submit for grading: the Worker's "grade" (answered here as a linked, built drive), the score shown and saved
   const sub = await page.evaluate(async () => {

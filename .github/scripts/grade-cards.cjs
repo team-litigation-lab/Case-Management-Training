@@ -51,13 +51,24 @@ const failures = []; const fail = (m) => failures.push(m);
   if (await page.evaluate(() => !!document.getElementById('cmCaseIdAsk'))) fail('the ask showed to a trainee who has not finished Day 1\'s Skill Building');
   const subs = { accuracy: 80, presence: 70, risk: 90, efficiency: 60 };
   await page.evaluate(async (subs) => { const g = { v: 1, blocks: { 'd1m1-open': { score: 77, tier: 'Proficient Assistant', subs, at: '2026-12-20T09:00:00Z', tries: 1, gaps: ['The SOL is not on the calendar yet.'] }, 'd2-think-valuation': { score: 64, subs, at: '2026-12-21T09:00:00Z', tries: 2 } }, calls: {} };
-    await storeSet('cf-ai-grades', g); }, subs);
+    await storeSet('cf-ai-grades', g);
+    // (as after a reload: the page's in-memory copy is empty, the grades are only where they're saved)
+    delete mem['cf-ai-grades']; }, subs);
   await page.evaluate(() => { state.isAdmin = true; }); await ask(); await page.waitForTimeout(3200);
   if (await page.evaluate(() => !!document.getElementById('cmCaseIdAsk'))) fail('a trainer was asked for a CMS Case ID');
   await page.evaluate(() => { state.isAdmin = false; }); await ask(); await page.waitForTimeout(3200);
   const a1 = await page.evaluate(() => { const m = document.getElementById('cmCaseIdAsk'); const h = m && m.querySelector('h3'); const s = h && getComputedStyle(h); return { on: !!m, t: h ? h.textContent : '', box: !!(m && m.querySelector('.cid-box input')), later: !!(m && m.querySelector('.cid-later')), px: s ? parseFloat(s.fontSize) : 0 }; });
   if (!a1.on) fail('the ask did not show to a trainee who finished Day 1\'s Skill Building without a Case ID');
   else { if (!/Paste your CMS Case ID so your John Doe file can be graded/.test(a1.t)) fail(`the ask says "${a1.t}"`); if (!a1.box || !a1.later) fail('the ask has no paste box or no Later'); if (a1.px < 16) fail(`the ask's title is ${a1.px}px`); }
+  // the ask is a dialog: Tab and Shift+Tab stay in it, Escape is Later
+  if (a1.on) {
+    const inside = [];
+    for (const k of ['Tab', 'Tab', 'Tab', 'Tab', 'Shift+Tab', 'Shift+Tab', 'Shift+Tab']) { await page.keyboard.press(k); inside.push(await page.evaluate(() => { const m = document.getElementById('cmCaseIdAsk'); return !!(m && m.contains(document.activeElement)); })); }
+    if (inside.some(x => !x)) fail(`Tab left the Case ID ask: ${JSON.stringify(inside)}`);
+    await page.keyboard.press('Escape'); await page.waitForTimeout(200);
+    if (await page.evaluate(() => !!document.getElementById('cmCaseIdAsk'))) fail('Escape did not close the Case ID ask');
+    await page.evaluate(() => cmCaseId.prompt());
+  }
   await page.evaluate(() => { const b = document.querySelector('#cmCaseIdAsk .cid-later'); if (b) b.click(); });
   await page.evaluate(() => { cmCaseId.state.prompted = false; }); await page.waitForTimeout(3200);
   if (await page.evaluate(() => !!document.getElementById('cmCaseIdAsk'))) fail('Later did not close the ask for this session');

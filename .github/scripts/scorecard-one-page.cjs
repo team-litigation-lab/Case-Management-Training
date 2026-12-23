@@ -46,7 +46,9 @@ const BATCH = 'B111526', ANN = 'ann-one--b111526', BEN = 'ben-one--b111526', CY 
         const dee = { id: DEE, name: 'Dee Fail', batch: BATCH, approved: true, registeredAt: t(2000) };
         const deeData = { 'cf-ai-grades': { v: 1, calls: {}, blocks: { [act.id]: { draft: 'x', failed: { why: 'The AI gateway refused this site\'s key', at: t(50) }, tries: 0 } } } };
         for (const [r, data] of [[ann, annData], [ben, { 'day-progress': ben.dayProgress }], [cy, {}], [dee, deeData]]) { await sharedSet('trainee:' + r.id, r); await sharedSet('progress:' + r.id, { data }); }
-        return { act: act.title, doc: !!doc };
+        // (Day 1's score is the 100-point model's: the graded activity, the Knowledge Check and the folders, with the day's
+        // work still to do counting 0)
+        return { act: act.title, doc: !!doc, d1S: cmScorecard.score(ann, annData).days[0].S };
     }, [ANN, BEN, CY, BATCH, DEE]);
 
     // 1. the page, as Admin opens it
@@ -101,7 +103,8 @@ const BATCH = 'B111526', ANN = 'ann-one--b111526', BEN = 'ben-one--b111526', CY 
         // (Registered is in ⬇ Download, not on screen)
         const d1 = ann[at('Day 1 %')];
         // (the score alone on screen: the day's slides and work are in the trainee's card, 📅 Day scores, js/cm-scorecard-tidy.js)
-        if (d1.t !== '72%') fail(`Day 1's cell should show its score alone, 72%: "${d1.t}"`);
+        if (seed.d1S == null || d1.t !== seed.d1S + '%') fail(`Day 1's cell should show its score alone, ${seed.d1S}%: "${d1.t}"`);
+        if (!(seed.d1S < 100)) fail(`Day 1 should read under 100% with its work still to do: ${seed.d1S}%`);
         const dayRow = await page.evaluate(() => { const r = [...document.querySelectorAll('.scx-page .bs-pt-s-days tr')].find(x => /^Day 1\b/.test(x.textContent.trim())); return r ? r.textContent.replace(/\s+/g, ' ') : ''; });
         if (!/📚 Slides \d+\/\d+|📚 Slides ✓/.test(dayRow) || !/Knowledge Check 90%/.test(dayRow)) fail(`the card's 📅 Day scores row for Day 1 should lead with its slides, then its work: "${dayRow.slice(0, 200)}"`);
         const a2 = d1.title.indexOf('attempt 2 · passed · 90%'), a1 = d1.title.indexOf('attempt 1 · 40%');

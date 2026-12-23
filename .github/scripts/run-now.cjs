@@ -6,7 +6,8 @@
 //      (onclick="<fn>(…)" in the page's source);
 //   3. each item, with that function stubbed, calls it (the one-trainee items with the trainee picked in the menu; 🌙 every
 //      Backup Drive once per linked trainee) and says the result in the menu and the toast: the AI check's own error;
-//   4. at 1366×768 the open menu is inside the window.
+//   4. at 1366×768 the open menu is inside the window, its type bold and at least 16px.
+// It approves two trainees of its own first, so it passes on a fresh server.
 // Usage: node .github/scripts/run-now.cjs [baseUrl]   (with .github/scripts/server.mjs running; needs Playwright)
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
@@ -30,6 +31,11 @@ const WANT = { ai: 'cmAiCheck.run', studio: 'studioTestAI', drives: 'cmDriveWork
         for (const v of ['dashboard', 'scorecard', 'admin']) { goto(v); render(); await new Promise(r => setTimeout(r, 300)); out[v] = document.querySelectorAll('.cmrn').length; }
         return out; });
     if (tr.html !== '' || tr.dashboard || tr.scorecard || tr.admin) fail(`a trainee should never see ⚡ Run now: ${JSON.stringify(tr)}`);
+
+    // (two approved trainees of its own, so the one-trainee items and 🌙 every drive have someone to run on whatever ran before)
+    const tag = String(Date.now()).slice(-6).replace(/\d/g, d => 'abcdefghij'[d]);
+    await page.evaluate(async (tag) => { for (const [n, f] of [['a', 'Ada'], ['b', 'Bo']]) { const id = `run-now-${n}-${tag}`;
+        await fetch('/api/storage/set', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: 'trainee:' + id, value: JSON.stringify({ id, name: `${f} Runnow${tag}`, batch: 'B111626', approved: true, registeredAt: new Date().toISOString() }) }) }); } }, tag);
 
     // 2. the trainer: on every admin page's header, and on the 🏅 Scorecard banner
     await page.evaluate(async () => { state.isAdmin = true; state.adminData = null; delete state.adminTab; if (window.cmScorecard) cmScorecard.refresh(); goto('admin'); });
@@ -99,9 +105,14 @@ const WANT = { ai: 'cmAiCheck.run', studio: 'studioTestAI', drives: 'cmDriveWork
     // 4. it fits at 1366×768
     const fit = await page.evaluate(async () => { setAdminTab('scorecards'); await new Promise(r => setTimeout(r, 300));
         const out = {}; for (const w of ['.cmsh-tabs', '.scx-banner']) { const d = document.querySelector(w + ' .cmrn'); if (!d) continue; d.querySelector('summary').click(); await new Promise(r => setTimeout(r, 150));
-            const p = d.querySelector('.cmrn-pop').getBoundingClientRect(); out[w] = { l: Math.round(p.left), r: Math.round(p.right), t: Math.round(p.top), b: Math.round(p.bottom), w: innerWidth, h: innerHeight }; d.open = false; }
+            const p = d.querySelector('.cmrn-pop').getBoundingClientRect();
+            // (its type: bold and at least 16px, the course's rule for what a trainer reads, the summary included)
+            const small = [d.querySelector('summary')].concat([...d.querySelectorAll('.cmrn-pop b, .cmrn-pop button, .cmrn-pop select, .cmrn-pop label, .cmrn-pop .cmrn-st')]).filter(e => e && e.getClientRects().length && e.textContent.trim())
+                .map(e => { const cs = getComputedStyle(e); return { t: e.textContent.trim().slice(0, 30), px: parseFloat(cs.fontSize), w: Number(cs.fontWeight) }; }).filter(x => x.px < 16 || x.w < 700);
+            out[w] = { l: Math.round(p.left), r: Math.round(p.right), t: Math.round(p.top), b: Math.round(p.bottom), w: innerWidth, h: innerHeight, small }; d.open = false; }
         return out; });
-    Object.entries(fit).forEach(([w, p]) => { if (p.l < 0 || p.r > p.w || p.t < 0 || p.b > p.h) fail(`at 1366×768 the open ⚡ Run now (${w}) is outside the window: ${JSON.stringify(p)}`); });
+    Object.entries(fit).forEach(([w, p]) => { if (p.l < 0 || p.r > p.w || p.t < 0 || p.b > p.h) fail(`at 1366×768 the open ⚡ Run now (${w}) is outside the window: ${JSON.stringify(p)}`);
+        if (p.small.length) fail(`the ⚡ Run now menu (${w}) has type under 16px bold: ${JSON.stringify(p.small.slice(0, 6))}`); });
     if (Object.keys(fit).length !== 2) fail(`both ⚡ Run now menus should open: ${JSON.stringify(fit)}`);
 
     await browser.close();

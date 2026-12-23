@@ -16,7 +16,8 @@ let SHARE = "", asked = false;
 const msg = {};   // trainee id → the last result line
 async function shareAddr(){
   if(SHARE || asked) return SHARE; asked = true;
-  try{ const j = await driveAdminApi({action: "status"}); SHARE = (j.drive && j.drive.shareWith) || ""; }catch(e){}
+  // ("standard": open to a trainer; "status" reads a trainee's own drive, and without a traineeId a trainer gets DRIVE_NOT_A_TRAINEE)
+  try{ const j = await driveAdminApi({action: "standard"}); SHARE = (j.standard && j.standard.shareWith) || ""; }catch(e){}
   return SHARE;
 }
 function redraw(){ if(state.view === "admin" && state.adminTab === "tdrives"){ if(typeof render === "function") render(); return; }
