@@ -12,7 +12,7 @@
        without waiting for the hour.
      · A trainee who has finished that Skill Building and has no Case ID saved is asked once each time they open the
        course: "Paste your CMS Case ID so your John Doe file can be graded", the same box, and Later (it asks again next
-       time, until one is saved). Never a trainer, a trainer's 👁 Trainee view, or a trainee who hasn't finished it.
+       time, until one is saved; Escape is Later, and Tab keeps to the dialog). Never a trainer, a trainer's 👁 Trainee view, or a trainee who hasn't finished it.
    window.cmCaseId: {get, save, valid, finished, prompt, blockId, state}. */
 (function(){
 "use strict";
@@ -38,17 +38,19 @@ const blockId = () => (skill() || {b: {}}).b.id || "";
    ask is for the next time they open the course, never in the middle of the session they finish it in) */
 const T0 = Date.now();
 const before = t => { const v = Date.parse(t || ""); return v > 0 && v < T0; };
+// (the grades as saved: the AI Grader's own copy, kept fresh as the trainee's progress is restored, and the stored record read
+// on each tick; mem, the page's in-memory copy, is empty after a reload until something writes the key again)
 function finished(){
   const s = skill(); if(!s) return false;
   const mem_ = k => (typeof mem !== "undefined" && mem && mem[k]) || null;
-  const ai = (((mem_("cf-ai-grades") || {}).blocks) || {})[s.b.id];
-  if(ai && typeof ai.score === "number" && before(ai.at)) return true;
+  let aig = null; try{ aig = window.CMAIGrader && CMAIGrader.all ? CMAIGrader.all() : null; }catch(e){ aig = null; }
+  if([aig, S.ai, mem_("cf-ai-grades")].some(g => { const ai = ((g && g.blocks) || {})[s.b.id]; return ai && typeof ai.score === "number" && before(ai.at); })) return true;
   try{ const R = window.cmCaseFlow && cmCaseFlow.record && cmCaseFlow.record(); const w = R && R.work && R.work[s.b.id]; if(w && w.ref && before(w.at)) return true; }catch(e){}
   return false;
 }
 async function load(){
   const who = typeof state === "object" ? state.traineeId : "";
-  if(S.who !== who){ Object.assign(S, {who, saved: null, loaded: false, prompted: false, msg: ""}); }   // (another trainee signed in on this device)
+  if(S.who !== who){ Object.assign(S, {who, saved: null, ai: null, loaded: false, prompted: false, msg: ""}); }   // (another trainee signed in on this device)
   if(S.loaded) return S.saved;
   try{ const v = (typeof mem !== "undefined" && mem && mem[KEY]) || (typeof storeGet === "function" ? await storeGet(KEY) : null); S.saved = v && v.id ? v : null; }catch(e){ S.saved = null; }
   S.loaded = true; return S.saved;
@@ -115,6 +117,14 @@ function prompt(force){
   o.innerHTML = `<div class="cid-card"><h3 id="cidAskH">🔗 Paste your CMS Case ID so your John Doe file can be graded</h3>
     <p>You've finished Day 1's Skill Building. Your John Doe file in 🗂 LSH CaseWorX is now graded automatically: paste its Case ID from the case header so the grade reads the right case.</p>
     ${boxHtml("prompt")}<div class="cid-foot"><button type="button" class="btn cid-later" onclick="cmCaseId.later()">Later</button></div></div>`;
+  // (Escape is Later; Tab and Shift+Tab stay inside the dialog)
+  o.addEventListener("keydown", e => {
+    if(e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); closePrompt(false); return; }
+    if(e.key !== "Tab") return;
+    const f = [...o.querySelectorAll("input, button, [href], [tabindex]:not([tabindex='-1'])")].filter(x => !x.disabled && x.getClientRects().length);
+    if(!f.length) return; const first = f[0], last = f[f.length - 1];
+    if(e.shiftKey && (document.activeElement === first || !o.contains(document.activeElement))){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && (document.activeElement === last || !o.contains(document.activeElement))){ e.preventDefault(); first.focus(); } });
   document.body.appendChild(o);
   setTimeout(() => { const i = document.getElementById("cidIn_prompt"); if(i) i.focus(); }, 50);
   return true;
@@ -122,6 +132,7 @@ function prompt(force){
 async function tick(){
   if(!trainee()) return;
   await load();
+  if(!S.prompted && !get()) try{ S.ai = typeof storeGet === "function" ? await storeGet("cf-ai-grades") : null; }catch(e){ S.ai = null; }
   placeBox();
   if(!S.prompted && !get()) prompt(false);
 }

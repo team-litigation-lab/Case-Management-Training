@@ -155,6 +155,7 @@ main:has(.pv){max-width:none !important;padding-left:16px !important;padding-rig
 .pv-next{margin:0 0 6px;font-size:13px;color:#4A5070;} .pv-next b{color:var(--navy);}
 .pv-next-mini{margin-top:8px;max-width:380px;} .pv-more{margin:0 0 12px;font-size:12.5px;color:#4A5070;} .pv-more summary{cursor:pointer;font-weight:700;color:var(--navy);}
 .pv-cues{background:#FFFDF8;color:var(--ink);border-radius:14px;padding:14px 18px 18px;height:calc(100vh - 24px);overflow:auto;position:sticky;top:12px;box-sizing:border-box;}
+@media(min-width:1001px){main:has(.pv){display:flex;flex-direction:column;} main:has(.pv) > .pv{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;} .pv > .pv-grid{flex:1 1 auto;min-height:0;grid-template-rows:minmax(0,1fr);} .pv-cues{height:auto;max-height:100%;align-self:stretch;position:static;} .pv-deck{align-self:stretch;container-type:size;} .pv-deck .pv-mirror{max-width:calc((100cqh - 76px) * var(--pv-ar, 1.6));margin:0 auto;}}   /* (the console fits the screen under the bar: the notes scroll in their own box, never past the window, so Previous / Next stay on screen) */
 .pv-cues .pv-label{color:var(--orange-deep);}
 .pv-cues h3{font-family:'Fraunces',Georgia,serif;color:var(--navy);font-size:19px;margin:0 0 10px;line-height:1.25;}
 .pv-cues p, .pv-cues li{font-size:17px;line-height:1.6;font-weight:600;color:#141A2E;}
@@ -895,7 +896,7 @@ function presenterRefresh(){
 function presenterFitMirror(){
   const box = document.getElementById("pvMirror"), f = document.getElementById("pvFrame"); if(!box || !f) return;
   const w = (PV.size && PV.size.w) || 1280, h = (PV.size && PV.size.h) || 720;
-  box.style.aspectRatio = `${w} / ${h}`;
+  box.style.aspectRatio = `${w} / ${h}`; box.style.setProperty("--pv-ar", String(w / h));   // (its widest, so it and Previous / Next fit under the bar)
   f.style.width = w+"px"; f.style.height = h+"px";
   f.style.transform = `scale(${box.clientWidth / w})`;
 }

@@ -279,7 +279,7 @@ None.
 | `worker-guards.cjs` | Worker guards (a renewal stays on the trainee's own record, a trainee's review is the auto-review, certificates are their own, a bad body is a 400) |
 | `worker-null-body.cjs` | A JSON body that isn't an object (null, a number, a string, a list) is never a 500 on any Worker route, signed in or not, trainee or trainer |
 
-## Browser checks (104)
+## Browser checks (108)
 
 | Check | What it covers |
 |---|---|
@@ -302,6 +302,7 @@ None.
 | `case-profile.cjs` | The Case Profile (was 📁 Case File): "John Doe VS Robert Smith", a header card, Meet John Doe (the dossier's Read This First tab) on the profile and not in the lesson deck, and Day 1's slide that opens it with a way back |
 | `cf-record-guards.cjs` | A Case Flow module's scores stay right: a lower retake keeps the best quiz share, each module counts on one day, the trainer sees the BI/UM Net Sheets, a call answered in one window isn't logged missed by another |
 | `cms-case.cjs` | Log Your Work takes the CMS Case ID from the CMS (the CMS answered by the test) |
+| `cms-feedback-no-answers.cjs` | A trainee's own feedback never shows a CMS answer: the 🗂 CMS case file row and its 🚩 flag name each item by its hint, never the trainer's label that holds the answer |
 | `cms-upload.cjs` | Uploading a drafted letter in the CMS, under the right tab and the firm's convention (the CMS answered by the test) |
 | `companion-grade.cjs` | Day 5's companion-case build is AI graded: a rubric of the Day 1–4 deliverables, a 🤖 Submit bar on the build's second slide, the grade stored and on the Scorecard like any other |
 | `compliance-monitor.cjs` | Compliance and Platform Utilization Monitoring: a trainee's 🏅 Scorecard card carries the section (📂 Backup Drive, 📚 Lesson decks, 🕘 Last opened, ⏱ Last on the platform), each item ✓ or ✗ from what is stored |
@@ -309,6 +310,7 @@ None.
 | `day-card-format.cjs` | Every day card in Day 1's format: Start/Continue/Review, then 👁 Review Score \| 🔁 Retake, then a bigger ▶ Video |
 | `day-loop.cjs` | Every Case Flow day runs the daily loop (each activity one card slide, its Your Task in the 🧪 Practice Lab): lessons → Case Profile (Day 1: Meet John Doe & Intake) → ONE Skill Building → required Backup File Maintenance → Update Your Action Plan → side exercises (none of them optional) → Knowledge Check |
 | `day-progress.cjs` | Day cards say where the trainee is (Start, Resume, Review; the one Knowledge Check attempt is the score kept) |
+| `day-score-undone.cjs` | A day's score never reads 100% while its work is undone: a reached day's Skill Activities not handed in, its Action Plan and its documents count 0, and so does the CMS read's entries still to do |
 | `day-video-player.cjs` | 🎬 The day video player: ⛶ Full screen, speed 0.75×–2× (remembered), resume where you left off, captions in a strip under the picture |
 | `day-video.cjs` | 🎬 The Day 1 deck and its narrated video (deck pages are the lesson's slides with their notes in Presenter; the video is 🔒 until a trainer unlocks it) |
 | `day2-video.cjs` | 🎬 Case Flow Day 2's Video Presentation (🔒 until a trainer unlocks it in 🎬 Unlock Videos; then it plays with captions and a chapter per slide) |
@@ -350,7 +352,9 @@ None.
 | `open-lessons.cjs` | 🔓 Open Lessons (the trainer opens a Case Flow day for a batch or one trainee; the trainee sees it; a trainee can't write it) |
 | `pdf-fallback.cjs` | A PDF download works when the page's own copy of the PDF library didn't load (cdnjs down: the jsDelivr copy is fetched first): Presenter view's ⬇ Speaker Notes (PDF), and Notes' ⬇ Download All Notes (PDF) |
 | `portal-names.cjs` | A Portal name with a comma, digit or bracket (or over 60 characters) signs in, opening Admin leaves trainee records as they are, and a missing AI key fails at once |
+| `practice-lab-side.cjs` | 🧪 The Practice Lab's list of the day's activities: an activity only opened is never ✓ (done means handed in, as the Case Flow counts it), and beside a tool at 1366×768 the list stacks above the work so nothing is squeezed |
 | `practice-tools.cjs` | One tools access per Practice Lab session (not on every activity row) |
+| `presenter-fit.cjs` | 🖥 Presenter view fits one screen at 1366×768 and 1920×1080: the console, the live copy, Previous / Next and the notes all sit above the footer bar, the notes scrolling in their own box |
 | `presenter-late-addon.cjs` | Presenter view on a slow connection: a slide drawn by an add-on script (Day 1's Backup File Maintenance card, js/cm-task-lab.js) is right in the slides window even when the presenter's slide arrives before that script has loaded |
 | `presenter-slow-load.cjs` | Presenter view on a slow connection: the slides window shows the presenter's slide even when the presenter answers before the page has finished loading |
 | `presenter.cjs` | Presenter view (the slides window shared in Meet never flickers) |

@@ -5,7 +5,8 @@
 //      doesn't open: 🔗 Link Backup opens with "Link your Backup Drive first: every practical activity files to it" on
 //      top (bold, at least 16px) and the paste box in its foot bar;
 //   2. Day 1's own Backup Drive set-up (d1m1-drive) opens; a Day 2 activity opens;
-//   3. the drive linked (the status turns connected): the Case Plan opens by itself and the window closes;
+//   3. the drive linked (the status turns connected): the Case Plan opens by itself and the window closes; one whose Link
+//      window was closed first (dismissed) is dropped, never opened later;
 //   4. the Backup Drive not switched on: nothing is blocked; a trainer (state.isAdmin) is never blocked.
 // Then as a trainer on 🏅 Scorecard, with /api/drive reportAll and /api/cms-file reportAll stubbed (the CMS read made by
 // worker-cms-file.js's own grader from a John Doe case): the 📂 Drive link column says "✓ Linked: <folder> ↗" with the
@@ -58,6 +59,8 @@ const failures = []; const fail = (m) => failures.push(m);
   if (SHOT) await page.screenshot({ path: path.join(SHOT, 'day1-gate.png') });
   // the deck card's ▶ Start goes through cmTaskLab.open
   await page.evaluate(() => CMBackupLink.close());
+  // (dismissed, the drive still not linked: the activity waiting on it is dropped, so it never opens by itself later)
+  if (await page.evaluate(() => !!cmDriveRequired.state.pending)) fail('closing the Link window left the gated activity pending: it would open by itself later');
   const r1b = await page.evaluate(() => { const d = DAYS.find(x => x.cf && x.cf.n === 1); const li = d.lessons.findIndex(l => l.cf && l.cf.block.kind === 'activity' && !['d1m1-drive', 'd1m4-a2'].includes(l.cf.block.id)); if (li < 0) return { none: true }; cmTaskLab.open(d.id, li); return { lab: !!state.taskLab, gate: !!document.querySelector('#cmBackupLink [data-bkl-gate]') }; });
   if (r1b.none) fail('Day 1 has no other activity to open'); else if (r1b.lab || !r1b.gate) fail(`the deck card's ▶ Start isn't gated: ${JSON.stringify(r1b)}`);
   await page.evaluate(() => CMBackupLink.close());

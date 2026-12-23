@@ -10,7 +10,8 @@
 //   3. Linked and built: the card and the panel link 📁 Open my Drive ↗ (the LSH Case Backups folder) and 📁 My case folder ↗
 //      (01 Clients/Doe-John) in a new tab, never an address that isn't Google Drive's; CMDrive.launch() opens the case folder.
 //   4. A trainer: 🔗 Trainee Drives and the Trainee Audit's drive panel give each linked trainee 📁 Open Drive ↗ and 📁 Case
-//      folder ↗ from the Worker's report; a trainee not linked gets none.
+//      folder ↗ from the Worker's report; a trainee not linked gets none; the panel says the address to share the folder
+//      with and 📋 Copy (the Worker's "standard": a trainer's "status" without a trainee is refused, DRIVE_NOT_A_TRAINEE).
 // Type on the card and in the panel's steps is at least 13px; nothing throws.
 // Usage: node .github/scripts/drive-link-option.cjs [baseUrl]   (with .github/scripts/server.mjs running; needs Playwright)
 const { chromium } = require('playwright');
@@ -95,7 +96,7 @@ const ROOT = 'https://drive.google.com/drive/folders/ci-root', CASE = 'https://d
     /* ---------- 2 + 3. switched on: /api/drive answered by the test ---------- */
     {
         const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 } });
-        let linked = false, built = false, caseUrl = CASE;
+        let linked = false, built = false, caseUrl = CASE, trainer = false;
         const driveOf = () => ({ drive: { configured: true, shareWith: SHARE, standard: ['01 Clients', '01 Clients/Doe-John'], why: {}, homes: {}, root: 'LSH Case Backups',
             connected: linked, email: linked ? 'lina@example.com' : '', folderName: linked ? 'LSH Case Backups' : '', rootUrl: linked ? ROOT : '', caseUrl: linked && built ? caseUrl : '',
             built, builtAt: built ? '2026-11-12T10:00:00.000Z' : null, checkedAt: null, lastMissing: [], setup: built ? { attempts: 1, ok: true, score: 100, problems: [] } : null,
@@ -103,7 +104,9 @@ const ROOT = 'https://drive.google.com/drive/folders/ci-root', CASE = 'https://d
         await ctx.route('**/api/drive', (route) => {
             let b = {}; try { b = JSON.parse(route.request().postData() || '{}'); } catch (e) { /* no body */ }
             const send = (body) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
-            if (b.action === 'standard') return send({ standard: { configured: true, root: 'LSH Case Backups', standard: [], why: {}, naming: null } });
+            // (as the Worker answers: "standard" to anyone signed in, with the address; a trainer's "status" without a trainee is refused)
+            if (b.action === 'standard') return send({ standard: { configured: true, shareWith: SHARE, root: 'LSH Case Backups', standard: [], why: {}, naming: null } });
+            if (trainer && !b.traineeId && b.action !== 'reportAll') return route.fulfill({ status: 403, contentType: 'application/json', body: JSON.stringify({ error: 'Sign in as a trainee to use the Backup Drive.', code: 'DRIVE_NOT_A_TRAINEE' }) });
             if (b.action === 'grade') return send(Object.assign(driveOf(), { grades: {} }));
             return send(driveOf());
         });
@@ -154,6 +157,7 @@ const ROOT = 'https://drive.google.com/drive/folders/ci-root', CASE = 'https://d
         ok('switched on: four clear steps with the address to share with; linked, the card, the panel and CMDrive.launch() open the Drive and the case folder');
 
         /* ---------- 4. a trainer ---------- */
+        trainer = true;
         const T = await page.evaluate(([ROOT, CASE]) => {
             state.isAdmin = true;
             state.driveReports = { 'ci-t1': { connected: true, folder: 'LSH Case Backups', email: 'ana@example.com', rootUrl: ROOT, caseUrl: CASE }, 'ci-t2': { connected: false }, 'ci-t3': { connected: true, rootUrl: 'https://evil.example/x' } };
@@ -178,7 +182,14 @@ const ROOT = 'https://drive.google.com/drive/folders/ci-root', CASE = 'https://d
             if (!ana || ana.open !== ROOT || ana.kase !== CASE) fail(`🔗 Trainee Drives should give a linked trainee 📁 Open Drive ↗ and 📁 Case folder ↗ on their row: ${JSON.stringify(T.tab)}`);
             if (!ben || ben.open) fail(`🔗 Trainee Drives should give a trainee not linked no 📁 Open Drive: ${JSON.stringify(T.tab)}`);
         }
-        ok('a trainer: 🔗 Trainee Drives and the Trainee Audit\'s drive panel open each linked trainee\'s Drive and case folder');
+        // the Trainee Audit's drive panel says the address the trainee shares their folder with, with 📋 Copy (js/cm-drive-admin.js
+        // asks the Worker's "standard", which a trainer may read)
+        const addr = await page.evaluate(async () => { state.isAdmin = true;
+            const draw = () => { const d = document.createElement('div'); d.innerHTML = renderAdminDrivePanel({ id: 'ci-t2', name: 'Ben Lee' }); const a = d.querySelector('.cmda-addr'); return { addr: a ? a.textContent.trim() : '', copy: [...d.querySelectorAll('.cmda button')].some(b => /📋 Copy/.test(b.textContent)) }; };
+            draw(); for (let i = 0; i < 30; i++) { await new Promise(r => setTimeout(r, 100)); const x = draw(); if (x.addr) { state.isAdmin = false; return x; } }
+            state.isAdmin = false; return draw(); });
+        if (addr.addr !== SHARE || !addr.copy) fail(`a trainer's Trainee Audit drive panel should show the address to share with (${SHARE}) and 📋 Copy: ${JSON.stringify(addr)}`);
+        ok('a trainer: 🔗 Trainee Drives and the Trainee Audit\'s drive panel open each linked trainee\'s Drive and case folder, and say the address to share with');
         await ctx.close();
     }
 

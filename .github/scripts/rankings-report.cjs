@@ -27,10 +27,18 @@ const BATCH = 'B112026';
     const setup = async () => page.evaluate(async ({ BATCH, tag }) => {
         const o = document.getElementById('ktLogin'); if (o) o.remove();
         const cf = DAYS.filter(d => d.cf), now = new Date().toISOString();
-        // a trainee who worked `upto` days: each day's Knowledge Check, Backup Drive and one AI-graded Skill Activity at `s`
+        // a trainee who worked `upto` days: each day's Knowledge Check, Backup Drive and one AI-graded Skill Activity at `s`,
+        // and the rest of the day's required work done (a reached day's work still to do counts 0): every activity taught that
+        // day graded at `s`, its Action Plan handed in whole and its documents filed first time
+        const CF = window.CM_CASE_FLOW, PL = cmCmsFile.plan(), NOTES = (window.CM_CF_EXHIBITS || {}).notes || {}, BLK = {};
+        CF.days.forEach(x => x.modules.forEach(m => m.blocks.forEach(b => { BLK[b.id] = b; })));
         const mk = (key, name, s, upto, upl, extra) => {
-            const dp = {}, wl = [], dg = {};
+            const dp = {}, wl = [], dg = {}, blocks = {}, filing = {}, notes = {};
             cf.slice(0, upto).forEach(d => {
+                [].concat(...CF.sequence.find(x => x.n === d.cf.n).phases.map(p => p.blocks)).forEach(id => { if ((BLK[id] || {}).kind !== 'activity' || /-drive$/.test(id)) return;
+                    blocks[id] = { score: s, subs: { accuracy: s, presence: s, risk: s, efficiency: s }, at: now };
+                    const req = ((NOTES[id] || {}).plan || {}).required || []; if (req.length) notes[id] = { planAt: now, planGot: req.map(() => true) }; });
+                ((PL.days[d.cf.n] || {}).docs || []).filter(x => !x.old).forEach(x => { filing[x.id] = { filed: true, attempts: 1 }; });
                 dp[d.id] = { score: s, done: s >= 70, date: now, history: [{ score: s, passed: s >= 70, date: now }] };
                 dg[d.cf.n] = { score: s, passed: s >= 70, at: now };
                 wl.push({ kind: 'lab', label: `Day ${d.id} · Case Flow Day ${d.cf.n} · Demand Package ${d.cf.n} — Skill Building`, dayId: d.id, score: s, at: now,
@@ -38,7 +46,7 @@ const BATCH = 'B112026';
             });
             if (upl != null) wl.push({ kind: 'lab', label: `Day ${cf[0].id} · Case Flow Day 1 · Takeaway — CM Self-Summary`, dayId: cf[0].id, score: s, at: now, subs: { accuracy: s, presence: s, risk: upl, efficiency: s } });
             return Object.assign({ id: `${key}-${tag.toLowerCase()}--${BATCH.toLowerCase()}`, name: `${name} ${tag}`, batch: BATCH, approved: true, registeredAt: now, dayProgress: dp,
-                __extra: { data: { 'work-log': wl, 'drive-grades': dg }, fb: {}, fbRec: {} } }, extra || {});
+                __extra: { data: { 'work-log': wl, 'drive-grades': dg, 'cf-ai-grades': { blocks }, 'doc-filing': filing, 'case-flow': { notes } }, fb: {}, fbRec: {} } }, extra || {});
         };
         state.isAdmin = true;
         state.adminData = [mk('cy', 'Cy Coach', 72, 5, 80), mk('eve', 'Eve New', 0, 0, null), mk('ann', 'Ann Top', 96, 5, 95, { nickname: 'Annie' }), mk('dee', 'Dee Flag', 94, 5, 0), mk('ben', 'Ben Mid', 84, 5, 85), mk('fay', 'Fay Once', 98, 1, 95)];   // Fay: one day, top marks
