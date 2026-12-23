@@ -180,7 +180,7 @@ None.
 
 `/api/account-merge` · `/api/ai` · `/api/ai-check` · `/api/auth/admin` · `/api/auth/portal` · `/api/auth/refresh` · `/api/auth/status` · `/api/auth/tool-ticket` · `/api/auth/trainee` · `/api/checkin` · `/api/claude` · `/api/cms-file` · `/api/drive` · `/api/kc-reset` · `/api/kc-restore` · `/api/ranking` · `/api/share/get` · `/api/storage/delete` · `/api/storage/get` · `/api/storage/get-many` · `/api/storage/list` · `/api/storage/set` · `/api/version` · `/blueprint.pdf` · `/report` · `/report.html` · `/version`
 
-## Node checks (94)
+## Node checks (97)
 
 | Check | What it covers |
 |---|---|
@@ -188,6 +188,7 @@ None.
 | `account-repair.cjs` | 👥 An account merge on the Worker (/api/account-merge): a dry run changes nothing; a confirmed merge keeps the id the current Portal name opens, unions each day's attempts, moves every per-id key, backs everything up and deletes nothing it didn't copy |
 | `activity-deck-align.cjs` | Every Skill Activity practices what its deck lesson teaches: it uses that lesson's deck terms, names no method, order or step the Canva decks contradict, and dates no lesson to the wrong day |
 | `admin-kc-keep.cjs` | An admin write of a stale trainee record keeps a Knowledge Check attempt stored after it was read (keepKcStored), and the trainer's own change still lands |
+| `admin-lockout.cjs` | 🔒 The admin password can't be guessed at length: 10 wrong passwords from one address (CF-Connecting-IP) refuse that address for 15 minutes with a 429 and a clear message, even the right password; another address still signs in; a right password before the limit clears the count; a right password writes nothing to KV |
 | `ai-check-auto.cjs` | 🤖 The AI check runs by itself every 2 hours (the Worker's cron, even UTC hours) and keeps its result; ⚙ Settings reads the latest without running it again (no AI call); a trainer's Run it now runs it, is kept as theirs and counted in the day's checks |
 | `ai-claude-primary.cjs` | 🤖 With ANTHROPIC_API_KEY set, Claude (claude-opus-5-5, or ANTHROPIC_MODEL) answers every AI request first, through the Anthropic SDK: a grading at effort medium with 16,000 max_tokens and no 40,000-character cut, a call's line at effort low with 4,000, server-side fallbacks on, never a thinking or sampling setting; a 529, a 500, a 400 or a refusal falls back to the gateway, then to the Gemini keys, with one Claude request each; the AI check says via anthropic, or that Claude failed and what answered; the key is never returned; without the key nothing changes |
 | `ai-error-reason.mjs` | an AI review the server refuses with its own reason (the trainee's access revoked) shows that reason, not "your account type" |
@@ -195,9 +196,11 @@ None.
 | `ai-key-fingerprint.cjs` | 🤖 The AI check shows a fingerprint of the gateway key this site sends (its length and SHA-256 prefix, never the key), the same one the page works out for a pasted value; a key the Portal refuses is said even when this Worker's own Gemini keys carry the grading |
 | `ai-keys.mjs` | Gemini key pool (every numbered key is used, keys take turns, a key out of credits rests; Google answered by the test) |
 | `asset-cache.cjs` | Scripts and stylesheets are kept by the browser (_headers: a year, immutable), so every page that loads one is stamped with its fingerprint (served through the Worker), and nothing but a script or stylesheet sits in js/ or css/ without its own rule |
+| `auto-grade-day.cjs` | ⚡ The auto-grade's daily limit (js/cm-auto-grade.js: MAX_FAILS_DAY, MAX_CALLS_DAY) turns over at midnight Eastern, the course's day (the Time In's), not at midnight UTC, which is mid-afternoon or evening for the trainees |
 | `auto-grade-drive.cjs` | A Backup Drive with something new is graded within the hour, with no one pressing Grade now: the hourly scheduled run picks only the drives whose trainee did something since it last looked, keeps to the run's budget and carries on the next hour; its 07:00 UTC firing is the nightly run |
 | `batch-fix.cjs` | A Batch ID corrected on the Portal reaches the trainee's record (a merged account), and nothing else changes |
 | `batch-id.cjs` | Batch IDs are B + MMDDYY (the page and the Worker read them the same way; older codes keep working) |
+| `blocked-keys.cjs` | 🚫 A trainee the Portal blocked (access:blocked) leaves every list here with every key of theirs, the ones with more after the id too (actup:<id>:<file>, orphan:<id>:<ms>, backup:<id>:<ts>[:redirects]); another trainee's keys stay |
 | `case-guides.cjs` | fewer extra tasks: each day's side exercises at most the owner's plan; the 💡 Case Manager's guides sit on kept activities, fade day by day and never give away a figure, date or document id from the answer key |
 | `case-title.mjs` | The case title reads "John Doe VS Robert Smith" everywhere a trainee sees it (no "John Doe v. Robert Smith" or "Doe v. Smith" in the pages, the scripts or the Case Flow sources) |
 | `check-case-dates.mjs` | Case Flow dates roll forward exactly (weekdays, the two-year SOL, holidays; no date left behind) |

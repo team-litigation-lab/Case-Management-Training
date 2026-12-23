@@ -11131,7 +11131,7 @@ function openAdmin(){
       try{
         const res = await fetch("/api/auth/admin", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({passphrase:v})});
         if(res.ok){ const j = await res.json(); setAdminToken(j.token); state.isAdmin=true; overlay.remove(); goto("admin"); }
-        else toast("Incorrect password.");
+        else toast(res.status === 429 ? ((await res.json().catch(() => ({}))).error || "Too many tries: wait, then try again.") : "Incorrect password.");   // 🔒 429: the Worker's lockout
       }catch(e){ toast("Couldn't reach the server — try again."); }
       return;
     }

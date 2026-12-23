@@ -150,6 +150,9 @@ function kvOf(env) {
 }
 
 const JSON_HEADERS = { "Content-Type": "application/json", "Cache-Control": "no-store" };
+// 🔒 the admin sign-in's lockout (/api/auth/admin): this many wrong passwords from one address, then refused this long
+const ADMIN_FAILS = 10, ADMIN_LOCK_S = 15 * 60;
+const ADMIN_LOCK_MSG = "Too many incorrect admin passwords from this connection. Admin sign-in is paused for 15 minutes; try again after that.";
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: JSON_HEADERS });
 // A request's JSON body as an object: {} for a body that isn't JSON, and for JSON that isn't an object (`null` read a field off null: a 500)
 const bodyOf = async (r) => { const v = await r.json().catch(() => null); return v && typeof v === "object" ? v : {}; };
@@ -877,8 +880,11 @@ async function blockedIds(env, fresh) {
   }
   return BLOCKED.ids;
 }
-// the trainee id a key belongs to (trainee:<id>, progress:<id>, checkin:<day>:<id>…): its last part
-const keyTrainee = (k) => String(k).slice(String(k).lastIndexOf(":") + 1);
+// the trainee id a key belongs to (trainee:<id>, progress:<id>, checkin:<day>:<id>…): its last part; but where more follows
+// the id (actup:<id>:<file>, an activity upload; orphan:<id>:<ms>, a device's unsaved work; backup:<id>:<ts>[:redirects|:fresh],
+// Account Repair's copies), its second part: those are the blocked trainee's too
+const ID_SECOND = /^(actup|orphan|backup):([^:]+):/;
+const keyTrainee = (k) => { const m = ID_SECOND.exec(String(k)); return m ? m[2] : String(k).slice(String(k).lastIndexOf(":") + 1); };
 // (listAll's keys, without any of a blocked trainee's)
 async function withoutBlocked(env, keys) {
   const b = await blockedIds(env);
@@ -2119,8 +2125,17 @@ export default {
         if (!secure) return json({ error: "not-configured" }, 501);
         const { passphrase } = await bodyOf(request);
         await new Promise((r) => setTimeout(r, 400)); // slow down guessing
+        // 🔒 and stop it: ADMIN_FAILS wrong passwords from one address refuse it for ADMIN_LOCK_S (adminfail:<ip>, counted
+        // only on a failure, so a trainer's sign-in writes nothing unless it clears a count; it expires by itself)
+        const failKey = `adminfail:${String(request.headers.get("CF-Connecting-IP") || "unknown").slice(0, 64)}`;
+        const fails = kv ? (Number(await kv.get(failKey)) || 0) : 0;
+        if (fails >= ADMIN_FAILS) return new Response(JSON.stringify({ error: ADMIN_LOCK_MSG, code: "admin-locked" }), { status: 429, headers: Object.assign({ "Retry-After": String(ADMIN_LOCK_S) }, JSON_HEADERS) });
         const given = normPass(passphrase), want = normPass(adminPass(env));
-        if (!given || !want || !safeEqual(given, want)) return json({ error: "Incorrect password" }, 401);
+        if (!given || !want || !safeEqual(given, want)) {
+          if (kv) await kv.put(failKey, String(fails + 1), { expirationTtl: ADMIN_LOCK_S });
+          return json({ error: "Incorrect password" }, 401);
+        }
+        if (fails) await kv.delete(failKey);
         return json({ token: await makeToken(env, "a", "admin", SESSION_IDLE_HOURS) });
       }
       // The trainee's session for a name + batch: their record id (new or legacy form) and token.
