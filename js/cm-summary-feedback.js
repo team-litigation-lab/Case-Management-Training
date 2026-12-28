@@ -7,7 +7,8 @@
        – 💬 Summary feedback: an overall summary, with ⭐ Strengths, 🔧 To work on and ➡ Next steps; quick-pick chips made
          from the card's own numbers (the strongest and weakest day and area, what is below the pass mark, a safety-gate
          breach, what is missing) add a line to their box, ✨ Draft from the scorecard fills all four for the trainer to
-         edit (rules only, no AI call), and 💾 Save summary keeps it. An empty summary saved removes it.
+         edit (rules only, no AI call), and 💾 Save summary keeps it. An empty summary saved removes it. Words typed and
+         not saved yet stay through any redraw of the page (keepTyped).
        – 🗒 All feedback given: every manual feedback the trainee has had, by day (then "Across the course"), each with
          where it belongs, who wrote it and when: the summary, each 📤 Send progress note and day note, each day's sent
          review (and the private trainer note, trainers only), the 🧑‍🏫 notes on graded activities, case calls, Graded Calls,
@@ -38,7 +39,7 @@ const DT = new Intl.DateTimeFormat(undefined, {month: "short", day: "numeric", y
 const when = v => { const d = v ? new Date(v) : null; return d && isFinite(d) ? DT.format(d) : ""; };
 const clip = (t, n) => (t = String(t || "").replace(/\s+/g, " ").trim()).length > n ? t.slice(0, n - 1) + "…" : t;
 const FIELDS = [["strengths", "⭐ Strengths", "What they did well"], ["work", "🔧 To work on", "What to improve"], ["next", "➡ Next steps", "What to do next"]];
-const S = {chips: {}, msg: {}, prefill: null};
+const S = {chips: {}, msg: {}, prefill: null, keep: {}};
 
 /* ---------- reading the feedback record ---------- */
 const trim = (v, n) => String(v == null ? "" : v).trim().slice(0, n);
@@ -159,7 +160,9 @@ function cardHtml(r){
   if(!isTrainer() || !r) return "";
   const fb = fbOf(r), s = summaryOf(fb) || {}, xs = items(fb, {callsim: r.c && r.c.callsim}), id = String(r.id), ch = S.chips[id] = chips(r), msg = S.msg[id] || "";
   delete S.msg[id];   // (a save's own word, said once: after that the record's "Saved <date> by <trainer>")
-  const box = (f, label, ph, rows) => `<label class="sfb-lab"><span>${label}</span><textarea data-f="${f}" rows="${rows}" data-orig="${E(s[f] || "")}" placeholder="${E(ph)}">${E(s[f] || "")}</textarea></label>`;
+  // (a box holds what the trainer typed and hasn't saved, if any: S.keep; data-orig is always what is saved)
+  const keep = S.keep[id] || {}, kept = Object.keys(keep).length > 0;
+  const box = (f, label, ph, rows) => `<label class="sfb-lab"><span>${label}</span><textarea data-f="${f}" rows="${rows}" data-orig="${E(s[f] || "")}" placeholder="${E(ph)}">${E(keep[f] != null ? keep[f] : s[f] || "")}</textarea></label>`;
   return `<section class="sfb sfb-trainer" data-id="${E(id)}" aria-label="Trainer feedback">
     <h4>💬 Trainer feedback</h4>
     <div class="sfb-sum"><div class="sfb-sumh"><b>💬 Summary feedback</b><span>An overall summary of ${E(r.name)}'s performance: they see it at the top of 🏅 My Performance and their 📒 Progress Log, and it fills 📤 Send progress.</span></div>
@@ -168,7 +171,7 @@ function cardHtml(r){
       ${ch.length ? `<div class="sfb-chips" aria-label="Quick picks from the scorecard"><small>Quick picks from the scorecard (adds a line):</small>${ch.map((c, i) => `<button type="button" class="sfb-chip sfb-c-${c.f}" title="${E(c.line)}" onclick="cmSummaryFeedback.chip('${A(id)}',${i})">＋ ${E(c.label)}</button>`).join("")}</div>` : ""}
       <div class="sfb-acts"><button type="button" class="btn btn-ghost btn-sm sfb-draft" onclick="cmSummaryFeedback.fill('${A(id)}')">✨ Draft from the scorecard</button>
         <button type="button" class="btn btn-navy btn-sm sfb-save" onclick="cmSummaryFeedback.save('${A(id)}')">💾 Save summary</button>
-        <span class="sfb-st" aria-live="polite">${E(msg || (s.at ? `Saved ${when(s.at)}${s.by ? " by " + s.by : ""}` : "Not saved yet"))}</span></div></div>
+        <span class="sfb-st" aria-live="polite">${E(msg || (kept ? "Not saved yet: 💾 Save summary keeps it" : s.at ? `Saved ${when(s.at)}${s.by ? " by " + s.by : ""}` : "Not saved yet"))}</span></div></div>
     <details class="sfb-all" open><summary>🗒 All feedback given to ${E(r.name)} (${xs.length})</summary>${listHtml(xs, false)}</details>
   </section>`;
 }
@@ -198,6 +201,7 @@ async function store(id, v){
   if(!any && !fb.summary) return fb;   // (nothing to remove)
   if(any) fb.summary = Object.assign(v, {by: who(), at: new Date().toISOString()}); else delete fb.summary;
   const ok = await sharedSet(key, fb); if(ok === false) throw new Error("not saved");
+  delete S.keep[String(id)];   // (words typed on the card and not saved give way to the summary just saved, from anywhere)
   const r = rowOf(id); if(r && r.c) r.c.fb = fb;
   const x = (state.auditExtra || {})[id]; if(x){ x.fbRec = fb; x.fb = fb.days; }
   return fb;
@@ -273,16 +277,38 @@ function traineeHtml(fb, where){
 }
 
 /* ---------- where it is drawn: decorating the pages after they are drawn (js/cm-scorecard.js stays as it is) ---------- */
+// what the trainer has typed in a summary box and not saved, per trainee (S.keep), read from the page just before a redraw
+// replaces it, so no redraw loses it: a background refresh, the admin shell's own while the grades load, another trainee
+// picked and back again. The box that had the focus gets it back, with its caret. A save (store) lets it go.
+function keepTyped(){
+  let focus = null; const a = document.activeElement;
+  document.querySelectorAll(".sfb-trainer[data-id]").forEach(sec => {
+    const id = sec.dataset.id, v = {};
+    sec.querySelectorAll("textarea[data-f]").forEach(t => { if(t.value.trim() !== (t.dataset.orig || "").trim()) v[t.dataset.f] = t.value;
+      if(t === a) focus = {id, f: t.dataset.f, from: t.selectionStart, to: t.selectionEnd}; });
+    if(Object.keys(v).length) S.keep[id] = v; else delete S.keep[id];
+  });
+  return focus;
+}
+function refocus(focus){
+  const a = document.activeElement; if(a && a !== document.body) return;   // (the trainer has moved on: leave the focus where it is)
+  const sec = [...document.querySelectorAll(".sfb-trainer[data-id]")].find(x => x.dataset.id === focus.id), t = sec && sec.querySelector(`textarea[data-f="${focus.f}"]`);
+  if(t){ t.focus(); try{ t.setSelectionRange(focus.from, focus.to); }catch(e){} }
+}
 function decorate(html){
   if(!html || html.indexOf("bs-pt") < 0) return html;
   const t = document.createElement("template"); t.innerHTML = html; let changed = false;
-  if(isTrainer()) t.content.querySelectorAll(".bs-pt[data-id]").forEach(card => {
-    if(card.querySelector(".sfb")) return;
-    const r = rowOf(card.dataset.id); if(!r) return;
-    const at = card.querySelector(".sp-card") || card.querySelector(".bs-pt-how"), wrap = card.querySelector(".bs-pt-wrap");
-    const h = cardHtml(r); if(!h) return;
-    if(at) at.insertAdjacentHTML("beforebegin", h); else if(wrap) wrap.insertAdjacentHTML("beforeend", h); else return;
-    changed = true; });
+  if(isTrainer()){
+    const focus = keepTyped();
+    t.content.querySelectorAll(".bs-pt[data-id]").forEach(card => {
+      if(card.querySelector(".sfb")) return;
+      const r = rowOf(card.dataset.id); if(!r) return;
+      const at = card.querySelector(".sp-card") || card.querySelector(".bs-pt-how"), wrap = card.querySelector(".bs-pt-wrap");
+      const h = cardHtml(r); if(!h) return;
+      if(at) at.insertAdjacentHTML("beforebegin", h); else if(wrap) wrap.insertAdjacentHTML("beforeend", h); else return;
+      changed = true; });
+    if(focus && changed) queueMicrotask(() => { try{ refocus(focus); }catch(e){} });   // (once the redraw has put the page in)
+  }
   else if(isTrainee()){
     const top = t.content.querySelector(".scx-card"), h = top && !top.querySelector(".sfb") ? traineeHtml(myFb(), "perf") : "";
     if(h){ const pass = top.querySelector(".scx-pass"); if(pass) pass.insertAdjacentHTML("beforebegin", h); else top.insertAdjacentHTML("afterbegin", h); changed = true; }

@@ -7,8 +7,10 @@
 //      it gets it laid back from the trainer's part; a trainer's removal stays removed;
 //   1. the trainer, on the trainee's card: 💬 Trainer feedback sits above 📤 Send progress and lists every manual feedback
 //      with who wrote it and when (the private note too, marked); ✨ Draft from the scorecard fills the boxes from the card's
-//      numbers; a quick pick adds its line; 💾 Save summary writes feedback:<id>.summary {text, strengths, work, next, by, at};
-//      what was typed is shown escaped; 📤 Send progress opens with the summary in its 💬 Trainer's feedback; ⬇ Download has a
+//      numbers; what is typed and not saved stays through a redraw, the focus with it; a quick pick adds its line;
+//      💾 Save summary writes feedback:<id>.summary {text, strengths, work, next, by, at};
+//      what was typed is shown escaped; 📤 Send progress opens with the summary in its 💬 Trainer's feedback (and "Send to
+//      everyone shown" won't send that one trainee's summary to everyone); ⬇ Download has a
 //      "💬 Trainer feedback" table; the section fits 1366 wide in type of 16px or more;
 //   2. the trainee: 🏅 My Performance opens with 💬 Summary from your trainer (above ✅ the passing score) and the notes under
 //      it, escaped, with no private trainer note; 📒 My Progress Log opens with the summary (then 📬 Progress from your trainer);
@@ -118,6 +120,13 @@ async function workerPart() {
     await page.fill(`#bs-pt-${dom} textarea[data-f="strengths"]`, XSS);
     await page.fill(`#bs-pt-${dom} textarea[data-f="work"]`, 'Set the callback every time.');
     await page.fill(`#bs-pt-${dom} textarea[data-f="next"]`, 'Finish Day 2.');
+    // what is typed and not saved yet stays through a redraw (a background refresh, the admin shell's own while the grades
+    // load), and the box that had the focus keeps it
+    await page.focus(`#bs-pt-${dom} textarea[data-f="next"]`);
+    const kept = await page.evaluate((d) => { render(); return new Promise(res => setTimeout(() => { const s = document.querySelector(`#bs-pt-${d} .sfb-trainer`), a = document.activeElement;
+        res(s ? { vals: Object.fromEntries([...s.querySelectorAll('textarea[data-f]')].map(t => [t.dataset.f, t.value])), st: (s.querySelector('.sfb-st') || {}).textContent || '', focus: (a && a.dataset && a.dataset.f) || (a && a.tagName) || '' } : null); }, 60)); }, dom);
+    if (!kept || kept.vals.text !== OVERALL || kept.vals.strengths !== XSS || kept.vals.work !== 'Set the callback every time.' || kept.vals.next !== 'Finish Day 2.' || !/Not saved yet/.test(kept.st) || kept.focus !== 'next')
+        fail(`a redraw should keep what the trainer typed and hasn't saved, and the focus: ${JSON.stringify(kept)}`);
     const pick = card && card.chips.findIndex(c => /sfb-c-work/.test(c.cls));
     if (pick >= 0) { await clear(); await page.locator(`#bs-pt-${dom} .sfb-chip`).nth(pick).click();
         const w = await page.inputValue(`#bs-pt-${dom} textarea[data-f="work"]`);
