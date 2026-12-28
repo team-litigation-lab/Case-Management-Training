@@ -85,7 +85,7 @@ function aiCard(c, b, icon, kind){
   }
   if((R.trainer || []).length) rows.push(head(`🧑‍🏫 Trainer${t ? `: ${t.score}%${t.comment ? ` · “${String(t.comment).slice(0, 160)}”` : ""}` : ""}`), ...trainerRows(R.trainer, t));
   const comp = g && t ? Math.round(g.score * 0.6 + t.score * 0.4) : null;
-  return {icon, kind, title, score: g ? g.score : t.score, pts: g ? `${g.score} / 100` : "",
+  return {icon, kind, title, block: b.id, score: g ? g.score : t.score, pts: g ? `${g.score} / 100` : "",
     at: (g && g.at) || (t && t.at) || "", rows,
     sub: [g && g.tier ? g.tier : "", g && g.tries ? `attempt ${g.tries}` : "", comp != null ? `with the trainer: ${comp}% (AI × 0.60 + trainer × 0.40)` : (R.trainer || []).length ? "the trainer's 40% is awaited" : ""].filter(Boolean).join(" · ")};
 }
@@ -262,7 +262,7 @@ function rowHtml(x){
 }
 function cardHtml(k){
   if(k.muted) return `<div class="gc-muted">○ ${k.icon} <b>${E(k.title)}</b> <span>· ${E(k.kind)} · ${E(k.why || "not graded yet")}</span></div>`;
-  return `<div class="gc-card" data-kind="${E(k.kind)}"><div class="gc-h"><span class="gc-i">${k.icon}</span><b>${E(k.title)}</b><i class="gc-kind">${E(k.kind)}</i>
+  return `<div class="gc-card" data-kind="${E(k.kind)}"${k.block ? ` data-block="${E(k.block)}"` : ""}><div class="gc-h"><span class="gc-i">${k.icon}</span><b>${E(k.title)}</b><i class="gc-kind">${E(k.kind)}</i>
       <span class="gc-score ${tone(k.score)}">${k.score == null ? "—" : k.score + "%"}</span>${k.pts ? `<span class="gc-pts">${E(k.pts)}</span>` : ""}${k.at ? `<span class="gc-at">graded ${E(when(k.at))}</span>` : ""}</div>
     ${k.sub ? `<p class="gc-subl">${E(k.sub)}</p>` : ""}
     ${(k.rows || []).length ? `<table class="gc-t"><colgroup><col class="gc-c1"><col class="gc-c2"><col class="gc-c3"><col class="gc-c4"><col></colgroup><thead><tr><th>Criterion</th><th>Points</th><th>Earned</th><th></th><th>Note</th></tr></thead><tbody>${k.rows.map(rowHtml).join("")}</tbody></table>` : ""}</div>`;

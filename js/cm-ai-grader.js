@@ -17,6 +17,8 @@
    grade, js/cm-credit-kept.js's rule). A lower grade later is kept beside the best as .last, and its feedback is what the
    slide shows. The answer key (the slide's checks) opens only once no attempt is left, or when the trainee chooses
    🔑 I'm done (after which no more attempts), so it can't be copied into a resubmission.
+   A trainer can give the attempts back (↺ Reset attempts on the trainee's 🏅 Scorecard card, js/cm-attempt-reset.js):
+   applyReset sets the attempts used to 0 and clears 🔑 I'm done, the best grade kept; the reset stays in .resets.
    A hand-in with tasks not finished yet (📤 Submit for grading's confirm, js/cm-submit-whole.js: handIn(id, {open})) is
    partial: it is graded like any other, uses none of the MAX_TRIES, never opens the answer key and offers no 🔑 I'm done, so
    it is never final (at most MAX_PARTIAL_DAY partial gradings of one activity a day). The open tasks are kept on the grade
@@ -26,7 +28,7 @@
 
    Saved in the trainee's own record, "cf-ai-grades" (registered here as a personal key, so it syncs with their progress):
      {v:1, blocks:{<blockId>:{draft, score, tier, subs, summary, strengths, gaps, better, growth, at, open, tries, partials, partialDay,
-       last, handIn, done, failed}}, calls:{<blockId>:{at, text}}}
+       last, handIn, done, failed, resets}}, calls:{<blockId>:{at, text}}}
    score … at, open: the best graded attempt; last: a later, lower attempt (the same fields); handIn: {open, at}, the hand-in
    waiting for its grade (a retry of a grading that failed is graded as the same hand-in).
    failed: {at, why, detail} is a grading that didn't come back (why in plain words, detail as the service said it), kept so the
@@ -74,13 +76,14 @@ const audience = () => !!document.body && document.body.classList.contains("audi
 const DRIVE_DAY = {"d1m1-drive": 1, "d2-drive": 2, "d3-drive": 3, "d4-drive": 4, "d5-drive": 5};
 
 const fresh = () => ({v: 1, blocks: {}, calls: {}});
-let G = fresh(), loaded = false;
+let G = fresh(), loaded = false, loading = Promise.resolve();
 const busy = {};   // blockId → grading now
 const editing = {};   // blockId → the trainee chose to edit and resubmit
 async function load(force){
-  if((loaded && !force) || typeof storeGet !== "function") return;
+  if((loaded && !force) || typeof storeGet !== "function") return loading;
   loaded = true;
-  try{ const v = await storeGet(KEY); G = v && typeof v === "object" ? Object.assign(fresh(), v) : fresh(); }catch(e){}
+  // (kept, so a change waiting for the grades, applyReset, is made on what was read, never on the empty record before it)
+  return (loading = (async () => { try{ const v = await storeGet(KEY); G = v && typeof v === "object" ? Object.assign(fresh(), v) : fresh(); }catch(e){} })());
 }
 const save = () => typeof storeSet === "function" ? storeSet(KEY, G) : Promise.resolve();
 const recOf = id => (G.blocks[id] = G.blocks[id] || {tries: 0});
@@ -178,10 +181,17 @@ function resultHtml(id, best){
         ${(r.better || []).length ? `<h4>💡 What you could have done better</h4>${list(r.better, "aig-better")}` : ""}
         ${(r.growth || []).length ? `<h4>🌱 Try this next time</h4>${list(r.growth, "aig-grow")}` : ""}
       </div>
+      ${resetsHtml(best)}
       <div class="aig-row"><small>Graded ${E(new Date(r.at).toLocaleString())} · ${used}. Your best grade counts, and your trainer sees it on your Scorecard.</small>
         ${left > 0 && !isTrainer() ? `<button type="button" class="btn btn-ghost btn-sm" onclick="CMAIGrader.again('${E(id)}')" title="Fix your file first: it is checked again from what the platform holds">↻ Check again (${left} left)</button>
           ${partialOf(r) || partialOf(best) ? "" : `<button type="button" class="btn btn-ghost btn-sm" onclick="CMAIGrader.finish('${E(id)}')" title="Keep this score and see the answer key. No more attempts after this.">🔑 I'm done: show the answer key</button>`}` : ""}</div>
     </div>`;
+}
+/* ↺ the trainer's resets of this activity's attempts (applyReset), in its attempt history: who, when, why */
+function resetsHtml(best){
+  const xs = Array.isArray(best.resets) ? best.resets.filter(x => x && x.at) : [];
+  if(!xs.length) return "";
+  return `<div class="aig-resets" data-aig-resets="${xs.length}">${xs.map(x => `<p>↺ <b>Your trainer reset your attempts</b> ${E(new Date(x.at).toLocaleString())}${x.by ? ` (${E(x.by)})` : ""}${x.reason ? `: ${E(x.reason)}` : ""}. You had used ${E(x.tries || 0)} of ${MAX_TRIES}${x.done ? " and chosen 🔑 I'm done" : ""}; your best grade${typeof x.best === "number" ? `, ${E(x.best)},` : ""} is kept.</p>`).join("")}</div>`;
 }
 /* checked automatically: once per page visit, on the trainee's own screen, when the platform holds something for it */
 const autoDone = {};
@@ -268,7 +278,6 @@ window.CMAIGrader = {
   // box): otherwise the trainee fixes it and presses Submit →
   again(id){ if((G.blocks[id] || {}).done) return; editing[id] = true; repaint();
     setTimeout(() => { if(waitsForInput(id)) status(id, "Correct what needs it, then press Submit →."); else window.CMAIGrader.submit(id); }, 0); },
-  // the trainee keeps this score: no more attempts, and the answer key opens
   // 📤 Submit for grading (js/cm-cms-submit.js, after js/cm-submit-whole.js's confirm): a new hand-in of the whole activity,
   // graded now even when a grade is on it already (the slide would otherwise show the old grade); open: the tasks not
   // finished yet (a partial hand-in, never final)
@@ -279,11 +288,31 @@ window.CMAIGrader = {
     save();
     setTimeout(() => window.CMAIGrader.submit(id), 0);
   },
+  // the trainee keeps this score: no more attempts, and the answer key opens
   async finish(id){
     const r = G.blocks[id]; if(!r || typeof r.score !== "number") return;
     if(partialOf(r) || partialOf(r.last)) return;   // a hand-in with tasks unfinished is never final
     r.done = true; editing[id] = false; await save();
     if(window.cmCaseFlow && typeof cmCaseFlow.reveal === "function" && !isTrainer()) cmCaseFlow.reveal(id); else repaint();
+  },
+  // ↺ a trainer's reset of this activity's attempts (trainee:<id>.aigReset[id], js/cm-attempt-reset.js), applied once on
+  // the trainee's own grades: the graded attempts used go back to 0, 🔑 I'm done (and the day's unfinished hand-ins) are
+  // cleared, so they can work and submit again; the best grade stays as it is (the floor: a lower one never replaces it).
+  // Kept in the activity's history (.resets) and marked by its `at`, so each reset is applied once on every device.
+  async applyReset(id, rs){
+    if(!rs || typeof rs !== "object" || typeof rs.at !== "string" || isTrainer()) return false;
+    await load();
+    const r = G.blocks[id]; if(!r) return false;
+    const seen = Array.isArray(r.resets) ? r.resets : [];
+    if(seen.some(x => x && x.at === rs.at)) return false;
+    const was = {at: rs.at, by: String(rs.by || "").slice(0, 80), reason: String(rs.reason || "").slice(0, 300), tries: r.tries || 0, done: !!r.done};
+    if(typeof r.score === "number") was.best = r.score;
+    r.tries = 0; delete r.done; delete r.partialDay; delete r.handIn;
+    r.resets = seen.concat([was]).slice(-20);
+    editing[id] = false; autoDone[id] = true;
+    await save();
+    repaint();
+    return true;
   },
   async submit(id){
     const f = find(id); if(!f || busy[id]) return;
@@ -433,6 +462,7 @@ css.textContent = `
 .aig-lastnote{margin:0 0 10px;padding:8px 12px;background:#fff;border:2px solid #C9D3EA;border-radius:12px;font:700 16px/1.4 var(--font-ui);color:#1E2340;}
 .aig-open{margin:0 0 10px;padding:10px 12px;background:#FBF3E7;border:2px dashed #DB8437;border-radius:12px;font:700 16px/1.4 var(--font-ui);color:#5A3510;}
 .aig-open ul{margin:6px 0;padding-left:20px;} .aig-open span{display:block;}
+.aig-resets{grid-column:1 / -1;} .aig-resets p{margin:0 0 6px;padding:8px 12px;background:#EEF1F8;border-left:6px solid #1E2340;border-radius:10px;font:700 16px/1.4 var(--font-ui);color:#1E2340;}
 .aig-score em{margin-top:6px;font:800 16px var(--font-ui);font-style:normal;color:#fff;background:#DB8437;border-radius:999px;padding:3px 10px;text-align:center;}
 .aig-fb{max-height:26vh;overflow:auto;}   /* scrolls inside: with a handoff's ⚖️ Litigation note above it the result still fits at 16px */
 .aig-fb h4,.aig-key h4{margin:0 0 6px;font:800 17px/1.3 var(--font-ui);color:#1E2340;}
