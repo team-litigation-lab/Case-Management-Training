@@ -207,6 +207,8 @@ if(typeof window.renderQuizNextStep === "function" || typeof renderQuizNextStep 
 
 const st = document.createElement("style"); st.id = "cm-kc-once"; st.textContent = `
 .kc-once-note{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:8px;background:#F3F4F8;border:1px solid #D6DAE5;color:#1E2340;font-weight:700;font-size:14px;}
+/* the score seal and the Takeaways box keep their size (they were squeezed until "Takeaways" and its % broke in two); on a phone the box goes below */
+.cf-kcr-score{flex-wrap:wrap;}.cf-kcr-score > svg,.cf-kcr-score > .cf-kcr-take{flex:none;}.cf-kcr-score > .cf-kcr-take{max-width:140px;}.cf-kcr-score > div:not(.cf-kcr-take){flex:1 1 180px;min-width:0;}
 `;
 document.head.appendChild(st);
 })();

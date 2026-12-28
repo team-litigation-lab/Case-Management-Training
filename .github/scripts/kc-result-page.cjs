@@ -1,6 +1,7 @@
 // @check browser — The Knowledge Check's result page keeps its Answer Review, and has 🔁 Retake once a trainer has reset the check
 // The result page (End of Module) of a Case Flow day's Knowledge Check, js/cm-kc-once.js:
 //   1. a trainee gets 13 of 20: the page says "in the review below", and the review (20 questions, their own picks) is there;
+//      the score seal and the Takeaways box aren't squeezed (no word or number broken in two), at a phone's width too;
 //   2. it is still there after the page is drawn again (a save, a trainer's change), and once only;
 //   3. 👁 Review Score on the day card opens the result with the review too, never with another day's picks;
 //   4. with no reset there is no Retake on the page ("One attempt only");
@@ -37,6 +38,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await take(d1, 20); await take(d2, 13);
     let r = await see();
     if (!r.result || !r.below || r.cards !== 20 || r.right !== 13) fail(`after the check the review should hold the 20 questions, 13 right: ${JSON.stringify(r)}`);
+    // …and nothing in it is squeezed: the seal keeps its size, "Takeaways" and its % stay on one line, down to a phone's width
+    for (const [w, h] of [[390, 844], [800, 900], [1366, 768]]) { await page.setViewportSize({ width: w, height: h }); await sleep(250);
+        const b = await page.evaluate(() => { const lines = el => { const x = document.createRange(); x.selectNodeContents(el); return new Set([...x.getClientRects()].map(q => Math.round(q.top))).size; }, t = document.querySelector('.cf-kcr-take'), seal = document.querySelector('.cf-kcr-score > svg'); return { word: lines(t.querySelector('span')), pct: lines(t.querySelector('b')), seal: seal ? Math.round(seal.getBoundingClientRect().width) : 0, over: document.documentElement.scrollWidth - innerWidth }; });
+        if (b.word !== 1 || b.pct !== 1 || b.seal < 70 || b.over > 0) fail(`at ${w} the seal or the Takeaways box is squeezed: ${JSON.stringify(b)}`); }
     // 2. drawn again
     for (let i = 0; i < 2; i++) { await redraw(); r = await see(); if (r.cards !== 20 || r.right !== 13 || r.heads !== 1) fail(`drawn again, the page should keep its review (20 questions, 13 right, once): ${JSON.stringify(r)}`); }
     // 4. no reset yet
