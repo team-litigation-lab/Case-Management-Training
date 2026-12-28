@@ -36,7 +36,6 @@ const driveId = d => seqOf(d).drive || "";   // 📁 Backup File Maintenance: re
 const isSide = id => !!((window.CM_CF_SLIDES || {})[id] || {}).side;
 const trainer = () => !!(state.isAdmin || state.adminPreview);
 const PROFILE = "profileCheck", PLAN = "actionPlan", STEP2 = new Set(["meetJohnDoe", PROFILE]);
-const stripDay = d => String(d.title || "").replace(/^Case Flow Day \d+ · /, "");
 const mainLesson = d => { const id = mainId(d); return id ? d.lessons.find(l => l.cf.block.id === id) : null; };
 const cut = (t, max) => { t = String(t || ""); const c = t.split(/:\s| — /)[0]; return t.length > max && c.length >= 12 ? c : t; };
 

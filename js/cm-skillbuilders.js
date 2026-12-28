@@ -139,7 +139,6 @@ window.__cmUI = CM_UI;                             // read-only hook for automat
 const toolOfKey = (key)=> key.split(":")[0];
 async function scorePart(key, score){ await bumpPracticeProgress(toolOfKey(key), score); if(score>=90 && typeof burstConfetti==="function") burstConfetti(); }
 const part = (title, intro, inner)=> `<div class="cm-part"><h3>${E(title)}</h3>${intro?`<p class="cm-intro">${intro}</p>`:""}${inner}</div>`;
-const scenario = (html)=> `<div class="cm-scn">${html}</div>`;
 
 /* ================================================================
    TRAINING TOOLS HUB — the portal embeds every LSH training platform.
@@ -383,7 +382,6 @@ window.closeToolFrame = function(){
   frameShell.hidden = true; document.body.classList.remove("cm-tf-open");
   if(document.body.classList.contains("cm-tf-split")){ document.body.classList.remove("cm-tf-split"); window.dispatchEvent(new Event("resize")); }
   repaintToolsMenu();
-  const t = cmTool(currentFrame), pill = document.getElementById("cm-toolpill");
   syncPill();
 };
 window.openCms = function(mode){ openTool("cms", mode); };
@@ -642,7 +640,6 @@ window.render = function(){ const r = _renderForFrame.apply(this, arguments); pl
 
 
 /* ---------- startup ---------- */
-const _origRender = window.render;
 window.addEventListener("load", ()=>{
   setTimeout(async ()=>{
     try{ state.cmsLog = (await storeGet("cms-log")) || state.cmsLog || {}; }catch(e){}

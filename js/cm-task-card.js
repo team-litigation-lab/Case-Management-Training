@@ -13,7 +13,6 @@
 (function(){
 "use strict";
 if(typeof window === "undefined" || typeof document === "undefined" || typeof window.renderLessonCard !== "function") return;
-const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[c]);
 const __card = window.renderLessonCard;
 window.renderLessonCard = function(l){
   const html = __card.apply(this, arguments);

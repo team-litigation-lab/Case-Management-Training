@@ -2,7 +2,8 @@
 // Admin → 🏅 Scorecard → 🏆 Rankings & Progress Report (js/cm-rankings.js), with five made-up trainees of one batch:
 //   Ann (high everywhere, the UPL item met) · Ben (mid 80s) · Cy (70s) · Dee (high, but a UPL breach) · Eve (nothing yet)
 // 1. the rows are in Overall order and the Overall is cmScorecard.overall's; the tiers: Ann Highly Endorsed, Ben Endorsed,
-//    Cy Endorsed with Coaching, Dee and Eve Not Yet; Dee's Red Flag names the safety gate, Eve's says no output and far behind;
+//    Cy Endorsed with Coaching, Dee and Eve Not Yet; Dee's Red Flag names the safety gate and the breach itself (the critical
+//    item, the day, the activity, what happened), Eve's says no output and far behind;
 //    Ann's and Ben's say "None."; Eve's attributes are N/A (insufficient data), Ann's are ★★★★★;
 // 2. the table fits a 1366×768 window (no sideways scroll of the page or the sheet);
 // 3. a click on a Strength cell edits it; the edit is saved in rankings:<batch> and is there after a reload; ↺ Regenerate
@@ -105,8 +106,11 @@ const BATCH = 'B112026';
     if (by.Cy && !/Needs work on/.test(by.Cy.challenges)) fail(`Cy's Challenges should name the weak dimensions: ${by.Cy.challenges}`);
     Object.entries(by).forEach(([n, x]) => { const t = `${x.strength} ${x.challenges}`;
       if (/\bDay \d|\d+%|AI review|"/.test(t)) fail(`${n}'s Strength and Challenges should be a general summary, with no day, score or quote: ${t}`);
-      if (/\bDay \d|\(\d+ days?/.test(x.flag)) fail(`${n}'s Red Flag should be general, with no day or activity: ${x.flag}`); });
+      if (n !== 'Dee' && /\bDay \d|\(\d+ days?/.test(x.flag)) fail(`${n}'s Red Flag should be general, with no day or activity: ${x.flag}`); });
     if (by.Dee && !/legal advice/.test(by.Dee.flag)) fail(`Dee's Red Flag should say in general terms what the breach was: ${by.Dee.flag}`);
+    // (the breach named: the critical item, the day, the activity, and what happened in the third person)
+    if (by.Dee && !/Legal advice \(UPL\), Day 1: Takeaway — CM Self-Summary\. The written work gave the client legal advice/.test(by.Dee.flag)) fail(`Dee's Red Flag should name the breach (Legal advice (UPL), Day 1, the CM Self-Summary, what happened): ${by.Dee.flag}`);
+    if (by.Dee && /\byour?\b/i.test(by.Dee.flag)) fail(`Dee's Red Flag should be in the third person, not to the trainee: ${by.Dee.flag}`);
     if (by.Ann && !(/Until Day 5/.test(by.Ann.prog) && /Days passed 5\/5/.test(by.Ann.prog))) fail(`Ann's progress: ${by.Ann.prog}`);
     if (by.Eve && !/Days passed 0\/5/.test(by.Eve.prog)) fail(`Eve's progress: ${by.Eve.prog}`);
     // (💬 Trainer's Feedback, after Challenges: none of these trainees has any, js/cm-summary-feedback.js cellOf; summary-feedback.cjs covers it filled, escaped and edited)

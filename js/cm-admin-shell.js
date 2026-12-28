@@ -13,7 +13,8 @@
      🏅 Scorecard            scores only: scorecards (🏅 Scorecards, the #/scorecard page, the lead and the default: the one
                              🏅 Scores table and every trainee's card, with the old 📋 Batch Sheet folded in; its tab,
                              audit, is gone and opens this page)
-                             and rubric (📐 Feedback Rubric, js/cm-rubric.js: the one rubric every grade is read in)
+                             and rubric (📐 Feedback Rubric, js/cm-rubric.js: the one rubric every grade is read in), then
+                             caseoutput (📄 Case Output Summary, js/cm-case-output.js: each trainee's case output, day by day)
      🛡 Admin Master Control what a trainer does: traineeaudit (👥 Trainee Audit: approvals, ↺ resets, revoking, each trainee's
                              detail with ✍ feedback and 🎓 the certificate), companion (📁 Companion Cases), tfeedback
                              (💬 Trainee Feedback), rtasks (🎲 Random Tasks), settings (⚙ certificate signatories, feedback
@@ -32,7 +33,7 @@
   const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 
   const SECTIONS = [
-    {id: "scorecard", label: "🏅 Scorecard", tabs: ["scorecards", "rankreport", "rubric"]},
+    {id: "scorecard", label: "🏅 Scorecard", tabs: ["scorecards", "rankreport", "rubric", "caseoutput"]},
     {id: "admin", label: "🛡 Admin Master Control", tabs: ["traineeaudit", "companion", "tfeedback", "rtasks", "settings", "sop", "studio"]},
     {id: "open", label: "🔓 Open Lessons", tabs: ["openlessons", "activities", "fbstyle"]}
   ];
@@ -42,6 +43,7 @@
     scorecards: {label: "🏅 Scorecards"},
     rankreport: {label: "🏆 Rankings & Progress Report", page: () => window.cmRankings ? cmRankings.pageHtml() : placeholder("🏆 Rankings & Progress Report", "The report is still loading. Refresh the page if this stays.")},   // js/cm-rankings.js
     rubric: {label: "📐 Feedback Rubric"},
+    caseoutput: {label: "📄 Case Output Summary", page: () => window.cmCaseOutput ? cmCaseOutput.pageHtml() : placeholder("📄 Case Output Summary", "The summary is still loading. Refresh the page if this stays.")},   // js/cm-case-output.js
     openlessons: {label: "🔓 Open Lessons"}
   };
   // the base strip's plain labels, given the icons Foundational's tabs have (only when the text is still the plain one)
