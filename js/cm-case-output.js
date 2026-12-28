@@ -20,6 +20,8 @@
    Where to back-check: LSH CaseWorX (trainer → sidebar Trainer tools → 👥 Trainee Cases → search → 👁 View; 🗂 Open LSH
    CaseWorX is the course's own openTool('cms', 'tab')), 🗂 View <Case ID> in CaseWorX on each trainee whose case was read
    (openTool('cms', 'tab', 'traineeCase=<Case ID>'): CaseWorX opens 👥 Trainee Cases searched to it, read-only), and the 🗂 CMS section of the trainee's Scorecard card.
+   📄 Case Output Summary beside 📐 Open the Feedback Rubric on each trainee's Scorecard card (trainers only, put there from
+   this file as the card is drawn) opens this page showing that trainee alone.
    🔍 search by name, batch or id (filtered in place, kept through a redraw); ⬇ Download CSV: one row per trainee per day.
    Trainers only: the Admin screen is a trainer's, and the page draws nothing for anyone else.
    window.cmCaseOutput: {pageHtml, summary, rows, csvRows, csv, search, open}.
@@ -34,7 +36,7 @@ const SC = () => window.cmScorecard || null;
 const cfDays = () => (typeof DAYS !== "undefined" ? DAYS : []).filter(d => d && d.cf && d.cf.n);
 const isAdmin = () => typeof state !== "undefined" && !!state.isAdmin;
 const isPage = () => typeof state !== "undefined" && state.view === "admin" && state.adminTab === "caseoutput";
-const S = {q: "", wait: 0};
+const S = {q: "", only: "", wait: 0};   // only: the one trainee a card's 📄 Case Output Summary button opened
 const KICKER = "Legal Support Help · Case Management Training";
 const when = t => { const d = t ? new Date(t) : null; return d && !isNaN(d) ? d.toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"}) : ""; };
 const dayOnly = t => { const d = t ? new Date(t) : null; return d && !isNaN(d) ? d.toLocaleDateString() : ""; };
@@ -122,7 +124,7 @@ function repaint(){
 }
 
 /* ---------- the page ---------- */
-const match = (s, q) => !q || [s.name, s.batch, s.id, s.cms.caseId].some(v => String(v || "").toLowerCase().includes(q));
+const match = (s, q) => S.only ? s.id === S.only : !q || [s.name, s.batch, s.id, s.cms.caseId].some(v => String(v || "").toLowerCase().includes(q));
 function cell(v, cls, title){ return `<td class="${cls || ""}"${title ? ` title="${E(title)}"` : ""}>${v}</td>`; }
 function dayRows(s){
   return s.days.map(x => {
@@ -183,13 +185,17 @@ function pageHtml(){
   const run = window.cmCmsRead && cmCmsRead.run ? cmCmsRead.run() : null;
   const warn = run && !run.ok && run.why ? `<p class="cos-warn">⚠ The CMS couldn't be read on the last run: ${E(run.why)}</p>` : "";
   const shown = list.filter(s => match(s, S.q)).length;
-  return banner(tools) + backCheck() + warn + `<p class="cos-count" aria-live="polite">${E(`${shown} of ${list.length} trainee${list.length === 1 ? "" : "s"}`)}</p>
+  const one = S.only ? list.find(s => s.id === S.only) : null;
+  const onlyBar = S.only ? `<p class="cos-only">Showing ${one ? `<b>${E(one.name)}</b>` : "one trainee"} only, from their Scorecard card. <button type="button" class="cos-all" onclick="cmCaseOutput.search('')">Show every trainee</button></p>` : "";
+  return banner(tools) + backCheck() + warn + onlyBar + `<p class="cos-count" aria-live="polite">${E(`${shown} of ${list.length} trainee${list.length === 1 ? "" : "s"}`)}</p>
     <p class="cos-nomatch"${shown ? " hidden" : ""}>No trainee matches “<span>${E(S.q)}</span>”.</p>
     <div class="cos-list">${list.map(cardHtml).join("")}</div>`;
 }
 
 /* ---------- 🔍 search, in place (the input keeps its focus) ---------- */
 function search(v){
+  // (typing a search, or Show every trainee, leaves the one trainee a card opened)
+  if(S.only){ S.only = ""; S.q = String(v || "").trim().toLowerCase(); repaint(); return; }
   S.q = String(v || "").trim().toLowerCase();
   let n = 0; const all = document.querySelectorAll(".cos-card");
   all.forEach(el => { const on = !S.q || (el.getAttribute("data-q") || "").includes(S.q); el.hidden = !on; if(on) n++; });
@@ -216,6 +222,33 @@ document.addEventListener("click", e => { const b = e.target && e.target.closest
 function viewCase(caseId){ if(caseId && typeof window.openTool === "function") window.openTool("cms", "tab", "traineeCase=" + encodeURIComponent(caseId)); }
 document.addEventListener("click", e => { const b = e.target && e.target.closest && e.target.closest("[data-cos-case]"); if(b){ e.preventDefault(); viewCase(b.getAttribute("data-cos-case")); } });
 
+/* ---------- 📄 on each trainee's 🏅 Scorecard card, beside 📐 Open the Feedback Rubric (trainers only) ----------
+   The card is js/cm-scorecard.js's (its rubric profile's last row): the button is put beside the rubric link from here, as
+   the card is drawn, and opens this page showing that trainee alone (forTrainee). A trainee's own card never gets it. */
+function forTrainee(id){
+  if(!isAdmin() || !id) return;
+  const r = (rows() || []).find(x => x.id === id);
+  S.only = id; S.q = r ? String(r.name || "").toLowerCase() : "";
+  state.view = "admin";
+  if(typeof setAdminTab === "function") setAdminTab("caseoutput"); else { state.adminTab = "caseoutput"; if(typeof render === "function") render(); }
+  setTimeout(() => { const el = document.querySelector(".cos-banner"); if(el) el.scrollIntoView({block: "start"}); }, 30);
+}
+function decorate(root){
+  if(!isAdmin() || (typeof state !== "undefined" && state.adminPreview)) return;
+  (root || document).querySelectorAll(".bs-pt[data-id] .bs-pt-rlink").forEach(a => {
+    if(a.parentNode.querySelector(".cos-card-btn")) return;
+    const card = a.closest(".bs-pt[data-id]"), b = document.createElement("button");
+    b.type = "button"; b.className = "cos-card-btn"; b.setAttribute("data-cos-for", card.getAttribute("data-id"));
+    b.textContent = "📄 Case Output Summary"; b.title = "This trainee's case output, day by day";
+    a.insertAdjacentElement("afterend", b);
+  });
+}
+document.addEventListener("click", e => { const b = e.target && e.target.closest && e.target.closest("[data-cos-for]"); if(b){ e.preventDefault(); forTrainee(b.getAttribute("data-cos-for")); } });
+const watch = () => { if(watch.on || !document.body) return; watch.on = true; decorate(document);
+  new MutationObserver(ms => { if(!isAdmin()) return; if(ms.some(m => [...m.addedNodes].some(n => n.nodeType === 1 && (n.matches(".bs-pt-rlink, .bs-pt") || n.querySelector(".bs-pt-rlink"))))) decorate(document); })
+    .observe(document.body, {childList: true, subtree: true}); };
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch); else watch();
+
 /* ---------- ⬇ Download CSV: one row per trainee per day ---------- */
 const HEAD = ["Trainee", "Batch", "Current day", "Days passed", "CMS Case ID", "Client (CMS)", "Saved (CMS)", "CMS read", "Day", "Reached", "CMS file %", "Core items missing", "Core items missing (names)",
   "Documents filed", "Documents due", "Backup Drive %", "Activities handed in", "Activities graded", "Best AI grade %", "Action plans", "Action Plan %"];
@@ -238,13 +271,13 @@ function csv(){
   a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
 
-window.cmCaseOutput = {pageHtml, summary, rows, csvRows, csv, search, open, viewCase, HEAD};
+window.cmCaseOutput = {pageHtml, summary, rows, csvRows, csv, search, open, viewCase, forTrainee, decorate, HEAD};
 
 const css = document.createElement("style"); css.id = "cm-case-output";
 css.textContent = `
 /* 📄 Case Output Summary: navy #1E2340 and orange #DB8437, bold type at least 16px */
 .cos-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
-.cos-bar button,.cos-cw,.cos-open,.cos-view{font:800 16px 'Inter',Arial,sans-serif;border:2px solid #DB8437;background:#fff;color:#1E2340;border-radius:999px;padding:6px 14px;cursor:pointer;}
+.cos-bar button,.cos-cw,.cos-open,.cos-view,.cos-card-btn,.cos-all{font:800 16px 'Inter',Arial,sans-serif;border:2px solid #DB8437;background:#fff;color:#1E2340;border-radius:999px;padding:6px 14px;cursor:pointer;}
 .cos-bar button:disabled{opacity:.55;cursor:default;}
 .cos-bar button:hover,.cos-cw:hover,.cos-open:hover,.cos-view:hover{background:#FFF3E6;}
 .cos-bar button:focus-visible,.cos-cw:focus-visible,.cos-open:focus-visible,.cos-view:focus-visible,.cos-search input:focus-visible{outline:3px solid #DB8437;outline-offset:2px;}
@@ -280,8 +313,10 @@ css.textContent = `
 .cos-mlist{display:inline;} .cos-mi{display:inline-block;margin:2px 8px 2px 0;padding:1px 9px;border-radius:8px;background:#fff;border:1px solid #F5D49A;}
 .cos-more{display:inline;} .cos-more summary{display:inline;cursor:pointer;color:#B5651F;font-weight:800;}
 .cos-wait p,.cos-none p{font-size:16px;}
+.cos-card-btn{margin:0 6px;padding:2px 12px;font-size:16px;vertical-align:baseline;}
+.cos-only{margin:0 0 8px;padding:6px 12px;border-radius:8px;background:#FFF3E6;border:1px solid #DB8437;font:700 16px 'Inter',Arial,sans-serif;color:#1E2340;} .cos-all{margin-left:6px;padding:2px 12px;}
 /* (the admin screen's own paragraph and label weights are lighter: the summary keeps its type bold) */
-.cmsh-screen .cos-help p,.cmsh-screen .cos-count,.cmsh-screen .cos-src,.cmsh-screen .cos-search,.cmsh-screen .cos-nomatch,.cmsh-screen .cos-warn{font-weight:700 !important;font-size:16px !important;}
+.cmsh-screen .cos-only,.cmsh-screen .cos-help p,.cmsh-screen .cos-count,.cmsh-screen .cos-src,.cmsh-screen .cos-search,.cmsh-screen .cos-nomatch,.cmsh-screen .cos-warn{font-weight:700 !important;font-size:16px !important;}
 `;
 document.head.appendChild(css);
 })();

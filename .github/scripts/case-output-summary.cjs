@@ -12,8 +12,10 @@
 //      read) have no link, "No case in CaseWorX yet"; 🏅 Open scorecard card opens Ann's card;
 //   4. markup in a name or an item is shown as text, never run; 🔍 search filters the cards; ⬇ Download CSV is a row per
 //      trainee per day;
+//   6. a trainer's Scorecard card has 📄 Case Output Summary right beside 📐 Open the Feedback Rubric, opening that trainee's
+//      summary alone (Show every trainee brings the rest back); a trainee's own card (🏅 My Performance) never has it;
 //   5. a trainee never gets the tab; at 1366×768 the page doesn't scroll sideways and its type is bold and at least 16px.
-// SHOT=<file.png> saves a screenshot of the page.
+// SHOT=<file.png> saves a screenshot of the page (and <file>-card.png of the card's button).
 // Usage: node .github/scripts/case-output-summary.cjs [baseUrl]   (with .github/scripts/server.mjs running; needs Playwright)
 const { chromium } = require('playwright');
 const signIn = require('./sign-in.cjs');
@@ -46,7 +48,7 @@ const CASE = 'LSH-2026-MVA-000321';
         if (b.action === 'mine') return route.fulfill({ json: { result: null } });
         return route.fulfill({ json: {} }); });
     await page.goto(BASE, { waitUntil: 'load' }); await page.waitForTimeout(800);
-    await signIn(page, 'Otto', 'Output' + tag, BATCH);
+    await signIn(page, 'Otto', 'Output' + tag, 'B100926');   // (a batch the sign-in knows; the three trainees are put in BATCH)
 
     // 5a. as a trainee: no Admin, no tab, and the page draws nothing
     await page.evaluate(() => { const o = document.getElementById('ktLogin'); if (o) o.remove(); goto('admin'); render(); }); await page.waitForTimeout(300);
@@ -58,6 +60,11 @@ const CASE = 'LSH-2026-MVA-000321';
     await page.evaluate(() => { state.adminPreview = true; goto('admin'); render(); }); await page.waitForTimeout(200);
     if (await page.evaluate(() => !!document.querySelector('[onclick*="caseoutput"]') || !!document.querySelector('.cos-card'))) fail('👁 Trainee view shows the 📄 Case Output Summary');
     await page.evaluate(() => { state.adminPreview = false; });
+    // (🏅 My Performance: the trainee's own card has the 📐 Feedback Rubric link, never the 📄 Case Output Summary button)
+    await page.evaluate(() => goto('scorecard'));
+    await page.waitForSelector('.bs-pt .bs-pt-rlink', { timeout: 30000 }).catch(() => fail('🏅 My Performance has no 📐 Open the Feedback Rubric link'));
+    await page.waitForTimeout(400);
+    if (await page.evaluate(() => !!document.querySelector('.cos-card-btn, [data-cos-for]'))) fail('a trainee\'s own card shows the 📄 Case Output Summary button');
 
     // the records
     await page.evaluate(async ([ANN, BEN, CY, BATCH, BEN_NAME]) => {
@@ -195,7 +202,24 @@ const CASE = 'LSH-2026-MVA-000321';
     await page.evaluate((id) => { const b = [...document.querySelectorAll('[data-cos-open]')].find(x => x.getAttribute('data-cos-open') === id); if (b) b.click(); }, ANN);
     await page.waitForFunction((id) => state.adminTab === 'scorecards' && [...document.querySelectorAll('.bs-pt')].some(x => x.getAttribute('data-id') === id), ANN, { timeout: 20000 }).catch(() => fail('🏅 Open scorecard card did not open Ann\'s Scorecard card'));
 
+    // 6. on the trainer's card: 📄 Case Output Summary right beside 📐 Open the Feedback Rubric, opening that trainee's summary alone
+    await page.waitForFunction((id) => !!document.querySelector(`.bs-pt[data-id="${id}"] .bs-pt-rlink`), ANN, { timeout: 20000 }).catch(() => {});
+    const cb = await page.evaluate((id) => { const card = document.querySelector(`.bs-pt[data-id="${id}"]`), a = card && card.querySelector('.bs-pt-rlink'), b = a && a.nextElementSibling;
+        const s = b ? getComputedStyle(b) : null;
+        return { rubric: !!a, beside: !!(b && b.matches('.cos-card-btn')), text: b ? b.textContent.trim() : '', for: b ? b.getAttribute('data-cos-for') : '', px: s ? parseFloat(s.fontSize) : 0, w: s ? Number(s.fontWeight) : 0 }; }, ANN);
+    if (!cb.rubric) fail('Ann\'s Scorecard card has no 📐 Open the Feedback Rubric link');
+    else if (!cb.beside || cb.text !== '📄 Case Output Summary' || cb.for !== ANN) fail(`the 📄 Case Output Summary button isn't right beside 📐 Open the Feedback Rubric on Ann's card: ${JSON.stringify(cb)}`);
+    else if (cb.px < 16 || cb.w < 700) fail(`the card's 📄 Case Output Summary button is ${cb.px}px weight ${cb.w}`);
+    if (SHOT) { await page.evaluate((id) => { const b = document.querySelector(`.bs-pt[data-id="${id}"] .cos-card-btn`); if (b) window.scrollTo(0, b.getBoundingClientRect().top + scrollY - 300); }, ANN); await page.waitForTimeout(300); await page.screenshot({ path: SHOT.replace(/\.png$/, '-card.png') }); }
+    await page.evaluate((id) => { const b = document.querySelector(`.bs-pt[data-id="${id}"] .cos-card-btn`); if (b) b.click(); }, ANN);
+    await page.waitForFunction(() => state.adminTab === 'caseoutput' && document.querySelectorAll('.cos-card').length > 0, null, { timeout: 20000 }).catch(() => fail('the card\'s 📄 Case Output Summary button didn\'t open the summary'));
+    const one = await page.evaluate(() => ({ shown: [...document.querySelectorAll('.cos-card')].filter(c => !c.hidden).map(c => c.getAttribute('data-id')), only: (document.querySelector('.cos-only') || {}).textContent || '', q: (document.querySelector('.cos-search input') || {}).value }));
+    if (JSON.stringify(one.shown) !== JSON.stringify([ANN]) || !/Ann Output/.test(one.only) || one.q !== 'ann output') fail(`the summary should open on Ann alone: ${JSON.stringify(one)}`);
+    await page.click('.cos-all').catch(() => fail('no Show every trainee button'));
+    await page.waitForTimeout(400);
+    if (await page.evaluate(() => [...document.querySelectorAll('.cos-card')].filter(c => !c.hidden).length) < 3) fail('Show every trainee didn\'t bring the other trainees back');
+
     await browser.close();
     if (failures.length) { console.log(`\n${failures.length} failure(s):`); failures.forEach((f, i) => console.log(`${i + 1}. ${f}`)); process.exit(1); }
-    console.log('📄 Case Output Summary: right after 📐 Feedback Rubric; each trainee\'s CMS file % and core items missing, documents, Backup Drive, activities and action plans match the Scorecard; 🗂 View <Case ID> in CaseWorX opens it through openTool; escaped; search; CSV; trainers only; fits 1366×768.');
+    console.log('📄 Case Output Summary: right after 📐 Feedback Rubric; each trainee\'s CMS file % and core items missing, documents, Backup Drive, activities and action plans match the Scorecard; 🗂 View <Case ID> in CaseWorX opens it through openTool; escaped; search; CSV; trainers only; fits 1366×768; 📄 beside 📐 Open the Feedback Rubric on a trainer\'s card opens that trainee alone, never on a trainee\'s own card.');
 })().catch(e => { console.error(e); process.exit(1); });
