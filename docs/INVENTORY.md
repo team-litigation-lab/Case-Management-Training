@@ -283,7 +283,7 @@ None.
 | `worker-guards.cjs` | Worker guards (a renewal stays on the trainee's own record, a trainee's review is the auto-review, certificates are their own, a bad body is a 400) |
 | `worker-null-body.cjs` | A JSON body that isn't an object (null, a number, a string, a list) is never a 500 on any Worker route, signed in or not, trainee or trainer |
 
-## Browser checks (109)
+## Browser checks (110)
 
 | Check | What it covers |
 |---|---|
@@ -375,6 +375,7 @@ None.
 | `sb-task.cjs` | 🎯 Your Task on a Skill Building activity, in the 🧪 Practice Lab: one column, one instruction card (📂 Your Case, ✅ What to do, steps in full sentences), one foot bar (🚀 Launch LSH CaseWorX & Google Drive · Submit →; the task's tools, 📁 Source Files among them, in 📖 Reference; no per-step tool pills, no floating CMS · Drive card), the rules in 📖 Reference |
 | `score-roster.cjs` | Every score table lists the same trainees (approved, not archived, not merged away), the duplicate marker pairs only same-batch accounts, a pending merge isn't "locked", and the Backup Drive is the Worker's nightly grade the day score counts |
 | `score-sources.cjs` | Each score is read where it is written: the nightly Drive grade, the AI Grader's Skill Activities and the Action Plan show with the same numbers (the takeaway, not scored, nowhere) on the Score Card, the trainee's feedback, 🏅 Scores and the trainee's own card; Random tasks are gone |
+| `scorecard-asked-trainee.cjs` | 🏅 A trainer who opens a trainee's Scorecard gets THAT trainee's card, with the Knowledge Check they passed and the slides they reached, never another trainee's empty card |
 | `scorecard-card.cjs` | The Scorecard as the trainee card (the 100-point model, its day multipliers, pass at 80% with the safety gate; the trainee's own card, one trainee's card at a time for the trainer, picked in the hero, the CSV) |
 | `scorecard-new-trainees.cjs` | 🏅 Scorecards picks up every new trainee and every new batch by itself: each approved trainee once, in their batch, while the page is open, whatever else is in the store |
 | `scorecard-one-page.cjs` | The 🏅 Scorecard is one page in two parts: one 🏅 Scores table (all five days, one Overall from cmScorecard, the Lessons, Knowledge Checks and Recent progress folded into its cells) and each trainee's card with their feedback on practical activities per day; ⬇ Download starts with that table |
