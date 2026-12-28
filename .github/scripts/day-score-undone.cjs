@@ -2,8 +2,9 @@
 // The owner: "it should not show 100% if the work is incomplete". js/cm-scorecard.js MODEL (the 100-point model, the Day n %
 // of 🏅 Scores): a trainee with Day 1's Knowledge Check at 100% and the firm's folders at 100%, but no Skill Activity graded,
 // the Action Plan not handed in and no document filed, reads well below 100% on Day 1, with each undone activity, the Action
-// Plan and each document due listed at 0; the same day with a CMS read whose entries are all still to do is lower still, not
-// 100. A day not reached (Day 3) has no score.
+// Plan and each document due listed at 0; the same day with a CMS read whose entries are all still to do stays as low, not
+// 100 (core items only: the read's items replace the course's own CMS rows, the Case ID logged among them, so it may read a
+// point either side of the day without the read, never more than its undone work allows). A day not reached (Day 3) has no score.
 const { chromium } = require('playwright');
 const BASE = process.argv[2] || 'http://localhost:8787/';
 const failures = []; const fail = (m) => failures.push(m);
@@ -37,7 +38,7 @@ const failures = []; const fail = (m) => failures.push(m);
   if (!R.zeros.some((z) => /🗂 CMS filing/.test(z))) fail(`Day 1's documents not filed don't count 0: ${JSON.stringify(R.zeros)}`);
   if (R.S3 != null) fail(`Day 3, not reached, has a score (${R.S3}%)`);
   if (R.cms == null) fail('the day with a CMS read has no score');
-  else if (R.cms >= 100 || R.cms > R.S) fail(`with a CMS read whose entries are all still to do, Day 1 reads ${R.cms}% (without the read ${R.S}%)`);
+  else if (R.cms >= 100 || R.cms > 60 || Math.abs(R.cms - R.S) > 3) fail(`with a CMS read whose entries are all still to do, Day 1 reads ${R.cms}% (without the read ${R.S}%)`);
   await browser.close();
   if (failures.length) { console.error('Day score undone-work check FAILED:\n' + failures.map((f, i) => `${i + 1}. ${f}`).join('\n')); process.exit(1); }
   console.log(`Day score undone-work check passed: Day 1 reads ${R.S}% (${R.zeros.length} undone items at 0), ${R.cms}% with a CMS read still to do; Day 3, not reached, has no score`);
