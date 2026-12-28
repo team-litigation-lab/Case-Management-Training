@@ -186,7 +186,7 @@ None.
 
 `/api/account-merge` · `/api/ai` · `/api/ai-check` · `/api/auth/admin` · `/api/auth/portal` · `/api/auth/refresh` · `/api/auth/status` · `/api/auth/tool-ticket` · `/api/auth/trainee` · `/api/checkin` · `/api/claude` · `/api/cms-file` · `/api/drive` · `/api/kc-reset` · `/api/kc-restore` · `/api/ranking` · `/api/share/get` · `/api/storage/delete` · `/api/storage/get` · `/api/storage/get-many` · `/api/storage/list` · `/api/storage/set` · `/api/version` · `/blueprint.pdf` · `/report` · `/report.html` · `/version`
 
-## Node checks (104)
+## Node checks (105)
 
 | Check | What it covers |
 |---|---|
@@ -217,6 +217,7 @@ None.
 | `cms-documents-filed.cjs` | 📤 Documents filed on the 🏅 Scorecard's 🗂 CMS Grading (js/cm-cms-read.js, js/cm-grade-cards.js) lists the day's case documents alone, each by its name, and an activity's score never counts in it |
 | `cms-file-grading.cjs` | The CMS Case File grade (js/cm-cms-file.js) grades only what a trainee can do: an ungraded activity is still to do, the AI grade wins over old ticks, documents are due when a taught activity offers them |
 | `cms-file-sequence.cjs` | The CMS Case File grade (js/cm-cms-file.js) asks only for activities still on the days: a cut or merged activity nobody worked is never "missing" |
+| `cms-optional-asks.mjs` | 🗂 Fewer tasks asked: no Case Flow activity's Your Task, output, checkpoints, rubric or slide copy demands a CaseWorX entry that is only an optional (5-point) CMS Case File item; an optional extra is at most an "If time allows" line, and the core asks stay |
 | `cms-paths.cjs` | Every "CMS → X → Y" a trainee reads names a real menu item of the CMS: X one of its tabs, header or sidebar items, Y a section of that tab (no "Case File → Risk Flags", "Financial Ledger → Trust", "Tasks → Escalate") |
 | `cms-prose.cjs` | Every place a sentence names in the CMS ("in CMS Case Notes", "the Litigation tab", "the Coverage Stack", "the Action Item Log") is a real tab or section of the CMS's menu (cms-paths.cjs MENU), or a named record that is not the CMS's (the Net Sheet's tabs, the case documents, the firm's own logs) |
 | `cms-read.mjs` | 🗂 John Doe's file read from the CMS (worker-cms-file.js): the system ticket and the batched read, the grader against a correct file (dates and claim numbers per trainee), and the hourly run's budget |
