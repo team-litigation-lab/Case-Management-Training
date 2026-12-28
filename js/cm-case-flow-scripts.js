@@ -83,13 +83,13 @@ window.CM_CF_SCRIPTS = {
  },
  "d1m1-open": {
   "task": {
-   "say": "• Conflict Check first: Search cases on every party's full legal name before 📝 New Intake; log it as the first Case Note\n• Check the draft field by field against the three documents: date of loss, names, roles, position, date of birth, report number\n• Fix each error and note its source; never fix silently\n• Three documents only: intake sheet, Police Report, retainer (HIPAA signed with it)\n• Calendar the 02/06/2028 deadline with reminders; map six roles; log the retainer's date; file the three documents named the firm's way\n• Send Atty. Thorne a correction note in Case Notes"
+   "say": "• Conflict Check first: Search cases on every party's full legal name before 📝 New Intake; log it as the first Case Note\n• Check the draft field by field against the three documents: date of loss, names, roles, position, date of birth, report number\n• Fix each error and note its source; never fix silently\n• Three documents only: intake sheet, Police Report, retainer (HIPAA signed with it)\n• Calendar the 02/06/2028 deadline with reminders; file the three documents named the firm's way\n• If time allows: the six parties under Parties Involved and the retainer's date; never hold the room for them"
   },
   "case": {
    "say": "• 02/09/2026: email from On the Records; new client John Doe, front-seat passenger, collision 02/06/2026 at Maple Hollow Rd and Birch Ave\n• Attached: New Client Intake Sheet, signed retainer (HIPAA authorization signed with it), Riverton PD crash report\n• A colleague's draft intake record is already in the CMS, and it has mistakes\n• Atty. Thorne wants the matter active today"
   },
   "check": {
-   "say": "• Conflict Check done before the matter existed, on full legal names\n• Date of loss 02/06/2026 confirmed against the Police Report; deadline 02/06/2028 calendared with reminders\n• Position corrected to front-seat passenger; date of birth and swapped report number fixed, each with its source\n• Six roles mapped; retainer logged with signing date 02/09/2026, HIPAA signed with it; the three documents named before filing",
+   "say": "• Conflict Check done before the matter existed, on full legal names\n• Date of loss 02/06/2026 confirmed against the Police Report; deadline 02/06/2028 calendared with reminders\n• Position corrected to front-seat passenger; date of birth and swapped report number fixed, each with its source\n• The three documents named the firm's way before filing; the parties and the retainer's date are extras if time allowed",
    "ask": "Where in Case Notes would Atty. Thorne see why the date of birth changed?"
   }
  },
@@ -205,10 +205,10 @@ window.CM_CF_SCRIPTS = {
  },
  "d1m3-a1": {
   "task": {
-   "say": "• Skill activity, a few minutes: two steps, one entry logged; the assumption it starts from is on the next slide\n• Step 1: In the Email Workspace, tell Dana Whitfield the firm represents John Doe: no direct contact, and any Recorded Statement goes through the firm\n• Step 2: Log that email in CMS › Notes › Case Notes. In CMS › Tasks, add a dated task to book his Riverton Urgent Care visit"
+   "say": "• Skill activity, a few minutes: two steps, one entry logged; the assumption it starts from is on the next slide\n• Step 1: In the Email Workspace, tell Dana Whitfield the firm represents John Doe: no direct contact, and any Recorded Statement goes through the firm\n• Step 2: In CMS › Tasks, add a dated task to book his Riverton Urgent Care visit; log the email only if time allows"
   },
   "case": {
-   "say": "• Assuming John Doe's voicemail is transcribed and Keystone has asked to record him, the firm's instruction and his first visit now need logging\n• Everything before that is taken as done: nobody rebuilds the file to get here\n• What they hand in: Keystone told in writing, every contact logged, the first visit tasked"
+   "say": "• Assuming John Doe's voicemail is transcribed and Keystone has asked to record him, the firm's instruction and his first visit now need logging\n• Everything before that is taken as done: nobody rebuilds the file to get here\n• What they hand in: Keystone told in writing, the first visit tasked"
   },
   "check": {
    "say": "• Submit: they submit the entry they logged; graded on the two steps under the assumption, not on work the exercise didn't ask for\n• It looks for: Dana told in writing: no direct contact; Recorded Statement routed through the firm; First visit tasked with a date\n• The one thing to watch for: Telling Dana anything about his injuries"
@@ -392,10 +392,10 @@ window.CM_CF_SCRIPTS = {
  },
  "d2m1-a1": {
   "task": {
-   "say": "• Skill activity, a few minutes: two steps, one entry logged; the assumption it starts from is on the next slide\n• Step 1: In CMS › Doc Hub › Others, draft three letters of representation and two notices, one for each carrier\n• Each with its Attn line, insured, claim number (from the claim-call log) and date of loss, asking for limits and Declaration Pages\n• Step 2: After Atty. Thorne signs, send each one, calendar a check that it arrived, and log each reply with its date in Case Notes"
+   "say": "• Skill activity, a few minutes: two steps, one entry logged; the assumption it starts from is on the next slide\n• Step 1: In CMS › Doc Hub › Others, draft three letters of representation and two notices, one for each carrier\n• Each with its Attn line, insured, claim number (from the claim-call log) and date of loss, asking for limits and Declaration Pages\n• Step 2: After Atty. Thorne signs, send each one by its preferred method; calendaring arrival checks and logging replies only if time allows"
   },
   "case": {
-   "say": "• Assuming claims are open with Keystone (BI and PD), Harbor Point (Host UM, PIP) and Cardinal State, no adjuster assigned\n• Five letters must go out on 02/17/2026\n• Everything before that is taken as done: nobody rebuilds the file to get here\n• What they hand in: five letters signed, sent and logged, follow-ups calendared"
+   "say": "• Assuming claims are open with Keystone (BI and PD), Harbor Point (Host UM, PIP) and Cardinal State, no adjuster assigned\n• Five letters must go out on 02/17/2026\n• Everything before that is taken as done: nobody rebuilds the file to get here\n• What they hand in: five letters signed and sent, each correctly addressed"
   },
   "check": {
    "say": "• Submit: they submit the entry they logged; graded on the three steps under the assumption, not on work the exercise didn't ask for\n• It looks for: Cardinal State: “Attn: Claims Department”; Correct insured on each; Keystone: John Doe's name only\n• And: No UM letter asks for payment; All signed and sent 02/17/2026\n• The one thing to watch for: One letter copied five times, insured left as Robert Smith"
@@ -510,13 +510,13 @@ window.CM_CF_SCRIPTS = {
  },
  "d2m2-a1": {
   "task": {
-   "say": "• Skill activity, a few minutes: two steps, one entry logged; the assumption it starts from is on the next slide\n• Step 1: In CMS › Liens › Outstanding Case Liens, record Riverton's LOP, signed by John Doe and Atty. Thorne. Email it with the HIPAA authorization\n• And send it with the HIPAA authorization from the Email Workspace\n• Step 2: In CMS › Notes › Case Notes, log the declined Summit Imaging LOP request; Harbor Point MedPay pays. Calendar the rental's end, 03/19/2026"
+   "say": "• Skill activity, a few minutes: two steps, one entry logged; the assumption it starts from is on the next slide\n• Step 1: From the Email Workspace, send Riverton's LOP, signed by John Doe and Atty. Thorne, with the HIPAA authorization attached\n• Step 2: In CMS › Notes › Case Notes, log the declined Summit Imaging LOP request; Harbor Point MedPay pays\n• In the same note, flag the rental's end, 03/19/2026, as a treatment risk"
   },
   "case": {
-   "say": "• Assuming Riverton Spine & Rehab is out of network for Peach State and Atty. Thorne has approved its LOP, the LOP now needs sending and logging\n• Everything before that is taken as done: nobody rebuilds the file to get here\n• What they hand in: One counsel-approved LOP sent, one declined, both logged"
+   "say": "• Assuming Riverton Spine & Rehab is out of network for Peach State and Atty. Thorne has approved its LOP, the LOP now needs sending and logging\n• Everything before that is taken as done: nobody rebuilds the file to get here\n• What they hand in: One counsel-approved LOP sent, one declined in writing"
   },
   "check": {
-   "say": "• Submit: they submit the entry they logged; graded on the two steps under the assumption, not on work the exercise didn't ask for\n• It looks for: Signed by John Doe and Atty. Thorne before 02/24/2026; Decline names Harbor Point MedPay as payer\n• No payment promised to any provider; Rental end 03/19/2026 calendared\n• The one thing to watch for: an LOP to a provider PIP would have paid"
+   "say": "• Submit: they submit the entry they logged; graded on the two steps under the assumption, not on work the exercise didn't ask for\n• It looks for: Signed by John Doe and Atty. Thorne before 02/24/2026; Decline names Harbor Point MedPay as payer\n• No payment promised to any provider; Rental end 03/19/2026 flagged as a risk\n• The one thing to watch for: an LOP to a provider PIP would have paid"
   }
  },
  "d2m2-lop": {
@@ -647,7 +647,7 @@ window.CM_CF_SCRIPTS = {
  },
  "d2m3-a1": {
   "task": {
-   "say": "• Skill activity, a few minutes: two steps, one entry logged; the assumption it starts from is on the next slide\n• Step 1: Take the recorded call below. Say the date, get his consent, ask open questions only, and read his answers back to him\n• Step 2: File a privileged GIRP note in CMS › Notes › Case Notes the same day, plus a dated task for each supporting document"
+   "say": "• Skill activity, a few minutes: two steps, one entry logged; the assumption it starts from is on the next slide\n• Step 1: Take the recorded call below. Say the date, get his consent, ask open questions only, and read his answers back to him\n• Step 2: File a privileged GIRP note in CMS › Notes › Case Notes the same day; its Plan lists each supporting document to request"
   },
   "case": {
    "say": "• Assuming John Doe has agreed to a recorded call about why he waited 14 days, his four reasons now need capturing in his own words\n• Everything before that is taken as done: nobody rebuilds the file to get here\n• What they hand in: All four reasons in his words, the GIRP note filed"
@@ -656,7 +656,7 @@ window.CM_CF_SCRIPTS = {
    "say": "• See It: the finished work, for reference only; this side exercise asks for the logged entry\n• Point to it on the model: Zero leading questions; no reason introduced first"
   },
   "check": {
-   "say": "• Submit: they submit the entry they logged; graded on the two steps under the assumption, not on work the exercise didn't ask for\n• It looks for: Zero leading questions; no reason introduced first; Four reasons in his words: transport, soreness, coverage, numbness\n• GIRP note filed 03/04/2026, labelled privileged; Corroboration requested with a dated task\n• The one thing to watch for: Rescuing a hesitant client with a suggested reason"
+   "say": "• Submit: they submit the entry they logged; graded on the two steps under the assumption, not on work the exercise didn't ask for\n• It looks for: Zero leading questions; no reason introduced first; Four reasons in his words: transport, soreness, coverage, numbness\n• GIRP note filed 03/04/2026, labelled privileged; Corroboration listed to request in the Plan\n• The one thing to watch for: Rescuing a hesitant client with a suggested reason"
   }
  },
  "d2m3-l2": {
@@ -771,13 +771,13 @@ window.CM_CF_SCRIPTS = {
  },
  "d2m4-a2": {
   "task": {
-   "say": "• Skill activity, a few minutes: three steps; the assumption it starts from is on the next slide\n• Step 1: First, in CMS › Insurance, set up BI, Host UM, Relative UM in order, each verified; PIP outside (moved from Day 1)\n• Step 2: In CMS › Notes › Case Notes, write down each decision, the date it was made, and that Atty. Thorne made it\n• Step 3: In CMS › Tasks, add one task with an owner for each decision. Do not suggest any demand amount"
+   "say": "• Skill activity, a few minutes: three steps; the assumption it starts from is on the next slide\n• Step 1: First, in CMS › Insurance, set up BI, Host UM, Relative UM in order, each with carrier and limit; PIP and MedPay outside\n• Step 2: In CMS › Notes › Case Notes, write down each decision, the date it was made, and that Atty. Thorne made it\n• Step 3: In CMS › Tasks, add one task with an owner for each decision. Do not suggest any demand amount"
   },
   "case": {
    "say": "• Assuming Atty. Thorne has decided on a time-limited BI demand, served 07/20/2026, his strategy decisions now need recording on the file\n• Everything before that is taken as done: nobody rebuilds the file to get here\n• What they hand in: a dated decision record, attributed to Atty. Thorne, tasked"
   },
   "check": {
-   "say": "• Submit: they submit the entry they logged; graded on the three steps under the assumption, not on work the exercise didn't ask for\n• It looks for: the three layers in order in CMS › Insurance\n• Decision recorded: time-limited BI demand, 07/20/2026; UM plan: no UM demand before the BI tender; No demand figure proposed\n• The one thing to watch for: Apologizing for the gap instead of explaining it"
+   "say": "• Submit: they submit the entry they logged; graded on the three steps under the assumption, not on work the exercise didn't ask for\n• It looks for: the three layers in order in CMS › Insurance, each with its limit\n• Decision recorded: time-limited BI demand, 07/20/2026; UM plan: no UM demand before the BI tender; No demand figure proposed\n• The one thing to watch for: Apologizing for the gap instead of explaining it"
   }
  },
  "d2m4-kc": {
@@ -815,10 +815,10 @@ window.CM_CF_SCRIPTS = {
  },
  "d3m1-a1": {
   "task": {
-   "say": "• First re-check the pre-demand audit: PIP and MedPay bill by bill, billed beside paid, wages as verified, the 07/01 Gap Record against the notes\n• Audit the draft against the Big Four and Final Scrub in the Action Plan Editor\n• Log each deficiency as an assigned CMS task; don't fix it quietly\n• Assemble with the gap on page one; once signed, email Dana Whitfield from the Email Workspace and log it\n• Docket the deadline from her written acknowledgement dated 07/22/2026, with reminders\n• Live call: confirm receipt and 08/21/2026, no extension, log her requests in her exact words"
+   "say": "• First re-check the pre-demand audit: PIP and MedPay bill by bill, billed beside paid, wages as verified, the 07/01 Gap Record against the notes\n• Audit the draft against the Big Four and Final Scrub in the Action Plan Editor\n• List each deficiency for Atty. Thorne; don't fix it quietly. A CMS task for each only if time allows\n• Assemble with the gap on page one; once signed, email Dana Whitfield from the Email Workspace and log it\n• Docket the deadline from her written acknowledgement dated 07/22/2026, with reminders\n• Live call: confirm receipt and 08/21/2026, no extension, log her requests in her exact words"
   },
   "case": {
-   "say": "• Monday 07/20/2026: Atty. Thorne wants the Keystone BI demand audited and sent today\n• Dana Whitfield, Keystone Mutual, claim KM-26-440871\n• Approved terms: $10,000 limits, Limited Release of Smith and Keystone only, Smith's affidavit, 30 days from receipt\n• On file: MMI 06/12/2026, Dr. Reyes's Causation Letter, the Gap Explanation Record; Specials $42,984.00\n• The demand specialist's draft has problems; audit it and log every deficiency as a task"
+   "say": "• Monday 07/20/2026: Atty. Thorne wants the Keystone BI demand audited and sent today\n• Dana Whitfield, Keystone Mutual, claim KM-26-440871\n• Approved terms: $10,000 limits, Limited Release of Smith and Keystone only, Smith's affidavit, 30 days from receipt\n• On file: MMI 06/12/2026, Dr. Reyes's Causation Letter, the Gap Explanation Record; Specials $42,984.00\n• The demand specialist's draft has problems; audit it and list every deficiency for Atty. Thorne"
   },
   "grade": {
    "say": "• Five tests: within limits, clear, reasonable, documented, timed\n• Terms exactly as Atty. Thorne approved them; the gap answered on page one\n• Package: $10,000 cover letter, liability proof, itemized bills with reasons, gap proof, Northgate's wage letter, narrative\n• Build it from the case documents in the training Drive, then upload the served set to the CMS\n• An A leaves the adjuster no loose thread to pull"
@@ -827,7 +827,7 @@ window.CM_CF_SCRIPTS = {
    "say": "• The enclosure set as the demand specialist built it: keep, replace, pull, add, or flag each item for Atty. Thorne\n• Exhibit E: Riverton Spine & Rehab at $6,290.00, with 05/04 billed twice\n• Crescent's statement bills John $1,540.00 an in-network provider, one that accepted the insurer's prices, can't charge him\n• Two documents the letter relies on are missing\n• After submitting, compare your calls with the package Atty. Thorne signed and served 07/20"
   },
   "check": {
-   "say": "• $10,000, Keystone's BI limit per its 03/20/2026 Dec Page; terms match Atty. Thorne's approval word for word\n• Big Four complete: Specials $42,984.00, Riverton Drug receipts counted once\n• 05/04/2026 duplicate removed: Riverton Spine & Rehab $6,290.00 down to $6,105.00\n• Gap on page one; 2021 low-back visits disclosed as resolved, no neck history\n• Each deficiency a dated, assigned task; emailed 07/20; 08/21/2026 docketed from Dana's 07/22 acknowledgement",
+   "say": "• $10,000, Keystone's BI limit per its 03/20/2026 Dec Page; terms match Atty. Thorne's approval word for word\n• Big Four complete: Specials $42,984.00, Riverton Drug receipts counted once\n• 05/04/2026 duplicate removed: Riverton Spine & Rehab $6,290.00 down to $6,105.00\n• Gap on page one; 2021 low-back visits disclosed as resolved, no neck history\n• Each deficiency listed, none fixed silently; emailed 07/20; 08/21/2026 docketed from Dana's 07/22 acknowledgement",
    "ask": "Why is docketing from the 07/20 send date wrong?"
   }
  },
@@ -1620,7 +1620,7 @@ window.CM_CF_SCRIPTS = {
  },
  "d5m3-a1": {
   "task": {
-   "say": "• Skill activity, a few minutes: two steps, one entry logged; the assumption it starts from is on the next slide\n• Step 1: In CMS › Tasks, log his new number, the 02/16/2027 test call and the 10:00 a.m. deposition at Riverton Court Reporting\n• Step 2: Send each question he asked to Atty. Thorne, in his own words. Answer none, and give him no script"
+   "say": "• Skill activity, a few minutes: two steps, one entry logged; the assumption it starts from is on the next slide\n• Step 1: In CMS › Tasks, log the 02/18/2027, 10:00 a.m. deposition with Riverton Court Reporting; his new number and the test call if time allows\n• Step 2: Send each question he asked to Atty. Thorne, in his own words. Answer none, and give him no script"
   },
   "case": {
    "say": "• Assuming John Doe has a new number and his video deposition is 02/18/2027, the prep logistics and his questions need logging\n• Everything before that is taken as done: nobody rebuilds the file to get here\n• What they hand in: Logistics logged and his questions routed in his words"

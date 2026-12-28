@@ -150,7 +150,7 @@
   },
   "d5m3-a1": {
     "task": {
-      "say": "• Skill activity, a few minutes: two steps, one entry logged; the assumption it starts from is on the next slide\n• Step 1: In CMS › Tasks, log his new number, the 02/16/2027 test call and the 10:00 a.m. deposition at Riverton Court Reporting\n• Step 2: Send each question he asked to Atty. Thorne, in his own words. Answer none, and give him no script"
+      "say": "• Skill activity, a few minutes: two steps, one entry logged; the assumption it starts from is on the next slide\n• Step 1: In CMS › Tasks, log the 02/18/2027, 10:00 a.m. deposition with Riverton Court Reporting; his new number and the test call if time allows\n• Step 2: Send each question he asked to Atty. Thorne, in his own words. Answer none, and give him no script"
     },
     "case": {
       "say": "• Assuming John Doe has a new number and his video deposition is 02/18/2027, the prep logistics and his questions need logging\n• Everything before that is taken as done: nobody rebuilds the file to get here\n• What they hand in: Logistics logged and his questions routed in his words"

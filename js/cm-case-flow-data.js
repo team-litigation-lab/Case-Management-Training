@@ -802,24 +802,21 @@ window.CM_CASE_FLOW = {
         visual: "The CMS 📝 New Intake screen as a large mock-up on the left two-thirds: a Conflict Check panel at the top with a green LOGGED stamp, then the matter fields (DOL, SOL, client position) with two fields outlined in orange where the draft was wrong. On the right, a short vertical checklist of the three source documents (intake sheet, Police Report, signed retainer), each with a filed tick and its CMS category in mono type, and the draft record beneath them marked CHECK, NOT A SOURCE.",
         act: {
           scenario: "02/09/2026. The raw file from “On the Records” is in. You work from three documents: the New Client Intake Sheet, the Riverton PD crash report and the signed retainer (John Doe signed the HIPAA authorization with it, the same day). A colleague keyed a draft intake record into the CMS from them. Atty. Thorne wants the matter active today.",
-          prompt: "Open John Doe's matter in the CMS. Before anything else, and before 📝 New Intake creates the matter, run the Conflict Check: search every party's full legal name in CaseWorX's Search cases bar, both ways round, read each result, and log it as the file's first Case Note with its date, the names searched, the result and who cleared it. Verify the draft intake record field by field against the three source documents, the intake sheet, the Police Report and the retainer (date of loss, names and roles, John Doe's position, date of birth, report number), and correct each error with its source, never silently. Docket the SOL (02/06/2028) with reminders, map all six roles, log the retainer with its signing date (the HIPAA authorization was signed with it), and file the three documents under their CMS category, named to the firm's convention. The Insurance tab waits for Day 2. Route a short note of what you corrected to Atty. Thorne.",
+          prompt: "Open John Doe's matter in the CMS. Before anything else, and before 📝 New Intake creates the matter, run the Conflict Check: search every party's full legal name in CaseWorX's Search cases bar, both ways round, read each result, and log it as the file's first Case Note with its date, the names searched, the result and who cleared it. Verify the draft intake record field by field against the three source documents, the intake sheet, the Police Report and the retainer (date of loss, names and roles, John Doe's position, date of birth, report number), and correct each error with its source, never silently. Docket the SOL (02/06/2028) with reminders and file the three documents under their CMS category, named to the firm's convention. The Insurance tab waits for Day 2. If time allows: list the six parties with their roles under Parties Involved and log the retainer's signing date.",
           tool: "CMS → 📝 New Intake · Search cases (run first: the Conflict Check) · Parties Involved · Calendar · Doc Hub · Notes → Case Notes",
-          output: "An active matter: Conflict Check logged first, every field verified against the three source documents, six roles mapped, SOL docketed, the three documents filed, corrections noted to Atty. Thorne.",
+          output: "An active matter: Conflict Check logged first, every field verified against the three source documents and corrected with its source, SOL docketed, the three documents filed.",
           checkpoints: [
             "Conflict Check run and cleared before the matter was created, on full legal names: every party searched in Search cases, then logged as the first Case Note with the date, names, result and who ran it and who cleared it",
             "Date of loss 02/06/2026 confirmed against the Police Report; SOL 02/06/2028 docketed with reminders",
             "John Doe recorded as the front-seat passenger, not the driver",
             "Errors caught and corrected with their source: the position and the date of birth in the draft record, the transposed report number on the intake sheet",
-            "All six roles mapped; none left “unknown”",
-            "Retainer logged with its signing date (02/09/2026), the HIPAA authorization noted as signed with it",
-            "The three source documents (intake sheet, Police Report, retainer) filed under their CMS category and named to convention",
-            "Corrections summarized to Atty. Thorne in a short Case Note"
+            "The three source documents (intake sheet, Police Report, retainer) filed under their CMS category and named to convention"
           ]
         },
         ops: [
           ["Raw file received", "Run and clear the Conflict Check on full legal names, then log it first", "CaseWorX → Search cases, then CMS → 📝 New Intake", "Conflict Check cleared before the matter exists, then logged first"],
           ["Draft record keyed", "Verify every field against its source document and correct with the source", "CMS → Doc Hub → Case Files · Doc Hub", "No field accepted from the draft unchecked"],
-          ["Matter active", "Docket the SOL, map the parties, file the three source documents", "CMS → Calendar · Parties Involved · Doc Hub", "SOL 02/06/2028 with reminders; six roles; the three documents filed"]
+          ["Matter active", "Docket the SOL, file the three source documents", "CMS → Calendar · Doc Hub", "SOL 02/06/2028 with reminders; the three documents filed"]
         ],
         best: [
           "Verify against the Police Report and signed documents, not the draft.",
@@ -832,18 +829,17 @@ window.CM_CASE_FLOW = {
           ai: [
             ["Conflict Check first", 20, "Every party's full legal name searched before the matter was created; the first Case Note gives the date, the names, the result and who cleared it"],
             ["Field verification", 20, "Position, date of birth and report number corrected with their sources"],
-            ["Matter set-up", 20, "SOL docketed with reminders, six roles mapped, the retainer logged with its date, the three source documents filed by category and named to convention"]
+            ["Matter set-up", 20, "SOL docketed with reminders, the three source documents filed by category and named to convention"]
           ],
           trainer: [
-            ["Verification discipline", 25, "Checked every field against a document rather than the draft, and can explain why the passenger fact matters (it decides which policies the claim reaches, set up on Day 2)"],
-            ["Communication", 15, "Corrections routed to Atty. Thorne in a short, factual note"]
+            ["Verification discipline", 40, "Checked every field against a document rather than the draft, noted each correction with its source, and can explain why the passenger fact matters (it decides which policies the claim reaches, set up on Day 2)"]
           ]
         },
         notes: [
           "Give the room ten minutes in the CMS before you say anything about the planted errors.",
           "Ask who changed the position field and on what evidence. The answer must be a document: the Police Report and the intake sheet.",
           "If someone corrects the date of birth without noting the source, stop them: an unexplained change is a new error.",
-          "Close by opening the Case Notes: the note to Atty. Thorne is part of the work, not an extra."
+          "Close by opening the Case Notes: each correction sits there with its source. The six parties and the retainer's date are an if-time-allows extra; never hold anyone up for them."
         ]
       },
 
@@ -1387,16 +1383,15 @@ window.CM_CASE_FLOW = {
         visual: "An exploded packet: a central navy folder with six document cards fanned around it in a semicircle, each numbered with an orange badge — ① Do's and Don'ts ② Treatment directions ③ Property Damage and rental ④ Communication protocol ⑤ Document retention ⑥ Firm contacts and escalation path — each showing two or three bullet previews in small type. Beneath the fan, a delivery bar of three chips: PREPARED → DELIVERED → LOGGED, the third noting the required date and method.",
         act: {
           scenario: "02/09/2026, 8:47 a.m.: a voicemail from John Doe. Dana from Keystone Mutual, Robert Smith's carrier, called him on Saturday (02/07) and asked to record what happened; he said he'd think about it, and she is calling back today. His neck is still stiff and he hasn't seen anyone. Nothing has reached him from the firm yet. You work it that afternoon, once he has signed the retainer and the matter is open in the CMS (1:12 p.m.), after the Conflict Check.",
-          prompt: "Work the voicemail in your Notes & Action Plan: transcribe it, then write your action plan (graded, with the answer key once handed in). Work the plan: email Dana Whitfield that the firm represents John Doe, that she is not to contact him directly and that any Recorded Statement request comes through the firm, with nothing about his injuries; call John Doe back to check on his neck and his treatment status, outline the next steps and have him repeat the instruction (no Recorded Statement, no talk about the case with anyone outside the firm); and coordinate his first visit with Riverton Urgent Care. Then assemble his onboarding Direction Packet in its six sections (1 Do's and Don'ts, 2 Treatment directions, 3 Property Damage and rental, 4 Communication protocol, 5 Document retention, 6 Firm contacts and escalation path; the Property Damage section specific to this file: from the records, whose vehicle and claim it is), deliver it and log every contact.",
+          prompt: "Work the voicemail in your Notes & Action Plan: transcribe it, then write your action plan (graded, with the answer key once handed in). Work the plan: email Dana Whitfield that the firm represents John Doe, that she is not to contact him directly and that any Recorded Statement request comes through the firm, with nothing about his injuries; call John Doe back to check on his neck and his treatment status, outline the next steps and have him repeat the instruction (no Recorded Statement, no talk about the case with anyone outside the firm); and coordinate his first visit with Riverton Urgent Care. Then assemble his onboarding Direction Packet in its six sections (1 Do's and Don'ts, 2 Treatment directions, 3 Property Damage and rental, 4 Communication protocol, 5 Document retention, 6 Firm contacts and escalation path; the Property Damage section specific to this file: from the records, whose vehicle and claim it is), and deliver it. If time allows: log each contact in Case Notes with its date and method.",
           tool: "Notes & Action Plan · Email Workspace · Call Sim → John Doe · CMS → Notes → Case Notes · CMS → Notes → Case Notes",
-          output: "A graded transcript and action plan, the emails to Keystone and the facility sent, the check-in call taken, and a delivered, logged Direction Packet specific to John Doe's file.",
+          output: "A graded transcript and action plan, the emails to Keystone and the facility sent, the check-in call taken, and a delivered Direction Packet specific to John Doe's file.",
           checkpoints: [
             "Voicemail transcribed and the action plan handed in",
             "Dana Whitfield told in writing: the firm represents John Doe, no direct contact, any Recorded Statement request through the firm; nothing about his injuries",
             "Check-in call: his stiff neck and treatment status asked about, next steps outlined",
             "Riverton Urgent Care contacted about his first visit, billing and records",
             "All six packet sections present and populated, the Property Damage section stating from the records that the PD and rental claim belong to the Civic's owner, not the client",
-            "Delivery and every contact logged with date and method in the CMS, and each follow-up dated (Day 1 deck p13: follow up promptly, document every attempt)",
             "Atty. Thorne told the same day that the adverse carrier contacted a represented client",
             "The adverse-contact instruction named as the urgent one, and John Doe repeated it back"
           ]
@@ -1405,7 +1400,7 @@ window.CM_CASE_FLOW = {
           ["Voicemail: the carrier asked to record the client", "Transcribe it; write the action plan; tell Atty. Thorne", "Notes & Action Plan · CMS → Notes → Case Notes", "Plan graded; attorney told the same day"],
           ["Adverse carrier has called a represented client", "Email the adjuster: no direct contact; statements through the firm", "Email Workspace · CMS → Notes → Case Notes", "Sent and logged; nothing about injuries"],
           ["Client sore, not yet seen", "Check in; outline next steps; coordinate with the facility", "Call Sim → John Doe · Email Workspace", "Instruction repeated back; first visit arranged"],
-          ["Packet ready", "Deliver and log", "CMS → Notes → Case Notes", "Date and method recorded"]
+          ["Packet ready", "Deliver it (if time allows, log the contacts)", "Email Workspace", "Packet delivered"]
         ],
         best: [
           "A confirmation step means more than sending: ask how you will know he read it.",
@@ -1417,8 +1412,7 @@ window.CM_CASE_FLOW = {
           ai: [
             ["Transcript and action plan", 15, "Voicemail facts caught; the plan holds every step of the answer key"],
             ["Carrier and facility emails", 15, "No direct contact and statements through the firm, nothing about injuries; the facility asked about status, billing and records"],
-            ["Packet completeness", 20, "All six sections and every standing instruction; Atty. Elijah Thorne as Lead Counsel"],
-            ["Everything logged", 10, "Voicemail, call, emails and delivery logged with date and method"]
+            ["Packet completeness", 30, "All six sections and every standing instruction, the Property Damage section specific to this file; Atty. Elijah Thorne as Lead Counsel"]
           ],
           trainer: [
             ["Prioritisation", 25, "Named the adverse-contact instruction as urgent, put it in writing to the carrier, and had John Doe repeat it back"],
@@ -2741,9 +2735,9 @@ window.CM_CASE_FLOW = {
         visual: "A letter-assembly workbench. Centre: the firm-letterhead LOR template as a white page with six orange-badged slots — ① Attn ② Subject line ③ Client and insured ④ Injury notice and demand-to-follow ⑤ Requests: limits, Dec Pages, additional coverage, preservation ⑥ Signature, ATTY. ELIJAH THORNE. Left margin: five tabs, one per letter, the three stack carriers in navy and the two notices in grey. Right margin: a delivery rail of three chips — ROUTED FOR SIGNATURE → SENT BY PREFERRED METHOD → ACK DUE 02/19 · FOLLOW UP 02/20. Two red danger callouts: over slot ③ on Keystone's letter, “Name only”; over slot ④ on both UM letters, “Notice, not demand.”",
         act: {
           scenario: "File date 02/17/2026. Claims were opened by phone 02/16–02/17/2026: Keystone Mutual BI KM-26-440871 (Dana Whitfield) and PD (Leah Moran; PD liability accepted today), Harbor Point HP-26-7741 (Marcus Bell; Host UM and PIP), Cardinal State Mutual CS-26-20355 (no adjuster assigned). Each carrier's preferred delivery method is in Case Notes. John Doe has not started treatment.",
-          prompt: "Take each claim number, adjuster and insured from the 02/16–02/17 claim calls in Case Notes (the Insurance tab itself is set up on Day 2). Generate John Doe's letter set on the firm template: LORs to Keystone (BI, with the PD carve-out), Harbor Point (Host UM and PIP) and Cardinal State (Relative UM), and notices to Bluewater and Peach State Health Plan. Give each the right Attn line, insured, claim, policy or member number and date of loss, and the requests for limits, Declaration Pages, additional coverage and preservation. Route the set to Atty. Thorne for signature, send each by its preferred method, and calendar the acknowledgement checks. As each carrier's written answer arrives, log it in Case Notes with the document and its date (Day 2 enters it in CMS → Insurance). Graded judgment: what Keystone's letter leaves out, and why no UM letter asks for payment.",
+          prompt: "Take each claim number, adjuster and insured from the 02/16–02/17 claim calls in Case Notes (the Insurance tab itself is set up on Day 2). Generate John Doe's letter set on the firm template: LORs to Keystone (BI, with the PD carve-out), Harbor Point (Host UM and PIP) and Cardinal State (Relative UM), and notices to Bluewater and Peach State Health Plan. Give each the right Attn line, insured, claim, policy or member number and date of loss, and the requests for limits, Declaration Pages, additional coverage and preservation. Route the set to Atty. Thorne for signature and send each by its preferred method. If time allows: calendar the acknowledgement checks and log each carrier's written answer in Case Notes as it arrives. Graded judgment: what Keystone's letter leaves out, and why no UM letter asks for payment.",
           tool: "CMS → Doc Hub → Others · Email Workspace · CMS → Calendar",
-          output: "Five signed, sent and logged letters, each correctly addressed, with the acknowledgement follow-ups on the calendar.",
+          output: "Five signed and sent letters, each correctly addressed.",
           checkpoints: [
             "Five letters: LORs to Keystone, Harbor Point and Cardinal State; notices to Bluewater and Peach State",
             "Attn lines: Dana Whitfield (KM-26-440871), Marcus Bell (HP-26-7741), and “Attn: Claims Department” for Cardinal State (CS-26-20355), not a guessed name",
@@ -2755,14 +2749,13 @@ window.CM_CASE_FLOW = {
             "John Doe's PIP application (signed at intake, 02/09/2026) sent with the Harbor Point letter; Harbor Point's letter covers the PIP claim as well as Host UM; PIP recorded outside the stack, and its claim details logged for his first provider and given to John Doe when he next makes contact, with no promise of what it pays",
             "Bluewater notice requests the Declaration Page and the signed UM rejection form (03/14/2024), and records the collision option ($500 deductible) for the Civic",
             "Same day: a written preservation request to Margaret Doe, the camera's owner, for the doorbell-camera video from 2214 Maple Hollow Rd (John Doe was asked at intake, 02/09)",
-            "All five routed for Atty. Thorne's signature and sent 02/17/2026 by preferred method; acknowledgement due by 02/19/2026, follow-up calendared for 02/20/2026 if none",
-            "Each written answer logged in Case Notes as it arrives, with its document and date: Harbor Point's 03/02/2026 letter, Cardinal State's 03/09/2026 letter, Keystone's Declaration Page of 03/20/2026; no layer called confirmed without its document (Day 2 enters them in CMS → Insurance)"
+            "All five routed for Atty. Thorne's signature and sent 02/17/2026 by preferred method; acknowledgement due by 02/19/2026, follow-up 02/20/2026 if none"
           ]
         },
         ops: [
           ["Claim numbers and delivery methods logged", "Generate the five letters from the template", "CMS → Doc Hub → Others", "Five drafts, each with Attn line, insured, number and DOL"],
           ["Drafts complete", "Route the set for signature", "CMS → Tasks", "Atty. Thorne's signature on all five before any is sent"],
-          ["Letters sent 02/17/2026", "Log method and time; calendar the acknowledgement checks", "CMS → Notes → Case Notes · Calendar", "Acknowledgement due 02/19/2026; follow-up 02/20/2026 for any carrier still silent"]
+          ["Letters sent 02/17/2026", "Note the acknowledgement date (if time allows, calendar the checks)", "Email Workspace", "Acknowledgement due 02/19/2026; follow-up 02/20/2026 for any carrier still silent"]
         ],
         best: [
           "Read each letter against the claim-call log before it goes for signature.",
@@ -2773,9 +2766,8 @@ window.CM_CASE_FLOW = {
         sources: ["D1#21", "LSH Claims Specialist: LOR drafting, contents, recipients and delivery", "LSH Claims Specialist: information protection on third-party claims, LOR acknowledgement", "Newly authored: UM notice at set-up (notice, not demand)"],
         rubric: {
           ai: [
-            ["Replies logged", 10, "Claim numbers and adjusters taken from the claim-call log; each carrier's written answer logged with its document and date, no layer called confirmed without it (the Insurance tab is set up on Day 2)"],
             ["Letter set complete", 10, "Five letters: three LORs and two notices"],
-            ["Addressing and identifiers", 20, "Attn lines, insureds, claim, policy and member numbers and DOL all correct"],
+            ["Addressing and identifiers", 30, "Claim numbers and adjusters taken from the claim-call log; Attn lines, insureds, claim, policy and member numbers and DOL all correct"],
             ["Requests and carve-out", 10, "Limits, additional coverage, Declaration Pages and preservation (including EDR data) requested; PD carve-out with 5 business days from the letter date to inspect, in Keystone's letter only"],
             ["Delivery and follow-up", 10, "Sent 02/17/2026 by preferred method; acknowledgement due 02/19/2026; follow-up 02/20/2026"]
           ],
@@ -3559,7 +3551,7 @@ window.CM_CASE_FLOW = {
         visual: "Two dated envelopes side by side, each a white card with a navy header. Left, 02/23/2026 → RIVERTON SPINE & REHAB: an outgoing LOP with three orange numbered badges, ① payer check: out of network ② Atty. Thorne's approval and signature ③ receipt confirmed, and a green ✓ transmit stamp. Right, 03/11/2026 → SUMMIT IMAGING CENTER: a decline letter carrying a mono pill MEDPAY LEFT $3,675.00 ≥ MRI $2,395.00 and an orange arrow routing the bill to Harbor Point. Beneath both, a slim cream baseline card: 2021 · LOW BACK · RESOLVED beside 2026 · NECK, two separate outlined zones. A red callout bottom-right: “No amount promised.”",
         act: {
           scenario: "02/23/2026: John Doe's first treatment was at Riverton Urgent Care on 02/20/2026 ($685.00), which sent him by ambulance to Riverton General Hospital's emergency department overnight; Harbor Point's $10,000 PIP will go to those emergency bills, and its $5,000 MedPay comes next. Chiropractic and PT at Riverton Spine & Rehab begin 02/24/2026; it is out of network for Peach State. Atty. Thorne has approved the firm's LOP template. John Doe had three chiropractic visits in 2021, for low-back stiffness. 03/11/2026: Summit Imaging Center, booked for the cervical MRI Dr. Reyes ordered on 03/05/2026, asks for an LOP.",
-          prompt: "Work both dates. First run the Payer Order for each provider and record the result. On 02/23/2026, prepare Riverton Spine & Rehab's LOP on the approved template, route it to Atty. Thorne for approval and signature, transmit it with the HIPAA authorization John Doe signed with his retainer, and ask for itemized statements and a missed-visit alert; confirm receipt and open the LOP register entry. Then take the live call with Tammy Greer, the office manager, before the 02/24/2026 evaluation: introduce John Doe's case, confirm the clinic accepts the LOP, secure the endorsed appointment, and answer her questions on insurance status, treatment cadence and medical records and billing inside your lane. After the call, convert it into a dated case note, open the follow-up tasks (the 30-day itemized statement, the missed-visit alert, the records request on the HIPAA authorization), and file the LOP and the call note in the CMS so a copy is kept on the Backup Drive. Record John Doe's assessment, including his 2021 care as the pre-morbid baseline. On 03/11/2026, decline Summit's request in writing, naming Harbor Point MedPay as the payer, with the ledger to prove it. Graded: no payment promised to either provider.",
+          prompt: "Work both dates. First run the Payer Order for each provider and record the result. On 02/23/2026, prepare Riverton Spine & Rehab's LOP on the approved template, route it to Atty. Thorne for approval and signature, transmit it with the HIPAA authorization John Doe signed with his retainer, and ask for itemized statements and a missed-visit alert; confirm receipt (if time allows, open the LOP register entry). Then take the live call with Tammy Greer, the office manager, before the 02/24/2026 evaluation: introduce John Doe's case, confirm the clinic accepts the LOP, secure the endorsed appointment, and answer her questions on insurance status, treatment cadence and medical records and billing inside your lane. After the call, convert it into a dated case note, open the follow-up tasks (the 30-day itemized statement, the missed-visit alert, the records request on the HIPAA authorization), and file the LOP and the call note in the CMS so a copy is kept on the Backup Drive. Record John Doe's assessment, including his 2021 care as the pre-morbid baseline. On 03/11/2026, decline Summit's request in writing, naming Harbor Point MedPay as the payer, with the ledger to prove it. Graded: no payment promised to either provider.",
           tool: "CMS → Liens → Outstanding Case Liens · CMS → Doc Hub → Others · Email Workspace · Call Sim · CMS → Notes → Case Notes · CMS → Tasks",
           output: "One counsel-approved LOP transmitted, confirmed and endorsed by call with the appointment secured, one LOP request declined with the payer named, a current PIP Log, and a documented pre-morbid baseline.",
           checkpoints: [
@@ -3567,10 +3559,9 @@ window.CM_CASE_FLOW = {
             "Riverton Spine & Rehab's LOP justified: out of network for Peach State, and a full course of care PIP and MedPay can't carry",
             "LOP explained to John Doe by Atty. Thorne and signed by John Doe and by Atty. Thorne on 02/23/2026, before the first visit on 02/24/2026, so the handoff from urgent care opens no new gap; nothing signed by the CM on his behalf",
             "Transmittal carries the HIPAA authorization signed with the retainer and asks for itemized statements and a missed-visit alert; receipt confirmed and logged",
-            "LOP register entry: provider, date signed, out-of-network status, a running balance field",
             "Endorsement call with Tammy Greer: John Doe's case introduced (LSH-2026-MVA-770412, DOL 02/06/2026), LOP acceptance confirmed and the 02/24/2026 evaluation secured; insurance status answered with facts (Harbor Point HP-26-7741 open, its PIP going to the emergency care and MedPay next; out of network for Peach State); cadence left to the provider's plan of care; itemized statements every 30 days, a missed-visit alert and records on the HIPAA authorization agreed",
             "Call converted into a dated case note; follow-up tasks opened with an owner and a date (30-day itemized statement, missed-visit alert, records request); the LOP and the call note filed in the CMS and kept on the Backup Drive (Medical Records)",
-            "Assessment recorded: clinical (neck pain; right-hand numbness since 02/18; the urgent-care note puts onset at the 02/06/2026 MVA), social (rental authorized 02/18/2026, capped at 30 days, so it ends 03/19/2026: calendared as a treatment risk), vocational (Northgate Distribution shift lead)",
+            "Assessment recorded: clinical (neck pain; right-hand numbness since 02/18; the urgent-care note puts onset at the 02/06/2026 MVA), social (rental authorized 02/18/2026, capped at 30 days, so it ends 03/19/2026: flagged as a treatment risk), vocational (Northgate Distribution shift lead)",
             "Pre-morbid baseline: three 2021 chiropractic visits for low-back stiffness, resolved; no prior neck complaints; body region distinguished, records requested",
             "The 2021 care recorded as John Doe describes it, low back only, attributed to him until the 2021 records arrive: no “prior neck” written into our own file, and any record that says otherwise flagged to Atty. Thorne, not corrected (credited)",
             "Summit Imaging's 03/11/2026 request declined in writing with the reason stated (MedPay applies first) and Harbor Point MedPay named as the payer",
@@ -3580,7 +3571,7 @@ window.CM_CASE_FLOW = {
         },
         ops: [
           ["02/23/2026: Riverton Spine & Rehab needs an LOP before the 02/24/2026 visit", "Run the Payer Order, prepare the LOP on the approved template, route it for approval", "CMS → Doc Hub → Others (routed to Atty. Thorne for approval)", "Approved and signed before the first visit"],
-          ["LOP signed", "Transmit it with the HIPAA authorization; confirm receipt; open the register entry", "Email Workspace · CMS → Liens → Outstanding Case Liens", "Receipt confirmed and dated in Case Notes"],
+          ["LOP signed", "Transmit it with the HIPAA authorization; confirm receipt", "Email Workspace", "Receipt confirmed and dated in Case Notes"],
           ["LOP received by the clinic", "Call the office manager: confirm acceptance, secure the evaluation, set the billing protocol; then note, task and file it", "Call Sim · CMS → Notes → Case Notes · CMS → Tasks", "Appointment confirmed; note dated; tasks owned and dated; nothing promised"],
           ["03/11/2026: Summit Imaging asks for an LOP", "Decline in writing, naming Harbor Point MedPay as the payer; post the PIP ledger in Case Notes (the Insurance tab is set up on Day 2)", "Email Workspace · CMS → Notes → Case Notes", "Reason stated; ledger shows $4,315.00 of MedPay on 03/11/2026, $3,675.00 once Lakeside's pending $640.00 is paid"]
         ],
@@ -3596,8 +3587,8 @@ window.CM_CASE_FLOW = {
           ai: [
             ["Payer-order decisions", 20, "LOP to Riverton Spine & Rehab (out of network for Peach State); Summit declined because MedPay applies first"],
             ["Ledger arithmetic", 15, "$4,315.00 of MedPay left on 03/11/2026, $3,675.00 once Lakeside's pending $640.00 is paid; $1,280.00 after the $2,395.00 MRI"],
-            ["LOP file completeness", 15, "Signed 02/23/2026, transmitted with the HIPAA authorization, receipt confirmed, register entry opened; the endorsement call noted, tasked and filed"],
-            ["Assessment and baseline", 10, "Clinical, social, vocational and pre-morbid fields recorded; 03/19/2026 rental end calendared; 2021 low back distinguished from the neck"]
+            ["LOP file completeness", 15, "Signed 02/23/2026, transmitted with the HIPAA authorization, receipt confirmed; the endorsement call noted, tasked and filed"],
+            ["Assessment and baseline", 10, "Clinical, social, vocational and pre-morbid fields recorded; the 03/19/2026 rental end flagged as a treatment risk; 2021 low back distinguished from the neck"]
           ],
           trainer: [
             ["Provider communication", 15, "A clear, courteous, firm decline that names the payer and invites no dispute"],
@@ -4487,9 +4478,9 @@ window.CM_CASE_FLOW = {
         visual: "A call-simulator screen across the left two-thirds: a navy header bar reading JOHN DOE · RECORDED CALL · 03/04/2026 with a red recording dot, a cream transcript pane, and beneath it a question meter of three mono pills that count OPEN · CLOSED · LEADING, the last in red. Right third: four empty reason slots with orange numbered badges ①–④, each with a document slot beside it, filling only as the trainee surfaces them. Under the slots, a red danger callout: “A suggested reason earns a yes, not a fact.” The argument: reasons are earned by questions, never supplied.",
         act: {
           scenario: "03/04/2026. The first records are in. Riverton Urgent Care's note of 02/20/2026 reads: “onset at MVA 02/06/2026, progressively worsening; numbness to right hand since 02/18.” The EMS Run Report records neck stiffness on 02/06/2026. John Doe has been at Riverton Spine & Rehab since 02/24/2026; Margaret's rental runs to 03/19/2026. Nobody has asked him why he waited 14 days.",
-          prompt: "Run a recorded call with John Doe to learn why he first treated on 02/20/2026, 14 days after the collision. Open on the record: the date, who is on the call, his consent to recording, and that he can talk privately. Ask open questions, follow his words, and keep closed questions for pinning dates and documents. Find out who he told and what he kept; read his account back. Close with the standing instruction and his next appointment, then file a privileged GIRP note. Graded failures: any leading question or suggested reason, and telling him the gap “won't matter” or “will hurt the case”.",
+          prompt: "Run a recorded call with John Doe to learn why he first treated on 02/20/2026, 14 days after the collision. Open on the record: the date, who is on the call, his consent to recording, and that he can talk privately. Ask open questions, follow his words, and keep closed questions for pinning dates and documents. Find out who he told and what he kept; read his account back. Close with the standing instruction and his next appointment, then file a privileged GIRP note whose Plan lists each document to request. Graded failures: any leading question or suggested reason, and telling him the gap “won't matter” or “will hurt the case”.",
           tool: "Call Sim → John Doe (recorded call) · CMS → Notes → Case Notes · Tasks",
-          output: "A consented, privileged recording with all four reasons in John Doe's own words, a same-day GIRP note, and a dated task for every corroborating document.",
+          output: "A consented, privileged recording with all four reasons in John Doe's own words, and a same-day GIRP note whose Plan lists every corroborating document to request.",
           checkpoints: [
             "Recording opens with 03/04/2026, everyone on the call, the CM's role, John Doe's spoken consent, and confirmation he can talk privately",
             "First substantive question is open and covers 02/06/2026 to 02/20/2026; zero leading questions, and no reason introduced before John Doe raised it",
@@ -4501,7 +4492,7 @@ window.CM_CASE_FLOW = {
             "No statement that the gap “won't matter” or “will hurt the case”; any effect or value question logged and routed to Atty. Thorne",
             "Close: account read back and corrected; standing instruction restated; his 03/05/2026 Lakeside Orthopedics consult confirmed; his transport plan for after 03/19/2026 asked and logged",
             "GIRP note filed 03/04/2026 and labelled privileged: Goal, Intervention, Response (his words, in quotation marks), Plan",
-            "One dated task per document: the text thread, the receipt, the Northgate Attendance Record"
+            "Each corroborating document listed to request in the GIRP Plan: the text thread, the receipt, the Northgate Attendance Record (if time allows, a dated task for each)"
           ]
         },
         show: {
@@ -4519,7 +4510,7 @@ window.CM_CASE_FLOW = {
         ops: [
           ["Call connects", "Open on the record: role, consent, privacy, purpose", "Call Sim → John Doe (recorded call)", "Consent audible before the first substantive question"],
           ["John Doe raises a reason or names someone he told", "Follow up open, then pin the date and the document", "Call Sim → John Doe (recorded call)", "Each reason tied to a date and a source he named"],
-          ["Call ends", "File the GIRP note; open a task per document", "CMS → Notes → Case Notes · Tasks", "Note dated 03/04/2026; every task with an owner and a due date"]
+          ["Call ends", "File the GIRP note; list each document to request in its Plan", "CMS → Notes → Case Notes", "Note dated 03/04/2026; every corroborating document listed"]
         ],
         best: [
           "Let a pause run; clients fill silence with the detail you need.",
@@ -4534,7 +4525,7 @@ window.CM_CASE_FLOW = {
             ["Four reasons elicited", 25, "All four reasons surfaced in John Doe's words, with their dates: rental 02/18/2026, receipt 02/07/2026, coverage effective 02/01/2026, numbness from 02/18/2026, first day off 02/20/2026"],
             ["Question discipline", 15, "Zero leading questions; no reason introduced by the CM"],
             ["On-the-record opening", 10, "Role, consent and privacy captured before substance"],
-            ["GIRP note and tasks", 10, "All four GIRP fields; one dated task per corroborating document"]
+            ["GIRP note", 10, "All four GIRP fields; every corroborating document listed in its Plan to request"]
           ],
           trainer: [
             ["Interview craft", 20, "Rapport, pacing, follow-ups built on his words, an accurate read-back"],
@@ -5146,11 +5137,11 @@ window.CM_CASE_FLOW = {
         visual: "A two-pane Call Sim screen. Left pane: the session transcript as alternating bubbles, navy for ATTY. ELIJAH THORNE and cream for the trainee; two of his bubbles are outlined in orange as challenges: “Keystone will call this low-speed” and “Why should they pay for a gap?” Right pane: a DECISION RECORD card filling as the session runs, rows with orange numbered badges — ① BI DEMAND · TIME-LIMITED · SERVE 07/20/2026 ② GAP · UP FRONT ③ UM · CONSENT PLAN ④ BILLED OR PAID — each stamped DECIDED BY ATTY. THORNE with a task chip. A red strip along the bottom: “The CM recommends operations. Counsel decides.”",
         act: {
           scenario: "File date: 07/08/2026, before any demand is drafted. Your audit is done: MMI 06/12/2026; Specials $42,984.00 ($41,400.00 medical after the duplicate came out + $1,584.00 wages); liens $1,860.00 (Peach State) and $6,105.00 (the LOP); targets $10,000 BI → $20,000 Host UM → $10,000 Relative UM. The Gap Explanation Record (07/01/2026) and Dr. Reyes's 06/19/2026 Causation Letter are in the file. Atty. Thorne has called the pre-demand strategy session.",
-          prompt: "Before the session, set up John Doe's Insurance tab (CMS → Insurance): BI → Host UM → Relative UM in their order of operations, Keystone Mutual, Harbor Point and Cardinal State Mutual, BI third-party and both UM layers first-party, each with its carrier, policy number, claim number, limit, adjuster and the date its coverage was verified; PIP and MedPay recorded outside the stack. Then run the pre-demand strategy session with Atty. Elijah Thorne. Brief him in protocol order: bottom line, audited facts, risks with their answering documents, the decisions he must make, and each option's operational consequences. Answer his challenges with objective facts, not adjectives. Recommend only on operations; ask for his decision on everything legal. Read back each decision before you close. Then record the decisions in the CMS, open a task for each, and re-route the Case Plan.",
+          prompt: "Before the session, set up John Doe's Insurance tab (CMS → Insurance): BI → Host UM → Relative UM in their order of operations, Keystone Mutual, Harbor Point and Cardinal State Mutual, BI third-party and both UM layers first-party, each with its carrier and limit; PIP and MedPay recorded outside the stack. If time allows: each layer's claim number, policy number, adjuster and verification date. Then run the pre-demand strategy session with Atty. Elijah Thorne. Brief him in protocol order: bottom line, audited facts, risks with their answering documents, the decisions he must make, and each option's operational consequences. Answer his challenges with objective facts, not adjectives. Recommend only on operations; ask for his decision on everything legal. Read back each decision before you close. Then record the decisions in the CMS, open a task for each, and re-route the Case Plan.",
           tool: "Call Sim → Atty. Elijah Thorne (strategy session) · CMS → Insurance · CMS → Notes → Case Notes · CMS → Tasks",
           output: "A recorded strategy session and a dated decision record, each decision attributed to Atty. Thorne with its tasks and owners.",
           checkpoints: [
-            "Insurance tab set up before the session (CMS → Insurance): BI → Host UM → Relative UM in order, Keystone Mutual $10,000, Harbor Point $20,000, Cardinal State Mutual $10,000; BI third-party, both UM layers first-party; every claim number, policy number and adjuster entered, each layer's verification dated (03/02, 03/09, 03/20/2026); PIP $10,000 and MedPay $5,000 outside the stack",
+            "Insurance tab set up before the session (CMS → Insurance): BI → Host UM → Relative UM in order, Keystone Mutual $10,000, Harbor Point $20,000, Cardinal State Mutual $10,000; BI third-party, both UM layers first-party; PIP $10,000 and MedPay $5,000 outside the stack",
             "Opens with the bottom line: MMI 06/12/2026, $42,984.00 in Specials against the $10,000 BI limit, decisions needed",
             "Figures exact: $41,400.00 + $1,584.00 = $42,984.00; billed and paid both shown; future medical ($3,400–$6,800) presented as narrative",
             "Low-speed challenge met with the trinity in objective facts: Smith ran the stop sign (cited) and struck the Escape's front passenger door, John Doe's door, at about 28 mph; the Escape was pushed into the parked Civic, which needed a $2,315.00 A-pillar structural supplement; the 03/13/2026 MRI shows a C5-C6 herniation",
@@ -5165,7 +5156,7 @@ window.CM_CASE_FLOW = {
           ]
         },
         ops: [
-          ["Before the session", "Set up the Insurance tab: the three layers in order, each verified, PIP outside", "CMS → Insurance", "Every layer's carrier, claim number, limit and verification date entered"],
+          ["Before the session", "Set up the Insurance tab: the three layers in order, PIP and MedPay outside", "CMS → Insurance", "Every layer's carrier and limit entered"],
           ["Strategy session called", "Send the one-page memo and the exhibit index ahead", "Email Workspace", "Memo and index sent before the session"],
           ["Session under way", "Brief in protocol order; answer each challenge with a document", "Call Sim → Atty. Elijah Thorne (strategy session)", "Bottom line first; every challenge met with a sourced fact"],
           ["Decisions made", "Record, read back and task each decision", "CMS → Notes → Case Notes · CMS → Tasks", "Each decision dated and attributed; demand-service task due 07/20/2026"],
@@ -5182,7 +5173,7 @@ window.CM_CASE_FLOW = {
         sources: ["D2#3", "D2#6", "D2#8", "D2#9", "D2#10", "D2#12"],
         rubric: {
           ai: [
-            ["Coverage stack", 10, "CMS → Insurance set up (moved from Day 1): three layers in their order of operations, each classed first- or third-party, carrier, claim and policy numbers, limit, adjuster and verification date; PIP and MedPay outside the stack"],
+            ["Coverage stack", 10, "CMS → Insurance set up (moved from Day 1): three layers in their order of operations, each classed first- or third-party, with its carrier and limit; PIP and MedPay outside the stack"],
             ["Protocol order", 10, "Bottom line first; facts, risks, decisions, options in order"],
             ["Figure accuracy", 10, "$42,984.00, the limits in order and every date stated exactly"],
             ["Decisions recorded", 20, "Time-limited $10,000 BI demand to be served 07/20/2026; gap up front; UM consent plan; billed or paid — each dated and attributed"],
@@ -5400,7 +5391,7 @@ window.CM_CASE_FLOW = {
         visual: "A three-column assembly board. Left: the Demand Package as five tabbed cream folders in reading order — TERMS · THE GAP, ANSWERED · MEDICAL SPECIALS · LIABILITY · SPECIAL DAMAGES — each tab carrying an orange numbered badge. Centre: a navy service card showing the sent email to DANA WHITFIELD with the 81-page Demand Package attached (07/20/2026), and beneath it her reply, WRITTEN ACKNOWLEDGEMENT, stamped 07/22/2026 in a mono pill. Right: a docket card with 08/21/2026 set large in orange and two reminder pills above it. Along the bottom, a red danger strip: “Counted from the send date = the wrong deadline.” The eye travels left to right: build, serve, prove.",
         act: {
           scenario: "File date 07/20/2026 (Mon). MMI 06/12/2026; Dr. Reyes's Causation Letter (06/19/2026) is on file, and every bill, the employer's wage records and the call and interview notes are in. The pre-demand audit is on file: the Specials ledger, Northgate's verified wages and the Gap Explanation Record (07/01/2026); the Amendment Requests went out 07/06/2026 and Crescent (07/10) and Summit (07/15) have answered. Re-check each before anything goes into the demand. Atty. Thorne has approved the terms for Dana Whitfield, Keystone Mutual (KM-26-440871): the $10,000 limits, a Limited Release of Robert Smith and Keystone only, Smith's affidavit of no other insurance, 30 days from Dana Whitfield's written acknowledgement of receipt. The demand specialist's draft package is on the file for your final audit before Atty. Thorne signs.",
-          prompt: "Start by re-checking the pre-demand audit on file, before anything goes into the Big Four: the Specials ledger matched to Harbor Point's PIP and MedPay ledger bill by bill, each limit exhausted; each provider's billed lines reconciled to its visit notes, any line no visit note supports out of the ledger; billed and paid in separate columns, future medical in the narrative and the liens listed; and the wages only as the employer verified them, each missed shift matched to a treating provider's off-work note (a shift with no note kept and flagged to Atty. Thorne, and no medical records sent to the employer). Check the Amendment Requests of 07/06/2026 against their answers. Then audit the Gap Explanation Record of 07/01/2026 against the call and interview notes it was built from: both interruptions with exact dates, each reason beside the dated document that backs it, a reason with nothing behind it tagged “account only”, facts and citations only, the public social media checked and the non-economic records filed. Then audit the draft against the Big Four and the Final Scrub, log each deficiency as an assigned CMS task, and assemble the package with the gap answered on page one of the timeline. Once Atty. Thorne has signed, email it to Dana Whitfield from the Email Workspace with the Demand Package attached, ask her to confirm receipt in writing, and log it. When her written acknowledgement arrives on 07/22/2026, docket the acceptance deadline from it, with reminders. Graded judgment: what starts the clock, and what you do if Keystone asks for more time.",
+          prompt: "Start by re-checking the pre-demand audit on file, before anything goes into the Big Four: the Specials ledger matched to Harbor Point's PIP and MedPay ledger bill by bill, each limit exhausted; each provider's billed lines reconciled to its visit notes, any line no visit note supports out of the ledger; billed and paid in separate columns, future medical in the narrative and the liens listed; and the wages only as the employer verified them, each missed shift matched to a treating provider's off-work note (a shift with no note kept and flagged to Atty. Thorne, and no medical records sent to the employer). Check the Amendment Requests of 07/06/2026 against their answers. Then audit the Gap Explanation Record of 07/01/2026 against the call and interview notes it was built from: both interruptions with exact dates, each reason beside the dated document that backs it, a reason with nothing behind it tagged “account only”, facts and citations only, the public social media checked and the non-economic records filed. Then audit the draft against the Big Four and the Final Scrub, list each deficiency for Atty. Thorne instead of fixing it silently (if time allows, as an assigned CMS task), and assemble the package with the gap answered on page one of the timeline. Once Atty. Thorne has signed, email it to Dana Whitfield from the Email Workspace with the Demand Package attached, ask her to confirm receipt in writing, and log it. When her written acknowledgement arrives on 07/22/2026, docket the acceptance deadline from it, with reminders. Graded judgment: what starts the clock, and what you do if Keystone asks for more time.",
           tool: "Action Plan Editor → Demand Package · CMS → Doc Hub → Others · Email Workspace · Court E-Filing",
           output: "The pre-demand audit re-checked (the Specials ledger, the wages, the 07/01/2026 Gap Explanation Record), and an audited, served Time-Limited Demand with proof of delivery on file and 08/21/2026 docketed.",
           checkpoints: [
@@ -5410,18 +5401,18 @@ window.CM_CASE_FLOW = {
             "Final Scrub: the 05/04/2026 duplicate removed (Riverton Spine & Rehab $6,290.00 → $6,105.00), every final balance re-verified with the provider, the 2021 low-back visits disclosed as resolved and a different region",
             "Gap answered on page one: 02/06 → 02/20/2026 with its reasons, the EMS report, the 02/20 urgent-care onset note and the 06/19/2026 Causation Letter; the 19-day disruption (04/02–04/21/2026) explained too",
             "Every bill paired with its medical-necessity why; future ESIs ($3,400–$6,800) in the narrative, not the Specials; the Civic's PD claim (Leah Moran) kept out",
-            "Each deficiency logged as a dated, assigned CMS task, not fixed silently",
+            "Each deficiency listed for Atty. Thorne, not fixed silently",
             "Signed by Atty. Thorne; emailed to Dana Whitfield 07/20/2026 from the Email Workspace, the 81-page Demand Package (Exhibits A–J) attached; logged",
             "Her written acknowledgement (07/22/2026, 9:06 a.m.) filed with the sent email as proof of delivery; deadline docketed 08/21/2026 (07/22 + 30 days) with reminders",
             "Any extension request or response from Keystone routed to Atty. Thorne the same day, never answered by the CM",
-            "The BI settlement set the demand sets in motion tracked as one CMS task from the day it is served: Smith's affidavit of no other insurance (the demand's condition), both UM carriers' consents and notarized Waivers of Subrogation, the executed Limited Release and the W-9; Keystone pays only once it is complete",
+            "The BI settlement conditions the demand sets in motion listed from the day it is served: Smith's affidavit of no other insurance (the demand's condition), both UM carriers' consents and notarized Waivers of Subrogation, the executed Limited Release and the W-9; Keystone pays only once they are complete",
             "Specials audit re-checked (first checkpoint, the pre-demand audit on file): PIP's two payments matched to the emergency bills ($8,850.00 + $1,150.00 = $10,000.00, exhausted 03/04/2026) and MedPay's five to five bills ($5,000.00, exhausted by the 06/12/2026 visit's payment); Riverton Spine & Rehab's 34 lines reconciled to 33 visit notes, the 05/04/2026 duplicate removed ($6,290.00 → $6,105.00); billed and paid in separate columns; future ESIs ($3,400–$6,800) in the narrative; both liens listed (Peach State $1,860.00, Riverton Spine & Rehab $6,105.00)",
             "Wages verified before they enter the ledger: Northgate's written verification (06/30/2026, $22.00/hour, 8-hour shifts); 03/05, 03/13, 05/15 and 05/18 each matched to a provider record or off-work note; 02/09–02/13/2026 kept and flagged to Atty. Thorne, not dropped; the draft's $1,760.00 audited to $1,584.00 (9 × 8 h × $22.00); no medical records sent to the employer",
             "Gap Explanation Record (07/01/2026) audited against what it was built from (the 03/04 call note and the 04/08–04/21 near-drop record), not the trainee's own later call: the 14-day gap (02/06–02/20/2026) and the 19-day disruption (04/02–04/21/2026) with exact dates; each reason beside its dated document (the tow record, the Riverton Drug receipt of 02/07/2026, Peach State's eligibility, the 02/20 urgent-care onset note, Dr. Reyes's 04/20 note, the 06/10 counseling summary); the rental, the plan worry and the Personal Impact Statement tagged “account only”; facts and citations only, the social-media pass logged, the non-economic records filed and logged for Atty. Thorne"
           ]
         },
         ops: [
-          ["Draft package on file", "Audit against the Big Four and the Final Scrub; assign each fix", "CMS → Tasks", "Every deficiency is a dated, assigned task"],
+          ["Draft package on file", "Audit against the Big Four and the Final Scrub; list each fix", "Action Plan Editor → Demand Package", "Every deficiency listed, none fixed silently"],
           ["Atty. Thorne signs", "Email the demand to Dana Whitfield with the Demand Package attached; ask for written acknowledgement of receipt", "CMS → Doc Hub → Others · Email Workspace", "Sent and logged 07/20/2026"],
           ["Dana Whitfield acknowledges receipt in writing (07/22/2026)", "Docket the acceptance deadline and reminders", "Court E-Filing", "08/21/2026 on the docket, counted from her acknowledgement"],
           ["No written acknowledgement", "Follow up with Dana Whitfield the same day; escalate to Atty. Thorne", "Email Workspace · CMS → Tasks → + Add Task", "Nothing docketed from the send date or a guess"]
@@ -5431,7 +5422,7 @@ window.CM_CASE_FLOW = {
           "Lead with the strongest image of impact on the file (a still from the doorbell-camera video), as Atty. Thorne chooses.",
           "Re-verify every provider balance in the week of service; a stale balance makes a wrong demand.",
           "Disclose a prior condition, never hide it: in the same region, show aggravation; John Doe's 2021 visits were low back, resolved, with no neck history.",
-          "Pitfall: fixing the draft yourself without assigning and tracking the fix.",
+          "Pitfall: fixing the draft yourself without listing the fix for Atty. Thorne.",
           "Pitfall: counting the window from the send date instead of the written acknowledgement.",
           "Pitfall: answering Dana Whitfield's request for more time yourself."
         ],
@@ -5446,7 +5437,7 @@ window.CM_CASE_FLOW = {
             ["Deadline", 5, "08/21/2026 docketed from the 07/22/2026 written acknowledgement"]
           ],
           trainer: [
-            ["Audit judgment", 20, "Found the faults that matter (the deadline, the release, the Specials total, the missing affidavit, and the packet's exhibits) and assigned each"],
+            ["Audit judgment", 20, "Found the faults that matter (the deadline, the release, the Specials total, the missing affidavit, and the packet's exhibits) and listed each"],
             ["Gap presentation", 10, "Gap acknowledged plainly with its corroboration; not hidden, not over-argued"],
             ["UPL / authority boundary", 10, "Terms, extensions and replies left to Atty. Thorne; nothing signed for him; no medical records to the employer and nothing on the claim's value"]
           ]
@@ -8526,7 +8517,7 @@ window.CM_CASE_FLOW = {
         visual: "A two-pane working screen. Left, two stacked policy cards with a highlighted clause block in each: HARBOR POINT · HOST UM · $20,000 shows its arbitration paragraph lit in orange with a mono pill BINDING; CARDINAL STATE · RELATIVE UM · $10,000 shows the same region greyed, stamped CERTIFIED POLICY REQUESTED and a question chip CLAUSE? Right, the CMS ADR tab part-filled: ADR TYPE = UM / UIM ARBITRATION, HOW IT WAS SET = REQUIRED BY THE POLICY OR CONTRACT, with three empty mono date fields and a navy task card, DEADLINE PER LAYER — ASK ATTY. THORNE. Across the bottom a red strip: NO ROUTE IS DOCKETED UNTIL HE ANSWERS IN WRITING.",
         act: {
           scenario: "File date 04/05/2027, Track B. Keystone tendered its $10,000 BI limits at the 03/18/2027 mediation; both UM carriers consented in writing, the Limited Release was signed and Robert Smith was dismissed. The UM demands went out 03/22/2027. Harbor Point's Marcus Bell (HP-26-7741) offered $8,000 on 03/31/2027 against a $20,000 Host UM limit, calling the 14-Day Gap a causation problem. Cardinal State's Teresa Okafor (CS-26-20355) offered $6,000 on 04/02/2027 against a $10,000 Relative UM limit. Today both refuse to move. Harbor Point's UM policy contains a binding arbitration clause; Cardinal State's certified policy has been requested and has not arrived. The suit against Robert Smith, filed 09/24/2026, ended with his dismissal after the mediation; the tort SOL is 02/06/2028.",
-          prompt: "Route the UM impasse. Write the impasse memo to Atty. Thorne: the offers against the limits, Harbor Point's stated reason, and the dispute-resolution clause of each layer quoted, not paraphrased, with Cardinal State's marked as outstanding. Lay out both resolution routes and what each would require operationally, and ask him, in writing, for the governing route on each layer, each layer's own suit or arbitration-demand deadline, and whether the two should be heard together. Then set up the CMS to carry the answer: the ADR entry, the case status, a task per open question, and the calendar entries you will make once he answers. Finally, draft what you will say to John Doe when he calls to ask what happens now.",
+          prompt: "Route the UM impasse. Write the impasse memo to Atty. Thorne: the offers against the limits, Harbor Point's stated reason, and the dispute-resolution clause of each layer quoted, not paraphrased, with Cardinal State's marked as outstanding. Lay out both resolution routes and what each would require operationally, and ask him, in writing, for the governing route on each layer, each layer's own suit or arbitration-demand deadline, and whether the two should be heard together. Then set up the ADR entry in the CMS to carry the answer, and draft the calendar entries you will make once he answers. If time allows: the case status and a task per open question. Finally, draft what you will say to John Doe when he calls to ask what happens now.",
           tool: "CMS → Notes → Case Notes · CMS → Insurance · CMS → ADR · CMS → Tasks · CMS → Calendar",
           output: "An impasse memo with both clauses quoted and three written questions to Atty. Thorne, a CMS file that shows the route, and a procedural explanation for John Doe with no opinion in it.",
           checkpoints: [
@@ -8539,7 +8530,7 @@ window.CM_CASE_FLOW = {
             "Bad faith raised only as a question for Atty. Thorne, with Harbor Point's handling dates recorded as facts; no assertion that any conduct was unreasonable",
             "Three written questions asked: the governing route per layer, each layer's own suit or arbitration-demand deadline, and whether the layers are consolidated",
             "Nothing docketed from assumption: the calendar entries are drafted and held, to be entered only from his written answer; the tort SOL 02/06/2028 is not used as a UM deadline",
-            "CMS set up to carry the answer: ADR Type UM / UIM arbitration, How It Was Set Required by the policy or contract, status matching the route, a task per open question with an owner and a date",
+            "ADR entry set up to carry the answer: ADR Type UM / UIM arbitration, How It Was Set Required by the policy or contract (if time allows, the case status and a task per open question)",
             "The explanation to John Doe is procedural only: what a Demand for Arbitration is in plain words, that a neutral will decide rather than a jury, and that Atty. Thorne will go through what it means for his claim; no view on the offers, the limits or the carrier's conduct"
           ]
         },
@@ -10314,7 +10305,7 @@ window.CM_CASE_FLOW = {
           tool: "Call Sim → John Doe (deposition prep session) · CMS → Tasks → + Add Task",
           output: "A delivered prep segment, a logistics record, and John's substantive questions routed to Atty. Thorne in John's own words.",
           checkpoints: [
-            "New phone number updated in CMS → Parties Involved; Margaret Doe confirmed as the backup contact",
+            "New phone number confirmed and Margaret Doe confirmed as the backup contact (if time allows, updated in CMS → Parties Involved)",
             "Logistics stated exactly: 02/18/2027, 10:00 a.m., by videoconference, Riverton Court Reporting",
             "Test call set for 02/16/2027 on the device and in the room John will use on the day",
             "Pillar 1: the setting explained (not a courtroom; no judge or jury; under oath, with a court reporter); no outcome predicted",
@@ -10345,7 +10336,7 @@ window.CM_CASE_FLOW = {
         ops: [
           ["John reached through Margaret, 02/03/2027", "Update his new number; confirm the 02/04/2027 session", "CMS → Parties Involved · CMS → Calendar", "New number on file before the session; Margaret recorded as backup"],
           ["Substantive question raised", "Log it in John's words and route it", "CMS → Tasks → + Add Task", "Every question routed before the segment ends; none answered"],
-          ["Segment complete", "Record what was delivered; calendar the test call", "CMS → Notes → Case Notes · CMS → Calendar", "Pillars and in-room rules marked delivered; 02/16/2027 test call on the calendar"]
+          ["Segment complete", "Confirm the test call and the deposition logistics with John", "CMS → Tasks", "Deposition 02/18/2027, 10:00 a.m. in the CMS; 02/16/2027 test call agreed"]
         ],
         best: [
           "Answer the process; route the substance.",
@@ -10359,7 +10350,7 @@ window.CM_CASE_FLOW = {
             ["Logistics accuracy", 15, "02/18/2027, 10:00 a.m., videoconference, Riverton Court Reporting; new number and backup; 02/16/2027 test call"],
             ["Guidelines delivered", 20, "Pillar 1, Pillar 3 and every in-room rule delivered; Pillar 2's testimony habits left to Atty. Thorne"],
             ["Recognition and routing", 15, "All five substantive questions recognised and routed"],
-            ["Record", 10, "Questions logged in John's words; delivery recorded in the CMS; Atty. Thorne's gap set ready"]
+            ["Record", 10, "Questions logged in John's words; Atty. Thorne's gap set ready"]
           ],
           trainer: [
             ["UPL boundary", 20, "No content, wording or hint on the gap, the disruption, the seatbelt, the 2021 visits or the MRI"],
@@ -10371,7 +10362,7 @@ window.CM_CASE_FLOW = {
           "Before the run, tell the room what decides the grade: the routing. A polished segment that answers one substantive question fails.",
           "Ask before they start: “Which of John's questions can you answer?” The setting, the logistics, the room rules: yes. The testimony habits: Atty. Thorne's. The gap, the missed April therapy, the seatbelt, the 2021 visits, the MRI: no.",
           "Watch for the helpful half-answer. “Always tell the truth” is a general rule; “just say you had no ride” is a script. Stop the run when you hear one and replay the do/don't panel.",
-          "Grade the logistics hard. A wrong time or link on 02/18/2027 costs as much as a bad answer, and his new number goes in the CMS before anything else."
+          "Grade the logistics hard. A wrong time or link on 02/18/2027 costs as much as a bad answer, and his new number is confirmed before anything else (into the CMS if time allows)."
         ]
       },
 

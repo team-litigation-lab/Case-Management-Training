@@ -72,7 +72,7 @@
     "situation": "It is 07/20/2026. Atty. Thorne approved the terms: **$10,000 limits**, a Limited Release, Smith's affidavit and 30 days from receipt. The draft demand and the pre-demand audit wait for **your final check**.",
     "steps": [
       "Download the case documents from 📁 Source Files. Re-check the Specials ledger bill by bill, the employer-verified wages and the Gap Record against the documents behind them.",
-      "Audit the draft demand against **the Big Four** and the Final Scrub. Log each problem you find as a dated, assigned task in the CMS instead of fixing it silently.",
+      "Audit the draft demand against **the Big Four** and the Final Scrub. List each problem you find for Atty. Thorne instead of fixing it silently.",
       "Put the packet in this order: demand letter, exhibit index, then Exhibits A–J with **liability first** (A–D), then records and bills, MRI, Causation Letter, wages, Gap Record, Dec Page.",
       "Merge it into one searchable PDF (run OCR), bookmark each section and Bates-number every page once. Name it the firm's way, ending in _DRAFT, and file it in CMS → Doc Hub.",
       "After Atty. Thorne signs, email it to Dana Whitfield from the Email Workspace and ask her to confirm receipt. Docket the deadline from **her written acknowledgement**."
@@ -108,7 +108,7 @@
     },
     "checks": [
       "**$10,000 BI limit**; terms match Atty. Thorne's approval exactly",
-      "Specials audited **bill by bill**; each deficiency a task",
+      "Specials audited **bill by bill**; no fix made silently",
       "Gap Record: **every reason beside its document**",
       "Emailed and logged; deadline docketed **from her acknowledgement**",
       "Any extension request **routed to Atty. Thorne** same day"

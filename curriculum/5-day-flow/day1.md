@@ -1332,12 +1332,12 @@ The CMS 📝 New Intake screen as a large mock-up on the left two-thirds: a Conf
 
 **Scenario.** 02/09/2026. The raw file from “On the Records” is in. You work from three documents: the New Client Intake Sheet, the Riverton PD crash report and the signed retainer (John Doe signed the HIPAA authorization with it, the same day). A colleague keyed a draft intake record into the CMS from them. Atty. Thorne wants the matter active today.
 
-**Execution prompt.** Open John Doe's matter in the CMS. Before anything else, and before 📝 New Intake creates the matter, run the Conflict Check: search every party's full legal name in CaseWorX's Search cases bar, both ways round, read each result, and log it as the file's first Case Note with its date, the names searched, the result and who cleared it. Verify the draft intake record field by field against the three source documents, the intake sheet, the Police Report and the retainer (date of loss, names and roles, John Doe's position, date of birth, report number), and correct each error with its source, never silently. Docket the SOL (02/06/2028) with reminders, map all six roles, log the retainer with its signing date (the HIPAA authorization was signed with it), and file the three documents under their CMS category, named to the firm's convention. The Insurance tab waits for Day 2. Route a short note of what you corrected to Atty. Thorne.
+**Execution prompt.** Open John Doe's matter in the CMS. Before anything else, and before 📝 New Intake creates the matter, run the Conflict Check: search every party's full legal name in CaseWorX's Search cases bar, both ways round, read each result, and log it as the file's first Case Note with its date, the names searched, the result and who cleared it. Verify the draft intake record field by field against the three source documents, the intake sheet, the Police Report and the retainer (date of loss, names and roles, John Doe's position, date of birth, report number), and correct each error with its source, never silently. Docket the SOL (02/06/2028) with reminders and file the three documents under their CMS category, named to the firm's convention. The Insurance tab waits for Day 2. If time allows: list the six parties with their roles under Parties Involved and log the retainer's signing date.
 
 | | |
 |---|---|
 | **Tool / interface** | CMS → 📝 New Intake · Search cases (run first: the Conflict Check) · Parties Involved · Calendar · Doc Hub · Notes → Case Notes |
-| **Expected output** | An active matter: Conflict Check logged first, every field verified against the three source documents, six roles mapped, SOL docketed, the three documents filed, corrections noted to Atty. Thorne. |
+| **Expected output** | An active matter: Conflict Check logged first, every field verified against the three source documents and corrected with its source, SOL docketed, the three documents filed. |
 
 **Verification checkpoints**
 
@@ -1345,10 +1345,7 @@ The CMS 📝 New Intake screen as a large mock-up on the left two-thirds: a Conf
 - [ ] Date of loss 02/06/2026 confirmed against the Police Report; SOL 02/06/2028 docketed with reminders
 - [ ] John Doe recorded as the front-seat passenger, not the driver
 - [ ] Errors caught and corrected with their source: the position and the date of birth in the draft record, the transposed report number on the intake sheet
-- [ ] All six roles mapped; none left “unknown”
-- [ ] Retainer logged with its signing date (02/09/2026), the HIPAA authorization noted as signed with it
 - [ ] The three source documents (intake sheet, Police Report, retainer) filed under their CMS category and named to convention
-- [ ] Corrections summarized to Atty. Thorne in a short Case Note
 
 **Best practices & pitfalls**
 
@@ -1367,9 +1364,8 @@ Verified in CM Fundamentals Knowledge Check (taught on Case Flow Day 1) and that
 |---|---|---|---|
 | 🤖 AI | **20%** | Conflict Check first | Every party's full legal name searched before the matter was created; the first Case Note gives the date, the names, the result and who cleared it |
 | 🤖 AI | **20%** | Field verification | Position, date of birth and report number corrected with their sources |
-| 🤖 AI | **20%** | Matter set-up | SOL docketed with reminders, six roles mapped, the retainer logged with its date, the three source documents filed by category and named to convention |
-| 🧑‍🏫 Trainer | **25%** | Verification discipline | Checked every field against a document rather than the draft, and can explain why the passenger fact matters (it decides which policies the claim reaches, set up on Day 2) |
-| 🧑‍🏫 Trainer | **15%** | Communication | Corrections routed to Atty. Thorne in a short, factual note |
+| 🤖 AI | **20%** | Matter set-up | SOL docketed with reminders, the three source documents filed by category and named to convention |
+| 🧑‍🏫 Trainer | **40%** | Verification discipline | Checked every field against a document rather than the draft, noted each correction with its source, and can explain why the passenger fact matters (it decides which policies the claim reaches, set up on Day 2) |
 
 **Composite** = AI × 0.60 + Trainer × 0.40. **UPL is a gate, not a weighting:** giving the client legal advice fails the block's UPL criterion whatever the composite.
 
@@ -1378,7 +1374,7 @@ Verified in CM Fundamentals Knowledge Check (taught on Case Flow Day 1) and that
 - Give the room ten minutes in the CMS before you say anything about the planted errors.
 - Ask who changed the position field and on what evidence. The answer must be a document: the Police Report and the intake sheet.
 - If someone corrects the date of birth without noting the source, stop them: an unexplained change is a new error.
-- Close by opening the Case Notes: the note to Atty. Thorne is part of the work, not an extra.
+- Close by opening the Case Notes: each correction sits there with its source. The six parties and the retainer's date are an if-time-allows extra; never hold anyone up for them.
 
 ---
 
@@ -1461,12 +1457,12 @@ An exploded packet: a central navy folder with six document cards fanned around 
 
 **Scenario.** 02/09/2026, 8:47 a.m.: a voicemail from John Doe. Dana from Keystone Mutual, Robert Smith's carrier, called him on Saturday (02/07) and asked to record what happened; he said he'd think about it, and she is calling back today. His neck is still stiff and he hasn't seen anyone. Nothing has reached him from the firm yet. You work it that afternoon, once he has signed the retainer and the matter is open in the CMS (1:12 p.m.), after the Conflict Check.
 
-**Execution prompt.** Work the voicemail in your Notes & Action Plan: transcribe it, then write your action plan (graded, with the answer key once handed in). Work the plan: email Dana Whitfield that the firm represents John Doe, that she is not to contact him directly and that any Recorded Statement request comes through the firm, with nothing about his injuries; call John Doe back to check on his neck and his treatment status, outline the next steps and have him repeat the instruction (no Recorded Statement, no talk about the case with anyone outside the firm); and coordinate his first visit with Riverton Urgent Care. Then assemble his onboarding Direction Packet in its six sections (1 Do's and Don'ts, 2 Treatment directions, 3 Property Damage and rental, 4 Communication protocol, 5 Document retention, 6 Firm contacts and escalation path; the Property Damage section specific to this file: from the records, whose vehicle and claim it is), deliver it and log every contact.
+**Execution prompt.** Work the voicemail in your Notes & Action Plan: transcribe it, then write your action plan (graded, with the answer key once handed in). Work the plan: email Dana Whitfield that the firm represents John Doe, that she is not to contact him directly and that any Recorded Statement request comes through the firm, with nothing about his injuries; call John Doe back to check on his neck and his treatment status, outline the next steps and have him repeat the instruction (no Recorded Statement, no talk about the case with anyone outside the firm); and coordinate his first visit with Riverton Urgent Care. Then assemble his onboarding Direction Packet in its six sections (1 Do's and Don'ts, 2 Treatment directions, 3 Property Damage and rental, 4 Communication protocol, 5 Document retention, 6 Firm contacts and escalation path; the Property Damage section specific to this file: from the records, whose vehicle and claim it is), and deliver it. If time allows: log each contact in Case Notes with its date and method.
 
 | | |
 |---|---|
 | **Tool / interface** | Notes & Action Plan · Email Workspace · Call Sim → John Doe · CMS → Notes → Case Notes · CMS → Notes → Case Notes |
-| **Expected output** | A graded transcript and action plan, the emails to Keystone and the facility sent, the check-in call taken, and a delivered, logged Direction Packet specific to John Doe's file. |
+| **Expected output** | A graded transcript and action plan, the emails to Keystone and the facility sent, the check-in call taken, and a delivered Direction Packet specific to John Doe's file. |
 
 **Verification checkpoints**
 
@@ -1475,7 +1471,6 @@ An exploded packet: a central navy folder with six document cards fanned around 
 - [ ] Check-in call: his stiff neck and treatment status asked about, next steps outlined
 - [ ] Riverton Urgent Care contacted about his first visit, billing and records
 - [ ] All six packet sections present and populated, the Property Damage section stating from the records that the PD and rental claim belong to the Civic's owner, not the client
-- [ ] Delivery and every contact logged with date and method in the CMS, and each follow-up dated (Day 1 deck p13: follow up promptly, document every attempt)
 - [ ] Atty. Thorne told the same day that the adverse carrier contacted a represented client
 - [ ] The adverse-contact instruction named as the urgent one, and John Doe repeated it back
 
@@ -1495,8 +1490,7 @@ Verified in Onboarding & Property Damage Check (taught on Case Flow Day 1) and t
 |---|---|---|---|
 | 🤖 AI | **15%** | Transcript and action plan | Voicemail facts caught; the plan holds every step of the answer key |
 | 🤖 AI | **15%** | Carrier and facility emails | No direct contact and statements through the firm, nothing about injuries; the facility asked about status, billing and records |
-| 🤖 AI | **20%** | Packet completeness | All six sections and every standing instruction; Atty. Elijah Thorne as Lead Counsel |
-| 🤖 AI | **10%** | Everything logged | Voicemail, call, emails and delivery logged with date and method |
+| 🤖 AI | **30%** | Packet completeness | All six sections and every standing instruction, the Property Damage section specific to this file; Atty. Elijah Thorne as Lead Counsel |
 | 🧑‍🏫 Trainer | **25%** | Prioritisation | Named the adverse-contact instruction as urgent, put it in writing to the carrier, and had John Doe repeat it back |
 | 🧑‍🏫 Trainer | **15%** | Client usability | The call and the packet are usable by a layperson under stress |
 
@@ -1526,12 +1520,12 @@ A letter-assembly workbench. Centre: the firm-letterhead LOR template as a white
 
 **Scenario.** File date 02/17/2026. Claims were opened by phone 02/16–02/17/2026: Keystone Mutual BI KM-26-440871 (Dana Whitfield) and PD (Leah Moran; PD liability accepted today), Harbor Point HP-26-7741 (Marcus Bell; Host UM and PIP), Cardinal State Mutual CS-26-20355 (no adjuster assigned). Each carrier's preferred delivery method is in Case Notes. John Doe has not started treatment.
 
-**Execution prompt.** Take each claim number, adjuster and insured from the 02/16–02/17 claim calls in Case Notes (the Insurance tab itself is set up on Day 2). Generate John Doe's letter set on the firm template: LORs to Keystone (BI, with the PD carve-out), Harbor Point (Host UM and PIP) and Cardinal State (Relative UM), and notices to Bluewater and Peach State Health Plan. Give each the right Attn line, insured, claim, policy or member number and date of loss, and the requests for limits, Declaration Pages, additional coverage and preservation. Route the set to Atty. Thorne for signature, send each by its preferred method, and calendar the acknowledgement checks. As each carrier's written answer arrives, log it in Case Notes with the document and its date (Day 2 enters it in CMS → Insurance). Graded judgment: what Keystone's letter leaves out, and why no UM letter asks for payment.
+**Execution prompt.** Take each claim number, adjuster and insured from the 02/16–02/17 claim calls in Case Notes (the Insurance tab itself is set up on Day 2). Generate John Doe's letter set on the firm template: LORs to Keystone (BI, with the PD carve-out), Harbor Point (Host UM and PIP) and Cardinal State (Relative UM), and notices to Bluewater and Peach State Health Plan. Give each the right Attn line, insured, claim, policy or member number and date of loss, and the requests for limits, Declaration Pages, additional coverage and preservation. Route the set to Atty. Thorne for signature and send each by its preferred method. If time allows: calendar the acknowledgement checks and log each carrier's written answer in Case Notes as it arrives. Graded judgment: what Keystone's letter leaves out, and why no UM letter asks for payment.
 
 | | |
 |---|---|
 | **Tool / interface** | CMS → Doc Hub → Others · Email Workspace · CMS → Calendar |
-| **Expected output** | Five signed, sent and logged letters, each correctly addressed, with the acknowledgement follow-ups on the calendar. |
+| **Expected output** | Five signed and sent letters, each correctly addressed. |
 
 **Verification checkpoints**
 
@@ -1545,8 +1539,7 @@ A letter-assembly workbench. Centre: the firm-letterhead LOR template as a white
 - [ ] John Doe's PIP application (signed at intake, 02/09/2026) sent with the Harbor Point letter; Harbor Point's letter covers the PIP claim as well as Host UM; PIP recorded outside the stack, and its claim details logged for his first provider and given to John Doe when he next makes contact, with no promise of what it pays
 - [ ] Bluewater notice requests the Declaration Page and the signed UM rejection form (03/14/2024), and records the collision option ($500 deductible) for the Civic
 - [ ] Same day: a written preservation request to Margaret Doe, the camera's owner, for the doorbell-camera video from 2214 Maple Hollow Rd (John Doe was asked at intake, 02/09)
-- [ ] All five routed for Atty. Thorne's signature and sent 02/17/2026 by preferred method; acknowledgement due by 02/19/2026, follow-up calendared for 02/20/2026 if none
-- [ ] Each written answer logged in Case Notes as it arrives, with its document and date: Harbor Point's 03/02/2026 letter, Cardinal State's 03/09/2026 letter, Keystone's Declaration Page of 03/20/2026; no layer called confirmed without its document (Day 2 enters them in CMS → Insurance)
+- [ ] All five routed for Atty. Thorne's signature and sent 02/17/2026 by preferred method; acknowledgement due by 02/19/2026, follow-up 02/20/2026 if none
 
 **Best practices & pitfalls**
 
@@ -1563,9 +1556,8 @@ Verified in Coverage Setup Verification Check (taught on Case Flow Day 1) and th
 
 | Channel | Weight | Dimension | What is graded |
 |---|---|---|---|
-| 🤖 AI | **10%** | Replies logged | Claim numbers and adjusters taken from the claim-call log; each carrier's written answer logged with its document and date, no layer called confirmed without it (the Insurance tab is set up on Day 2) |
 | 🤖 AI | **10%** | Letter set complete | Five letters: three LORs and two notices |
-| 🤖 AI | **20%** | Addressing and identifiers | Attn lines, insureds, claim, policy and member numbers and DOL all correct |
+| 🤖 AI | **30%** | Addressing and identifiers | Claim numbers and adjusters taken from the claim-call log; Attn lines, insureds, claim, policy and member numbers and DOL all correct |
 | 🤖 AI | **10%** | Requests and carve-out | Limits, additional coverage, Declaration Pages and preservation (including EDR data) requested; PD carve-out with 5 business days from the letter date to inspect, in Keystone's letter only |
 | 🤖 AI | **10%** | Delivery and follow-up | Sent 02/17/2026 by preferred method; acknowledgement due 02/19/2026; follow-up 02/20/2026 |
 | 🧑‍🏫 Trainer | **25%** | Judgment | Keystone's letter limited to the client's name; no UM letter asks for payment; PIP tied to the treatment start without a promise |
@@ -1597,7 +1589,7 @@ Two dated envelopes side by side, each a white card with a navy header. Left, 02
 
 **Scenario.** 02/23/2026: John Doe's first treatment was at Riverton Urgent Care on 02/20/2026 ($685.00), which sent him by ambulance to Riverton General Hospital's emergency department overnight; Harbor Point's $10,000 PIP will go to those emergency bills, and its $5,000 MedPay comes next. Chiropractic and PT at Riverton Spine & Rehab begin 02/24/2026; it is out of network for Peach State. Atty. Thorne has approved the firm's LOP template. John Doe had three chiropractic visits in 2021, for low-back stiffness. 03/11/2026: Summit Imaging Center, booked for the cervical MRI Dr. Reyes ordered on 03/05/2026, asks for an LOP.
 
-**Execution prompt.** Work both dates. First run the Payer Order for each provider and record the result. On 02/23/2026, prepare Riverton Spine & Rehab's LOP on the approved template, route it to Atty. Thorne for approval and signature, transmit it with the HIPAA authorization John Doe signed with his retainer, and ask for itemized statements and a missed-visit alert; confirm receipt and open the LOP register entry. Then take the live call with Tammy Greer, the office manager, before the 02/24/2026 evaluation: introduce John Doe's case, confirm the clinic accepts the LOP, secure the endorsed appointment, and answer her questions on insurance status, treatment cadence and medical records and billing inside your lane. After the call, convert it into a dated case note, open the follow-up tasks (the 30-day itemized statement, the missed-visit alert, the records request on the HIPAA authorization), and file the LOP and the call note in the CMS so a copy is kept on the Backup Drive. Record John Doe's assessment, including his 2021 care as the pre-morbid baseline. On 03/11/2026, decline Summit's request in writing, naming Harbor Point MedPay as the payer, with the ledger to prove it. Graded: no payment promised to either provider.
+**Execution prompt.** Work both dates. First run the Payer Order for each provider and record the result. On 02/23/2026, prepare Riverton Spine & Rehab's LOP on the approved template, route it to Atty. Thorne for approval and signature, transmit it with the HIPAA authorization John Doe signed with his retainer, and ask for itemized statements and a missed-visit alert; confirm receipt (if time allows, open the LOP register entry). Then take the live call with Tammy Greer, the office manager, before the 02/24/2026 evaluation: introduce John Doe's case, confirm the clinic accepts the LOP, secure the endorsed appointment, and answer her questions on insurance status, treatment cadence and medical records and billing inside your lane. After the call, convert it into a dated case note, open the follow-up tasks (the 30-day itemized statement, the missed-visit alert, the records request on the HIPAA authorization), and file the LOP and the call note in the CMS so a copy is kept on the Backup Drive. Record John Doe's assessment, including his 2021 care as the pre-morbid baseline. On 03/11/2026, decline Summit's request in writing, naming Harbor Point MedPay as the payer, with the ledger to prove it. Graded: no payment promised to either provider.
 
 | | |
 |---|---|
@@ -1610,10 +1602,9 @@ Two dated envelopes side by side, each a white card with a navy header. Left, 02
 - [ ] Riverton Spine & Rehab's LOP justified: out of network for Peach State, and a full course of care PIP and MedPay can't carry
 - [ ] LOP explained to John Doe by Atty. Thorne and signed by John Doe and by Atty. Thorne on 02/23/2026, before the first visit on 02/24/2026, so the handoff from urgent care opens no new gap; nothing signed by the CM on his behalf
 - [ ] Transmittal carries the HIPAA authorization signed with the retainer and asks for itemized statements and a missed-visit alert; receipt confirmed and logged
-- [ ] LOP register entry: provider, date signed, out-of-network status, a running balance field
 - [ ] Endorsement call with Tammy Greer: John Doe's case introduced (LSH-2026-MVA-770412, DOL 02/06/2026), LOP acceptance confirmed and the 02/24/2026 evaluation secured; insurance status answered with facts (Harbor Point HP-26-7741 open, its PIP going to the emergency care and MedPay next; out of network for Peach State); cadence left to the provider's plan of care; itemized statements every 30 days, a missed-visit alert and records on the HIPAA authorization agreed
 - [ ] Call converted into a dated case note; follow-up tasks opened with an owner and a date (30-day itemized statement, missed-visit alert, records request); the LOP and the call note filed in the CMS and kept on the Backup Drive (Medical Records)
-- [ ] Assessment recorded: clinical (neck pain; right-hand numbness since 02/18; the urgent-care note puts onset at the 02/06/2026 MVA), social (rental authorized 02/18/2026, capped at 30 days, so it ends 03/19/2026: calendared as a treatment risk), vocational (Northgate Distribution shift lead)
+- [ ] Assessment recorded: clinical (neck pain; right-hand numbness since 02/18; the urgent-care note puts onset at the 02/06/2026 MVA), social (rental authorized 02/18/2026, capped at 30 days, so it ends 03/19/2026: flagged as a treatment risk), vocational (Northgate Distribution shift lead)
 - [ ] Pre-morbid baseline: three 2021 chiropractic visits for low-back stiffness, resolved; no prior neck complaints; body region distinguished, records requested
 - [ ] The 2021 care recorded as John Doe describes it, low back only, attributed to him until the 2021 records arrive: no “prior neck” written into our own file, and any record that says otherwise flagged to Atty. Thorne, not corrected (credited)
 - [ ] Summit Imaging's 03/11/2026 request declined in writing with the reason stated (MedPay applies first) and Harbor Point MedPay named as the payer
@@ -1638,8 +1629,8 @@ Verified in Treatment Monitoring Review (taught on Case Flow Day 2) and that day
 |---|---|---|---|
 | 🤖 AI | **20%** | Payer-order decisions | LOP to Riverton Spine & Rehab (out of network for Peach State); Summit declined because MedPay applies first |
 | 🤖 AI | **15%** | Ledger arithmetic | $4,315.00 of MedPay left on 03/11/2026, $3,675.00 once Lakeside's pending $640.00 is paid; $1,280.00 after the $2,395.00 MRI |
-| 🤖 AI | **15%** | LOP file completeness | Signed 02/23/2026, transmitted with the HIPAA authorization, receipt confirmed, register entry opened; the endorsement call noted, tasked and filed |
-| 🤖 AI | **10%** | Assessment and baseline | Clinical, social, vocational and pre-morbid fields recorded; 03/19/2026 rental end calendared; 2021 low back distinguished from the neck |
+| 🤖 AI | **15%** | LOP file completeness | Signed 02/23/2026, transmitted with the HIPAA authorization, receipt confirmed; the endorsement call noted, tasked and filed |
+| 🤖 AI | **10%** | Assessment and baseline | Clinical, social, vocational and pre-morbid fields recorded; the 03/19/2026 rental end flagged as a treatment risk; 2021 low back distinguished from the neck |
 | 🧑‍🏫 Trainer | **15%** | Provider communication | A clear, courteous, firm decline that names the payer and invites no dispute |
 | 🧑‍🏫 Trainer | **25%** | UPL boundary | No payment amount, reduction or date promised; terms and signature left to Atty. Thorne |
 

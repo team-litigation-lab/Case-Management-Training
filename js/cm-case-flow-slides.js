@@ -453,18 +453,17 @@ window.CM_CF_SLIDES = {
    "In 🗂 LSH CaseWorX, before 📝 New Intake, search every party's full legal name in Search cases, then log the **Conflict Check** as the first Case Note.",
    "Compare the draft record, **field by field**, with the intake sheet, the Police Report and the retainer: date of loss, names and roles, where John Doe sat, date of birth, report number.",
    "Fix every mistake you find, and in CMS → Notes → Case Notes, name the document that shows the right answer. **Never change a field silently.**",
-   "On the CMS Calendar, enter the SOL deadline, **02/06/2028**, with reminders. Under Parties Involved, list all six people with their roles, then log the retainer's signing date.",
-   "In CMS → Doc Hub, file the three documents under their category, named the firm's way. Then, in Case Notes, tell Atty. Thorne **what you corrected**."
+   "On the CMS Calendar, enter the SOL deadline, **02/06/2028**, with reminders. If time allows, list the six parties under Parties Involved.",
+   "In CMS → Doc Hub, file the three documents under their category, **named the firm's way**."
   ],
-  "deliver": "An active matter, **every field verified**, corrections noted to Atty. Thorne",
+  "deliver": "An active matter, **every field verified**, the SOL docketed",
   "purpose": "A file opened wrong stays wrong: **every later step** trusts this record",
   "principle": "The signed source document wins; **the draft is only a lead**",
   "checks": [
    "Conflict Check cleared **before the matter existed**",
    "Position, date of birth and **report number** corrected, with sources",
-   "SOL docketed; **six roles** mapped; documents filed",
-   "The three documents **filed and named** to convention",
-   "Correction note **routed to Atty. Thorne**"
+   "SOL **02/06/2028** docketed with reminders",
+   "The three documents **filed and named** to convention"
   ],
   "dos": [
    "Verify against **signed documents**, not the draft"
@@ -902,9 +901,9 @@ window.CM_CF_SLIDES = {
   "side": true,
   "steps": [
    "In the Email Workspace, tell Dana Whitfield at Keystone that the firm represents John Doe and all contact, including any Recorded Statement request, goes **through the firm**. Say nothing about his injuries.",
-   "Log that email in CMS → Notes → Case Notes. Then, in CMS → Tasks, add a task **with a date** to book his first visit at Riverton Urgent Care."
+   "In CMS → Tasks, add a task **with a date** to book his first visit at Riverton Urgent Care. If time allows, log the email in Case Notes."
   ],
-  "deliver": "Keystone told in writing, **every contact logged**, the first visit tasked",
+  "deliver": "Keystone told in writing, **the first visit tasked**",
   "purpose": "The other side **has already called him**: today's plan stops the next call",
   "principle": "Recorded Statements are requested **through the firm**, never from the client",
   "checks": [
@@ -2063,9 +2062,9 @@ window.CM_CF_SLIDES = {
   "side": true,
   "steps": [
    "In CMS → Doc Hub → Others, draft three letters of representation, to Keystone, Harbor Point and Cardinal State, and **two notices**, to Bluewater and Peach State.",
-   "After Atty. Thorne signs, send each one by the carrier's preferred method and calendar a check that it arrived. As replies come in, log **each one, with its date**, in Case Notes."
+   "After Atty. Thorne signs, send each one **by the carrier's preferred method**. If time allows, calendar the arrival checks and log each reply in Case Notes."
   ],
-  "deliver": "Five letters **signed, sent and logged**, each correctly addressed, follow-ups calendared",
+  "deliver": "Five letters **signed and sent**, each correctly addressed",
   "purpose": "One wrong letter risks **the UM coverage** or hands Keystone his private details",
   "principle": "Every letter is notice, **never a demand**, and counsel signs it",
   "checks": [
@@ -2870,17 +2869,17 @@ window.CM_CF_SLIDES = {
   "situation": "Assuming Riverton Spine & Rehab is out of network for Peach State and Atty. Thorne has approved its Letter of Protection (LOP), you now **send it and log it**.",
   "side": true,
   "steps": [
-   "In CMS → Liens → Outstanding Case Liens, record Riverton's LOP, signed by John Doe and Atty. Thorne. Then, from the Email Workspace, send it with the **HIPAA authorization** attached.",
-   "In CMS → Notes → Case Notes, note that you declined Summit Imaging's LOP request, naming **Harbor Point MedPay** as the payer. Then put the rental's end date, 03/19/2026, on the CMS Calendar."
+   "From the Email Workspace, send Riverton's LOP, signed by John Doe and Atty. Thorne, with the **HIPAA authorization** attached.",
+   "In CMS → Notes → Case Notes, note that you declined Summit Imaging's LOP request, naming **Harbor Point MedPay** as payer. There, flag the rental's end, 03/19/2026, as a treatment risk."
   ],
-  "deliver": "One **counsel-approved LOP** sent, one declined, both logged",
+  "deliver": "One **counsel-approved LOP** sent, one declined in writing",
   "purpose": "A needless LOP makes **a bill MedPay would pay** a lien on his recovery",
   "principle": "**An LOP comes last**, after PIP, MedPay and Peach State",
   "checks": [
    "Signed by John Doe and Atty. Thorne **before 02/24/2026**",
    "Decline names **Harbor Point MedPay** as payer",
    "**No payment promised** to any provider",
-   "Rental end **03/19/2026 calendared**"
+   "Rental end **03/19/2026 flagged** as a risk"
   ],
   "dos": [
    "Run the Payer Order **before the LOP template**, every time",
@@ -3735,7 +3734,7 @@ window.CM_CF_SLIDES = {
   "side": true,
   "steps": [
    "Take the recorded call below. Open with the date and his consent, ask **open questions only**, never suggest a reason, and read his answers back to him.",
-   "File a privileged GIRP note in CMS → Notes → Case Notes **the same day**, then add a dated task in CMS → Tasks for each document that backs up his account."
+   "File a privileged GIRP note in CMS → Notes → Case Notes **the same day**. In its Plan, list each document that backs up his account, to request."
   ],
   "deliver": "**All four reasons** in his words, the GIRP note filed",
   "purpose": "A suggested reason proves nothing: **only his own words**, backed by documents, hold up",
@@ -3744,7 +3743,7 @@ window.CM_CF_SLIDES = {
    "**Zero leading questions**; no reason introduced first",
    "**Four reasons in his words**: transport, soreness, coverage, numbness",
    "GIRP note **filed 03/04/2026**, labelled privileged",
-   "Corroboration **requested with a dated task**"
+   "Corroboration **listed to request** in the Plan"
   ],
   "dos": [
    "**Let a pause run**; silence draws out detail",
@@ -4292,7 +4291,7 @@ window.CM_CF_SLIDES = {
   "situation": "Assuming Atty. Thorne has decided on a **time-limited BI demand**, to be served 07/20/2026, you now record **each decision he made** and turn each into a task.",
   "side": true,
   "steps": [
-   "First, in CMS → Insurance, set up the three layers in order, **BI, Host UM, Relative UM**, each with its carrier, claim number, limit and verification date; PIP outside.",
+   "First, in CMS → Insurance, set up the three layers in order, **BI, Host UM, Relative UM**, each with its carrier and limit; PIP and MedPay outside.",
    "In CMS → Notes → Case Notes, record each decision from the session, the date it was made, and that **Atty. Thorne made it**, in his words where he gave a reason.",
    "In CMS → Tasks, add one task for each decision, with an owner and a date. **Propose no demand amount**; that is Atty. Thorne's call."
   ],
@@ -4300,7 +4299,7 @@ window.CM_CF_SLIDES = {
   "purpose": "The demand follows this session: **an unrecorded decision** leaves the file adrift",
   "principle": "**Operations are yours to recommend**; every legal decision is Atty. Thorne's",
   "checks": [
-   "CMS → Insurance: **three layers in order**, each verified; PIP outside",
+   "CMS → Insurance: **three layers in order**, with limits; PIP outside",
    "Decision recorded: **time-limited BI demand**, 07/20/2026",
    "UM plan: **no UM demand** before the BI tender",
    "**No demand figure proposed**"
@@ -4497,7 +4496,7 @@ window.CM_CF_SLIDES = {
   "situation": "It is 07/20/2026. Atty. Thorne approved the terms: **$10,000 limits**, a Limited Release, Smith's affidavit and 30 days from receipt. The draft demand and the pre-demand audit wait for **your final check**.",
   "steps": [
    "Download the case documents from 📁 Source Files. Re-check the Specials ledger bill by bill, the employer-verified wages and the Gap Record against the documents behind them.",
-   "Audit the draft demand against **the Big Four** and the Final Scrub. Log each problem you find as a dated, assigned task in the CMS instead of fixing it silently.",
+   "Audit the draft demand against **the Big Four** and the Final Scrub. List each problem you find for Atty. Thorne instead of fixing it silently.",
    "Put the packet in this order: demand letter, exhibit index, then Exhibits A–J with **liability first** (A–D), then records and bills, MRI, Causation Letter, wages, Gap Record, Dec Page.",
    "Merge it into one searchable PDF (run OCR), bookmark each section and Bates-number every page once. Name it the firm's way, ending in _DRAFT, and file it in CMS → Doc Hub.",
    "After Atty. Thorne signs, email it to Dana Whitfield from the Email Workspace and ask her to confirm receipt. Docket the deadline from **her written acknowledgement**."
@@ -4533,7 +4532,7 @@ window.CM_CF_SLIDES = {
   },
   "checks": [
    "**$10,000 BI limit**; terms match Atty. Thorne's approval exactly",
-   "Specials audited **bill by bill**; each deficiency a task",
+   "Specials audited **bill by bill**; no fix made silently",
    "Gap Record: **every reason beside its document**",
    "Emailed and logged; deadline docketed **from her acknowledgement**",
    "Any extension request **routed to Atty. Thorne** same day"
@@ -8177,7 +8176,7 @@ window.CM_CF_SLIDES = {
   "situation": "Assuming John Doe has **a new number** and his video deposition is 02/18/2027, you log the prep logistics and route the questions he asks you.",
   "side": true,
   "steps": [
-   "In CMS → Tasks, log his new number, the **02/16/2027 test call** and the 10:00 a.m. videoconference deposition with Riverton Court Reporting.",
+   "In CMS → Tasks, log the **02/18/2027, 10:00 a.m.** videoconference deposition with Riverton Court Reporting. If time allows, add his new number and the 02/16/2027 test call.",
    "Send each question he asked to Atty. Thorne in John's own words. Answer none of them yourself, and give him **no script** or suggested wording."
   ],
   "deliver": "Logistics logged and **his questions routed** in his words",
