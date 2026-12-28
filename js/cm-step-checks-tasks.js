@@ -11,6 +11,7 @@
      cms     the trainee's John Doe file in LSH CaseWorX, as the CMS read last graded it (worker-cms-file.js RUBRIC
              items by id). The page's own copy (cmCmsRead.state.mine, read for the 🏅 Scorecard) or, without one, the
              Worker's action "mine" WITHOUT refresh: a read of the last result that stores nothing and reads no CMS.
+             A 💡 optional item (a 5-point item: core items only are graded) not in the file is a tip, never a step undone.
      call    the call on this activity taken in the Call Simulator (the Case Flow record's calls[id])
      net     the LSH Net Sheet's own ✔ Check my sheet at the activity's stage (progress "net-sheet": cells that tie out)
      drive   the Backup Drive: linked, built (drive-setup), ✓ Check my drive (drive-check), the day's grade (drive-grades)
@@ -409,6 +410,8 @@ const EV = {
     p.cms.forEach(id => { const it = items.find(x => x.id === id);
       if(!it) miss.push("This part of the file is read once its day is open in your CaseWorX read: check again after your next read.");
       else if(it.pct === 100) notes.push(`✓ ${it.hint || it.screen} (CaseWorX → ${it.screen})`);
+      // (💡 an optional item, a 5-point item: a tip, never a step left undone; core items only are graded)
+      else if(it.optional === true || (it.optional !== false && it.pts != null && Number(it.pts) < 10)) notes.push(`💡 Optional: ${it.hint || it.screen} (CaseWorX → ${it.screen}): good practice, not graded`);
       else miss.push(`${it.hint || it.screen} — CaseWorX → ${it.screen}: ${it.pending || it.pct == null ? "not in your file yet" : it.noteMe || "partly there"}`); });
     if(at) notes.push(`As CaseWorX was last read, ${when(at)}: it's read again every hour and when you open 🏅 Scorecard.`);
     return {ok: !miss.length, miss: [...new Set(miss)], notes};

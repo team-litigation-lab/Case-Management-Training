@@ -10,6 +10,9 @@
        Day 1's "CMS Case ID logged on the Submit slide";
      · a day the read doesn't cover (not reached yet) stays as the course graded it.
    So the 🗂 CMS file % column, the trainee card's 🗂 CMS Case File section and 🏅 My Performance all read the same.
+   Core items only (the owner: "let's go easy on the case files"): the read's 10-point items are graded; its 5-point items
+   are optional good practice (optional: true, or a result kept before: pts 5), shown as "💡 Optional" tips, never counted
+   in an area's or a day's % and never "missing".
    An item shows what is missing or wrong: the trainer sees the answer ("BI: Keystone Mutual, limit $10,000 · its limit
    reads $25,000.00"), the trainee only what to check ("The BI carrier and its limit · check it against the policy").
    The 100-point model's Overall is unchanged by it (cm-scorecard.js leaves fromCms items out, as it does the AI's).
@@ -23,9 +26,11 @@ if(typeof window === "undefined" || !window.cmCmsFile) return;
 const F = window.cmCmsFile;
 const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[c]);
 const mean = a => a.length ? Math.round(a.reduce((n, x) => n + x, 0) / a.length) : null;
-// points earned of all points (an item still to do counts 0; an item without points, e.g. a document filed, weighs 5);
-// never rounded up to 100 while a point is missing
-const ptsPct = its => { let t = 0, e = 0; its.forEach(i => { const w = Number(i.pts) || 5; t += w; e += w * (Number(i.pct) || 0) / 100; });
+// 💡 an optional item of the read (a 5-point item: good practice, never graded); a document filed or the Case ID logged is the course's own, graded
+const optional = i => !!i && i.fromCms === true && (i.optional === true || (i.optional !== false && (Number(i.pts) || 5) < 10));
+// points earned of all the core points (an item still to do counts 0; an item without points, e.g. a document filed, weighs 5;
+// an optional item is left out); never rounded up to 100 while a point is missing
+const ptsPct = its => { let t = 0, e = 0; its.forEach(i => { if(optional(i)) return; const w = Number(i.pts) || 5; t += w; e += w * (Number(i.pct) || 0) / 100; });
   if(!t) return null; const p = Math.round(100 * e / t); return p === 100 && e < t ? 99 : p; };
 const S = {res: {}, run: null, at: 0, loading: null, mine: null, mineAt: 0, mineLoading: null, sig: ""};
 const isAdmin = () => typeof state !== "undefined" && !!state.isAdmin;
@@ -99,13 +104,13 @@ F.compute = function(c){
     // (the documents alone: an activity worked in the Doc Hub is graded under 🧪, not again here as rows with no name)
     const keep = {open: old("open").filter(i => /Case ID logged/i.test(i.name || "")), docs: old("docs").filter(i => i.doc)};
     const by = {};
-    (rd.items || []).forEach(i => { (by[i.area] = by[i.area] || []).push(Object.assign({}, i, {fromCms: true, act: "", text: i.name})); });
+    (rd.items || []).forEach(i => { const k = Object.assign({}, i, {fromCms: true, act: "", text: i.name}); if(optional(k)) k.optional = true; (by[i.area] = by[i.area] || []).push(k); });
     x.areas = AREAS.filter(a => by[a.id] || (keep[a.id] && keep[a.id].length)).map(a => {
-      const its = (by[a.id] || []).concat(keep[a.id] || []), sc = its.filter(i => i.pct != null);
-      return {a, items: its, pct: ptsPct(its), graded: sc.length, missing: its.filter(i => i.pending || i.pct === 0).length};
+      const its = (by[a.id] || []).concat(keep[a.id] || []), core = its.filter(i => !i.optional);
+      return {a, items: its, pct: ptsPct(its), graded: core.filter(i => i.pct != null).length, missing: core.filter(i => i.pending || i.pct === 0).length, optional: its.filter(i => i.optional && !(i.pct >= 100)).length};
     });
-    // the day by points over EVERY item (still to do = 0), as the 🗂 CMS Grading card counts it, so the two never differ
-    x.pct = ptsPct([].concat(...x.areas.map(a => a.items))); x.missing = x.areas.reduce((s, a) => s + a.missing, 0); x.reached = true;
+    // the day by points over EVERY core item (still to do = 0), as the 🗂 CMS Grading card counts it, so the two never differ
+    x.pct = ptsPct([].concat(...x.areas.map(a => a.items))); x.missing = x.areas.reduce((s, a) => s + a.missing, 0); x.optional = x.areas.reduce((s, a) => s + a.optional, 0); x.reached = true;
     x.closed = x.closed || !!rd.closed;
   });
   const g = res.days.filter(d => d.pct != null);
@@ -155,7 +160,7 @@ async function readFor(id){
 }
 const runText = r => r ? `🗂 CMS read: ${r.asked || 0} trainee${r.asked === 1 ? "" : "s"} asked, ${r.graded || 0} John Doe file${r.graded === 1 ? "" : "s"} graded, ${r.noCase || 0} with no John Doe case yet${r.written ? `, ${r.written} changed` : ""}.` : "";
 
-window.cmCmsRead = {of, why, run: () => S.run, load, runNow, readFor, runText, state: S};
+window.cmCmsRead = {of, why, run: () => S.run, load, runNow, readFor, runText, optional, state: S};
 
 const css = document.createElement("style"); css.id = "cm-cms-read";
 css.textContent = `

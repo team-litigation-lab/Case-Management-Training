@@ -8,7 +8,8 @@
 //    (the duplicate in, PIP's payment), the chronology out of order, a date of service missing or under another provider,
 //    a wrong UM limit, a PD note without Margaret Doe's ownership (and one making it John's), a transposed claim or report
 //    number, the planted DOB, the client as driver, the Civic as his, the interim lien, the draft wages, the miscounted
-//    demand deadline, the Saturday brief; PD ownership written several ways is credited; an incomplete file is never 100;
+//    demand deadline, the Saturday brief (a wrong core item lowers its day; a wrong 5-point item is an optional tip and
+//    leaves the day at 100); PD ownership written several ways is credited; an incomplete file is never 100;
 //    the open day leaves what's missing "still to do", a closed day counts it 0; a trainee on case year 2029 with a CMS DOL
 //    offset is graded on their own dates, claim numbers and vehicle years; the older positional file is still read;
 //    no John Doe case → "no-case"; no CMS account → "not-found";
@@ -215,7 +216,9 @@ const wrongCase = (what, n, mut, id, reads, should, alsoNot) => {
   if (reads && !reads.test(i.note || '')) fail(`${what}: the trainer's note doesn't say what it reads: ${i.note}`);
   if (should && !should.test(i.note || '')) fail(`${what}: the trainer's note doesn't say what it should be: ${i.note}`);
   if (should && should.test(i.noteMe || '')) fail(`${what}: the trainee's note gives the answer away: ${i.noteMe}`);
-  if (!(d.pct < 100)) fail(`${what}: Day ${n} still reads 100%`);
+  // (core items only: a wrong 10-point item lowers the day; a wrong 5-point item is an optional tip, the day stays 100%)
+  if (M.CRITICAL.has(id) && !(d.pct < 100)) fail(`${what}: Day ${n} still reads 100%`);
+  if (!M.CRITICAL.has(id) && (i.optional !== true || d.pct !== 100)) fail(`${what}: an optional item (5 points) wrong ${i.optional !== true ? "isn't marked optional" : `lowers Day ${n} to ${d.pct}%`}`);
   if (alsoNot && alsoNot.test(i.noteMe || '')) fail(`${what}: the trainee's note gives the answer away: ${i.noteMe}`);
   return i;
 };

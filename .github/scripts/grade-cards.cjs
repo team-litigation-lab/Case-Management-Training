@@ -3,7 +3,8 @@
 //   · the AI Grader on Day 1's 🎯 Skill Building (its four parts, with the trainer's score) and on 🧠 Think It Through (no trainer
 //     score: "awaiting trainer"), the 📋 Action Plan's required steps, 🔎 Attention to Detail (the work log), the Backup Drive
 //     (Day 1's folders; Day 3 as a total only for the trainee, and with worker.js gradeDay's rows in the trainer's report),
-//     and the CMS read (worker-cms-file.js's own grader, the pasted Case ID found);
+//     and the CMS read (worker-cms-file.js's own grader, the pasted Case ID found; core items only: each 5-point item a
+//     "💡 Optional" row with no points and no ✗, the day's points its core items' and the documents');
 //   · the trainee: the paste box on Day 1's Skill Building refuses "ab", saves "lsh-2026-mva-000777" as LSH-2026-MVA-000777 on
 //     their progress and asks the Worker to read their file at once (action "mine", pasted: true); the ask "Paste your CMS Case
 //     ID so your John Doe file can be graded" shows only once Day 1's Skill Building is finished, Later closes it, and a
@@ -104,7 +105,7 @@ const failures = []; const fail = (m) => failures.push(m);
   const read = (who) => page.evaluate((who) => {
     const sec = (k) => document.querySelector(`.gc-sec[data-gc="${k}"]`);
     document.querySelectorAll('.gc-day').forEach(d => { d.open = true; });
-    const cards = [...document.querySelectorAll('.gc-card')].map(c => ({ kind: c.dataset.kind, title: (c.querySelector('.gc-h > b') || {}).textContent || '', rows: [...c.querySelectorAll('tbody tr:not(.gc-sub)')].map(tr => [...tr.children].map(x => x.textContent.trim())) }));
+    const cards = [...document.querySelectorAll('.gc-card')].map(c => ({ kind: c.dataset.kind, title: (c.querySelector('.gc-h > b') || {}).textContent || '', pts: (c.querySelector('.gc-pts') || {}).textContent || '', rows: [...c.querySelectorAll('tbody tr:not(.gc-sub)')].map(tr => [...tr.children].map(x => x.textContent.trim())) }));
     const th = document.querySelector('.gc-t tbody th'), s = th ? getComputedStyle(th) : null;
     const tiny = [...document.querySelectorAll('.gc-wrap *')].filter(e => e.children.length === 0 && e.textContent.trim() && e.offsetParent && parseFloat(getComputedStyle(e).fontSize) < 16).map(e => e.tagName + ':' + e.textContent.trim().slice(0, 30)).slice(0, 5);
     return { cms: !!sec('cms'), backup: !!sec('backup'), lab: !!sec('lab'), cmsHead: sec('cms') ? sec('cms').querySelector('.gc-sec-b').textContent : '', backupHead: sec('backup') ? sec('backup').querySelector('.gc-src').innerHTML : '',
@@ -119,7 +120,15 @@ const failures = []; const fail = (m) => failures.push(m);
     // (the wrong entry is Day 1's Date of Loss: the BI limit, wrong in the file too, is Day 2's since the Insurance tab moved there)
     else { const bi = cms.rows.find(r => /Date of Loss/.test(r[0])); if (!bi || bi[1] !== '10' || bi[2] !== '0' || bi[3] !== '✗') fail(`${who}: the Date of Loss row isn't 10 points, 0 earned, ✗: ${JSON.stringify(bi)}`);
       if (who === 'trainer' && !/02\/16\/2026/.test(bi ? bi[4] : '')) fail(`trainer: the Date of Loss row doesn't say what the file reads: ${JSON.stringify(bi)}`);
-      if (who === 'trainee' && /02\/06\/2026/.test(bi ? bi[4] : '')) fail(`trainee: the Date of Loss row gives the answer away: ${JSON.stringify(bi)}`); }
+      if (who === 'trainee' && /02\/06\/2026/.test(bi ? bi[4] : '')) fail(`trainee: the Date of Loss row gives the answer away: ${JSON.stringify(bi)}`);
+      // (core items only: a 5-point item is a 💡 Optional row, never points, never ✗; the card's points are the core items')
+      const opt = cms.rows.filter(r => /^💡 Optional/.test(r[0]));
+      if (opt.length < 10) fail(`${who}: 🗂 CMS Grading doesn't mark the 5-point items "💡 Optional": ${opt.length} rows`);
+      if (opt.some(r => r[1] !== 'optional' || r[3] === '✗' || /\d/.test(r[2]))) fail(`${who}: an optional row carries points or a ✗: ${JSON.stringify(opt.find(r => r[1] !== 'optional' || r[3] === '✗' || /\d/.test(r[2])))}`);
+      if (cms.rows.some(r => r[1] === '5')) fail(`${who}: a 5-point item is still scored on 🗂 CMS Grading`);
+      // (the day's points: its core items at 10, and the course's own documents filed and Case ID logged at 5; no optional item)
+      const due = Number((/\/ (\d+) points/.exec(cms.pts || '') || [])[1]), core = cms.rows.filter(r => r[1] === '10').length, docs = cms.rows.filter(r => r[1] === '' && !/^💡/.test(r[0])).length;
+      if (core !== 5 || !(due >= 50 && due - 10 * core <= 5 * (docs + 1))) fail(`${who}: Day 1's points aren't its 5 core items' 50 and the documents': "${cms.pts}" (${core} core rows, ${docs} documents)`); }
     const sk = card(/Open John Doe|d1m1-open/i) || R.cards.find(c => c.kind === 'Skill Building');
     if (!sk) fail(`${who}: no 🎯 Skill Building card for Day 1: ${R.cards.map(c => c.title).join(' | ')}`);
     else { const acc = sk.rows.find(r => /Accuracy & Technical Precision/.test(r[0])); if (!acc || acc[1] !== '35' || acc[2] !== '28') fail(`${who}: the AI Grader's Accuracy row isn't 28 of 35: ${JSON.stringify(acc)}`);
