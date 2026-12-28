@@ -1,8 +1,8 @@
-// @check browser — 📂 The Backup Drive's day scores show by themselves: each dashboard day card's 📂 chip (the day's Backup % or "still to do: 10 of 13 filed", opening 📂 Backup Grading at that day), the 🏅 Scores sheet's 📂 Backup Drive % and Day % columns, and the Backup Grading card's expected-documents rows (document · folder · ✓ / ✗ / ◐ / ○)
+// @check browser — 📂 The Backup Drive's day scores show by themselves: each dashboard day card's 📂 chip (the day's Backup % or "still to do: 8 of 11 filed", opening 📂 Backup Grading at that day), the 🏅 Scores sheet's 📂 Backup Drive % and Day % columns, and the Backup Grading card's expected-documents rows (document · folder · ✓ / ✗ / ◐ / ○)
 // The Worker grades each day's filings by itself (worker-drive-filings.js, checked against an in-memory Drive by
 // drive-filings.mjs); here its results are stubbed, made by its own gradeFilings so they have the Worker's exact shape:
-//   · Day 1 open: 10 of its 13 documents on the Drive, 3 still to do; Day 2 closed: one missing, two out of place, one twice;
-//   · the trainee's dashboard: the 📂 chip on Day 1's card says "still to do: 10 of 13 filed", Day 2's "Backup <score>%", no
+//   · Day 1 open: 8 of its 11 documents on the Drive (the Intake Supplement and the separate HIPAA form left Day 1), 3 still to do; Day 2 closed: one missing, two out of place, one twice;
+//   · the trainee's dashboard: the 📂 chip on Day 1's card says "still to do: 8 of 11 filed", Day 2's "Backup <score>%", no
 //     chip on a day not graded; bold, at least 16px, inside its card at 1366×768; clicking Day 2's opens 🏅 My Performance
 //     at 📂 Backup Grading with Day 2 open;
 //   · the trainer: 🏅 Scores shows the trainee's 📂 Backup Drive % (never "No results yet" for it) and Day 1 % / Day 2 %
@@ -76,7 +76,7 @@ const failures = []; const fail = (m) => failures.push(m);
     const b = x.getBoundingClientRect(), cb = c.getBoundingClientRect(), s = getComputedStyle(x);
     return { n: d.cf.n, text: x.textContent.replace(/\s+/g, ' ').trim(), px: parseFloat(s.fontSize), w: Number(s.fontWeight), inside: b.left >= cb.left - 1 && b.right <= cb.right + 1 && b.top >= cb.top - 1 && b.bottom <= cb.bottom + 1, clipped: x.scrollWidth > x.clientWidth + 1 || x.scrollHeight > x.clientHeight + 1, visible: b.width > 0 && b.height > 0 }; }));
   const c1 = chips.find(c => c.n === 1), c2 = chips.find(c => c.n === 2), c3 = chips.find(c => c.n === 3);
-  if (!c1 || c1.none || !/still to do: 10 of 13 filed/.test(c1.text)) fail(`Day 1's card should show "📂 still to do: 10 of 13 filed": ${JSON.stringify(c1)}`);
+  if (!c1 || c1.none || !/still to do: 8 of 11 filed/.test(c1.text)) fail(`Day 1's card should show "📂 still to do: 8 of 11 filed": ${JSON.stringify(c1)}`);
   if (!c2 || c2.none || c2.text !== `📂 Backup ${two.score}%`) fail(`Day 2's card should show "📂 Backup ${two.score}%": ${JSON.stringify(c2)}`);
   if (!c3 || !c3.none) fail(`Day 3, not graded, should have no 📂 chip: ${JSON.stringify(c3)}`);
   [c1, c2].filter(c => c && !c.none).forEach(c => { if (c.px < 16 || c.w < 700) fail(`Day ${c.n}'s chip is ${c.px}px weight ${c.w}`); if (!c.inside || c.clipped || !c.visible) fail(`Day ${c.n}'s chip is clipped or outside its card at 1366×768: ${JSON.stringify(c)}`); });
@@ -152,7 +152,7 @@ const failures = []; const fail = (m) => failures.push(m);
     if (!/checked /.test(d2.sub)) fail(`Day 2's card should say when the drive was checked: "${d2.sub}"`);
   }
   if (!d1) fail('📂 Backup Grading has no Day 1 filings card');
-  else if (!d1.rows.some(r => r[3] === '○' && /still to do/.test(r[2])) || !/still to do: 10 of 13 filed/.test(d1.sub)) fail(`Day 1's open-day documents should be ○ still to do: ${JSON.stringify(d1.rows.slice(-4))} "${d1.sub}"`);
+  else if (!d1.rows.some(r => r[3] === '○' && /still to do/.test(r[2])) || !/still to do: 8 of 11 filed/.test(d1.sub)) fail(`Day 1's open-day documents should be ○ still to do: ${JSON.stringify(d1.rows.slice(-4))} "${d1.sub}"`);
   if (B && (B.px < 16 || B.w < 700)) fail(`the rubric rows are ${B.px}px weight ${B.w}`);
   if (B && B.tiny.length) fail(`📂 Backup Grading has text under 16px: ${JSON.stringify(B.tiny)}`);
   if (B && B.side > 2) fail(`the card scrolls sideways by ${B.side}px`);
