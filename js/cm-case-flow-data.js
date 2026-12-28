@@ -690,7 +690,7 @@ window.CM_CASE_FLOW = {
           ]
         },
         ops: [
-          ["Raw file received from “On the Records”", "Run and document the Conflict Check, then verify DOL, parties and signatures against the source documents", "CaseWorX → Search cases, then CMS → 📝 New Intake", "Conflict Check cleared before the file exists, then logged first; DOL matches the Police Report"],
+          ["Raw file received from “On the Records”", "Run and clear the Conflict Check (logged as the first Case Note once the matter exists), then verify DOL, parties and signatures against the source documents", "CaseWorX → Search cases, then CMS → 📝 New Intake", "Conflict Check cleared before the file exists, then logged first; DOL matches the Police Report"],
           ["Matter created", "Docket the SOL and log the retainer and the claim-specific HIPAA authorization", "CMS → Calendar · Doc Hub", "SOL 02/06/2028 on the calendar; both signatures logged"],
           ["Parties identified", "Map all six roles and record the client's position in the vehicle", "CMS → Parties Involved", "No party left “unknown”; position recorded from the Police Report"],
           ["Documents arrive", "Name each to the firm's convention and file it under its CMS category", "CMS → Doc Hub", "Every document findable by its convention name"]
@@ -738,7 +738,7 @@ window.CM_CASE_FLOW = {
             "Search each name both ways round, first name first and last name first, the way the Police Report writes it (SMITH, Robert), and any spelling variant the papers show. Never a nickname or a first or last name alone.",
             "The companies connected to the claim are checked too: Keystone Mutual, Harbor Point and Cardinal State Mutual. CaseWorX raises no flag for a company, so search them by hand and write them down.",
             "It comes first. Search the names in CaseWorX's Search cases bar before 📝 New Intake creates the matter. The retainer, the parties, the SOL and every carrier call wait on it.",
-            "Read each result. Clear: Search cases answers “No files match”. Not a match: a partial search brings up another person, ruled out by full name and date of birth. Hit: a party is a current or former client, on the other side of a firm file, or in a related matter.",
+            "Read each result. Clear: Search cases answers “No files match”. Not a match: a partial search brings up another person, ruled out by full name and date of birth. Hit: a party is a current or former client, on the other side of a firm file, or in a related matter. A carrier is clear when it shows only as the insurer on other files (the firm faces carriers every day); it is a hit only if a file has the firm acting for that carrier.",
             "Unsure is a hit. A same name you can't rule out, or a matching date of birth or address under another name, is not yours to decide.",
             "On a hit or a doubt, stop: open nothing, share nothing, take no confidential facts. Escalate to Atty. Thorne with the name, the file it matched and what matched, and log it.",
             "On a clear result, log it the same day in CMS → Notes → Case Notes, the first note you write on the file: the date it was run, every name searched, the result for each, and who ran it and who cleared it.",
@@ -757,7 +757,7 @@ window.CM_CASE_FLOW = {
             ["Robert Smith · Smith, Robert", "The at-fault driver (Unit 1)", "No files match", "Clear"],
             ["Kevin Alvarez · Alvarez, Kevin", "The host driver (Unit 2)", "No files match", "Clear"],
             ["Margaret Doe · Doe, Margaret", "The resident relative; owns the Civic", "No files match", "Clear"],
-            ["Keystone Mutual · Harbor Point", "Robert Smith's and Kevin Alvarez's carriers", "Other files, each as an insurer", "Not a match: no file has the firm acting for them"],
+            ["Keystone Mutual · Harbor Point", "Robert Smith's and Kevin Alvarez's carriers", "Other files, only as the insurer", "Clear: an insurer, not a client; no file has the firm acting for them"],
             ["Cardinal State Mutual", "Margaret Doe's carrier", "No files match", "Clear"]
           ]
         },
@@ -817,7 +817,7 @@ window.CM_CASE_FLOW = {
           ]
         },
         ops: [
-          ["Raw file received", "Run and document the Conflict Check on full legal names", "CaseWorX → Search cases, then CMS → 📝 New Intake", "Conflict Check cleared before the matter exists, then logged first"],
+          ["Raw file received", "Run and clear the Conflict Check on full legal names, then log it first", "CaseWorX → Search cases, then CMS → 📝 New Intake", "Conflict Check cleared before the matter exists, then logged first"],
           ["Draft record keyed", "Verify every field against its source document and correct with the source", "CMS → Doc Hub → Case Files · Doc Hub", "No field accepted from the draft unchecked"],
           ["Matter active", "Docket the SOL, map the parties, file the three source documents", "CMS → Calendar · Parties Involved · Doc Hub", "SOL 02/06/2028 with reminders; six roles; the three documents filed"]
         ],
@@ -10982,7 +10982,7 @@ window.CM_CASE_FLOW = {
     "d1m1-cc": [
       "A firm owes loyalty to every client it has, and keeps a duty of confidence to every client it has had. It cannot act against either. The **Conflict Check** is how a firm learns, before it takes a case, whether the new matter would put it against one of them. It runs first for a plain reason: once John Doe has told the firm his story, the firm holds his confidences. A conflict found after that point can force the firm off the case, and he loses time, momentum and trust in the people meant to help him.",
       "Whose names? Every person and company connected to the claim. On John Doe's file the people are the client, John Doe; the at-fault driver, Robert Smith; the host driver, Kevin Alvarez, who owns and drove the 2020 Ford Escape John rode in; and the resident relative, his mother, Margaret Doe, who also owns the parked Civic. The companies are the carriers: Keystone Mutual, Harbor Point and Cardinal State Mutual. Each name comes from the papers, the New Client Intake Sheet and the Police Report, and is searched both ways round, because the Police Report writes SMITH, Robert, and a file may too.",
-      "In CaseWorX the search is the Search cases bar at the top of the case workspace. A full name that is on no file answers “No files match”. On John Doe's file that is the answer for every one of the four people, and for Cardinal State Mutual. Keystone Mutual and Harbor Point come up on other files, each as an insurer: the firm is on the other side of carriers every day, and no file has it acting for them, so that is not a match. A partial name shows why the full name matters: Robert alone brings up Robert Chen and Robert Lee, and Doe alone Jane Doe and James Doe. Each is ruled out by full name and date of birth, and written down, never ignored.",
+      "In CaseWorX the search is the Search cases bar at the top of the case workspace. A full name that is on no file answers “No files match”. On John Doe's file that is the answer for every one of the four people, and for Cardinal State Mutual. Keystone Mutual and Harbor Point come up on other files, only as the insurer: the firm faces carriers every day, and no file has it acting for them, so each carrier is clear. A carrier is a hit only if a file has the firm acting for it. A partial name shows why the full name matters: Robert alone brings up Robert Chen and Robert Lee, and Doe alone Jane Doe and James Doe. Each is ruled out by full name and date of birth, and written down, never ignored.",
       "A real hit is a party who is a current or former client, a party on the other side of one of the firm's files, or a related matter, such as a household member's own claim out of the same crash. A doubt is treated as a hit. The Case Manager stops: no matter opened, no confidential facts taken, nothing said to the caller about the claim, and the name, the file it matched and what matched go to Atty. Thorne the same day. After 💾 Save Intake, CaseWorX runs its own ⚖ check of the client and the other side against every other file, a second net, not a replacement for the search.",
       "The record is what makes the check real. The first Case Note on the file gives the date the check was run, every name searched, the result for each, and who ran it and who cleared it. A Conflict Check nobody wrote down did not happen, and a reviewer months later has nothing else to go on. The Case Manager's lane is to run the search completely and report exactly what it found; whether a match bars the case, or can be waived with the clients' informed consent, is Atty. Thorne's decision alone. Ask the room: why is the client's own name on the list?"
     ],

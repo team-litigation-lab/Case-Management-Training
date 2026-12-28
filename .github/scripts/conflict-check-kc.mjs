@@ -151,6 +151,14 @@ G.READS.forEach((r, i) => {
   }
 });
 
+// ---------- the carrier rule: an insurer on other files is clear, not "not a match" (that is for another person ruled out
+// by full name and date of birth); a carrier is a hit only if a file has the firm acting for it ----------
+{ const all = LESSON.concat(WALK).join(' ');
+  if (/insurer[^.]{0,80}not a match|Not a match: no file has the firm acting/i.test(all)) fail('a carrier that shows only as the insurer on other files should read Clear, not "Not a match" (that is for another person ruled out by full name and date of birth)');
+  if (!/carrier is clear when it shows only as the insurer/i.test(all)) fail('the lesson should teach the carrier rule: a carrier is clear when it shows only as the insurer on other files');
+  if (!/hit only if a file has the firm acting for (that carrier|it)/i.test(all)) fail('the lesson should say a carrier is a hit only if a file has the firm acting for it');
+}
+
 // ---------- 3. the reverse: everything the KC asks is taught by the lesson and the walkthrough ----------
 const KCTEXT = KC.map((k) => k.text).join(' ');
 const TAUGHT = [

@@ -241,7 +241,7 @@ A four-step rail across the top of the slide, orange numbered badges on navy car
 3. Search each name both ways round, first name first and last name first, the way the Police Report writes it (SMITH, Robert), and any spelling variant the papers show. Never a nickname or a first or last name alone.
 4. The companies connected to the claim are checked too: Keystone Mutual, Harbor Point and Cardinal State Mutual. CaseWorX raises no flag for a company, so search them by hand and write them down.
 5. It comes first. Search the names in CaseWorX's Search cases bar before 📝 New Intake creates the matter. The retainer, the parties, the SOL and every carrier call wait on it.
-6. Read each result. Clear: Search cases answers “No files match”. Not a match: a partial search brings up another person, ruled out by full name and date of birth. Hit: a party is a current or former client, on the other side of a firm file, or in a related matter.
+6. Read each result. Clear: Search cases answers “No files match”. Not a match: a partial search brings up another person, ruled out by full name and date of birth. Hit: a party is a current or former client, on the other side of a firm file, or in a related matter. A carrier is clear when it shows only as the insurer on other files (the firm faces carriers every day); it is a hit only if a file has the firm acting for that carrier.
 7. Unsure is a hit. A same name you can't rule out, or a matching date of birth or address under another name, is not yours to decide.
 8. On a hit or a doubt, stop: open nothing, share nothing, take no confidential facts. Escalate to Atty. Thorne with the name, the file it matched and what matched, and log it.
 9. On a clear result, log it the same day in CMS → Notes → Case Notes, the first note you write on the file: the date it was run, every name searched, the result for each, and who ran it and who cleared it.
@@ -259,7 +259,7 @@ A four-step rail across the top of the slide, orange numbered badges on navy car
 | Robert Smith · Smith, Robert | The at-fault driver (Unit 1) | No files match | Clear |
 | Kevin Alvarez · Alvarez, Kevin | The host driver (Unit 2) | No files match | Clear |
 | Margaret Doe · Doe, Margaret | The resident relative; owns the Civic | No files match | Clear |
-| Keystone Mutual · Harbor Point | Robert Smith's and Kevin Alvarez's carriers | Other files, each as an insurer | Not a match: no file has the firm acting for them |
+| Keystone Mutual · Harbor Point | Robert Smith's and Kevin Alvarez's carriers | Other files, only as the insurer | Clear: an insurer, not a client; no file has the firm acting for them |
 | Cardinal State Mutual | Margaret Doe's carrier | No files match | Clear |
 
 **Best practices & pitfalls**
