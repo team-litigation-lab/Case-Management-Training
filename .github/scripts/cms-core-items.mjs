@@ -119,10 +119,11 @@ for (const [who, label] of [[CLOSED1, 'passed'], [OPEN1, 'open']]) {
   for (const f of ['js/cm-cms-file.js', 'js/cm-cms-read.js']) vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, { filename: f });
   const R = M.coreRule(gradeF(Object.assign(coreDay1(), { profile: {}, keyedRows: {}, keyed: {} }), CLOSED1));   // (no PD claim either: Day 2 reads it)   // Day 1 passed: one core item missing, most optional items not in the file
   ctx.cmCmsRead.state.mine = R; ctx.cmCmsRead.state.mineAt = Date.now();
-  // (the card adds the course's own "CMS Case ID logged", 5 points, logged here: 30 + 5 of 40 + 5)
+  // (core items only: the Case ID logged and the documents filed are left out of the card's %: 30 of 40)
   const c = { rec: { id: 'jd', dayProgress: { cf1: { done: true } } }, cf: { days: { 1: { passed: true } } }, data: { 'case-flow': { work: { 'd1m1-open': { tool: 'cms', ref: 'LSH-2026-MVA-000900', at: '2026-11-03T10:00:00Z' } } } } };
   const res = ctx.cmCmsFile.compute(c), d = res.days.find((x) => x.n === 1);
-  if (!d || d.pct !== Math.round(100 * 35 / 45)) fail(`the trainee card's Day 1 isn't the core items' points with the Case ID logged (35 / 45): ${d && d.pct}%`);
+  if (!d || d.pct !== 75) fail(`the trainee card's Day 1 isn't the core items' points alone (30 / 40), the Case ID and documents left out: ${d && d.pct}%`);
+  if (d && d.areas.some((a) => a.items.some((i) => i.doc || /Case ID logged/.test(i.name || '')))) fail('the trainee card still counts a document filed or the Case ID logged in the CMS file %');
   if (!d || d.missing !== 1) fail(`the trainee card counts ${d && d.missing} missing, not the 1 core item`);
   const h = ctx.cmCmsFile.html(res, true), miss = (/What your file is missing[\s\S]*?<\/table>/.exec(h) || [''])[0];
   if (!/💡 Optional/.test(h)) fail('the trainee\'s card doesn\'t label the optional items "💡 Optional"');

@@ -214,7 +214,7 @@ None.
 | `check-site.mjs` | JavaScript syntax, local files, JSON |
 | `cm-drive.cjs` | The trainee's Backup Drive (the firm's folder structure, where a filed document lands, and the Day 1 grading) |
 | `cms-core-items.mjs` | 🗂 The CMS Case File counts core items only: the 10-point items make each day's score; a 5-point item is a 💡 optional tip that never lowers it |
-| `cms-documents-filed.cjs` | 📤 Documents filed on the 🏅 Scorecard's 🗂 CMS Grading (js/cm-cms-read.js, js/cm-grade-cards.js) lists the day's case documents alone, each by its name, and an activity's score never counts in it |
+| `cms-documents-filed.cjs` | 🗂 CMS Grading (js/cm-cms-read.js, js/cm-grade-cards.js) counts the CMS read's core items alone: no 📤 document filed, no Case ID logged and no activity's score in it once the file is read |
 | `cms-file-grading.cjs` | The CMS Case File grade (js/cm-cms-file.js) grades only what a trainee can do: an ungraded activity is still to do, the AI grade wins over old ticks, documents are due when a taught activity offers them |
 | `cms-file-sequence.cjs` | The CMS Case File grade (js/cm-cms-file.js) asks only for activities still on the days: a cut or merged activity nobody worked is never "missing" |
 | `cms-optional-asks.mjs` | 🗂 Fewer tasks asked: no Case Flow activity's Your Task, output, checkpoints, rubric or slide copy demands a CaseWorX entry that is only an optional (5-point) CMS Case File item; an optional extra is at most an "If time allows" line, and the core asks stay |

@@ -6,8 +6,8 @@
      · the file's FIELD areas (🗂 Case opened, 👥 Parties, 🛡 Insurance stack & claims, 📅 SOL & calendar, 🗒 notes & treatment,
        💵 liens & ledger, ⚖️ litigation) are the CMS read's, item by item: what the file holds, not the Check Your Work items
        of the activities (the activities are graded by the AI Grader under 🧪, and counted there once);
-     · 📤 Documents filed stays the course's own (each case document filed through the CMS's name check), and so does
-       Day 1's "CMS Case ID logged on the Submit slide";
+     · 📤 Documents filed and Day 1's "CMS Case ID logged" are left out (core items only: the owner's choice); the filing
+       is counted in each Day % on its own;
      · a day the read doesn't cover (not reached yet) stays as the course graded it.
    So the 🗂 CMS file % column, the trainee card's 🗂 CMS Case File section and 🏅 My Performance all read the same.
    Core items only (the owner: "let's go easy on the case files"): the read's 10-point items are graded; its 5-point items
@@ -100,9 +100,9 @@ F.compute = function(c){
   const AREAS = F.AREAS || [];
   R.days.forEach(rd => {
     const x = res.days.find(y => y.n === rd.n); if(!x) return;
-    const old = id => (x.areas.find(a => a.a.id === id) || {items: []}).items;
-    // (the documents alone: an activity worked in the Doc Hub is graded under 🧪, not again here as rows with no name)
-    const keep = {open: old("open").filter(i => /Case ID logged/i.test(i.name || "")), docs: old("docs").filter(i => i.doc)};
+    // core items only (the owner's choice): the read's items alone; 📤 documents filed and the Case ID logged are counted
+    // elsewhere (the 📤 filing in each Day %), never in the 🗂 CMS file %
+    const keep = {};
     const by = {};
     (rd.items || []).forEach(i => { const k = Object.assign({}, i, {fromCms: true, act: "", text: i.name}); if(optional(k)) k.optional = true; (by[i.area] = by[i.area] || []).push(k); });
     x.areas = AREAS.filter(a => by[a.id] || (keep[a.id] && keep[a.id].length)).map(a => {
