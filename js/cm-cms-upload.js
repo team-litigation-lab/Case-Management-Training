@@ -121,7 +121,7 @@ const problemsHTML = (r)=> `<div class="dfl-bad"><b>Not uploaded.</b><ul>${(r.pr
 function panel(id){
   const d = DOCS[id];
   if(!d) return "";
-  const r = recOf(id) || {}, k = String(id).replace(/\W/g, "_");
+  const k = String(id).replace(/\W/g, "_");
   return `<div class="dfl dfl-one" id="cmu_${esc(k)}" data-k="${esc(k)}">
     <div class="dfl-h"><b>📤 Upload in the CMS</b>
       <span class="dfl-conv">Open your client's case file, file it under the right tab, and name it

@@ -84,7 +84,6 @@ function trainerScoresIn(fb) {
   Object.entries((fb && fb.caseFlow && typeof fb.caseFlow === "object") ? fb.caseFlow : {}).forEach(([m, t]) => { if (t && typeof t.score === "number" && Number.isFinite(t.score) && t.score >= 0 && t.score <= 100) out[m] = Math.round(t.score); });
   return out;
 }
-export async function trainerScoresOf(kv, id) { return (await trainerScoresAt(kv, id)).scores; }
 // …and which save of them it is (caseFlowAt: stamped by the Worker on every trainer's save of feedback:<id>, kept in
 // feedback-admin:<id>), as {scores, at}: a trainee's write records it as caseFlow.tFrom, the version its t and c came from
 export async function trainerScoresAt(kv, id) {
