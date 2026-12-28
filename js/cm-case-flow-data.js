@@ -456,7 +456,7 @@ window.CM_CASE_FLOW = {
          a: 1, r: "Value, merits and strategy are Atty. Thorne's decisions. Your job is to log the question and route it to him the same day."},
         {q: "You are opening John Doe's matter in the CMS. What do you do first?",
          opts: ["Docket the SOL date on the calendar", "Create the matter with the client's details", "Run the Conflict Check on every party's full legal name", "Call Keystone Mutual about the claim"],
-         a: 2, r: "Nothing moves until the Conflict Check is done and documented: every party's full legal name searched in CaseWorX's Search cases bar, both ways round, and the date, names, result and who cleared it logged. Creating the matter and docketing the SOL come after it."},
+         a: 2, r: "The Conflict Check comes first: John Doe, Robert Smith, Kevin Alvarez and Margaret Doe, each by full legal name, searched both ways round in CaseWorX's Search cases bar, and the carriers by hand. Only once every name is clear does 📝 New Intake create the matter. Then log it as the file's first Case Note: the date it was run, every name searched, the result for each, and who ran it and who cleared it. The SOL is docketed after."},
         {q: "Who makes the legal judgments on John Doe's file: value, merits, strategy and settlement authority?",
          opts: ["The Case Manager", "Atty. Elijah Thorne", "The intake team", "Keystone Mutual's adjuster"],
          a: 1, r: "You own how the file moves: deadlines, documents, carriers, providers and updates. Every legal judgment belongs to Atty. Thorne."},
@@ -690,7 +690,7 @@ window.CM_CASE_FLOW = {
           ]
         },
         ops: [
-          ["Raw file received from “On the Records”", "Run and document the Conflict Check, then verify DOL, parties and signatures against the source documents", "CaseWorX → Search cases, then CMS → 📝 New Intake", "Conflict Check logged before the file exists; DOL matches the Police Report"],
+          ["Raw file received from “On the Records”", "Run and document the Conflict Check, then verify DOL, parties and signatures against the source documents", "CaseWorX → Search cases, then CMS → 📝 New Intake", "Conflict Check cleared before the file exists, then logged first; DOL matches the Police Report"],
           ["Matter created", "Docket the SOL and log the retainer and the claim-specific HIPAA authorization", "CMS → Calendar · Doc Hub", "SOL 02/06/2028 on the calendar; both signatures logged"],
           ["Parties identified", "Map all six roles and record the client's position in the vehicle", "CMS → Parties Involved", "No party left “unknown”; position recorded from the Police Report"],
           ["Documents arrive", "Name each to the firm's convention and file it under its CMS category", "CMS → Doc Hub", "Every document findable by its convention name"]
@@ -700,7 +700,7 @@ window.CM_CASE_FLOW = {
           "Docket the statute of limitations on day one.",
           "Request missing documents in one consolidated message, with a deadline.",
           "Use the CMS as the single source of truth, not side emails.",
-          "Pitfall: creating the file before the Conflict Check is documented.",
+          "Pitfall: creating the file before the Conflict Check is run and cleared.",
           "Pitfall: running the Conflict Check on a nickname or partial name.",
           "Pitfall: rewriting a vague summary from memory instead of confirming the facts with the client.",
           "Pitfall: accepting a case because intake “mostly” looks fine."
@@ -708,7 +708,7 @@ window.CM_CASE_FLOW = {
         sources: ["D1#1", "D1#3", "D1#4", "D1#5", "D1#6", "D1#7", "D1#10", "D1#12", "D1#13", "D1#15", "D1#16", "D1#18", "LSH Claims Specialist: pre-claim data set, Declaration Page, coverage asymmetry"],
         rubric: {
           ai: [
-            ["Conflict Check first", 15, "Conflict Check documented before the file is created"],
+            ["Conflict Check first", 15, "Conflict Check run and cleared before the file is created, then logged as its first Case Note"],
             ["DOL and SOL", 20, "DOL 02/06/2026 matched to the Police Report; SOL 02/06/2028 docketed"],
             ["Role completeness", 25, "All six roles populated, none left blank or “unknown”, client recorded as a passenger"]
           ],
@@ -738,7 +738,7 @@ window.CM_CASE_FLOW = {
             "Search each name both ways round, first name first and last name first, the way the Police Report writes it (SMITH, Robert), and any spelling variant the papers show. Never a nickname or a first or last name alone.",
             "The companies connected to the claim are checked too: Keystone Mutual, Harbor Point and Cardinal State Mutual. CaseWorX raises no flag for a company, so search them by hand and write them down.",
             "It comes first. Search the names in CaseWorX's Search cases bar before 📝 New Intake creates the matter. The retainer, the parties, the SOL and every carrier call wait on it.",
-            "Read each result. Clear: Search cases answers “No files match”. Not a match: a partial search brings up another person, ruled out by first name and date of birth. Hit: a party is a current or former client, on the other side of a firm file, or in a related matter.",
+            "Read each result. Clear: Search cases answers “No files match”. Not a match: a partial search brings up another person, ruled out by full name and date of birth. Hit: a party is a current or former client, on the other side of a firm file, or in a related matter.",
             "Unsure is a hit. A same name you can't rule out, or a matching date of birth or address under another name, is not yours to decide.",
             "On a hit or a doubt, stop: open nothing, share nothing, take no confidential facts. Escalate to Atty. Thorne with the name, the file it matched and what matched, and log it.",
             "On a clear result, log it the same day in CMS → Notes → Case Notes, the first note you write on the file: the date it was run, every name searched, the result for each, and who ran it and who cleared it.",
@@ -763,7 +763,7 @@ window.CM_CASE_FLOW = {
         },
         ops: [
           ["The raw file arrives, before 📝 New Intake", "List every party's full legal name from the intake sheet and the Police Report, then search each in Search cases", "CaseWorX → Search cases", "Every name searched both ways round; each result written down"],
-          ["A search brings up a file", "Rule it out by first name and date of birth, or stop and escalate it to Atty. Thorne", "CaseWorX → Search cases · Notes → Case Notes", "No match decided alone; every doubt with Atty. Thorne"],
+          ["A search brings up a file", "Rule it out by full name and date of birth, or stop and escalate it to Atty. Thorne", "CaseWorX → Search cases · Notes → Case Notes", "No match decided alone; every doubt with Atty. Thorne"],
           ["Every name is clear", "Create the matter, then log the check as the file's first Case Note", "CMS → 📝 New Intake · Notes → Case Notes", "Date, names, result and who cleared it on record; no ⚖ panel after the save"]
         ],
         best: [
@@ -806,7 +806,7 @@ window.CM_CASE_FLOW = {
           tool: "CMS → 📝 New Intake · Search cases (run first: the Conflict Check) · Parties Involved · Calendar · Doc Hub · Notes → Case Notes",
           output: "An active matter: Conflict Check logged first, every field verified against the three source documents, six roles mapped, SOL docketed, the three documents filed, corrections noted to Atty. Thorne.",
           checkpoints: [
-            "Conflict Check documented before the matter was created, on full legal names: every party searched in Search cases, and the date, names, result and who cleared it in the first Case Note",
+            "Conflict Check run and cleared before the matter was created, on full legal names: every party searched in Search cases, then logged as the first Case Note with the date, names, result and who ran it and who cleared it",
             "Date of loss 02/06/2026 confirmed against the Police Report; SOL 02/06/2028 docketed with reminders",
             "John Doe recorded as the front-seat passenger, not the driver",
             "Errors caught and corrected with their source: the position and the date of birth in the draft record, the transposed report number on the intake sheet",
@@ -817,7 +817,7 @@ window.CM_CASE_FLOW = {
           ]
         },
         ops: [
-          ["Raw file received", "Run and document the Conflict Check on full legal names", "CaseWorX → Search cases, then CMS → 📝 New Intake", "Conflict Check logged before the matter exists"],
+          ["Raw file received", "Run and document the Conflict Check on full legal names", "CaseWorX → Search cases, then CMS → 📝 New Intake", "Conflict Check cleared before the matter exists, then logged first"],
           ["Draft record keyed", "Verify every field against its source document and correct with the source", "CMS → Doc Hub → Case Files · Doc Hub", "No field accepted from the draft unchecked"],
           ["Matter active", "Docket the SOL, map the parties, file the three source documents", "CMS → Calendar · Parties Involved · Doc Hub", "SOL 02/06/2028 with reminders; six roles; the three documents filed"]
         ],
@@ -935,7 +935,7 @@ window.CM_CASE_FLOW = {
           ai: [
             ["Stages and role", 20, "Seven stages in order; what the Case Manager owns at opening stated correctly"],
             ["UPL routing", 15, "The value question goes to Atty. Thorne the same day and is logged; nothing on worth is said to the client"],
-            ["Opening sequence", 15, "The Conflict Check comes first, on every party's full legal name, documented before the matter is created"],
+            ["Opening sequence", 15, "The Conflict Check comes first, on every party's full legal name, run and cleared before the matter is created, then logged as the file's first Case Note"],
             ["Completeness", 10, "Every question answered substantively"]
           ],
           trainer: [
@@ -946,7 +946,7 @@ window.CM_CASE_FLOW = {
           ]
         },
         notes: [
-          "Question 3 is the keystone. A trainee who would create the matter before the Conflict Check has the order wrong; re-teach it from The Conflict Check lesson and its walkthrough before Day 2.",
+          "Question 3 is the keystone. The right order: every party's full legal name searched and cleared, then 📝 New Intake, then the check logged as the first Case Note. A trainee who would create the matter before the Conflict Check has the order wrong; re-teach it from The Conflict Check lesson and its walkthrough before Day 2.",
           "Question 2 tests the UPL line on day one: the right answer routes the value question to Atty. Thorne and logs it, and says nothing about worth.",
           "Compare each self-rating with the score. A 5 on a block scored at 60 is a coaching conversation, and so is a 2 on a block they aced.",
           "UPL is a gate: a strong score does not survive an ethics breach."
@@ -10982,7 +10982,7 @@ window.CM_CASE_FLOW = {
     "d1m1-cc": [
       "A firm owes loyalty to every client it has, and keeps a duty of confidence to every client it has had. It cannot act against either. The **Conflict Check** is how a firm learns, before it takes a case, whether the new matter would put it against one of them. It runs first for a plain reason: once John Doe has told the firm his story, the firm holds his confidences. A conflict found after that point can force the firm off the case, and he loses time, momentum and trust in the people meant to help him.",
       "Whose names? Every person and company connected to the claim. On John Doe's file the people are the client, John Doe; the at-fault driver, Robert Smith; the host driver, Kevin Alvarez, who owns and drove the 2020 Ford Escape John rode in; and the resident relative, his mother, Margaret Doe, who also owns the parked Civic. The companies are the carriers: Keystone Mutual, Harbor Point and Cardinal State Mutual. Each name comes from the papers, the New Client Intake Sheet and the Police Report, and is searched both ways round, because the Police Report writes SMITH, Robert, and a file may too.",
-      "In CaseWorX the search is the Search cases bar at the top of the case workspace. A full name that is on no file answers “No files match”. On John Doe's file that is the answer for every one of the four people, and for Cardinal State Mutual. Keystone Mutual and Harbor Point come up on other files, each as an insurer: the firm is on the other side of carriers every day, and no file has it acting for them, so that is not a match. A partial name shows why the full name matters: Robert alone brings up Robert Chen and Robert Lee, and Doe alone Jane Doe and James Doe. Each is ruled out by first name and date of birth, and written down, never ignored.",
+      "In CaseWorX the search is the Search cases bar at the top of the case workspace. A full name that is on no file answers “No files match”. On John Doe's file that is the answer for every one of the four people, and for Cardinal State Mutual. Keystone Mutual and Harbor Point come up on other files, each as an insurer: the firm is on the other side of carriers every day, and no file has it acting for them, so that is not a match. A partial name shows why the full name matters: Robert alone brings up Robert Chen and Robert Lee, and Doe alone Jane Doe and James Doe. Each is ruled out by full name and date of birth, and written down, never ignored.",
       "A real hit is a party who is a current or former client, a party on the other side of one of the firm's files, or a related matter, such as a household member's own claim out of the same crash. A doubt is treated as a hit. The Case Manager stops: no matter opened, no confidential facts taken, nothing said to the caller about the claim, and the name, the file it matched and what matched go to Atty. Thorne the same day. After 💾 Save Intake, CaseWorX runs its own ⚖ check of the client and the other side against every other file, a second net, not a replacement for the search.",
       "The record is what makes the check real. The first Case Note on the file gives the date the check was run, every name searched, the result for each, and who ran it and who cleared it. A Conflict Check nobody wrote down did not happen, and a reviewer months later has nothing else to go on. The Case Manager's lane is to run the search completely and report exactly what it found; whether a match bars the case, or can be waived with the clients' informed consent, is Atty. Thorne's decision alone. Ask the room: why is the client's own name on the list?"
     ],

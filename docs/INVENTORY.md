@@ -184,7 +184,7 @@ None.
 
 `/api/account-merge` · `/api/ai` · `/api/ai-check` · `/api/auth/admin` · `/api/auth/portal` · `/api/auth/refresh` · `/api/auth/status` · `/api/auth/tool-ticket` · `/api/auth/trainee` · `/api/checkin` · `/api/claude` · `/api/cms-file` · `/api/drive` · `/api/kc-reset` · `/api/kc-restore` · `/api/ranking` · `/api/share/get` · `/api/storage/delete` · `/api/storage/get` · `/api/storage/get-many` · `/api/storage/list` · `/api/storage/set` · `/api/version` · `/blueprint.pdf` · `/report` · `/report.html` · `/version`
 
-## Node checks (98)
+## Node checks (99)
 
 | Check | What it covers |
 |---|---|
@@ -217,6 +217,7 @@ None.
 | `cms-paths.cjs` | Every "CMS → X → Y" a trainee reads names a real menu item of the CMS: X one of its tabs, header or sidebar items, Y a section of that tab (no "Case File → Risk Flags", "Financial Ledger → Trust", "Tasks → Escalate") |
 | `cms-prose.cjs` | Every place a sentence names in the CMS ("in CMS Case Notes", "the Litigation tab", "the Coverage Stack", "the Action Item Log") is a real tab or section of the CMS's menu (cms-paths.cjs MENU), or a named record that is not the CMS's (the Net Sheet's tabs, the case documents, the firm's own logs) |
 | `cms-read.mjs` | 🗂 John Doe's file read from the CMS (worker-cms-file.js): the system ticket and the batched read, the grader against a correct file (dates and claim numbers per trainee), and the hourly run's budget |
+| `conflict-check-kc.mjs` | the Knowledge Check never contradicts the Conflict Check: every KC item, right answer, explanation, written question, rubric row and speaker note on it agrees with the lesson (d1m1-cc), its 🧭 walkthrough, Open the Matter's task and what CaseWorX shows on John Doe's file, and the lesson and walkthrough teach everything the KC asks |
 | `conflict-check-steps.mjs` | Day 1's Conflict Check: its lesson (d1m1-cc) is taught before the matter is opened and names every party, and its 🧭 walkthrough grades each step (names, search, reading the result, the matter, the Case Note, the ⚖ panel) without ever changing the day's score |
 | `day-decks.cjs` | Every Canva deck page, Days 1-5, is on the platform on its own day: each page of Day N's deck (title and agenda pages too; a closing Thank You page is in the notes and the video but on no slide) is one Case Flow Day N lesson's slide, with its picture and talking points; nothing beside the lessons, no picture unused |
 | `day-names.cjs` | A day is shown as Day 1 … Day 5 (the Case Flow day), never by its internal id ("Day 11", "Opened \| Day 15", "Random Task — Day 14"): every "Day ${…id}" on a page goes through dayNo / dayText |
