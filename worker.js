@@ -32,6 +32,7 @@ import { shareGet, shareAdmin, shareKey } from "./worker-share.js";   // 🔗 th
 import { identity, uidKey, afterMerge, afterMergeProgress, keepMergeStored, orphanWrite, aliasKey, aliasAtSignIn, aliasPlan, aliasApply, kcExtras, scoredAttempt, trainerScoresAt, layTrainerScores } from "./worker-identity.js";   // 🪪 who a sign-in opens (the uid index, merged: redirects) and what keeps a trainee's records whole
 import { certNameOf } from "./worker-cert-name.js";   // 🎓 the name a trainee's own certificate record is issued in: the one the certificate shows
 import { cmsFileApi, cmsFileHourly } from "./worker-cms-file.js";   // 🗂 each trainee's John Doe file read from the CMS every hour and graded (/api/cms-file)
+import { keepAttemptResets } from "./worker-attempt-reset.js";   // ↺ a trainer's Reset attempts on one graded activity (trainee:<id>.aigReset): stamped by the Worker, its log never shortened
 /* ---------- KV with the "cm:" namespace prefix ---------- */
 const KV_PREFIX = "cm:";
 /* ---------- what the trainer owns in a trainee's records ----------
@@ -420,7 +421,7 @@ const PUBLIC_READ = [/^blueprint:meta$/, /^settings:(feedback|certificate|tools|
 // {<alert key>: {at, by}}}. Admin-only on purpose, both ways: it is in neither OWN nor PUBLIC_READ, so a trainee can't
 // read it, and traineeWrite refuses it, so a trainee can't mark their own alert resolved.
 const OWN = (id) => [`trainee:${id}`, `progress:${id}`, `feedback:${id}`, `focus:${id}`, `actsub:${id}`];
-const PROTECTED_TRAINEE_FIELDS = ["approved", "rejected", "archived", "labAttemptsResetAt", "certTrainer", "aiReview", "flaggedInvalidInput", "assignedRoleplay", "assignedCase", "registeredAt", "unlockedDays", "unlockedDaysAt", "unlockedCopies", "unlockedCopiesAt", "portalUid", "kcReset", "mergedAt", "name", "firstName", "lastName", "batch", "fullName", "unlockedVideos", "unlockedVideosAt"];
+const PROTECTED_TRAINEE_FIELDS = ["approved", "rejected", "archived", "labAttemptsResetAt", "certTrainer", "aiReview", "flaggedInvalidInput", "assignedRoleplay", "assignedCase", "registeredAt", "unlockedDays", "unlockedDaysAt", "unlockedCopies", "unlockedCopiesAt", "portalUid", "kcReset", "mergedAt", "name", "firstName", "lastName", "batch", "fullName", "unlockedVideos", "unlockedVideosAt", "aigReset"];
 const IDENTITY_TRAINEE_FIELDS = ["name", "firstName", "lastName", "batch", "fullName"];
 const ADMIN_OWNED_TRAINEE_FIELDS = PROTECTED_TRAINEE_FIELDS.concat(IDENTITY_TRAINEE_FIELDS);
 
@@ -2573,6 +2574,7 @@ export default {
         if (tok.role === "a") {
           if (typeof body.value !== "string") return json({ error: "value must be a string" }, 400);
           if (/^trainee:/.test(key)) body.value = await keepKcResets(kv, key, body.value);
+          if (/^trainee:[^:]+$/.test(key)) body.value = await keepAttemptResets(kv, key, body.value, trainerWho(tok));   // ↺ worker-attempt-reset.js
           // ✍️ a copy read earlier keeps the Knowledge Checks stored since (keepKcStored); replaceKc: true is a deliberate replacement
           if (/^trainee:[^:]+$/.test(key) && body.replaceKc !== true) body.value = await keepKcStored(kv, key, body.value);
           if (/^trainee:[^:]+$/.test(key)) body.value = await keepMergeStored(kv, key, body.value);   // 👥 a copy read before a merge keeps its mergedAt and what it joined

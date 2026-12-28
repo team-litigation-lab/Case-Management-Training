@@ -40,7 +40,7 @@
                     trainee worked it and moved on, but logged no CMS Case ID and filed no document into a case.
      R5 lowskill    a Skill Activity's latest graded attempt below 50%.
      R6 conflict    the Conflict Check not done: Day 1's opening activity worked and moved past, its first checkpoint
-                    ("Conflict Check documented before the matter was created") never ticked. Only a record from the
+                    ("Conflict Check run and cleared before the matter was created, then logged as its first Case Note") never ticked. Only a record from the
                     self-tick Check Your Work (it has ticks) can raise it: once the AI Grader has graded the activity
                     (cf-ai-grades), its score and R5 speak for the work instead.
      R7 kcfail      a Knowledge Check failed twice or more (each below 70%) and still not passed.
@@ -221,8 +221,8 @@ function compute(data, ctx){
   const aiGrade = (((data["cf-ai-grades"] || {}).blocks || {})[OPEN_ACT] || {}).score;
   if(openWorked && typeof aiGrade !== "number" && ticks.some(t => t != null) && !ticks[0] && (movedOn || othersTicked >= nChecks - 1)){
     add({key: "conflict", rule: "conflict", sev: "high", at: (cf.tickAt || {})[OPEN_ACT] || cf.updatedAt || null, fixable: true,
-      title: "Conflict Check not documented", detail: `R6: "${blockTitle(OPEN_ACT)}" was left with its first checkpoint (Conflict Check documented before the matter was created) unticked${othersTicked ? `, ${othersTicked} other checkpoint${othersTicked === 1 ? "" : "s"} ticked` : ""}.`,
-      fix: `In CMS → 📝 New Intake, run and document the Conflict Check on every party's full legal name, then submit "${blockTitle(OPEN_ACT)}" on its last slide.`});
+      title: "Conflict Check not on record", detail: `R6: "${blockTitle(OPEN_ACT)}" was left with its first checkpoint (Conflict Check run and cleared before the matter was created, then logged as its first Case Note) unticked${othersTicked ? `, ${othersTicked} other checkpoint${othersTicked === 1 ? "" : "s"} ticked` : ""}.`,
+      fix: `In CaseWorX → Search cases, search every party's full legal name (and the carriers) before 📝 New Intake; once every name is clear, create the matter and log the check as its first Case Note (date, names, result for each, who ran and cleared it), then submit "${blockTitle(OPEN_ACT)}" on its last slide.`});
   }
 
   // R5 — a Skill Activity's latest graded attempt below 50%

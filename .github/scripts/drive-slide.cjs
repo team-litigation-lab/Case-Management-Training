@@ -171,7 +171,9 @@ const failures = []; const fail = (m) => failures.push(m);
         // one toast for a list of names the trainee wasn't told about, and none for the same list again
         let said = await toasts();
         if (said.filter(t => /to fix on your Backup Drive/.test(t)).length !== 1 || !said.some(t => /3 files and 1 folder to fix/.test(t))) fail(`a new list of names to fix should be said in one toast: ${JSON.stringify(said)}`);
-        await page.evaluate(() => CMDrive.grade(true));
+        await page.evaluate(() => { const run = window.__lshSignIn = { done: false, err: '' };   // started in the page and waited for: sign-in.cjs waitInPage (CI's Playwright 1.56 + Chromium 141)
+            Promise.resolve().then(() => CMDrive.grade(true)).catch((e) => { run.err = String(e && e.message || e) || 'failed'; }).finally(() => { run.done = true; }); });
+        await signIn.waitInPage(page, 'grading the drive');
         if ((await toasts()).length !== said.length) fail(`the same names to fix should not be said again on the next grade: ${JSON.stringify(await toasts())}`);
         // the card's line opens the panel on the report of the names
         const inView = () => page.waitForFunction(() => { const b = document.querySelector('#cmDriveHost .drv-body'), r = document.querySelector('#cmDriveHost .drv-nr'); if (!b || !r) return false;
@@ -219,7 +221,9 @@ const failures = []; const fail = (m) => failures.push(m);
         if (!(await inView())) fail('🏷 N names to fix ↓ should scroll the panel to the list of names');
         // the names are fixed: said once, and the red lines go
         fixed = true; said = await toasts();
-        await page.evaluate(() => CMDrive.grade(true));
+        await page.evaluate(() => { const run = window.__lshSignIn = { done: false, err: '' };   // started in the page and waited for: sign-in.cjs waitInPage (CI's Playwright 1.56 + Chromium 141)
+            Promise.resolve().then(() => CMDrive.grade(true)).catch((e) => { run.err = String(e && e.message || e) || 'failed'; }).finally(() => { run.done = true; }); });
+        await signIn.waitInPage(page, 'grading the drive');
         const done = await page.evaluate(async () => ({ jumps: document.querySelectorAll('#cmDriveHost .drv-nm-jump').length, toasts: window.__ciToasts.slice(), stored: ((await storeGet('drive-grades')) || {})[2] || {} }));
         // a day sent as rows only (a Worker from before it sent `names`): the page reads the File names row itself
         if (!done.stored.names || done.stored.names.got !== 12 || done.stored.names.max !== 12 || done.stored.names.wrong !== 0) fail(`a day sent as rows only should still be kept with names:{got,max,wrong}, read from its File names row: ${JSON.stringify(done.stored.names)}`);
