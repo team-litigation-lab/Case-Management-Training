@@ -59,7 +59,7 @@ const RULES = {
   drive:    {icon: "📂", name: "Backup Drive folders failing", why: "The Backup Drive's folders are not built, missing, or failing their check."},
   caseid:   {icon: "🆔", name: "No CMS Case ID after Day 1's opening", why: "Day 1's opening activity was worked and left without a CMS Case ID logged or any document filed into a case."},
   lowskill: {icon: "📉", name: `Skill Activity below ${T.LOW_SKILL}%`, why: `A Skill Activity's latest graded attempt scored under ${T.LOW_SKILL}%.`},
-  conflict: {icon: "⚖️", name: "Conflict Check not done", why: "Day 1's opening activity was left without its first checkpoint, the Conflict Check, ticked."},
+  conflict: {icon: "⚖️", name: "Conflict Check not on record", why: "Day 1's opening activity was left without its first checkpoint, the Conflict Check, ticked."},
   kcfail:   {icon: "✍️", name: `Knowledge Check failed ${T.KC_FAILS}+ times`, why: `A Knowledge Check was failed ${T.KC_FAILS} or more times (under ${T.KC_PASS}%) and is not passed yet.`},
   stuck:    {icon: "⏳", name: "Stuck on a step", why: `The same step is still open ${T.STUCK_H} h or more after the first attempt (${T.KC_STUCK_H} h for a Knowledge Check).`}
 };
@@ -79,7 +79,7 @@ const TEACH = {
              why: "Every name, note and filing on John Doe's file carries that Case ID. Without it, nothing you do can be tied to his case.",
              learn: ["d1m1-open", "task"]},
   conflict: {standard: "The Conflict Check is run and documented on every party's full legal name before the matter is created.",
-             why: "If the firm already acts for Robert Smith or his carrier, it cannot take John Doe's case. Checking after the matter exists is too late.",
+             why: "A hit on Robert Smith or a carrier the firm acts for goes to Atty. Thorne, whose call it is whether the firm can take John Doe's case; checking after the matter exists is too late.",
              learn: ["d1m1-open", "task"]},
   lowskill: {standard: "A Skill Activity is graded against its rubric: every step done, in order, with the record the step asks for.",
              why: "Each activity is a piece of John Doe's case. A gap left here is a gap the next step of the case builds on.",

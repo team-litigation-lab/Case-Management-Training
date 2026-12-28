@@ -81,7 +81,7 @@ function tasks(id){
   // what the platform can tell by itself
   const n = netSheet(id);
   if(n) out.push({kind: "auto", label: `📊 Net Sheet (${n.name}): every line tied out with Check my sheet${n.k ? ` (${n.k.passed} of ${n.k.total} now)` : " (not checked yet)"}`, done: !!(n.k && n.k.total && n.k.passed === n.k.total), auto: true});
-  const docs = (window.CM_CF_DOC_PACKETS || {})[id] || [], filing = (typeof state === "object" && state.docFiling) || {};
+  const docs = typeof window.cmFiledDocs === "function" ? window.cmFiledDocs(id) : (window.CM_CF_DOC_PACKETS || {})[id] || [], filing = (typeof state === "object" && state.docFiling) || {};
   if(docs.length){ const f = docs.filter(d => filing[d] && filing[d].filed).length;
     out.push({kind: "auto", label: `🗂 The activity's source documents filed in the CMS (${f} of ${docs.length})`, done: f === docs.length, auto: true}); }
   const R = (window.cmCaseFlow && typeof cmCaseFlow.record === "function" && cmCaseFlow.record()) || {};

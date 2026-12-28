@@ -75,7 +75,7 @@ const cmsPage = () => `<!doctype html><title>CMS (test)</title><body><p>CMS</p><
         return null;
     }, BLOCK);
     const panel = await open();
-    check(panel && panel.rows === 4, `the block's documents are listed to file: ${JSON.stringify(panel)}`);
+    check(panel && panel.rows === 3, `the block's three sources are listed to file (the draft record RS03 is read, not filed): ${JSON.stringify(panel)}`);
     if (!panel) { await browser.close(); process.exit(1); }
 
     const K = await page.evaluate((a) => (a.block + '__' + a.doc).replace(/\W/g, '_'), { block: BLOCK, doc: DOC });
@@ -131,7 +131,7 @@ const cmsPage = () => `<!doctype html><title>CMS (test)</title><body><p>CMS</p><
     check(!!got && got.bytes > 1000, `and the document's own file, not a placeholder: ${got && got.bytes} bytes`);
     check(!!got && got.mime === 'application/pdf', 'sent as the PDF it is');
     check(/3 attempts/.test(out.text), `the attempts are kept for the trainer: ${(/(\d+) attempts/.exec(out.text) || [])[1] || 'none shown'}`);
-    check(/1 of 4 filed/.test(out.panel), `and the panel counts what is filed: ${(/(\d of \d filed[^·]*)/.exec(out.panel) || [])[1] || out.panel.slice(0, 80)}`);
+    check(/1 of 3 filed/.test(out.panel), `and the panel counts what is filed: ${(/(\d of \d filed[^·]*)/.exec(out.panel) || [])[1] || out.panel.slice(0, 80)}`);
 
     // 5. the trainee's filing is still there after a reload
     await page.waitForTimeout(500);

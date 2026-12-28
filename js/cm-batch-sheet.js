@@ -256,7 +256,7 @@ function dayParts(r, d){
   const I = S && S.dayItems ? S.dayItems(ctx, d) : {sa: [], call: [], ap: [], bd: []};
   const subsOf = x => Object.entries(x.subs || {}).map(([k, v]) => `${k} ${v}%`).join(", ");
   I.sa.forEach(x => out.push({grp: "sa", name: `🧪 ${clip(shown(String(x.name).replace(/^Day \d+: /, "")), 90)}`, pct: num(x.pct), status: x.tier || "",
-    why: [x.tier, subsOf(x) ? "rubric: " + subsOf(x) : "", x.from === "the grader" ? `Graded${x.tries ? ` · attempt ${x.tries}` : ""}` : "", x.at ? "graded " + dTime(x.at) : ""].filter(Boolean).join(" · "),
+    why: [x.tier, subsOf(x) ? "rubric: " + subsOf(x) : "", x.from === "the grader" ? `Graded${x.tries ? ` · best grade · ${x.tries} of 3 attempts used` : ""}` : "", x.at ? "graded " + dTime(x.at) : ""].filter(Boolean).join(" · "),
     best: (x.best || []).map(y => clip(y, 200)), improve: (x.improve || []).map(y => clip(y, 200))}));
   I.call.forEach(x => out.push({grp: "call", name: `📞 ${clip(shown(x.name), 90)}`, pct: num(x.pct), status: x.tier || "",
     why: [x.tier, subsOf(x) ? "rubric: " + subsOf(x) : "", x.at ? "graded " + dTime(x.at) : ""].filter(Boolean).join(" · "), best: (x.best || []).map(y => clip(y, 200)), improve: (x.improve || []).map(y => clip(y, 200))}));

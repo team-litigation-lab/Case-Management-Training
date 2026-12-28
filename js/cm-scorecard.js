@@ -166,7 +166,7 @@ const SOURCES = [
           note: s.c != null ? `Automated ${pctTxt(num(s.a))} · Trainer ${pctTxt(num(s.t))}` : "Automated only: awaiting the trainer's 40%"}); }));
       return out; }},
   {id: "sa", icon: "🧪", label: "Skill Activities", about: "Each graded Skill Activity on John Doe's file (the grader), the best attempt of each (an early hand-in never caps it).", dims: ["na", "cp", "cd"], how: "The rubric: Accuracy 35 + Presence 30 (plan quality), Risk 20, Efficiency 15.",
-    items: c => skillActs(c).map(x => Object.assign({}, x, {name: x.day ? `Day ${x.day}: ${x.name}` : x.name, note: [x.tier, x.from === "the grader" && x.tries ? `Graded · attempt ${x.tries}` : x.from, fmt(x.at)].filter(Boolean).join(" · ")}))},
+    items: c => skillActs(c).map(x => Object.assign({}, x, {name: x.day ? `Day ${x.day}: ${x.name}` : x.name, note: [x.tier, x.from === "the grader" && x.tries ? `Graded · best grade · ${x.tries} of 3 attempts used` : x.from, fmt(x.at)].filter(Boolean).join(" · ")}))},
   {id: "cms", icon: "🗂", label: "CMS Case File", about: "John Doe's case file in the CMS, graded day by day against what a correct file holds by then: the case opened and verified, parties & Conflict Check, the insurance stack and claim numbers, the SOL and deadlines calendared, case notes and logs, liens, the litigation record, and every document filed under its category and named to convention.",
     dims: ["pc", "na", "cd"], how: "Per day, the average of its areas: Check Your Work items ticked 100% / not 0%; a document 100% first time right, then 100% ÷ attempts; the case as the CMS reports it; an entry missing when the day is passed 0.",
     items: c => { const f = window.cmCmsFile ? cmCmsFile.compute(c) : null; if(!f) return [];

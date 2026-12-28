@@ -99,7 +99,7 @@ function namePattern(d){
 const problemsHTML = (r)=> `<div class="dfl-bad"><b>Not filed.</b><ul>${(r.problems || []).map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`;
 
 function panel(blockId){
-  const ids = (window.CM_CF_DOC_PACKETS || {})[blockId] || [];
+  const ids = typeof window.cmFiledDocs === "function" ? window.cmFiledDocs(blockId) : (window.CM_CF_DOC_PACKETS || {})[blockId] || [];   // the documents to file (a draft it checks, like RS03, is read, not filed)
   // a corrected copy waits until the trainee's amendment request for it is answered (js/cm-case-flow.js)
   const docs = ids.map(docOf).filter(Boolean).filter(d=> typeof window.cmDocAvailable !== "function" || window.cmDocAvailable(d));
   if(!docs.length) return "";

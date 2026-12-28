@@ -48,12 +48,10 @@
       "from": "On the Records Intake (intake@ontherecords.example)",
       "to": "Case Manager",
       "subject": "New matter: John Doe — MVA 02/06/2026 (passenger)",
-      "body": "New file: John Doe, front-seat passenger, collision 02/06/2026 at Maple Hollow Rd and Birch Ave. Attached: the Intake Sheet, supplement, the retainer and HIPAA authorization he signed today, and the PD crash report. His signed PIP application waits for the Harbor Point letter. A colleague keyed a draft intake record into the CMS. Atty. Thorne wants the matter active today.",
+      "body": "New file: John Doe, front-seat passenger, collision 02/06/2026 at Maple Hollow Rd and Birch Ave. Attached: the Intake Sheet, the retainer he signed today (HIPAA authorization on it) and the PD crash report. His signed PIP application waits for the Harbor Point letter. A colleague keyed a draft intake record into the CMS. Atty. Thorne wants the matter active today.",
       "attachments": [
         "RS01",
-        "RS02",
         "RS05",
-        "RS06",
         "RS07"
       ]
     },
@@ -590,7 +588,7 @@
     {
       "if": {
         "activity": "d1m1-open",
-        "check": 3
+        "check": 2
       },
       "then": {
         "activity": "d1m2-a1",

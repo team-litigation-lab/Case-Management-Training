@@ -312,17 +312,17 @@ window.CM_CF_DOCS = [
 /* The documents each Case Flow Skill Activity works from (shown on the activity's slide as "📁 Work from"). */
 window.CM_CF_DOC_PACKETS = {
   "d1m1-open": ["RS01", "RS07", "RS05", "RS03"],   // the three source documents, then the draft record they check (Day 1 trimmed: the supplement and the separate HIPAA form are worked later)
-  "d1m1-drive": ["RS05", "RS07", "RS06"],
+  "d1m1-drive": ["RS05", "RS07"],   // the retainer (John Doe's HIPAA authorization signed on it) and the Police Report: the separate HIPAA form (RS06) is worked from Day 2
   "d2-drive": ["RS72", "RS16", "RS73", "RS26", "RS95", "RS94", "RS33", "RS66"],
   "d3-drive": ["RS40", "RS90", "RS91", "RS13", "RS23", "RS39"],
   "d4-drive": ["RS41", "RS42", "RS84", "RS85", "RS86", "RS44", "RS74"],
   "d5-drive": ["RS51", "RS52", "RS53", "RS55", "RS59", "RS69", "RS70"],
   "d1m1-a1": ["RS01", "RS07"], "d1m1-a2": ["RS40", "RS01", "RS90", "RS25", "RS31"],
   "d1m2-a1": ["RS01", "RS05"], "d1m2-a2": ["RS05", "RS01"],
-  "d1m3-a1": ["RS05", "RS06", "RS01"], "d1m3-a2": ["RS05", "RS01"], "d1m3-a3": ["RS07", "RS01", "RS02", "RS03"],
-  "d1m4-a1": ["RS11", "RS12", "RS97", "RS13"], "d1m4-a2": ["RS04", "RS01", "RS02", "RS03", "RS40"],
+  "d1m3-a1": ["RS05", "RS01", "RS07"], "d1m3-a2": ["RS05", "RS01"], "d1m3-a3": ["RS07", "RS01", "RS02", "RS03"],
+  "d1m4-a1": ["RS11", "RS12", "RS97", "RS13"], "d1m4-a2": ["RS04", "RS01", "RS03", "RS40"],
   "d2m1-a1": ["RS01", "RS07"], "d2m1-a2": ["RS28", "RS29", "RS07", "RS32", "RS65"],
-  "d2m2-a1": ["RS12", "RS02", "RS65", "RS31"], "d2m2-files": ["RS12", "RS13", "RS15", "RS25"], "d2m2-a2": ["RS14", "RS13", "RS05", "RS01"], "d2m2-a3": ["RS15", "RS06", "RS14", "RS40"],
+  "d2m2-a1": ["RS12", "RS65", "RS31"], "d2m2-files": ["RS12", "RS13", "RS15", "RS25"], "d2m2-a2": ["RS14", "RS13", "RS05", "RS01"], "d2m2-a3": ["RS15", "RS06", "RS14", "RS40"],
   "d2m3-a1": ["RS12", "RS11", "RS21", "RS02"], "d2m3-a2": ["RS19", "RS11", "RS12", "RS15", "RS14", "RS21", "RS43", "RS75", "RS76", "RS77", "RS78", "RS79"],
   "d2m4-wage": ["RS94", "RS43", "RS93", "RS12", "RS15", "RS16", "RS17", "RS18", "RS11", "RS21", "RS31", "RS02"],
   "d2m4-a1": ["RS18", "RS31", "RS71", "RS91", "RS95", "RS22", "RS98", "RS97", "RS23", "RS24", "RS25", "RS26", "RS21", "RS43", "RS14", "RS16", "RS92"], "d2m4-a2": ["RS04", "RS18", "RS19", "RS16", "RS17", "RS26", "RS40", "RS96", "RS27", "RS28", "RS29", "RS65"],
@@ -348,3 +348,9 @@ window.CM_CF_DOC_PACKETS = {
   "d4m2-arbcal": ["RS58", "RS55", "RS04", "RS59", "RS05"],
   "d5m6-a1": ["RS05"]   // a practice matter (Denise Harlow), not John Doe's file: RS05 shows the firm's standard retainer and its withdrawal terms
 };
+/* The documents a packet holds to read, not to file: Open the Matter files its three sources (RS01, RS07, RS05), and the
+   draft intake record (RS03) is what they check, so it stays in 📁 Work from but out of 📤 File these in the CMS, the
+   📤 Submit confirm's count and the AI Grader's (js/cm-doc-filing.js, js/cm-submit-whole.js, js/cm-ai-grader.js:
+   window.cmFiledDocs). .github/scripts/filed-docs.mjs checks it. */
+window.CM_CF_DOC_READ_ONLY = {"d1m1-open": ["RS03"]};
+window.cmFiledDocs = id => ((window.CM_CF_DOC_PACKETS || {})[id] || []).filter(d => !((window.CM_CF_DOC_READ_ONLY || {})[id] || []).includes(d));

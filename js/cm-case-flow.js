@@ -1058,7 +1058,7 @@ function injectsOf(b){
   const out = [], c = SIM.calls[b.id];
   if(c) out.push({kind: "call", short: `📞 ${c.who}`, html: `<b>📞 Live call: ${E(c.who)}</b> Once the room is working the task, play ${E(c.who)} (you or a co-trainer), from Your Task → <i>Take the call</i>. One trainee answers on the shared screen while the room listens; the rest keep working. Goals: ${E((c.goals || []).join("; "))}.`});
   (SIM.fallout || []).filter(f => f.then && f.then.activity === b.id).forEach(f => {
-    const ev = f.then.event || {}, sb = (STORED[f.if.activity] || {}).block, ck = sb && sb.act && (sb.act.checkpoints || [])[f.if.check - 1];
+    const ev = f.then.event || {}, sb = (STORED[f.if.activity] || {}).block, ck = String(((SLIDES[f.if.activity] || {}).checks || [])[f.if.check] || "").replace(/\*\*/g, ""); // same 0-based list the trainee engine ticks
     out.push({kind: "fallout", short: `⚡ ${ev.channel || "event"} from ${String(ev.from || "").replace(/\s*\(.*$/, "")}`,
       html: `<b>⚡ Fallout, for anyone who missed it:</b> who skipped <i>${E(ck || "check " + f.if.check)}</i> on ${E(titleCase(sb ? sb.title : f.if.activity))}, deliver this ${E(ev.channel || "event")} mid-task: <b>${E(ev.from || "")}</b>, “${E(ev.subject || "")}”. ${E(ev.body || "")}`});
   });

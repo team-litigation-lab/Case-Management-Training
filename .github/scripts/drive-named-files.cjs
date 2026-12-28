@@ -395,7 +395,7 @@ async function endToEnd(M, fail) {
     /* 23: a drive filed correctly, by hand, day after day: every reached day's packet rows and names full, Day 1 100%,
        and a day not reached is never started (whichever days the trainee has reached) */
     {
-        const PACK = { 1: ['RS05', 'RS07', 'RS06'], 2: ['RS72', 'RS16', 'RS73', 'RS26', 'RS95', 'RS94', 'RS33', 'RS66'], 3: ['RS40', 'RS90', 'RS91', 'RS13', 'RS23', 'RS39'], 4: ['RS41', 'RS42', 'RS84', 'RS85', 'RS86', 'RS44', 'RS74'], 5: ['RS51', 'RS52', 'RS53', 'RS55', 'RS59', 'RS69', 'RS70'] };
+        const PACK = { 1: ['RS05', 'RS07'], 2: ['RS72', 'RS16', 'RS73', 'RS26', 'RS95', 'RS94', 'RS33', 'RS66'], 3: ['RS40', 'RS90', 'RS91', 'RS13', 'RS23', 'RS39'], 4: ['RS41', 'RS42', 'RS84', 'RS85', 'RS86', 'RS44', 'RS74'], 5: ['RS51', 'RS52', 'RS53', 'RS55', 'RS59', 'RS69', 'RS70'] };
         const LONG = { Medical: 'Medical Records', Police: 'Police Report', PD: 'Property Damage', Litigation: 'Litigation Documents', Intake: 'Intake Documents' };
         const HOME = { intake: '01 Intake & Retainer', police: '02 Police, Witness & Video', medical: MED, bills: BILLS, insurance: INS, liens: LIENS, settlement: WAGES, property: '08 Property Damage', litigation: LIT };
         const ROWS = { 2: ['Superseded versions'], 3: ['Lien papers backed up', 'Superseded itemization'], 4: [], 5: ['Litigation file backed up'] };
@@ -459,7 +459,7 @@ async function endToEnd(M, fail) {
        packet document (never an earlier-opened one the course never asks to back up), and every packet row is full */
     {
         const T = await trainee([2, 3, 4, 5]);
-        const PACK = { 1: ['RS05', 'RS07', 'RS06'], 2: ['RS72', 'RS16', 'RS73', 'RS26', 'RS95', 'RS94', 'RS33', 'RS66'], 3: ['RS40', 'RS90', 'RS91', 'RS13', 'RS23', 'RS39'], 4: ['RS41', 'RS42', 'RS84', 'RS85', 'RS86', 'RS44', 'RS74'], 5: ['RS51', 'RS52', 'RS53', 'RS55', 'RS59', 'RS69', 'RS70'] };
+        const PACK = { 1: ['RS05', 'RS07'], 2: ['RS72', 'RS16', 'RS73', 'RS26', 'RS95', 'RS94', 'RS33', 'RS66'], 3: ['RS40', 'RS90', 'RS91', 'RS13', 'RS23', 'RS39'], 4: ['RS41', 'RS42', 'RS84', 'RS85', 'RS86', 'RS44', 'RS74'], 5: ['RS51', 'RS52', 'RS53', 'RS55', 'RS59', 'RS69', 'RS70'] };
         const LONG = { Medical: 'Medical Records', Police: 'Police Report', PD: 'Property Damage', Litigation: 'Litigation Documents', Intake: 'Intake Documents' };
         const HOME = { intake: '01 Intake & Retainer', police: '02 Police, Witness & Video', medical: MED, bills: BILLS, insurance: INS, liens: LIENS, settlement: WAGES, property: '08 Property Damage', litigation: LIT };
         const fileOf = {};
