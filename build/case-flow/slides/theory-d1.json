@@ -53,6 +53,29 @@
       "note": "This phase determines whether the case should move forward or be declined."
     }
   },
+  "d1m1-cc": {
+    "lead": "A Conflict Check searches the firm's own files for **every person and company** on a claim, before the firm takes the case.",
+    "concepts": [
+      {"term": "Why It Comes First", "text": "A conflict found after the client confides **can force the firm off**"},
+      {"term": "Whose Names", "text": "The client, the other side, everyone whose policy pays: **full legal names**, both ways"},
+      {"term": "Reading the Result", "text": "Clear, not a match, hit or unsure: **a doubt is a hit**"},
+      {"term": "The Record", "text": "Date, names searched, each result and **who cleared it**, in Case Notes"}
+    ],
+    "pages": ["D1#8", "D1#14"],
+    "framework": {
+      "title": "Reading a Conflict Check result",
+      "kind": "table",
+      "head": ["Result", "What CaseWorX shows", "What you do"],
+      "rows": [
+        ["Clear", "No files match, for the full name both ways", "Log it; **then open the matter**"],
+        ["Not a match", "A partial name brings up another person", "Rule it out by full name and DOB; **write it down**"],
+        ["Hit", "A party is a client, or on a firm file's other side", "**Stop**: open nothing; escalate to Atty. Thorne"],
+        ["Unsure", "Same name you can't rule out, or a matching DOB", "**Treat it as a hit**: Atty. Thorne decides"],
+        ["Second net", "A Possible conflict of interest panel after the save", "Escalate to attorney; **nothing shared** until cleared"]
+      ],
+      "note": "Every result, a clear one too, goes in the file's first Case Note: **date, names, result, who cleared it**."
+    }
+  },
   "d1m1-l2": {
     "lead": "Before clinical planning, the **Regulatory Triple-Check** establishes the claim and your authority to act; the Payer Order then decides who funds care.",
     "concepts": [

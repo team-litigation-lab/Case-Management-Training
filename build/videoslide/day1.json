@@ -95,7 +95,7 @@
       920.5,
       973.5,
       1037.9,
-      1084,
+      1084.0,
       1139.8,
       1177.1,
       1218.8,
@@ -108,8 +108,8 @@
       1560.5,
       1605.1,
       1647.1,
-      1701,
-      1753,
+      1701.0,
+      1753.0,
       1797.2,
       1842.9,
       1886.9,
@@ -119,89 +119,97 @@
       2083.9,
       2126.3,
       2182.2,
-      2232,
-      3066.8
+      2232.0,
+      3143.0
     ],
     "drawn": [
       {
+        "lesson": "d1m1-cc",
+        "view": "rules",
+        "title": "1.3 The Conflict Check: Whose Names, What Order, What a Hit Means",
+        "after": 49,
+        "img": "/decks/day1/drawn/01-d1m1-cc.webp",
+        "start": 2275.4
+      },
+      {
         "lesson": "d2m1-l1",
         "view": "rules",
-        "title": "1.7 LOR Drafting Mechanics & Three-Carrier Notification",
+        "title": "1.8 LOR Drafting Mechanics & Three-Carrier Notification",
         "after": 49,
-        "img": "/decks/day1/drawn/01-d2m1-l1.webp",
-        "start": 2275.4
+        "img": "/decks/day1/drawn/02-d2m1-l1.webp",
+        "start": 2351.7
       },
       {
         "lesson": "d2m1-afd",
         "view": "rules",
-        "title": "1.8 Affidavits on the File: No Other Insurance, Residency, Records & Service",
+        "title": "1.9 Affidavits on the File: No Other Insurance, Residency, Records & Service",
         "after": 49,
-        "img": "/decks/day1/drawn/02-d2m1-afd.webp",
-        "start": 2356.8
+        "img": "/decks/day1/drawn/03-d2m1-afd.webp",
+        "start": 2433.0
       },
       {
         "lesson": "d2m1-first",
         "view": "rules",
-        "title": "1.9 Decision First: Lead Every Note to Atty. Thorne with the Decision Needed",
+        "title": "1.10 Decision First: Lead Every Note to Atty. Thorne with the Decision Needed",
         "after": 49,
-        "img": "/decks/day1/drawn/03-d2m1-first.webp",
-        "start": 2436.6
+        "img": "/decks/day1/drawn/04-d2m1-first.webp",
+        "start": 2512.9
       },
       {
         "lesson": "d1m3-l2",
         "view": "rules",
-        "title": "1.10 Property Damage: Does It Touch Our Case?",
+        "title": "1.11 Property Damage: Does It Touch Our Case?",
         "after": 49,
-        "img": "/decks/day1/drawn/04-d1m3-l2.webp",
-        "start": 2510.9
+        "img": "/decks/day1/drawn/05-d1m3-l2.webp",
+        "start": 2587.2
       },
       {
         "lesson": "d2m2-l1",
         "view": "rules",
-        "title": "1.11 LOP Issuance Guidelines, Provider Coordination & PIP Limits",
+        "title": "1.12 LOP Issuance Guidelines, Provider Coordination & PIP Limits",
         "after": 49,
-        "img": "/decks/day1/drawn/05-d2m2-l1.webp",
-        "start": 2590.9
+        "img": "/decks/day1/drawn/06-d2m2-l1.webp",
+        "start": 2667.2
       },
       {
         "lesson": "d2m2-eob",
         "view": "rules",
-        "title": "1.12 Explanation of Benefits (EOB) & PIP",
+        "title": "1.13 Explanation of Benefits (EOB) & PIP",
         "after": 49,
-        "img": "/decks/day1/drawn/06-d2m2-eob.webp",
-        "start": 2672.3
+        "img": "/decks/day1/drawn/07-d2m2-eob.webp",
+        "start": 2748.5
       },
       {
         "lesson": "d2m2-lop",
         "view": "rules",
-        "title": "1.13 Letters of Protection & the Case Manager's Part in Provider Referrals",
+        "title": "1.14 Letters of Protection & the Case Manager's Part in Provider Referrals",
         "after": 49,
-        "img": "/decks/day1/drawn/07-d2m2-lop.webp",
-        "start": 2755.6
+        "img": "/decks/day1/drawn/08-d2m2-lop.webp",
+        "start": 2831.8
       },
       {
         "lesson": "d2m2-cost",
         "view": "rules",
-        "title": "1.14 Rental & Reimbursement of Costs",
+        "title": "1.15 Rental & Reimbursement of Costs",
         "after": 49,
-        "img": "/decks/day1/drawn/08-d2m2-cost.webp",
-        "start": 2835.1
+        "img": "/decks/day1/drawn/09-d2m2-cost.webp",
+        "start": 2911.3
       },
       {
         "lesson": "d1m2-l1",
         "view": "rules",
-        "title": "1.15 The No Contact Protocol — Steps 1 to 3",
+        "title": "1.16 The No Contact Protocol — Steps 1 to 3",
         "after": 49,
-        "img": "/decks/day1/drawn/09-d1m2-l1.webp",
-        "start": 2910.5
+        "img": "/decks/day1/drawn/10-d1m2-l1.webp",
+        "start": 2986.7
       },
       {
         "lesson": "d1m4-l2",
         "view": "rules",
-        "title": "1.16 The Action Plan Editor & Attorney Review Routing",
+        "title": "1.17 The Action Plan Editor & Attorney Review Routing",
         "after": 49,
-        "img": "/decks/day1/drawn/10-d1m4-l2.webp",
-        "start": 2992.2
+        "img": "/decks/day1/drawn/11-d1m4-l2.webp",
+        "start": 3068.4
       }
     ]
   },

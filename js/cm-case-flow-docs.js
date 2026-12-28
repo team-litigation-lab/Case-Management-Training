@@ -311,7 +311,7 @@ window.CM_CF_DOCS = [
 
 /* The documents each Case Flow Skill Activity works from (shown on the activity's slide as "📁 Work from"). */
 window.CM_CF_DOC_PACKETS = {
-  "d1m1-open": ["RS01", "RS02", "RS03", "RS05", "RS06", "RS07"],
+  "d1m1-open": ["RS01", "RS07", "RS05", "RS03"],   // the three source documents, then the draft record they check (Day 1 trimmed: the supplement and the separate HIPAA form are worked later)
   "d1m1-drive": ["RS05", "RS07", "RS06"],
   "d2-drive": ["RS72", "RS16", "RS73", "RS26", "RS95", "RS94", "RS33", "RS66"],
   "d3-drive": ["RS40", "RS90", "RS91", "RS13", "RS23", "RS39"],
@@ -325,7 +325,7 @@ window.CM_CF_DOC_PACKETS = {
   "d2m2-a1": ["RS12", "RS02", "RS65", "RS31"], "d2m2-files": ["RS12", "RS13", "RS15", "RS25"], "d2m2-a2": ["RS14", "RS13", "RS05", "RS01"], "d2m2-a3": ["RS15", "RS06", "RS14", "RS40"],
   "d2m3-a1": ["RS12", "RS11", "RS21", "RS02"], "d2m3-a2": ["RS19", "RS11", "RS12", "RS15", "RS14", "RS21", "RS43", "RS75", "RS76", "RS77", "RS78", "RS79"],
   "d2m4-wage": ["RS94", "RS43", "RS93", "RS12", "RS15", "RS16", "RS17", "RS18", "RS11", "RS21", "RS31", "RS02"],
-  "d2m4-a1": ["RS18", "RS31", "RS71", "RS91", "RS95", "RS22", "RS98", "RS97", "RS23", "RS24", "RS25", "RS26", "RS21", "RS43", "RS14", "RS16", "RS92"], "d2m4-a2": ["RS04", "RS18", "RS19", "RS16", "RS17", "RS26", "RS40", "RS96"],
+  "d2m4-a1": ["RS18", "RS31", "RS71", "RS91", "RS95", "RS22", "RS98", "RS97", "RS23", "RS24", "RS25", "RS26", "RS21", "RS43", "RS14", "RS16", "RS92"], "d2m4-a2": ["RS04", "RS18", "RS19", "RS16", "RS17", "RS26", "RS40", "RS96", "RS27", "RS28", "RS29", "RS65"],
   "d3m1-a1": ["RS66", "RS33", "RS27", "RS07", "RS09", "RS16", "RS19", "RS23", "RS26", "RS43", "RS04", "RS06", "RS34", "RS18", "RS31", "RS71", "RS91", "RS22", "RS98", "RS97", "RS24", "RS25", "RS21", "RS14", "RS92", "RS94", "RS93", "RS12", "RS15", "RS17", "RS11", "RS02", "RS75", "RS76", "RS77", "RS78", "RS79"], "d3m1-a2": ["RS61", "RS64", "RS67", "RS36", "RS38", "RS83", "RS28", "RS29", "RS35"],
   "d3m2-a1": ["RS35", "RS67", "RS68", "RS16", "RS19", "RS11", "RS97", "RS98", "RS31"], "d3m2-a2": ["RS39", "RS67", "RS28", "RS29", "RS81"],
   "d3m2-rel": ["RS37", "RS36", "RS67", "RS28", "RS29", "RS30", "RS32", "RS01"], "d3m2-exec": ["RS80", "RS38", "RS83", "RS36", "RS37", "RS82"],

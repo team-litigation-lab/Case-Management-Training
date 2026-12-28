@@ -36,6 +36,7 @@ const MENU = {
   'Property Damage': ['Client Vehicle', 'Third Party Vehicle', 'Property Damage Photos'],
   // the case header and the sidebar
   'Case ID': [], 'Case Status': [], '⚠ Add critical note': [], '📄 Download Case Summary': [],
+  'Search cases': [],   // the search bar at the top of the case workspace (case-library.js #cl-bar): the Conflict Check's search
   '📝 New Intake': [], 'Case Library': [], '📅 Firm Calendar': [], "🗓 Attorney's Calendar": [], '📞 Call Simulator': []
 };
 // the same doc categories the course files into (js/cm-doc-filing.js CATEGORIES): the Doc Hub's sections must be them

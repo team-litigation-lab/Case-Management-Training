@@ -97,7 +97,7 @@ const failures = []; const fail = (m) => failures.push(m);
     if (typeof cloudSaveNow === 'function') await cloudSaveNow();
   });
   const fx = { key: id, found: true, username: 'gg', pastedCaseId: 'LSH-2026-MVA-000777', pastedFound: true, cases: [{ id: 'c7', caseId: 'LSH-2026-MVA-000777', pasted: true, clientName: 'John Doe', phase: 'Intake', updatedAt: '2026-12-20T15:00:00Z',
-    fields: { clientName: 'John Doe', dateOfLoss: '02/06/2026', sol: '', caseType: 'MVA', biClaims: [{ Carrier: 'Keystone Mutual', 'Policy Limits': '$25,000' }], providers: [{ facility: 'Riverton Urgent Care' }], keyedRows: { 'kx-parties': [{ 'Full Name': 'Robert Smith' }] } } }] };
+    fields: { clientName: 'John Doe', dateOfLoss: '02/16/2026', sol: '', caseType: 'MVA', biClaims: [{ Carrier: 'Keystone Mutual', 'Policy Limits': '$25,000' }], providers: [{ facility: 'Riverton Urgent Care' }], keyedRows: { 'kx-parties': [{ 'Full Name': 'Robert Smith' }] } } }] };
   cmsResult = Object.assign(M.gradeCase(fx, { key: id, cf: { caseYear: 2026 }, closed: [], open: 1, caseId: 'LSH-2026-MVA-000777' }), { at: new Date().toISOString(), readAt: new Date().toISOString() });
   await page.evaluate(() => { if (window.cmCmsRead) { cmCmsRead.state.mine = null; cmCmsRead.state.mineAt = 0; } });
 
@@ -116,9 +116,10 @@ const failures = []; const fail = (m) => failures.push(m);
     if (!/LSH-2026-MVA-000777/.test(R.cmsHead) || !/found in CaseWorX/.test(R.cmsHead)) fail(`${who}: 🗂 CMS Grading doesn't show the pasted Case ID found: ${R.cmsHead.slice(0, 200)}`);
     const cms = R.cards.find(c => c.kind === 'CMS');
     if (!cms || cms.rows.length < 15) fail(`${who}: 🗂 CMS Grading has no Day 1 rubric rows: ${cms && cms.rows.length}`);
-    else { const bi = cms.rows.find(r => /BI|Keystone/.test(r[0])); if (!bi || bi[1] !== '10' || bi[2] !== '0' || bi[3] !== '✗') fail(`${who}: the BI row isn't 10 points, 0 earned, ✗: ${JSON.stringify(bi)}`);
-      if (who === 'trainer' && !/\$25,000/.test(bi ? bi[4] : '')) fail(`trainer: the BI row doesn't say what the file reads: ${JSON.stringify(bi)}`);
-      if (who === 'trainee' && /\$10,000/.test(bi ? bi[4] : '')) fail(`trainee: the BI row gives the answer away: ${JSON.stringify(bi)}`); }
+    // (the wrong entry is Day 1's Date of Loss: the BI limit, wrong in the file too, is Day 2's since the Insurance tab moved there)
+    else { const bi = cms.rows.find(r => /Date of Loss/.test(r[0])); if (!bi || bi[1] !== '10' || bi[2] !== '0' || bi[3] !== '✗') fail(`${who}: the Date of Loss row isn't 10 points, 0 earned, ✗: ${JSON.stringify(bi)}`);
+      if (who === 'trainer' && !/02\/16\/2026/.test(bi ? bi[4] : '')) fail(`trainer: the Date of Loss row doesn't say what the file reads: ${JSON.stringify(bi)}`);
+      if (who === 'trainee' && /02\/06\/2026/.test(bi ? bi[4] : '')) fail(`trainee: the Date of Loss row gives the answer away: ${JSON.stringify(bi)}`); }
     const sk = card(/Open John Doe|d1m1-open/i) || R.cards.find(c => c.kind === 'Skill Building');
     if (!sk) fail(`${who}: no 🎯 Skill Building card for Day 1: ${R.cards.map(c => c.title).join(' | ')}`);
     else { const acc = sk.rows.find(r => /Accuracy & Technical Precision/.test(r[0])); if (!acc || acc[1] !== '35' || acc[2] !== '28') fail(`${who}: the AI Grader's Accuracy row isn't 28 of 35: ${JSON.stringify(acc)}`);

@@ -4,7 +4,7 @@
 
 **Objective.** Probe the 14-Day Gap with John Doe on a recorded call, inside the UPL line, and complete the Gap Explanation Record from his own documented facts; audit the file to MMI and $42,984.00 in Specials; brief Atty. Thorne in the pre-demand strategy session; serve a time-limited BI demand that holds up; structure the Host UM and Relative UM demands behind it; then negotiate Track A to a $40,000 gross recovery with both UM consents. Then execute the BI settlement: the release, the disclosure and the settlement statement.
 
-**Gate to the next day.** Gap Explanation Record complete, from John Doe's own documented facts · Specials audited at $42,984.00 · demand strategy approved by Atty. Thorne · BI Time-Limited Demand served with proof of delivery · Host UM and Relative UM demands drafted · Track A negotiated to $40,000 gross, both UM consents in hand
+**Gate to the next day.** Insurance tab set up in the CMS: the three layers in order, each verified, PIP outside · Gap Explanation Record complete, from John Doe's own documented facts · Specials audited at $42,984.00 · demand strategy approved by Atty. Thorne · BI Time-Limited Demand served with proof of delivery · Host UM and Relative UM demands drafted · Track A negotiated to $40,000 gross, both UM consents in hand
 
 **The file as this day opens.**
 
@@ -603,15 +603,16 @@ A two-pane Call Sim screen. Left pane: the session transcript as alternating bub
 
 **Scenario.** File date: 07/08/2026, before any demand is drafted. Your audit is done: MMI 06/12/2026; Specials $42,984.00 ($41,400.00 medical after the duplicate came out + $1,584.00 wages); liens $1,860.00 (Peach State) and $6,105.00 (the LOP); targets $10,000 BI → $20,000 Host UM → $10,000 Relative UM. The Gap Explanation Record (07/01/2026) and Dr. Reyes's 06/19/2026 Causation Letter are in the file. Atty. Thorne has called the pre-demand strategy session.
 
-**Execution prompt.** Run the pre-demand strategy session with Atty. Elijah Thorne. Brief him in protocol order: bottom line, audited facts, risks with their answering documents, the decisions he must make, and each option's operational consequences. Answer his challenges with objective facts, not adjectives. Recommend only on operations; ask for his decision on everything legal. Read back each decision before you close. Then record the decisions in the CMS, open a task for each, and re-route the Case Plan.
+**Execution prompt.** Before the session, set up John Doe's Insurance tab (CMS → Insurance; it moved here from Day 1): BI → Host UM → Relative UM in their order of operations, Keystone Mutual, Harbor Point and Cardinal State Mutual, BI third-party and both UM layers first-party, each with its carrier, policy number, claim number, limit, adjuster and the date its coverage was verified; PIP and MedPay recorded outside the stack. Then run the pre-demand strategy session with Atty. Elijah Thorne. Brief him in protocol order: bottom line, audited facts, risks with their answering documents, the decisions he must make, and each option's operational consequences. Answer his challenges with objective facts, not adjectives. Recommend only on operations; ask for his decision on everything legal. Read back each decision before you close. Then record the decisions in the CMS, open a task for each, and re-route the Case Plan.
 
 | | |
 |---|---|
-| **Tool / interface** | Call Sim → Atty. Elijah Thorne (strategy session) · CMS → Notes → Case Notes · CMS → Tasks |
+| **Tool / interface** | Call Sim → Atty. Elijah Thorne (strategy session) · CMS → Insurance · CMS → Notes → Case Notes · CMS → Tasks |
 | **Expected output** | A recorded strategy session and a dated decision record, each decision attributed to Atty. Thorne with its tasks and owners. |
 
 **Verification checkpoints**
 
+- [ ] Insurance tab set up before the session (CMS → Insurance): BI → Host UM → Relative UM in order, Keystone Mutual $10,000, Harbor Point $20,000, Cardinal State Mutual $10,000; BI third-party, both UM layers first-party; every claim number, policy number and adjuster entered, each layer's verification dated (03/02, 03/09, 03/20/2026); PIP $10,000 and MedPay $5,000 outside the stack
 - [ ] Opens with the bottom line: MMI 06/12/2026, $42,984.00 in Specials against the $10,000 BI limit, decisions needed
 - [ ] Figures exact: $41,400.00 + $1,584.00 = $42,984.00; billed and paid both shown; future medical ($3,400–$6,800) presented as narrative
 - [ ] Low-speed challenge met with the trinity in objective facts: Smith ran the stop sign (cited) and struck the Escape's front passenger door, John Doe's door, at about 28 mph; the Escape was pushed into the parked Civic, which needed a $2,315.00 A-pillar structural supplement; the 03/13/2026 MRI shows a C5-C6 herniation
@@ -641,8 +642,9 @@ Verified in Pre-Demand Audit & Day 3 Gate (taught on Case Flow Day 2) and that d
 
 | Channel | Weight | Dimension | What is graded |
 |---|---|---|---|
-| 🤖 AI | **15%** | Protocol order | Bottom line first; facts, risks, decisions, options in order |
-| 🤖 AI | **15%** | Figure accuracy | $42,984.00, the limits in order and every date stated exactly |
+| 🤖 AI | **10%** | Coverage stack | CMS → Insurance set up (moved from Day 1): three layers in their order of operations, each classed first- or third-party, carrier, claim and policy numbers, limit, adjuster and verification date; PIP and MedPay outside the stack |
+| 🤖 AI | **10%** | Protocol order | Bottom line first; facts, risks, decisions, options in order |
+| 🤖 AI | **10%** | Figure accuracy | $42,984.00, the limits in order and every date stated exactly |
 | 🤖 AI | **20%** | Decisions recorded | Time-limited $10,000 BI demand to be served 07/20/2026; gap up front; UM consent plan; billed or paid — each dated and attributed |
 | 🤖 AI | **10%** | Tasks and re-route | A task per decision with owner and date; plan re-routed |
 | 🧑‍🏫 Trainer | **15%** | Challenge handling | Meets the low-speed and gap challenges calmly, with objective, sourced facts |

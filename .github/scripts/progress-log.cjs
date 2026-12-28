@@ -156,7 +156,7 @@ const failures = []; const fail = (m) => failures.push(m);
     if (!view.fix.length) fail('the log has no "⚠ Needs fixing" items');
     [[/refused 3 times/, 'the document refused 3 times (R1)'], [/New Client Intake Sheet: put under Medical Records/, 'the wrong category (R2)'],
      [/Backup Drive folders not built/, 'the Backup Drive (R3/R8)'], [/Day 2 Backup File Maintenance: 55%/, 'the day\'s drive grade (R3)'],
-     [/Conflict Check not documented/, 'the Conflict Check (R6)'], [/Knowledge Check failed 2 times/, 'the Knowledge Check failed twice (R7)'],
+     [/Conflict Check not on record/, 'the Conflict Check (R6)'], [/Knowledge Check failed 2 times/, 'the Knowledge Check failed twice (R7)'],
      [/Multi-Channel Outreach Logging.*38%/, 'the Skill Activity below 50% (R5)']]
         .forEach(([re, what]) => { if (!re.test(fixTxt)) fail(`Needs fixing should list ${what}: ${fixTxt.slice(0, 400)}`); });
     if (view.fix.some(f => !/Your next step:/.test(f) || !/The standard:/.test(f) || !/Why it matters:/.test(f))) fail(`every Needs fixing item should teach: the standard, why it matters and the next step: ${JSON.stringify(view.fix).slice(0, 300)}`);

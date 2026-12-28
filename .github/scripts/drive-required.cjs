@@ -101,7 +101,8 @@ const failures = []; const fail = (m) => failures.push(m);
   const put = (key, value) => page.evaluate(([key, value]) => fetch('/api/storage/set', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key, value: JSON.stringify(value) }) }), [key, value]);
   const get = (key) => page.evaluate(async (key) => JSON.parse((await fetch('/api/storage/get', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key }) }).then(r => r.json())).value || 'null'), key);
   for (const id of [ids.ann, ids.bob]) { const rec = (await get('trainee:' + id)) || {}; rec.approved = true; await put('trainee:' + id, rec); }
-  const content = { caseType: 'MVA', dateOfLoss: '02/06/2026', solBar: '', html: { bi: '<div class="pdf-card"><div><label>Carrier</label><div contenteditable="true">Keystone Mutual</div></div><div><label>Policy Limits</label><div contenteditable="true">$25,000</div></div></div>', facs: '<tr><td><div>Riverton Urgent Care</div></td></tr>' }, keyed: { 'kx-parties': { html: '<div>Robert Smith</div><div>Kevin Alvarez</div>' } } };
+  const content = { caseType: 'MVA', dateOfLoss: '02/16/2026', solBar: '',   // a wrong Date of Loss (Day 1's; the BI limit is Day 2's now)
+    html: { bi: '<div class="pdf-card"><div><label>Carrier</label><div contenteditable="true">Keystone Mutual</div></div><div><label>Policy Limits</label><div contenteditable="true">$25,000</div></div></div>', facs: '<tr><td><div>Riverton Urgent Care</div></td></tr>' }, keyed: { 'kx-parties': { html: '<div>Robert Smith</div><div>Kevin Alvarez</div>' } } };
   const annRes = Object.assign(M.gradeCase({ key: ids.ann, found: true, username: 'agate', cases: [{ id: 'c1', caseId: 'LSH-2026-MVA-000777', clientName: 'John Doe', phase: 'Intake', updatedAt: '2026-12-20T15:00:00Z', content }] }, { key: ids.ann, cf: { caseYear: 2026 }, closed: [], open: 1 }), { at: new Date().toISOString(), readAt: new Date().toISOString() });
   const bobRes = Object.assign(M.gradeCase({ key: ids.bob, found: true, username: 'bgate', cases: [] }, { key: ids.bob, cf: { caseYear: 2026 }, closed: [], open: 1 }), { at: new Date().toISOString() });
   if (!(annRes.pct > 0 && annRes.pct < 100)) fail(`the stub's CMS read isn't a partial grade: ${annRes.pct}`);
@@ -148,7 +149,7 @@ const failures = []; const fail = (m) => failures.push(m);
   if (!card) fail('no 🗂 CMS Grading section on the trainee\'s card');
   else {
     if (!/LSH-2026-MVA-000777/.test(card.src)) fail(`the section doesn't say which CMS case it read: ${card.src}`);
-    if (!card.rows.some(t => /Keystone/.test(t) && /\$25,000\.00/.test(t))) fail(`the wrong BI limit isn't listed with what it reads: ${JSON.stringify(card.rows.slice(0, 6))}`);
+    if (!card.rows.some(t => /Date of Loss/.test(t) && /02\/16\/2026/.test(t))) fail(`the wrong Date of Loss isn't listed with what it reads: ${JSON.stringify(card.rows.slice(0, 6))}`);
     if (card.px < 16 || card.w < 700) fail(`the items are ${card.px}px weight ${card.w}, not bold 16px`);
   }
   if (SHOT) { await page.evaluate(() => { const k = document.getElementById('ktLogin'); if (k) k.remove(); }); await page.evaluate(() => { const s = [...document.querySelectorAll('.gc-sec[data-gc="cms"]')].pop(); if (s) s.querySelectorAll('.gc-day').forEach(d => { d.open = true; }); }); await page.waitForTimeout(300); await page.locator('.gc-sec[data-gc="cms"]').last().screenshot({ path: path.join(SHOT, 'card-cms.png') }).catch((e) => console.log('screenshot: ' + e.message.split('\n')[0])); }

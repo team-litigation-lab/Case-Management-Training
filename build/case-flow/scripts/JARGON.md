@@ -38,6 +38,16 @@ The terms the scripts used to name without explaining. Each has a one-breath ver
 **Quick check:** {name}, where do we log John Doe's signed retainer, and what date goes with it?
 
 
+### Conflict Check
+**Plain words:** A search of the firm's own files for every person and company on a new claim, run before the firm takes the case, so it never acts against its own client.
+
+**Say it like this:** "Before we open John Doe's file, we look him up, and Robert Smith, Kevin Alvarez and Margaret Doe, in Search cases, full names, both ways round. No files match is clear. Anything else, we read it; if we can't rule it out, it goes to Atty. Thorne."
+
+**Why it matters for the settlement:** A conflict found late can force the firm off the case, and a settlement no one can sign is worth nothing to the client.
+
+**Quick check:** {name}, Search cases brings up a file when you type Doe alone. Is that a hit, and what do you write down?
+
+
 ### Medical danger vs. legal danger
 **Plain words:** A medical danger threatens the client's health; a legal danger threatens the claim, like a gap in care or a missed deadline.
 
@@ -666,6 +676,7 @@ Confirm: what the forum's rules require to authenticate video; Atty. Thorne deci
 | Hear, log, route | d1m1-upl | Write the question down word for word and send it to Atty. Thorne the same day |
 | Anchoring (on a number) | d1m1-upl | The client fixes on a number you guessed, so every honest offer feels like an insult |
 | Conflict Check | d1m1-l1 | Checking every party's full legal name to make sure the firm isn't already working for the other side |
+| Conflict Check | d1m1-cc | Searching every party's full legal name in the firm's files, before the matter is opened, and logging the result |
 | Bodily Injury Liability (BI) | d1m1-l1 | The at-fault driver's insurance for injuries he causes other people; it pays first |
 | Third-party claim | d1m1-l1 | A claim against someone else's policy |
 | UM / UIM | d1m1-l1 | Coverage for when the at-fault driver has no insurance or not enough |

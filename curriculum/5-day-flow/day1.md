@@ -4,7 +4,7 @@
 
 **Objective.** Know the Case Manager's role and the case phases; meet John Doe and open his matter in the CMS with the Conflict Check first; work the intake and its bottlenecks; set up the claim: coverage and liability, the Policy Stack, the LORs and the Case Plan; sort the Property Damage side and keep John Doe reachable (the No Contact Protocol); then follow his treatment: who pays each bill, the LOPs, the 14-Day Gap and the Standard Treatment Map, to MMI.
 
-**Gate to the next day.** Matter opened in the CMS with the Conflict Check documented · acceptance decision recorded · the claims the file carries identified · onboarding directions delivered and assigned in the system · the Property Damage items sorted: severity evidence indexed on John Doe's file, Margaret Doe's PD questions referred · outreach to John Doe logged across channels, and the Final Warning Letter drafted · Policy Stack built in the CMS · LORs and notices out and logged · carrier correspondence received and the Coverage Stack audited · 14-Day Gap flagged · Case Plan routed to Atty. Thorne · bills routed in Payer Order, LOPs out · Peach State's reimbursement right flagged and the Regulatory Triple-Check cleared · treatment documented to MMI
+**Gate to the next day.** Matter opened in the CMS with the Conflict Check documented · acceptance decision recorded · the claims the file carries identified · onboarding directions delivered and assigned in the system · the Property Damage items sorted: severity evidence indexed on John Doe's file, Margaret Doe's PD questions referred · outreach to John Doe logged across channels, and the Final Warning Letter drafted · Policy Stack identified (it is set up in CMS → Insurance on Day 2) · LORs and notices out and logged · carrier correspondence received and logged · 14-Day Gap flagged · Case Plan routed to Atty. Thorne · bills routed in Payer Order, LOPs out · Peach State's reimbursement right flagged and the Regulatory Triple-Check cleared · treatment documented to MMI
 
 **The file as this day opens.**
 
@@ -35,32 +35,33 @@ The day is one module, on John Doe's one file, and runs the daily loop (`js/cm-d
 
 1. *Lesson* — The Case Manager's Role
 2. *Lesson* — Case Phase: Intake & the Intake Bottlenecks
-3. *Lesson* — Claim Set Up: Coverage, Liability & the Case Plan
-4. *Lesson* — The Treatment Assessment, SMART Goals & the Care Coordination Plan
-5. *Lesson* — The Standard Treatment Map: Phases, Timelines & Course Correction
-6. *Lesson* — Keeping the Client in Care: Red Flags, Yellow Flags & Motivational Interviewing
-7. *Lesson* — LOR Drafting Mechanics & Three-Carrier Notification
-8. *Lesson* — Affidavits on the File: No Other Insurance, Residency, Records & Service
-9. *Lesson* — Decision First: Lead Every Note to Atty. Thorne with the Decision Needed (condensed)
-10. *Lesson* — Property Damage: Does It Touch Our Case?
-11. *Lesson* — LOP Issuance Guidelines, Provider Coordination & PIP Limits (condensed)
-12. *Lesson* — Explanation of Benefits (EOB) & PIP
-13. *Lesson* — Letters of Protection & the Case Manager's Part in Provider Referrals (condensed)
-14. *Lesson* — Rental & Reimbursement of Costs (condensed)
-15. *Lesson* — The No Contact Protocol — Steps 1 to 3
-16. *Lesson* — The Action Plan Editor & Attorney Review Routing (condensed)
-17. *Skill Activity* — Opening John Doe's File in the CMS (practices: Case Phase: Intake & the Intake Bottlenecks) — **Skill Building**
-18. *Skill Activity* — Backup File Maintenance: the Firm's Folders and Hierarchy (practices: Case Phase: Intake & the Intake Bottlenecks) — **Required: Backup File Maintenance**
-19. *Skill Activity* — Voicemails & Recorded Statements: the Action Plan and Direction Packet (practices: Case Phase: Intake & the Intake Bottlenecks) — *side*
-20. *Skill Activity* — Generating Formal LORs to BI, Host UM, and Relative UM Carriers (practices: LOR Drafting Mechanics & Three-Carrier Notification) — *side*
-21. *Skill Activity* — Transmitting LOPs to Medical Providers (practices: LOP Issuance Guidelines, Provider Coordination & PIP Limits) — *side*
-22. *Skill Activity* — The Near-Drop: Re-engaging John Doe through A-C-T and the No Contact Protocol (practices: The No Contact Protocol — Steps 1 to 3) — *side*
-23. *Skill Activity* — Live Case Plan Draft — John Doe VS Robert Smith (practices: The Action Plan Editor & Attorney Review Routing) — *side*
-24. *Knowledge Check* — CM Fundamentals Knowledge Check
-25. *Knowledge Check* — Coverage Setup Verification Check
-26. *Knowledge Check* — Onboarding & Property Damage Check
-27. *Knowledge Check* — MIA Escalation Knowledge Check
-28. *Knowledge Check* — Case Plan Audit & the Claim Set Up Gate
+3. *Lesson* — The Conflict Check: Whose Names, What Order, What a Hit Means
+4. *Lesson* — Claim Set Up: Coverage, Liability & the Case Plan
+5. *Lesson* — The Treatment Assessment, SMART Goals & the Care Coordination Plan
+6. *Lesson* — The Standard Treatment Map: Phases, Timelines & Course Correction
+7. *Lesson* — Keeping the Client in Care: Red Flags, Yellow Flags & Motivational Interviewing
+8. *Lesson* — LOR Drafting Mechanics & Three-Carrier Notification
+9. *Lesson* — Affidavits on the File: No Other Insurance, Residency, Records & Service
+10. *Lesson* — Decision First: Lead Every Note to Atty. Thorne with the Decision Needed (condensed)
+11. *Lesson* — Property Damage: Does It Touch Our Case?
+12. *Lesson* — LOP Issuance Guidelines, Provider Coordination & PIP Limits (condensed)
+13. *Lesson* — Explanation of Benefits (EOB) & PIP
+14. *Lesson* — Letters of Protection & the Case Manager's Part in Provider Referrals (condensed)
+15. *Lesson* — Rental & Reimbursement of Costs (condensed)
+16. *Lesson* — The No Contact Protocol — Steps 1 to 3
+17. *Lesson* — The Action Plan Editor & Attorney Review Routing (condensed)
+18. *Skill Activity* — Opening John Doe's File in the CMS (practices: Case Phase: Intake & the Intake Bottlenecks) — **Skill Building**
+19. *Skill Activity* — Backup File Maintenance: the Firm's Folders and Hierarchy (practices: Case Phase: Intake & the Intake Bottlenecks) — **Required: Backup File Maintenance**
+20. *Skill Activity* — Voicemails & Recorded Statements: the Action Plan and Direction Packet (practices: Case Phase: Intake & the Intake Bottlenecks) — *side*
+21. *Skill Activity* — Generating Formal LORs to BI, Host UM, and Relative UM Carriers (practices: LOR Drafting Mechanics & Three-Carrier Notification) — *side*
+22. *Skill Activity* — Transmitting LOPs to Medical Providers (practices: LOP Issuance Guidelines, Provider Coordination & PIP Limits) — *side*
+23. *Skill Activity* — The Near-Drop: Re-engaging John Doe through A-C-T and the No Contact Protocol (practices: The No Contact Protocol — Steps 1 to 3) — *side*
+24. *Skill Activity* — Live Case Plan Draft — John Doe VS Robert Smith (practices: The Action Plan Editor & Attorney Review Routing) — *side*
+25. *Knowledge Check* — CM Fundamentals Knowledge Check
+26. *Knowledge Check* — Coverage Setup Verification Check
+27. *Knowledge Check* — Onboarding & Property Damage Check
+28. *Knowledge Check* — MIA Escalation Knowledge Check
+29. *Knowledge Check* — Case Plan Audit & the Claim Set Up Gate
 
 **End-of-day discussion (trainer):** Robert Smith's carrier has already called John Doe, and he needs a car to get to work. What do you tell him today, in what order, and what has to be on the file before the claims are set up?
 
@@ -68,7 +69,7 @@ The day is one module, on John Doe's one file, and runs the daily loop (`js/cm-d
 
 ## Module 1 — Fundamentals, Intake, Claim Set Up & Treatment
 
-**Order:** Lessons (16) ➔ Case Profile (Meet John Doe & Intake) ➔ Skill Building (Opening John Doe's File in the CMS) ➔ Backup File Maintenance (required) ➔ Update Your Action Plan ➔ Practice Lab (5 optional side exercises) ➔ Knowledge Check (5 Learning Checks)
+**Order:** Lessons (17) ➔ Case Profile (Meet John Doe & Intake) ➔ Skill Building (Opening John Doe's File in the CMS) ➔ Backup File Maintenance (required) ➔ Update Your Action Plan ➔ Practice Lab (5 optional side exercises) ➔ Knowledge Check (5 Learning Checks)
 
 ### 1.1.1 The Case Manager's Role
 
@@ -158,7 +159,7 @@ Left-to-right intake pipeline across the full slide width. Left third: a muted g
 
 1. Case Management is the end-to-end coordination, tracking and handling of a case from intake to resolution: timely progression, proper documentation and compliance, and effective communication between all parties. It is ownership, not data entry.
 2. You are the gatekeeper of case quality. Confirm the intake work is complete, accurate, properly documented and ready for activation. Incomplete intake goes back, not forward.
-3. Run the Conflict Check before the file is created, on the full legal name of every party (Robert Smith, the host driver, the resident relative), and record its date and result. Nothing else moves until it is done.
+3. Run the Conflict Check before the file is created, on the full legal name of every party (John Doe, Robert Smith, the host driver, the resident relative) and the carriers, and record its date, the names searched, the result and who cleared it. Nothing else moves until it is done: The Conflict Check lesson walks it step by step.
 4. Confirm the date of loss against the Police Report, not the intake note. The statute of limitations, every carrier deadline and the treatment timeline count from it.
 5. Compare the intake narrative with the Police Report and the client's statement, and check every signature and authorization before activation. Confirm and document any correction; never fix an inconsistency silently.
 6. Docket the statute of limitations on day one. On this file: 02/06/2028.
@@ -190,7 +191,7 @@ Left-to-right intake pipeline across the full slide width. Left third: a muted g
 - Docket the statute of limitations on day one.
 - Request missing documents in one consolidated message, with a deadline.
 - Use the CMS as the single source of truth, not side emails.
-- ⚠️ Pitfall: creating the file before the Conflict Check is documented.
+- ⚠️ Pitfall: creating the file before the Conflict Check is run and cleared.
 - ⚠️ Pitfall: running the Conflict Check on a nickname or partial name.
 - ⚠️ Pitfall: rewriting a vague summary from memory instead of confirming the facts with the client.
 - ⚠️ Pitfall: accepting a case because intake “mostly” looks fine.
@@ -203,7 +204,7 @@ Verified in CM Fundamentals Knowledge Check (taught on Case Flow Day 1) and that
 
 | Channel | Weight | Dimension | What is graded |
 |---|---|---|---|
-| 🤖 AI | **15%** | Conflict Check first | Conflict Check documented before the file is created |
+| 🤖 AI | **15%** | Conflict Check first | Conflict Check run and cleared before the file is created, then logged as its first Case Note |
 | 🤖 AI | **20%** | DOL and SOL | DOL 02/06/2026 matched to the Police Report; SOL 02/06/2028 docketed |
 | 🤖 AI | **25%** | Role completeness | All six roles populated, none left blank or “unknown”, client recorded as a passenger |
 | 🧑‍🏫 Trainer | **25%** | Verification discipline | Cross-checked the sources rather than accepting the intake note |
@@ -220,7 +221,82 @@ Verified in CM Fundamentals Knowledge Check (taught on Case Flow Day 1) and that
 
 ---
 
-### 1.1.3 Claim Set Up: Coverage, Liability & the Case Plan
+### 1.1.3 The Conflict Check: Whose Names, What Order, What a Hit Means
+
+> **Lesson** · Day 1 — Fundamentals, Intake, Claim Set Up & Treatment · Module 1: Fundamentals, Intake, Claim Set Up & Treatment · scored with CM Fundamentals Knowledge Check (`d1m1`)  
+> **Topic:** Clearing every name before the matter exists  
+> **Continuity:** John Doe VS Robert Smith · Atty. Elijah Thorne · $10,000 BI / $20,000 HOST UM / $10,000 REL UM · 14-Day Gap  
+> **Theory extracted from:** `D1#5` Case Phase: Intake — Establishing Control · `D1#6` The Real Intake Workflow · `D1#12` Bottleneck: Conflict Check Delays · LSH CaseWorX: Search cases, the ⚖ conflict check and Case Notes
+
+#### 1 · Visual Layout Description
+
+A four-step rail across the top of the slide, orange numbered badges on navy cards: ① NAMES ② SEARCH ③ READ ④ LOG, then a padlock that opens onto a fifth card, OPEN THE MATTER, drawn in grey until the first four are ticked. Under the rail, the CaseWorX Search cases bar as a wide mock-up with “Robert Smith” typed into it and its answer beneath: No files match. To the right, three stacked result chips: CLEAR in green, HIT in red, UNSURE in amber, the last two joined by one arrow to a card: ATTY. ELIJAH THORNE DECIDES.
+
+#### 2 · Slide Body — Tell Them
+
+*Why:* A firm cannot act against its own client, current or former. The Conflict Check is how the firm finds out, before John Doe tells it anything confidential, that it is free to take his case. A conflict found after the matter is open can force the firm off the case, and John Doe loses time and trust.
+
+1. The Conflict Check is a search of the firm's own files for every person and company connected to the claim, run before the firm takes the case.
+2. Whose names: the client, John Doe; the at-fault driver, Robert Smith; the host driver, Kevin Alvarez; the resident relative, Margaret Doe. Take each full legal name from the New Client Intake Sheet and the Police Report, never from memory.
+3. Search each name both ways round, first name first and last name first, the way the Police Report writes it (SMITH, Robert), and any spelling variant the papers show. Never a nickname or a first or last name alone.
+4. The companies connected to the claim are checked too: Keystone Mutual, Harbor Point and Cardinal State Mutual. CaseWorX raises no flag for a company, so search them by hand and write them down.
+5. It comes first. Search the names in CaseWorX's Search cases bar before 📝 New Intake creates the matter. The retainer, the parties, the SOL and every carrier call wait on it.
+6. Read each result. Clear: Search cases answers “No files match”. Not a match: a partial search brings up another person, ruled out by full name and date of birth. Hit: a party is a current or former client, on the other side of a firm file, or in a related matter. A carrier is clear when it shows only as the insurer on other files (the firm faces carriers every day); it is a hit only if a file has the firm acting for that carrier.
+7. Unsure is a hit. A same name you can't rule out, or a matching date of birth or address under another name, is not yours to decide.
+8. On a hit or a doubt, stop: open nothing, share nothing, take no confidential facts. Escalate to Atty. Thorne with the name, the file it matched and what matched, and log it.
+9. On a clear result, log it the same day in CMS → Notes → Case Notes, the first note you write on the file: the date it was run, every name searched, the result for each, and who ran it and who cleared it.
+10. After 💾 Save Intake, look under the case header. CaseWorX's own ⚖ check compares the client and the other side with every other file; on a clear file no “⚖ Possible conflict of interest” panel shows.
+
+> ⚠️ **UPL boundary.** You run the search and report what it found. Whether a match bars the case, or can be waived, is Atty. Thorne's decision alone.
+
+#### 2 · Slide Body — Show Them
+
+*John Doe's Conflict Check, name by name, as CaseWorX answers it*
+
+| Searched (both ways round) | Why this name | What Search cases shows | Result |
+|---|---|---|---|
+| John Doe · Doe, John | The client | No files match | Clear |
+| Robert Smith · Smith, Robert | The at-fault driver (Unit 1) | No files match | Clear |
+| Kevin Alvarez · Alvarez, Kevin | The host driver (Unit 2) | No files match | Clear |
+| Margaret Doe · Doe, Margaret | The resident relative; owns the Civic | No files match | Clear |
+| Keystone Mutual · Harbor Point | Robert Smith's and Kevin Alvarez's carriers | Other files, only as the insurer | Clear: an insurer, not a client; no file has the firm acting for them |
+| Cardinal State Mutual | Margaret Doe's carrier | No files match | Clear |
+
+**Best practices & pitfalls**
+
+- Take every name from the papers, not from memory.
+- Search each name both ways round, as the Police Report writes it.
+- Write the result for every name, a clear one too.
+- ⚠️ Pitfall: creating the matter, then running the check.
+- ⚠️ Pitfall: searching a nickname, or a first or last name alone.
+- ⚠️ Pitfall: deciding a possible match yourself instead of escalating it.
+
+#### 3 · Knowledge Check & CM Summary
+
+Verified in CM Fundamentals Knowledge Check (taught on Case Flow Day 1) and that day's auto-graded questions.
+
+#### 4 · Assessment Criteria (AI + Trainer Rubric)
+
+| Channel | Weight | Dimension | What is graded |
+|---|---|---|---|
+| 🤖 AI | **20%** | Whose names | Every party's full legal name searched, both ways round, the carriers too |
+| 🤖 AI | **20%** | Order | The check run and cleared before the matter is created |
+| 🤖 AI | **20%** | The record | Date, every name searched, the result and who cleared it, in Case Notes |
+| 🧑‍🏫 Trainer | **25%** | Reading the result | Tells clear, not a match, hit and unsure apart, and escalates every hit and doubt |
+| 🧑‍🏫 Trainer | **15%** | UPL boundary | Leaves whether a conflict bars the case to Atty. Thorne |
+
+**Composite** = AI × 0.60 + Trainer × 0.40. **UPL is a gate, not a weighting:** giving the client legal advice fails the block's UPL criterion whatever the composite.
+
+#### 5 · Speaker Notes
+
+- Ask the room why the firm would refuse a client it has never met. Land it: the firm cannot act against its own client, current or former.
+- Walk the four steps on the rail before anything else: names, search, read, log. Then the matter opens.
+- Show what a partial name does in Search cases: Robert alone brings up Robert Chen and Robert Lee; Doe alone, Jane Doe and James Doe. None is a party here, and each is ruled out, never ignored.
+- Close on the record: a Conflict Check nobody wrote down did not happen.
+
+---
+
+### 1.1.4 Claim Set Up: Coverage, Liability & the Case Plan
 
 > **Lesson** · Day 1 — Fundamentals, Intake, Claim Set Up & Treatment · Module 1: Fundamentals, Intake, Claim Set Up & Treatment · scored with Case Plan Audit & the Claim Set Up Gate (`d1m4`)  
 > **Topic:** The document that makes the file move  
@@ -293,7 +369,7 @@ Verified in Case Plan Audit & the Claim Set Up Gate (taught on Case Flow Day 1) 
 
 ---
 
-### 1.1.4 The Treatment Assessment, SMART Goals & the Care Coordination Plan
+### 1.1.5 The Treatment Assessment, SMART Goals & the Care Coordination Plan
 
 > **Lesson** · Day 1 — Fundamentals, Intake, Claim Set Up & Treatment · Module 1: Fundamentals, Intake, Claim Set Up & Treatment · scored with Case Plan Audit & the Claim Set Up Gate (`d1m4`)  
 > **Topic:** Know the whole person before you plan the care  
@@ -369,7 +445,7 @@ Verified in Case Plan Audit & the Claim Set Up Gate (taught on Case Flow Day 1) 
 
 ---
 
-### 1.1.5 The Standard Treatment Map: Phases, Timelines & Course Correction
+### 1.1.6 The Standard Treatment Map: Phases, Timelines & Course Correction
 
 > **Lesson** · Day 1 — Fundamentals, Intake, Claim Set Up & Treatment · Module 1: Fundamentals, Intake, Claim Set Up & Treatment · scored with Case Plan Audit & the Claim Set Up Gate (`d1m4`)  
 > **Topic:** Where he should be on the map, and what you do when he isn't  
@@ -446,7 +522,7 @@ Verified in Case Plan Audit & the Claim Set Up Gate (taught on Case Flow Day 1) 
 
 ---
 
-### 1.1.6 Keeping the Client in Care: Red Flags, Yellow Flags & Motivational Interviewing
+### 1.1.7 Keeping the Client in Care: Red Flags, Yellow Flags & Motivational Interviewing
 
 > **Lesson** · Day 1 — Fundamentals, Intake, Claim Set Up & Treatment · Module 1: Fundamentals, Intake, Claim Set Up & Treatment · scored with Case Plan Audit & the Claim Set Up Gate (`d1m4`)  
 > **Topic:** What you watch for in the records, what you listen for on the phone, and how you keep him in his plan  
@@ -527,7 +603,7 @@ Verified in Case Plan Audit & the Claim Set Up Gate (taught on Case Flow Day 1) 
 
 ---
 
-### 1.1.7 LOR Drafting Mechanics & Three-Carrier Notification
+### 1.1.8 LOR Drafting Mechanics & Three-Carrier Notification
 
 > **Lesson** · Day 1 — Fundamentals, Intake, Claim Set Up & Treatment · Module 1: Fundamentals, Intake, Claim Set Up & Treatment · scored with Coverage Setup Verification Check (`d2m1`)  
 > **Topic:** One template, five letters, and the rules that make each one different  
@@ -604,7 +680,7 @@ Verified in Coverage Setup Verification Check (taught on Case Flow Day 1) and th
 
 ---
 
-### 1.1.8 Affidavits on the File: No Other Insurance, Residency, Records & Service
+### 1.1.9 Affidavits on the File: No Other Insurance, Residency, Records & Service
 
 > **Lesson** · Day 1 — Fundamentals, Intake, Claim Set Up & Treatment · Module 1: Fundamentals, Intake, Claim Set Up & Treatment · scored with Coverage Setup Verification Check (`d2m1`)  
 > **Topic:** Which sworn statements John Doe's file relies on, who swears each one, and where each is used  
@@ -674,7 +750,7 @@ Verified in Coverage Setup Verification Check (taught on Case Flow Day 1) and th
 
 ---
 
-### 1.1.9 Decision First: Lead Every Note to Atty. Thorne with the Decision Needed
+### 1.1.10 Decision First: Lead Every Note to Atty. Thorne with the Decision Needed
 
 > **Lesson** · Day 1 — Fundamentals, Intake, Claim Set Up & Treatment · Module 1: Fundamentals, Intake, Claim Set Up & Treatment (condensed) · scored with Coverage Setup Verification Check (`d2m1`)  
 > **Topic:** Open with the decision or action needed, then the facts  
@@ -746,7 +822,7 @@ Verified in Coverage Setup Verification Check (taught on Case Flow Day 1) and th
 
 ---
 
-### 1.1.10 Property Damage: Does It Touch Our Case?
+### 1.1.11 Property Damage: Does It Touch Our Case?
 
 > **Lesson** · Day 1 — Fundamentals, Intake, Claim Set Up & Treatment · Module 1: Fundamentals, Intake, Claim Set Up & Treatment · scored with Onboarding & Property Damage Check (`d1m3`)  
 > **Topic:** What from the PD side feeds John Doe's injury claim, and what stays on Margaret Doe's  
@@ -817,7 +893,7 @@ Verified in Onboarding & Property Damage Check (taught on Case Flow Day 1) and t
 
 ---
 
-### 1.1.11 LOP Issuance Guidelines, Provider Coordination & PIP Limits
+### 1.1.12 LOP Issuance Guidelines, Provider Coordination & PIP Limits
 
 > **Lesson** · Day 1 — Fundamentals, Intake, Claim Set Up & Treatment · Module 1: Fundamentals, Intake, Claim Set Up & Treatment (condensed) · scored with Treatment Monitoring Review (`d2m2`)  
 > **Topic:** Who pays which bill, and what only counsel may promise  
@@ -891,7 +967,7 @@ Verified in Treatment Monitoring Review (taught on Case Flow Day 2) and that day
 
 ---
 
-### 1.1.12 Explanation of Benefits (EOB) & PIP
+### 1.1.13 Explanation of Benefits (EOB) & PIP
 
 > **Lesson** · Day 1 — Fundamentals, Intake, Claim Set Up & Treatment · Module 1: Fundamentals, Intake, Claim Set Up & Treatment · scored with Treatment Monitoring Review (`d2m2`)  
 > **Topic:** Reading what each payer paid, and what is still owed  
@@ -969,7 +1045,7 @@ Verified in Treatment Monitoring Review (taught on Case Flow Day 2) and that day
 
 ---
 
-### 1.1.13 Letters of Protection & the Case Manager's Part in Provider Referrals
+### 1.1.14 Letters of Protection & the Case Manager's Part in Provider Referrals
 
 > **Lesson** · Day 1 — Fundamentals, Intake, Claim Set Up & Treatment · Module 1: Fundamentals, Intake, Claim Set Up & Treatment (condensed) · scored with Treatment Monitoring Review (`d2m2`)  
 > **Topic:** What an LOP is, when it is used, and how you help John Doe reach care without steering it  
@@ -1037,7 +1113,7 @@ Verified in Treatment Monitoring Review (taught on Case Flow Day 2) and that day
 
 ---
 
-### 1.1.14 Rental & Reimbursement of Costs
+### 1.1.15 Rental & Reimbursement of Costs
 
 > **Lesson** · Day 1 — Fundamentals, Intake, Claim Set Up & Treatment · Module 1: Fundamentals, Intake, Claim Set Up & Treatment (condensed) · scored with Treatment Monitoring Review (`d2m2`)  
 > **Topic:** What treatment costs the client out of pocket, and how each dollar is documented for the demand  
@@ -1103,7 +1179,7 @@ Verified in Treatment Monitoring Review (taught on Case Flow Day 2) and that day
 
 ---
 
-### 1.1.15 The No Contact Protocol — Steps 1 to 3
+### 1.1.16 The No Contact Protocol — Steps 1 to 3
 
 > **Lesson** · Day 1 — Fundamentals, Intake, Claim Set Up & Treatment · Module 1: Fundamentals, Intake, Claim Set Up & Treatment · scored with MIA Escalation Knowledge Check (`d1m2`)  
 > **Topic:** Internal review, escalating contact attempts, team notification  
@@ -1171,7 +1247,7 @@ Verified in MIA Escalation Knowledge Check (taught on Case Flow Day 1) and that 
 
 ---
 
-### 1.1.16 The Action Plan Editor & Attorney Review Routing
+### 1.1.17 The Action Plan Editor & Attorney Review Routing
 
 > **Lesson** · Day 1 — Fundamentals, Intake, Claim Set Up & Treatment · Module 1: Fundamentals, Intake, Claim Set Up & Treatment (condensed) · scored with Case Plan Audit & the Claim Set Up Gate (`d1m4`)  
 > **Topic:** Drafting, routing, and the review loop  
@@ -1241,7 +1317,7 @@ Verified in Case Plan Audit & the Claim Set Up Gate (taught on Case Flow Day 1) 
 
 ---
 
-### 1.1.17 Opening John Doe's File in the CMS
+### 1.1.18 Opening John Doe's File in the CMS
 
 > **Skill Activity** · Day 1 — Fundamentals, Intake, Claim Set Up & Treatment · Module 1: Fundamentals, Intake, Claim Set Up & Treatment · scored with CM Fundamentals Knowledge Check (`d1m1`)  
 > **Topic:** Skill Activity — from raw file to an active matter  
@@ -1250,31 +1326,29 @@ Verified in Case Plan Audit & the Claim Set Up Gate (taught on Case Flow Day 1) 
 
 #### 1 · Visual Layout Description
 
-The CMS 📝 New Intake screen as a large mock-up on the left two-thirds: a Conflict Check panel at the top with a green LOGGED stamp, then the matter fields (DOL, SOL, client position) with two fields outlined in orange where the draft was wrong. On the right, a vertical checklist of the intake documents (intake sheet, supplement, CMS record, retainer, HIPAA, Police Report), each with a filed tick and its CMS category in mono type.
+The CMS 📝 New Intake screen as a large mock-up on the left two-thirds: a Conflict Check panel at the top with a green LOGGED stamp, then the matter fields (DOL, SOL, client position) with two fields outlined in orange where the draft was wrong. On the right, a short vertical checklist of the three source documents (intake sheet, Police Report, signed retainer), each with a filed tick and its CMS category in mono type, and the draft record beneath them marked CHECK, NOT A SOURCE.
 
 #### 2 · Slide Body — the scenario and the task
 
-**Scenario.** 02/09/2026. The raw file from “On the Records” is in: the New Client Intake Sheet, the intake supplement, the signed retainer and claim-specific HIPAA authorization, and the Riverton PD crash report. A colleague keyed a draft intake record into the CMS. Atty. Thorne wants the matter active today.
+**Scenario.** 02/09/2026. The raw file from “On the Records” is in. You work from three documents: the New Client Intake Sheet, the Riverton PD crash report and the signed retainer (John Doe signed the HIPAA authorization with it, the same day). A colleague keyed a draft intake record into the CMS from them. Atty. Thorne wants the matter active today.
 
-**Execution prompt.** Open John Doe's matter in the CMS. Run and document the Conflict Check on every party's full legal name before anything else. Verify the draft intake record field by field against the source documents (date of loss, names and roles, John Doe's position, date of birth, report number) and correct each error with its source, never silently. Docket the SOL (02/06/2028) with reminders, map all six roles, log the retainer and the HIPAA authorization, and file every intake document under its CMS category, named to the firm's convention. Then, at the Insurance checkpoint (CMS → Insurance), enter the three recovery layers the intake shows in their order of operations and class each first- or third-party. Nothing is opened yet, so record each gap as the intake has it (claim not yet opened, limit not yet reported, a policy number to follow), calendar the follow-up for each, guess no limit, mark the projection preliminary and record PIP outside the stack. Route a short note of what you corrected to Atty. Thorne.
+**Execution prompt.** Open John Doe's matter in the CMS. Before anything else, and before 📝 New Intake creates the matter, run the Conflict Check: search every party's full legal name in CaseWorX's Search cases bar, both ways round, read each result, and log it as the file's first Case Note with its date, the names searched, the result and who cleared it. Verify the draft intake record field by field against the three source documents, the intake sheet, the Police Report and the retainer (date of loss, names and roles, John Doe's position, date of birth, report number), and correct each error with its source, never silently. Docket the SOL (02/06/2028) with reminders, map all six roles, log the retainer with its signing date (the HIPAA authorization was signed with it), and file the three documents under their CMS category, named to the firm's convention. The Insurance tab waits for Day 2. Route a short note of what you corrected to Atty. Thorne.
 
 | | |
 |---|---|
-| **Tool / interface** | CMS → 📝 New Intake · Parties Involved · Calendar · Doc Hub · Notes → Case Notes |
-| **Expected output** | An active matter: Conflict Check logged first, every field verified against its source, six roles mapped, SOL docketed, intake documents filed, corrections noted to Atty. Thorne. |
+| **Tool / interface** | CMS → 📝 New Intake · Search cases (run first: the Conflict Check) · Parties Involved · Calendar · Doc Hub · Notes → Case Notes |
+| **Expected output** | An active matter: Conflict Check logged first, every field verified against the three source documents, six roles mapped, SOL docketed, the three documents filed, corrections noted to Atty. Thorne. |
 
 **Verification checkpoints**
 
-- [ ] Conflict Check documented before the matter was created, on full legal names
+- [ ] Conflict Check run and cleared before the matter was created, on full legal names: every party searched in Search cases, then logged as the first Case Note with the date, names, result and who ran it and who cleared it
 - [ ] Date of loss 02/06/2026 confirmed against the Police Report; SOL 02/06/2028 docketed with reminders
 - [ ] John Doe recorded as the front-seat passenger, not the driver
 - [ ] Errors caught and corrected with their source: the position and the date of birth in the draft record, the transposed report number on the intake sheet
 - [ ] All six roles mapped; none left “unknown”
-- [ ] Retainer and HIPAA authorization logged with their signing date (02/09/2026)
-- [ ] Every intake document filed under its CMS category and named to convention
-- [ ] Corrections summarized to Atty. Thorne in Case Notes
-- [ ] Insurance checkpoint (CMS → Insurance, after the six roles and before the note): BI → Host UM → Relative UM in their order of operations, Keystone Mutual, Harbor Point and Cardinal State Mutual; BI third-party, both UM layers first-party
-- [ ] Every Insurance field filled or its gap recorded as it stands on 02/09/2026, not left blank and not guessed: claim “not yet opened (open at set-up)” and limit “not yet reported” on every layer, Keystone's policy number “to follow” (certified Police Report requested), the Relative UM adjuster “No adjuster assigned yet”; a follow-up calendared for each gap; the projection marked preliminary; PIP recorded outside the stack
+- [ ] Retainer logged with its signing date (02/09/2026), the HIPAA authorization noted as signed with it
+- [ ] The three source documents (intake sheet, Police Report, retainer) filed under their CMS category and named to convention
+- [ ] Corrections summarized to Atty. Thorne in a short Case Note
 
 **Best practices & pitfalls**
 
@@ -1291,11 +1365,10 @@ Verified in CM Fundamentals Knowledge Check (taught on Case Flow Day 1) and that
 
 | Channel | Weight | Dimension | What is graded |
 |---|---|---|---|
-| 🤖 AI | **15%** | Conflict Check first | Documented before the matter was created, on full legal names |
+| 🤖 AI | **20%** | Conflict Check first | Every party's full legal name searched before the matter was created; the first Case Note gives the date, the names, the result and who cleared it |
 | 🤖 AI | **20%** | Field verification | Position, date of birth and report number corrected with their sources |
-| 🤖 AI | **15%** | Matter set-up | SOL docketed with reminders, six roles mapped, intake documents filed by category |
-| 🤖 AI | **10%** | Coverage stack | Three layers in their order of operations, each classed first- or third-party, every gap recorded as the intake has it with a follow-up calendared, no limit guessed and the projection preliminary; PIP outside the stack |
-| 🧑‍🏫 Trainer | **25%** | Verification discipline | Checked every field against a document rather than the draft, and can explain why the passenger fact opens two UM layers (understands stacking) |
+| 🤖 AI | **20%** | Matter set-up | SOL docketed with reminders, six roles mapped, the retainer logged with its date, the three source documents filed by category and named to convention |
+| 🧑‍🏫 Trainer | **25%** | Verification discipline | Checked every field against a document rather than the draft, and can explain why the passenger fact matters (it decides which policies the claim reaches, set up on Day 2) |
 | 🧑‍🏫 Trainer | **15%** | Communication | Corrections routed to Atty. Thorne in a short, factual note |
 
 **Composite** = AI × 0.60 + Trainer × 0.40. **UPL is a gate, not a weighting:** giving the client legal advice fails the block's UPL criterion whatever the composite.
@@ -1309,7 +1382,7 @@ Verified in CM Fundamentals Knowledge Check (taught on Case Flow Day 1) and that
 
 ---
 
-### 1.1.18 Backup File Maintenance: the Firm's Folders and Hierarchy
+### 1.1.19 Backup File Maintenance: the Firm's Folders and Hierarchy
 
 > **Skill Activity** · Day 1 — Fundamentals, Intake, Claim Set Up & Treatment · Module 1: Fundamentals, Intake, Claim Set Up & Treatment · scored with CM Fundamentals Knowledge Check (`d1m1`)  
 > **Topic:** Skill Activity — link the drive and build the backup the way the firm keeps it  
@@ -1373,7 +1446,7 @@ Verified in CM Fundamentals Knowledge Check (taught on Case Flow Day 1) and that
 
 ---
 
-### 1.1.19 Voicemails & Recorded Statements: the Action Plan and Direction Packet
+### 1.1.20 Voicemails & Recorded Statements: the Action Plan and Direction Packet
 
 > **Skill Activity** · Day 1 — Fundamentals, Intake, Claim Set Up & Treatment · Module 1: Fundamentals, Intake, Claim Set Up & Treatment · scored with Onboarding & Property Damage Check (`d1m3`)  
 > **Topic:** Skill Activity 1 — work the voicemail, then send what the client gets on day one  
@@ -1438,7 +1511,7 @@ Verified in Onboarding & Property Damage Check (taught on Case Flow Day 1) and t
 
 ---
 
-### 1.1.20 Generating Formal LORs to BI, Host UM, and Relative UM Carriers
+### 1.1.21 Generating Formal LORs to BI, Host UM, and Relative UM Carriers
 
 > **Skill Activity** · Day 1 — Fundamentals, Intake, Claim Set Up & Treatment · Module 1: Fundamentals, Intake, Claim Set Up & Treatment · scored with Coverage Setup Verification Check (`d2m1`)  
 > **Topic:** Skill Activity 1 — five letters, each one right  
@@ -1453,7 +1526,7 @@ A letter-assembly workbench. Centre: the firm-letterhead LOR template as a white
 
 **Scenario.** File date 02/17/2026. Claims were opened by phone 02/16–02/17/2026: Keystone Mutual BI KM-26-440871 (Dana Whitfield) and PD (Leah Moran; PD liability accepted today), Harbor Point HP-26-7741 (Marcus Bell; Host UM and PIP), Cardinal State Mutual CS-26-20355 (no adjuster assigned). Each carrier's preferred delivery method is in Case Notes. John Doe has not started treatment.
 
-**Execution prompt.** First complete CMS → Insurance from the 02/16–02/17 claim calls: the claim number and adjuster on every layer, each limit as its set-up call gave it, with that call as its source, and the projection still preliminary. Then generate John Doe's letter set on the firm template: LORs to Keystone (BI, with the PD carve-out), Harbor Point (Host UM and PIP) and Cardinal State (Relative UM), and notices to Bluewater and Peach State Health Plan. Give each the right Attn line, insured, claim, policy or member number and date of loss, and the requests for limits, Declaration Pages, additional coverage and preservation. Route the set to Atty. Thorne for signature, send each by its preferred method, and calendar the acknowledgement checks. As each carrier's written answer arrives, record that layer's verification status in CMS → Insurance with the document and date that confirm it. Graded judgment: what Keystone's letter leaves out, and why no UM letter asks for payment.
+**Execution prompt.** Take each claim number, adjuster and insured from the 02/16–02/17 claim calls in Case Notes (the Insurance tab itself is set up on Day 2). Generate John Doe's letter set on the firm template: LORs to Keystone (BI, with the PD carve-out), Harbor Point (Host UM and PIP) and Cardinal State (Relative UM), and notices to Bluewater and Peach State Health Plan. Give each the right Attn line, insured, claim, policy or member number and date of loss, and the requests for limits, Declaration Pages, additional coverage and preservation. Route the set to Atty. Thorne for signature, send each by its preferred method, and calendar the acknowledgement checks. As each carrier's written answer arrives, log it in Case Notes with the document and its date (Day 2 enters it in CMS → Insurance). Graded judgment: what Keystone's letter leaves out, and why no UM letter asks for payment.
 
 | | |
 |---|---|
@@ -1462,7 +1535,6 @@ A letter-assembly workbench. Centre: the firm-letterhead LOR template as a white
 
 **Verification checkpoints**
 
-- [ ] Insurance completed first from the 02/16–02/17 claim calls: KM-26-440871, HP-26-7741 and CS-26-20355 on their layers; $10,000 / $20,000 / $10,000, total $40,000, each limit sourced to its set-up call; the projection still preliminary
 - [ ] Five letters: LORs to Keystone, Harbor Point and Cardinal State; notices to Bluewater and Peach State
 - [ ] Attn lines: Dana Whitfield (KM-26-440871), Marcus Bell (HP-26-7741), and “Attn: Claims Department” for Cardinal State (CS-26-20355), not a guessed name
 - [ ] Insured named correctly on each: Robert Smith, Kevin Alvarez, Margaret Doe; Margaret Doe on Bluewater too
@@ -1474,7 +1546,7 @@ A letter-assembly workbench. Centre: the firm-letterhead LOR template as a white
 - [ ] Bluewater notice requests the Declaration Page and the signed UM rejection form (03/14/2024), and records the collision option ($500 deductible) for the Civic
 - [ ] Same day: a written preservation request to Margaret Doe, the camera's owner, for the doorbell-camera video from 2214 Maple Hollow Rd (John Doe was asked at intake, 02/09)
 - [ ] All five routed for Atty. Thorne's signature and sent 02/17/2026 by preferred method; acknowledgement due by 02/19/2026, follow-up calendared for 02/20/2026 if none
-- [ ] Verification status recorded in CMS → Insurance as each written answer arrives, with its document and date: Host UM confirmed by Harbor Point's 03/02/2026 letter, Relative UM coverage by Cardinal State's 03/09/2026 letter, BI preliminary until Keystone's Declaration Page of 03/20/2026; no layer marked confirmed without its document
+- [ ] Each written answer logged in Case Notes as it arrives, with its document and date: Harbor Point's 03/02/2026 letter, Cardinal State's 03/09/2026 letter, Keystone's Declaration Page of 03/20/2026; no layer called confirmed without its document (Day 2 enters them in CMS → Insurance)
 
 **Best practices & pitfalls**
 
@@ -1491,7 +1563,7 @@ Verified in Coverage Setup Verification Check (taught on Case Flow Day 1) and th
 
 | Channel | Weight | Dimension | What is graded |
 |---|---|---|---|
-| 🤖 AI | **10%** | Stack and verification | Insurance completed from the claim calls, each limit sourced and preliminary; each layer marked confirmed only with its document and date |
+| 🤖 AI | **10%** | Replies logged | Claim numbers and adjusters taken from the claim-call log; each carrier's written answer logged with its document and date, no layer called confirmed without it (the Insurance tab is set up on Day 2) |
 | 🤖 AI | **10%** | Letter set complete | Five letters: three LORs and two notices |
 | 🤖 AI | **20%** | Addressing and identifiers | Attn lines, insureds, claim, policy and member numbers and DOL all correct |
 | 🤖 AI | **10%** | Requests and carve-out | Limits, additional coverage, Declaration Pages and preservation (including EDR data) requested; PD carve-out with 5 business days from the letter date to inspect, in Keystone's letter only |
@@ -1510,7 +1582,7 @@ Verified in Coverage Setup Verification Check (taught on Case Flow Day 1) and th
 
 ---
 
-### 1.1.21 Transmitting LOPs to Medical Providers
+### 1.1.22 Transmitting LOPs to Medical Providers
 
 > **Skill Activity** · Day 1 — Fundamentals, Intake, Claim Set Up & Treatment · Module 1: Fundamentals, Intake, Claim Set Up & Treatment · scored with Treatment Monitoring Review (`d2m2`)  
 > **Topic:** Skill Activity 1 — one LOP issued, one declined  
@@ -1583,7 +1655,7 @@ Verified in Treatment Monitoring Review (taught on Case Flow Day 2) and that day
 
 ---
 
-### 1.1.22 The Near-Drop: Re-engaging John Doe through A-C-T and the No Contact Protocol
+### 1.1.23 The Near-Drop: Re-engaging John Doe through A-C-T and the No Contact Protocol
 
 > **Skill Activity** · Day 1 — Fundamentals, Intake, Claim Set Up & Treatment · Module 1: Fundamentals, Intake, Claim Set Up & Treatment · scored with Treatment Monitoring Review (`d2m2`)  
 > **Topic:** Skill Activity 2 — the silent client and the trauma-informed interview, 04/08–04/21/2026  
@@ -1665,7 +1737,7 @@ Verified in Treatment Monitoring Review (taught on Case Flow Day 2) and that day
 
 ---
 
-### 1.1.23 Live Case Plan Draft — John Doe VS Robert Smith
+### 1.1.24 Live Case Plan Draft — John Doe VS Robert Smith
 
 > **Skill Activity** · Day 1 — Fundamentals, Intake, Claim Set Up & Treatment · Module 1: Fundamentals, Intake, Claim Set Up & Treatment · scored with Case Plan Audit & the Claim Set Up Gate (`d1m4`)  
 > **Topic:** Skill Activity 2 — the full plan, routed for review  
@@ -1735,7 +1807,7 @@ Verified in Case Plan Audit & the Claim Set Up Gate (taught on Case Flow Day 1) 
 
 ---
 
-### 1.1.24 CM Fundamentals Knowledge Check
+### 1.1.25 CM Fundamentals Knowledge Check
 
 > **Knowledge Check** · Day 1 — Fundamentals, Intake, Claim Set Up & Treatment · Module 1: Fundamentals, Intake, Claim Set Up & Treatment · scored with CM Fundamentals Knowledge Check (`d1m1`)  
 > **Topic:** Knowledge Check + Case Manager Self-Summary & Skill Scale  
@@ -1794,7 +1866,7 @@ Split layout. Upper half: the knowledge-check panel on the warm cream card with 
    *Value, merits and strategy are Atty. Thorne's decisions. Your job is to log the question and route it to him the same day.*
 5. You are opening John Doe's matter in the CMS. What do you do first?  
    Docket the SOL date on the calendar · Create the matter with the client's details · **✓ Run the Conflict Check on every party's full legal name** · Call Keystone Mutual about the claim  
-   *Nothing moves until the Conflict Check is done and documented, using every party's full legal name. Creating the matter and docketing the SOL come after it.*
+   *The Conflict Check comes first: John Doe, Robert Smith, Kevin Alvarez and Margaret Doe, each by full legal name, searched both ways round in CaseWorX's Search cases bar, and the carriers by hand. Only once every name is clear does 📝 New Intake create the matter. Then log it as the file's first Case Note: the date it was run, every name searched, the result for each, and who ran it and who cleared it. The SOL is docketed after.*
 6. Who makes the legal judgments on John Doe's file: value, merits, strategy and settlement authority?  
    The Case Manager · **✓ Atty. Elijah Thorne** · The intake team · Keystone Mutual's adjuster  
    *You own how the file moves: deadlines, documents, carriers, providers and updates. Every legal judgment belongs to Atty. Thorne.*
@@ -1826,7 +1898,7 @@ Split layout. Upper half: the knowledge-check panel on the warm cream card with 
 |---|---|---|---|
 | 🤖 AI | **20%** | Stages and role | Seven stages in order; what the Case Manager owns at opening stated correctly |
 | 🤖 AI | **15%** | UPL routing | The value question goes to Atty. Thorne the same day and is logged; nothing on worth is said to the client |
-| 🤖 AI | **15%** | Opening sequence | The Conflict Check comes first, on every party's full legal name, documented before the matter is created |
+| 🤖 AI | **15%** | Opening sequence | The Conflict Check comes first, on every party's full legal name, run and cleared before the matter is created, then logged as the file's first Case Note |
 | 🤖 AI | **10%** | Completeness | Every question answered substantively |
 | 🧑‍🏫 Trainer | **15%** | Strategic articulation | The stated next action is the right one and the reasoning holds |
 | 🧑‍🏫 Trainer | **10%** | Self-Summary quality | Honest and specific, not a restatement of the slide |
@@ -1837,14 +1909,14 @@ Split layout. Upper half: the knowledge-check panel on the warm cream card with 
 
 #### 5 · Speaker Notes
 
-- Question 3 is the keystone. A trainee who would create the matter before the Conflict Check has the order wrong; re-teach it before Day 2.
+- Question 3 is the keystone. The right order: every party's full legal name searched and cleared, then 📝 New Intake, then the check logged as the first Case Note. A trainee who would create the matter before the Conflict Check has the order wrong; re-teach it from The Conflict Check lesson and its walkthrough before Day 2.
 - Question 2 tests the UPL line on day one: the right answer routes the value question to Atty. Thorne and logs it, and says nothing about worth.
 - Compare each self-rating with the score. A 5 on a block scored at 60 is a coaching conversation, and so is a 2 on a block they aced.
 - UPL is a gate: a strong score does not survive an ethics breach.
 
 ---
 
-### 1.1.25 Coverage Setup Verification Check
+### 1.1.26 Coverage Setup Verification Check
 
 > **Knowledge Check** · Day 1 — Fundamentals, Intake, Claim Set Up & Treatment · Module 1: Fundamentals, Intake, Claim Set Up & Treatment · scored with Coverage Setup Verification Check (`d2m1`)  
 > **Topic:** Knowledge Check + Case Manager Self-Summary & Skill Scale  
@@ -1967,7 +2039,7 @@ The standard knowledge-check split: the cream question panel with orange-numbere
 
 ---
 
-### 1.1.26 Onboarding & Property Damage Check
+### 1.1.27 Onboarding & Property Damage Check
 
 > **Knowledge Check** · Day 1 — Fundamentals, Intake, Claim Set Up & Treatment · Module 1: Fundamentals, Intake, Claim Set Up & Treatment · scored with Onboarding & Property Damage Check (`d1m3`)  
 > **Topic:** Knowledge Check + Case Manager Self-Summary & Skill Scale  
@@ -2065,7 +2137,7 @@ The standard knowledge-check split (cream question panel, navy Self-Summary card
 
 ---
 
-### 1.1.27 MIA Escalation Knowledge Check
+### 1.1.28 MIA Escalation Knowledge Check
 
 > **Knowledge Check** · Day 1 — Fundamentals, Intake, Claim Set Up & Treatment · Module 1: Fundamentals, Intake, Claim Set Up & Treatment · scored with MIA Escalation Knowledge Check (`d1m2`)  
 > **Topic:** Knowledge Check + Case Manager Self-Summary & Skill Scale  
@@ -2147,7 +2219,7 @@ The standard knowledge-check split: cream question panel above, navy CM Self-Sum
 
 ---
 
-### 1.1.28 Case Plan Audit & the Claim Set Up Gate
+### 1.1.29 Case Plan Audit & the Claim Set Up Gate
 
 > **Knowledge Check** · Day 1 — Fundamentals, Intake, Claim Set Up & Treatment · Module 1: Fundamentals, Intake, Claim Set Up & Treatment · scored with Case Plan Audit & the Claim Set Up Gate (`d1m4`)  
 > **Topic:** Knowledge Check + Case Manager Self-Summary & Skill Scale  

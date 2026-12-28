@@ -1361,65 +1361,71 @@ window.CM_DAY_VIDEOS = {
    {
     "t": 2275.4,
     "page": null,
-    "lesson": "d2m1-l1",
-    "title": "1.7 LOR Drafting Mechanics & Three-Carrier Notification"
+    "lesson": "d1m1-cc",
+    "title": "1.3 The Conflict Check: Whose Names, What Order, What a Hit Means"
    },
    {
-    "t": 2356.8,
+    "t": 2351.7,
+    "page": null,
+    "lesson": "d2m1-l1",
+    "title": "1.8 LOR Drafting Mechanics & Three-Carrier Notification"
+   },
+   {
+    "t": 2433,
     "page": null,
     "lesson": "d2m1-afd",
-    "title": "1.8 Affidavits on the File: No Other Insurance, Residency, Records & Service"
+    "title": "1.9 Affidavits on the File: No Other Insurance, Residency, Records & Service"
    },
    {
-    "t": 2436.6,
+    "t": 2512.9,
     "page": null,
     "lesson": "d2m1-first",
-    "title": "1.9 Decision First: Lead Every Note to Atty. Thorne with the Decision Needed"
+    "title": "1.10 Decision First: Lead Every Note to Atty. Thorne with the Decision Needed"
    },
    {
-    "t": 2510.9,
+    "t": 2587.2,
     "page": null,
     "lesson": "d1m3-l2",
-    "title": "1.10 Property Damage: Does It Touch Our Case?"
+    "title": "1.11 Property Damage: Does It Touch Our Case?"
    },
    {
-    "t": 2590.9,
+    "t": 2667.2,
     "page": null,
     "lesson": "d2m2-l1",
-    "title": "1.11 LOP Issuance Guidelines, Provider Coordination & PIP Limits"
+    "title": "1.12 LOP Issuance Guidelines, Provider Coordination & PIP Limits"
    },
    {
-    "t": 2672.3,
+    "t": 2748.5,
     "page": null,
     "lesson": "d2m2-eob",
-    "title": "1.12 Explanation of Benefits (EOB) & PIP"
+    "title": "1.13 Explanation of Benefits (EOB) & PIP"
    },
    {
-    "t": 2755.6,
+    "t": 2831.8,
     "page": null,
     "lesson": "d2m2-lop",
-    "title": "1.13 Letters of Protection & the Case Manager's Part in Provider Referrals"
+    "title": "1.14 Letters of Protection & the Case Manager's Part in Provider Referrals"
    },
    {
-    "t": 2835.1,
+    "t": 2911.3,
     "page": null,
     "lesson": "d2m2-cost",
-    "title": "1.14 Rental & Reimbursement of Costs"
+    "title": "1.15 Rental & Reimbursement of Costs"
    },
    {
-    "t": 2910.5,
+    "t": 2986.7,
     "page": null,
     "lesson": "d1m2-l1",
-    "title": "1.15 The No Contact Protocol — Steps 1 to 3"
+    "title": "1.16 The No Contact Protocol — Steps 1 to 3"
    },
    {
-    "t": 2992.2,
+    "t": 3068.4,
     "page": null,
     "lesson": "d1m4-l2",
-    "title": "1.16 The Action Plan Editor & Attorney Review Routing"
+    "title": "1.17 The Action Plan Editor & Attorney Review Routing"
    },
    {
-    "t": 3066.8,
+    "t": 3143,
     "page": 50,
     "title": "Thank You!"
    }

@@ -36,21 +36,20 @@
     "image": "data-entry",
     "situation": "02/09/2026. John Doe's raw file is in, and a colleague has keyed **a draft intake record** into the CMS. Atty. Thorne wants the matter **active today**.",
     "steps": [
-      "Open 🗂 LSH CaseWorX and go to New Case. Before you do anything else, run the **Conflict Check** on every party's full legal name and record the result.",
-      "Compare the draft record, **field by field**, with the intake documents and the Police Report: date of loss, names and roles, where John Doe sat, date of birth, report number.",
+      "In 🗂 LSH CaseWorX, before 📝 New Intake, search every party's full legal name in Search cases, then log the **Conflict Check** as the first Case Note.",
+      "Compare the draft record, **field by field**, with the intake sheet, the Police Report and the retainer: date of loss, names and roles, where John Doe sat, date of birth, report number.",
       "Fix every mistake you find, and in CMS → Notes → Case Notes, name the document that shows the right answer. **Never change a field silently.**",
-      "On the CMS Calendar, enter the SOL deadline, **02/06/2028**, with reminders. Under Parties Involved, list all six people with their roles, then log the retainer and HIPAA authorization.",
-      "In CMS → Insurance, enter the three layers in order. Record anything not known yet as a gap with a calendared follow-up, mark the projection preliminary, and **never guess a limit**.",
-      "In CMS → Doc Hub, file each intake document under its category, named the firm's way. Then, in Case Notes, tell Atty. Thorne **what you corrected**."
+      "On the CMS Calendar, enter the SOL deadline, **02/06/2028**, with reminders. Under Parties Involved, list all six people with their roles, then log the retainer's signing date.",
+      "In CMS → Doc Hub, file the three documents under their category, named the firm's way. Then, in Case Notes, tell Atty. Thorne **what you corrected**."
     ],
     "deliver": "An active matter, **every field verified**, corrections noted to Atty. Thorne",
     "purpose": "A file opened wrong stays wrong: **every later step** trusts this record",
     "principle": "The signed source document wins; **the draft is only a lead**",
     "checks": [
-      "Conflict Check logged **before the matter existed**",
+      "Conflict Check cleared **before the matter existed**",
       "Position, date of birth and **report number** corrected, with sources",
       "SOL docketed; **six roles** mapped; documents filed",
-      "Insurance: each layer **in order, every gap recorded**, nothing guessed",
+      "The three documents **filed and named** to convention",
       "Correction note **routed to Atty. Thorne**"
     ],
     "dos": [
@@ -130,6 +129,33 @@
       "see": "The SOL counted from **the intake date, 02/09/2026**",
       "costs": "It dockets 02/09/2028: three days past the limit",
       "do": "Recount from the DOL on RS07; **docket all three dates** in CMS → Calendar",
+      "owner": "Case Manager"
+    }
+  },
+  "d1m1-cc": {
+    "image": "checklist-qa",
+    "hook": "The firm can't act against its own client: **clear every name first**.",
+    "points": [
+      "Search **every party's full legal name**, both ways round",
+      "Run it **before the matter exists**; everything else waits",
+      "No files match is clear; **every doubt** goes to Atty. Thorne",
+      "Log **date, names, result and who cleared it** in Case Notes"
+    ],
+    "upl": "Whether a match **bars the case** is Atty. Thorne's call",
+    "dos": [
+      "Take every name **from the papers**",
+      "Search each name **both ways round**",
+      "Write the result **for every name**"
+    ],
+    "donts": [
+      "Creating the matter, **then running the check**",
+      "Searching **a first or last name alone**",
+      "**Deciding a possible match** yourself"
+    ],
+    "redFlag": {
+      "see": "The matter created **before the Conflict Check** is cleared",
+      "costs": "Confidential facts taken in before the firm knows it can act",
+      "do": "Stop: search every name now and **tell Atty. Thorne today**",
       "owner": "Case Manager"
     }
   },

@@ -92,9 +92,8 @@
     "situation": "Assuming claims are open with Keystone (BI and PD), Harbor Point (Host UM, PIP) and Cardinal State (no adjuster assigned yet), **five letters** must go out today, 02/17/2026.",
     "side": true,
     "steps": [
-      "In CMS → Insurance, fill in each layer's claim number, adjuster and limit from the claim calls, noting **where each limit came from**. Keep the projection marked preliminary.",
       "In CMS → Doc Hub → Others, draft three letters of representation, to Keystone, Harbor Point and Cardinal State, and **two notices**, to Bluewater and Peach State.",
-      "After Atty. Thorne signs, send each one by the carrier's preferred method and calendar a check that it arrived. As replies come in, update **each layer's status** in CMS → Insurance."
+      "After Atty. Thorne signs, send each one by the carrier's preferred method and calendar a check that it arrived. As replies come in, log **each one, with its date**, in Case Notes."
     ],
     "deliver": "Five letters **signed, sent and logged**, each correctly addressed, follow-ups calendared",
     "purpose": "One wrong letter risks **the UM coverage** or hands Keystone his private details",
@@ -665,6 +664,7 @@
     "situation": "Assuming Atty. Thorne has decided on a **time-limited BI demand**, to be served 07/20/2026, you now record **each decision he made** and turn each into a task.",
     "side": true,
     "steps": [
+      "First, in CMS → Insurance, set up the three layers in order, **BI, Host UM, Relative UM**, each with its carrier, claim number, limit and verification date; PIP outside.",
       "In CMS → Notes → Case Notes, record each decision from the session, the date it was made, and that **Atty. Thorne made it**, in his words where he gave a reason.",
       "In CMS → Tasks, add one task for each decision, with an owner and a date. **Propose no demand amount**; that is Atty. Thorne's call."
     ],
@@ -672,6 +672,7 @@
     "purpose": "The demand follows this session: **an unrecorded decision** leaves the file adrift",
     "principle": "**Operations are yours to recommend**; every legal decision is Atty. Thorne's",
     "checks": [
+      "CMS → Insurance: **three layers in order**, each verified; PIP outside",
       "Decision recorded: **time-limited BI demand**, 07/20/2026",
       "UM plan: **no UM demand** before the BI tender",
       "**No demand figure proposed**"

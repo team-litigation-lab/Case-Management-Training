@@ -51,7 +51,7 @@ window.CM_CF_SCRIPTS = {
    "say": "• The intake workflow in five steps, as on John Doe's file\n• The raw file arrives from On the Records; check date of loss, parties and signatures against the Police Report\n• Run the Conflict Check on every full legal name and log its date and result\n• Complete intake moves to acceptance; uncertain eligibility goes to Atty. Thorne\n• Then the file is created and logged: roles mapped, statute of limitations docketed, documents named\n• This phase decides whether the case moves forward or is declined"
   },
   "rules": {
-   "say": "• Gatekeeper: the raw file comes from On the Records; incomplete intake goes back\n• Conflict Check first, in CMS 📝 New Intake: Robert Smith, host driver, resident relative; record date and result\n• SOL docket: date of loss 02/06/2026 matches the Police Report; two years gives 02/06/2028, a Sunday, so the hard date is Friday 02/04/2028\n• Filing cutoff 90 days earlier: Saturday 11/06/2027 moves back to Friday 11/05/2027; all four dates on the Calendar, day one\n• Check story, parties and signatures; never quietly fix a mismatch; all six roles in Parties, seating position, emergency contact\n• Retainer and HIPAA authorization logged in Documents, firm naming; insurance from the Dec Page; never case value"
+   "say": "• Gatekeeper: the raw file comes from On the Records; incomplete intake goes back\n• Conflict Check first, in Search cases before 📝 New Intake: every party; log date, names, result\n• SOL docket: date of loss 02/06/2026 matches the Police Report; two years gives 02/06/2028, a Sunday, so the hard date is Friday 02/04/2028\n• Filing cutoff 90 days earlier: Saturday 11/06/2027 moves back to Friday 11/05/2027; all four dates on the Calendar, day one\n• Check story, parties and signatures; never quietly fix a mismatch; all six roles in Parties, seating position, emergency contact\n• Retainer and HIPAA authorization logged in Documents, firm naming; insurance from the Dec Page; never case value"
   },
   "model": {
    "say": "• Raw intake passes three gates, verify, map, structure, into a clean CMS matter card with six roles\n• A driver in his own car may only reach his own policy\n• A passenger can reach the host car's coverage too, sometimes a relative's\n• Same crash, but available money can be four times larger, decided by one field\n• Confirm John Doe's position from the Police Report and record it"
@@ -61,15 +61,35 @@ window.CM_CF_SCRIPTS = {
    "ask": "Why must the Conflict Check happen before the file is created?"
   }
  },
+ "d1m1-cc": {
+  "theory": {
+   "say": "• The Conflict Check: a search of the firm's own files for every person and company on a claim\n• Why first: the firm can't act against a current or former client, and confidences come in fast\n• A conflict found after John Doe confides can force the firm off his case\n• Whose names: client John Doe, at-fault driver Robert Smith, host driver Kevin Alvarez, resident relative Margaret Doe\n• Plus the carriers: Keystone Mutual, Harbor Point, Cardinal State Mutual; full legal names, from the intake sheet and Police Report"
+  },
+  "frame": {
+   "say": "• Clear: Search cases answers No files match, for the full name both ways round\n• Not a match: a partial name brings up someone else; Robert alone shows Robert Chen and Robert Lee\n• Rule each one out by full name and date of birth, and write it down\n• Hit: a client, someone on the other side of a firm file, or a related matter; unsure counts as a hit\n• Hit or doubt: stop, open nothing, escalate to Atty. Thorne; a ⚖ panel after the save is escalated the same way"
+  },
+  "rules": {
+   "say": "• Order: names, search, read, log, then 📝 New Intake creates the matter; retainer, parties and SOL wait\n• Search bar: Search cases, top of the CaseWorX workspace; type John Doe, then Doe, John, one name at a time\n• On John Doe's file all four people come back No files match: clear\n• Keystone Mutual, Harbor Point: only insurers on other files, so clear (a hit only if the firm acts for one); Cardinal State Mutual: none\n• Red flag: matter created before the check is cleared; stop, search every name now, tell Atty. Thorne today\n• Whether a match bars the case is Atty. Thorne's call, never yours",
+   "ask": "Searching Doe alone brings up Jane Doe and James Doe. Is either a hit, and what do you do?",
+   "narration": "This lesson is about the Conflict Check, and the principle is simple: a law firm cannot act against its own client, current or former. So before it takes a case, it searches its own files for every person and company on the claim.\n\nWhy first? Once a new client has told the firm his story, the firm holds his confidences, and a conflict found then can force it off the case. So the check runs before the matter exists, and everything else waits on it.\n\nWhose names? The client, the other side, and everyone whose policy the claim reaches, plus their insurers: each full legal name from the papers, searched both ways round.\n\nThen read the result. No files match is clear. A partial name that brings up someone else is not a match: rule it out and write it down.\n\nA party who is a client, or on the other side of a firm file, is a hit, and so is a doubt. Stop, open nothing, and escalate it to the attorney that day.\n\nLast, the record: the file's first Case Note, with the date, every name, each result and who cleared it.\n\nOn the practice file, John Doe, Robert Smith, Kevin Alvarez and Margaret Doe all come back clear. Whether a match bars a case is always the attorney's call."
+  },
+  "model": {
+   "say": "• The model: John Doe's check, name by name, as CaseWorX answers it\n• The four people, each searched both ways round: No files match, clear\n• The carriers: Keystone Mutual and Harbor Point only insurers on other files: clear; Cardinal State Mutual, no files\n• The Case Note, first on the file: 02/09/2026, before the matter opened at 1:12 p.m.; every name; the result; run and cleared by you\n• After 💾 Save Intake no ⚖ Possible conflict of interest panel shows: the second net agrees"
+  },
+  "dodont": {
+   "say": "• Do: take every name from the intake sheet and the Police Report\n• Do: search each both ways round, as the Police Report writes it: SMITH, Robert\n• Do: write the result for every name, a clear one too\n• Don't: create the matter, then run the check\n• Don't: search a first or last name alone, or decide a possible match yourself",
+   "ask": "Why is John Doe's own name on the list?"
+  }
+ },
  "d1m1-open": {
   "task": {
-   "say": "• Start the matter in New Case; run and record the Conflict Check on every party's full legal name first\n• Check the draft field by field against the documents: date of loss, names, roles, position, date of birth, report number\n• Fix each error and note its source; never fix silently\n• Calendar the 02/06/2028 deadline with reminders; map six roles; log retainer and HIPAA; file documents named the firm's way\n• Insurance: each layer in order, first- or third-party, every gap recorded with a follow-up, no limit guessed, PIP outside the stack\n• Send Atty. Thorne a correction note in Case Notes"
+   "say": "• Conflict Check first: Search cases on every party's full legal name before 📝 New Intake; log it as the first Case Note\n• Check the draft field by field against the three documents: date of loss, names, roles, position, date of birth, report number\n• Fix each error and note its source; never fix silently\n• Three documents only: intake sheet, Police Report, retainer (HIPAA signed with it)\n• Calendar the 02/06/2028 deadline with reminders; map six roles; log the retainer's date; file the three documents named the firm's way\n• Send Atty. Thorne a correction note in Case Notes"
   },
   "case": {
    "say": "• 02/09/2026: email from On the Records; new client John Doe, front-seat passenger, collision 02/06/2026 at Maple Hollow Rd and Birch Ave\n• Attached: New Client Intake Sheet, intake supplement, retainer, signed HIPAA authorization, Riverton PD crash report\n• A colleague's draft intake record is already in the CMS, and it has mistakes\n• Atty. Thorne wants the matter active today"
   },
   "check": {
-   "say": "• Conflict Check done before the matter existed, on full legal names\n• Date of loss 02/06/2026 confirmed against the Police Report; deadline 02/06/2028 calendared with reminders\n• Position corrected to front-seat passenger; date of birth and swapped report number fixed, each with its source\n• Six roles mapped; retainer and HIPAA logged with signing date 02/09/2026; documents named before filing",
+   "say": "• Conflict Check done before the matter existed, on full legal names\n• Date of loss 02/06/2026 confirmed against the Police Report; deadline 02/06/2028 calendared with reminders\n• Position corrected to front-seat passenger; date of birth and swapped report number fixed, each with its source\n• Six roles mapped; retainer logged with signing date 02/09/2026, HIPAA signed with it; the three documents named before filing",
    "ask": "Where in Case Notes would Atty. Thorne see why the date of birth changed?"
   }
  },
@@ -372,7 +392,7 @@ window.CM_CF_SCRIPTS = {
  },
  "d2m1-a1": {
   "task": {
-   "say": "• Skill activity, a few minutes: three steps, one entry logged; the assumption it starts from is on the next slide\n• Step 1: In CMS › Insurance, fill in each layer's claim number, adjuster and limit, noting where each limit came from. Keep limits preliminary\n• Step 2: In CMS › Doc Hub › Others, draft three letters of representation and two notices, one for each carrier\n• Each with its Attn line, insured, claim number and date of loss, asking for limits and Declaration Pages\n• Step 3: After Atty. Thorne signs, send each one, calendar a check that it arrived, and update each layer's status as replies come in"
+   "say": "• Skill activity, a few minutes: two steps, one entry logged; the assumption it starts from is on the next slide\n• Step 1: In CMS › Doc Hub › Others, draft three letters of representation and two notices, one for each carrier\n• Each with its Attn line, insured, claim number (from the claim-call log) and date of loss, asking for limits and Declaration Pages\n• Step 2: After Atty. Thorne signs, send each one, calendar a check that it arrived, and log each reply with its date in Case Notes"
   },
   "case": {
    "say": "• Assuming claims are open with Keystone (BI and PD), Harbor Point (Host UM, PIP) and Cardinal State, no adjuster assigned\n• Five letters must go out on 02/17/2026\n• Everything before that is taken as done: nobody rebuilds the file to get here\n• What they hand in: five letters signed, sent and logged, follow-ups calendared"
@@ -751,13 +771,13 @@ window.CM_CF_SCRIPTS = {
  },
  "d2m4-a2": {
   "task": {
-   "say": "• Skill activity, a few minutes: two steps, one entry logged; the assumption it starts from is on the next slide\n• Step 1: In CMS › Notes › Case Notes, write down each decision, the date it was made, and that Atty. Thorne made it\n• Step 2: In CMS › Tasks, add one task with an owner for each decision. Do not suggest any demand amount"
+   "say": "• Skill activity, a few minutes: three steps; the assumption it starts from is on the next slide\n• Step 1: First, in CMS › Insurance, set up BI, Host UM, Relative UM in order, each verified; PIP outside (moved from Day 1)\n• Step 2: In CMS › Notes › Case Notes, write down each decision, the date it was made, and that Atty. Thorne made it\n• Step 3: In CMS › Tasks, add one task with an owner for each decision. Do not suggest any demand amount"
   },
   "case": {
    "say": "• Assuming Atty. Thorne has decided on a time-limited BI demand, served 07/20/2026, his strategy decisions now need recording on the file\n• Everything before that is taken as done: nobody rebuilds the file to get here\n• What they hand in: a dated decision record, attributed to Atty. Thorne, tasked"
   },
   "check": {
-   "say": "• Submit: they submit the entry they logged; graded on the two steps under the assumption, not on work the exercise didn't ask for\n• It looks for: Decision recorded: time-limited BI demand, 07/20/2026; UM plan: no UM demand before the BI tender; No demand figure proposed\n• The one thing to watch for: Apologizing for the gap instead of explaining it"
+   "say": "• Submit: they submit the entry they logged; graded on the three steps under the assumption, not on work the exercise didn't ask for\n• It looks for: the three layers in order in CMS › Insurance\n• Decision recorded: time-limited BI demand, 07/20/2026; UM plan: no UM demand before the BI tender; No demand figure proposed\n• The one thing to watch for: Apologizing for the gap instead of explaining it"
   }
  },
  "d2m4-kc": {
