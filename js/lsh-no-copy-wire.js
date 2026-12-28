@@ -7,9 +7,6 @@
    • Read again after every render() (sign-in, sign-out, the admin log-in all render), and once a second besides, so
      a change that doesn't render is caught too. Pages without the course's state (case-doc.html, net-sheet.html) read
      the same session from this device's storage (lsh_trainee-id, lsh_trainee-name, lsh_admin_token).
-   • The course's own drag-and-drop exercises (the calendar, the email simulator, the intake and matching cards: an
-     element marked draggable="true") still drag for a trainee: lsh-no-copy.js turns dragging off outside form fields,
-     so this keeps it from cancelling a drag that starts on one of those. Dragging lesson text or pictures stays off.
    window.cmNoCopyWire: {roleNow(), sync()} (the checks read it). */
 (function(){
 "use strict";
@@ -40,11 +37,6 @@ if(typeof window.render === "function"){
   const _render = window.render;
   window.render = function(){ const r = _render.apply(this, arguments); try{ sync(); }catch(e){} return r; };
 }
-// the course's own draggable cards keep dragging: the no-copy listener's preventDefault is a no-op for this one event
-window.addEventListener("dragstart", e => {
-  const t = e.target;
-  if(lshNoCopy.active && t && t.closest && t.closest('[draggable="true"]')) e.preventDefault = function(){};
-}, true);
 window.addEventListener("storage", () => { try{ sync(); }catch(e){} });
 setInterval(() => { try{ sync(); }catch(e){} }, 1000);
 sync();

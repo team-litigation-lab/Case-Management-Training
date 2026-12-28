@@ -7,7 +7,7 @@
      • a faint watermark with their name and today's date over the whole page, so a screenshot or a phone photo shows
        whose it was (put back if it is removed);
      • copy, cut, right-click, dragging and text selection are off outside form fields (typing, pasting and selecting in
-       an input, a textarea or an editable box still work);
+       an input, a textarea or an editable box still work, and so does the course's own drag-and-drop: draggable="true");
      • printing, Save Page and View Source are off (Ctrl/⌘+P, S, U; a printed page is blank);
      • Print Screen and the screenshot shortcuts the page can see (Win+Shift+S, ⌘+Shift+3/4/5, Alt+Print Screen) blank
        the page for a moment, empty the clipboard and say screenshots aren't allowed.
@@ -114,7 +114,13 @@
     try { e.clipboardData && e.clipboardData.setData("text/plain", ""); } catch (x) {}
     notice();
   }
-  function onBlock(e) { if (on && !editable(e.target)) { e.preventDefault(); if (e.type === "contextmenu") notice(); } }
+  // a course's own drag-and-drop (an element marked draggable="true": calendar events, matching cards) still drags
+  function courseDrag(t) { for (var el = t; el && el.nodeType === 1; el = el.parentElement) { if (el.getAttribute("draggable") === "true") return true; } return false; }
+  function onBlock(e) {
+    if (!on || editable(e.target)) return;
+    if (e.type === "dragstart" && courseDrag(e.target)) return;
+    e.preventDefault(); if (e.type === "contextmenu") notice();
+  }
   function onPrint() { if (on) notice(); }
 
   document.addEventListener("keydown", onKey, true);
