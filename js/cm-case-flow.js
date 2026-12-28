@@ -2845,6 +2845,7 @@ window.cmCaseFlow.labGate = function(dayId, qi, oi, btn){
     const done = gate.querySelector(".cfx-ready-done"); if(done) done.hidden = false;
   }
 };
+window.cmCaseFlow.actDone = id => actDone(id);   // (js/cm-slide-map-done.js: a worked activity's slides open in the 🗺 slide map)
 window.cmCaseFlow.labGo = function(dayId, li){
   const d = cfDay(dayId), slides = d && typeof buildDaySlides === "function" ? buildDaySlides(d) : [];
   const idx = slides.findIndex(sl => sl.type === "topic" && sl.lessonIndex === li && sl.part === 1);
