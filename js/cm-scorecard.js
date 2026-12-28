@@ -955,6 +955,7 @@ window.cmScorecard = {
   dayToggled(k, open){ DAYOPEN.set(k, !!open); },
   reload: () => loadAll(),   // the background reload, now (the once-a-minute one)
   rows: () => ALL.rows || [], shown: () => shownRows(),   // the trainees read, and the ones the batch picked shows (js/cm-send-progress.js)
+  status: () => ({loaded: !!ALL.rows, loading: !!ALL.loading, failed: !!ALL.failed, at: ALL.at}),   // whether the rows are read yet (js/cm-case-output.js)
   // a row of 🏅 Scores: that trainee's card (shown if only another one was), scrolled to
   pick(id){ ALL.pick = id; ALL.only = id; render();
     setTimeout(() => { const d = document.getElementById("bs-pt-" + domId(id)); if(d) d.scrollIntoView({behavior: "smooth", block: "start"}); }, 30); },
