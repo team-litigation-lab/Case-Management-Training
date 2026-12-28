@@ -41,11 +41,16 @@ function fileChecks({ n, id, spec }) {
         await page.goto(BASE, { waitUntil: 'load' }); await page.waitForTimeout(800);
         const tag = String(Date.now()).slice(-6).replace(/\d/g, d => 'abcdefghij'[d]);
         await signIn(page, 'Vida', 'Three' + tag, 'B100926');
-        const tid = await page.evaluate(async () => {
-            const k = 'trainee:' + state.traineeId, r = await sharedGet(k); r.approved = true;
-            await fetch('/api/storage/set', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: k, value: JSON.stringify(r) }) });
-            const o = document.getElementById('ktLogin'); if (o) o.remove(); goto('dashboard'); return state.traineeId;
-        });
+        // (started in the page and waited for, not one evaluate waiting through the move to #/dashboard: under CI's Playwright 1.56
+        // and Chromium 141 that reads as "Execution context was destroyed", though nothing navigated: sign-in.cjs waitInPage)
+        await page.evaluate(() => { const run = window.__lshSignIn = { done: false, err: '' };
+            (async () => {
+                const k = 'trainee:' + state.traineeId, r = await sharedGet(k); r.approved = true;
+                await fetch('/api/storage/set', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: k, value: JSON.stringify(r) }) });
+                const o = document.getElementById('ktLogin'); if (o) o.remove(); goto('dashboard');
+            })().catch((e) => { run.err = String(e && e.message || e) || 'failed'; }).finally(() => { run.done = true; }); });
+        await signIn.waitInPage(page, 'approving the trainee');
+        const tid = await page.evaluate(() => state.traineeId);
         await page.addStyleTag({ content: '#ktLogin{display:none !important;}' });
         await page.waitForTimeout(1200);
         for (const { n, id } of DAYS) if (!/🔒 Video/.test(await btn(id))) fail(`a trainee should see 🔒 Video on Case Flow Day ${n} before it is unlocked: "${await btn(id)}"`);
