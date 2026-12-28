@@ -148,7 +148,7 @@ function band(){
   const ref = document.querySelector("#lessonSlideWrap .cfx-ref-open"), had = document.querySelector("#lessonSlideWrap .cm-sc-open");
   const id = ref && SPECS.size ? here() : null;
   if(!id || !SPECS.has(id)){ if(had) had.remove(); return; }
-  if(had && had.dataset.scFor === id) return;
+  if(had && had.dataset.scFor === id && had.textContent === SPECS.get(id).button) return;   // (a spec registered again redraws its button)
   if(had) had.remove();
   const P = SPECS.get(id), btn = document.createElement("button");
   btn.type = "button"; btn.className = "cm-sc-open"; btn.dataset.scFor = id;
