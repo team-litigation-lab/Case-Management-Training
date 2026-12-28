@@ -13,11 +13,22 @@
    Submit to AI Grader → sends it to runRubricEvaluation (index.html), the way the Knowledge Check takeaways are graded,
    with the activity's own rubric (rubric.ai in js/cm-case-flow-data.js), its scenario, instructions, expected output and
    checkpoints as the answer key. The result shows as a score, the coach's note, what went well, each challenge (what happened, why it matters, how to fix it) and what to try next time. Up to MAX_TRIES
-   graded attempts per activity; the last one counts. The answer key (the slide's checks) opens only once no attempt is
-   left, or when the trainee chooses 🔑 I'm done (after which no more attempts), so it can't be copied into a resubmission.
+   graded attempts per activity; the BEST one counts (the owner: "Stop the early cap": a hand-in never lowers or caps the
+   grade, js/cm-credit-kept.js's rule). A lower grade later is kept beside the best as .last, and its feedback is what the
+   slide shows. The answer key (the slide's checks) opens only once no attempt is left, or when the trainee chooses
+   🔑 I'm done (after which no more attempts), so it can't be copied into a resubmission.
+   A hand-in with tasks not finished yet (📤 Submit for grading's confirm, js/cm-submit-whole.js: handIn(id, {open})) is
+   partial: it is graded like any other, uses none of the MAX_TRIES, never opens the answer key and offers no 🔑 I'm done, so
+   it is never final (at most MAX_PARTIAL_DAY partial gradings of one activity a day). The open tasks are kept on the grade
+   (.open) and told to the AI, so what is missing is said as "not yet".
+   Other evidence can be added to what is sent: window.CM_AIG_EVIDENCE is a list of fn(id) → [[heading, text], …]
+   (js/cm-submit-whole.js adds the activity's 📊 Net Sheet stage).
 
    Saved in the trainee's own record, "cf-ai-grades" (registered here as a personal key, so it syncs with their progress):
-     {v:1, blocks:{<blockId>:{draft, score, tier, subs, summary, strengths, gaps, better, growth, at, tries, done, failed}}, calls:{<blockId>:{at, text}}}
+     {v:1, blocks:{<blockId>:{draft, score, tier, subs, summary, strengths, gaps, better, growth, at, open, tries, partials, partialDay,
+       last, handIn, done, failed}}, calls:{<blockId>:{at, text}}}
+   score … at, open: the best graded attempt; last: a later, lower attempt (the same fields); handIn: {open, at}, the hand-in
+   waiting for its grade (a retry of a grading that failed is graded as the same hand-in).
    failed: {at, why, detail} is a grading that didn't come back (why in plain words, detail as the service said it), kept so the
    trainer's 📅 Day by Day lists the activity as handed in, not graded (js/cm-batch-sheet.js); it uses none of the attempts and
    is cleared when the activity is graded.
@@ -36,7 +47,7 @@
 (function(){
 "use strict";
 if(typeof document === "undefined") return;
-const KEY = "cf-ai-grades", MAX_TRIES = 3;
+const KEY = "cf-ai-grades", MAX_TRIES = 3, MAX_PARTIAL_DAY = 5;
 if(typeof registerPersonalKeys === "function") registerPersonalKeys([KEY]);
 const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[c]);
 const hl = t => E(t).replace(/\*\*(.+?)\*\*/g, '<mark class="cfx-hl">$1</mark>');
@@ -125,6 +136,7 @@ function prefill(id){
   const filing = (typeof state === "object" && state.docFiling) || {}, docs = (window.CM_CF_DOC_PACKETS || {})[id] || [];
   const filed = docs.map(d => filing[d]).filter(r => r && r.filed).map(r => `${r.name} (${r.category}${r.attempts > 1 ? `, ${r.attempts} tries` : ""})`);
   if(filed.length) add(`Filed in the CMS (${filed.length} of ${docs.length} source files)`, filed.join("; "));
+  (window.CM_AIG_EVIDENCE || []).forEach(fn => { try{ (fn(id) || []).forEach(([h, t]) => add(h, t)); }catch(e){} });
   const day = DRIVE_DAY[id], D = day && window.CMDrive && typeof CMDrive.status === "function" ? CMDrive.status() : null;
   if(D){
     const g = (D.grades || {})[day];
@@ -148,21 +160,27 @@ function gapHtml(x){
   const rows = [["What happened", p[0]]].concat(p.length >= 3 ? [["Why it matters", p[1]]] : []).concat([["How to fix it", p.length > 3 ? p.slice(2).join(" → ") : p[p.length - 1]]]);
   return rows.map(([h, t]) => `<span class="aig-part"><b>${h}:</b> ${E(t)}</span>`).join("");
 }
-function resultHtml(id, r){
+// the feedback shown is the latest attempt's (what to work on now); the score is the best one, which counts
+const partialOf = x => !!(x && Array.isArray(x.open) && x.open.length);
+function resultHtml(id, best){
   const list = (xs, cls, fmt) => (xs || []).length ? `<ul class="${cls}">${xs.map(x => `<li>${(fmt || E)(x)}</li>`).join("")}</ul>` : "";
-  const left = r.done ? 0 : MAX_TRIES - (r.tries || 0);
+  const left = best.done ? 0 : MAX_TRIES - (best.tries || 0), r = best.last && typeof best.last.score === "number" ? best.last : best;
+  const open = partialOf(r) ? r.open : [];
+  const used = `${best.tries || 0} of ${MAX_TRIES} graded attempts used${best.partials ? ` (and ${best.partials} hand-in${best.partials === 1 ? "" : "s"} with tasks unfinished, which use none)` : ""}`;
   return `<div class="aig-res" data-aig-result="${E(id)}">
-      <div class="aig-score"><b>${E(r.score)}</b><span>/100</span>${r.tier ? `<em>${E(r.tier)}</em>` : ""}</div>
+      <div class="aig-score" title="Your best grade on this activity: it is the one that counts"><b>${E(best.score)}</b><span>/100</span>${best.tier ? `<em>${E(best.tier)}</em>` : ""}${r !== best || (best.tries || 0) + (best.partials || 0) > 1 ? `<i class="aig-best">your best</i>` : ""}</div>
       <div class="aig-fb">
+        ${r !== best ? `<p class="aig-lastnote" data-aig-last="${E(r.score)}"><b>Latest attempt: ${E(r.score)}/100.</b> Your best grade, ${E(best.score)}, still counts. The feedback below is your latest attempt's.</p>` : ""}
+        ${open.length ? `<div class="aig-open" data-aig-open="${open.length}"><b>Graded with ${open.length} task${open.length === 1 ? "" : "s"} not finished yet:</b><ul>${open.map(x => `<li>${E(x)}</li>`).join("")}</ul><span>This hand-in is not final and used none of your graded attempts. Finish them, then press 📤 Submit for grading again: your best grade counts.</span></div>` : ""}
         ${r.summary ? `<p class="aig-coach"><b>💬 Your coach's note</b>${E(r.summary)}</p>` : ""}
         ${(r.strengths || []).length ? `<h4>✅ What you did well</h4>${list(r.strengths, "aig-good")}` : ""}
         ${(r.gaps || []).length ? `<h4>🎯 What to work on next</h4>${list(r.gaps, "aig-next", gapHtml)}` : ""}
         ${(r.better || []).length ? `<h4>💡 What you could have done better</h4>${list(r.better, "aig-better")}` : ""}
         ${(r.growth || []).length ? `<h4>🌱 Try this next time</h4>${list(r.growth, "aig-grow")}` : ""}
       </div>
-      <div class="aig-row"><small>Graded ${E(new Date(r.at).toLocaleString())} · attempt ${E(r.tries)} of ${MAX_TRIES}. Your trainer sees this score on your Scorecard.</small>
+      <div class="aig-row"><small>Graded ${E(new Date(r.at).toLocaleString())} · ${used}. Your best grade counts, and your trainer sees it on your Scorecard.</small>
         ${left > 0 && !isTrainer() ? `<button type="button" class="btn btn-ghost btn-sm" onclick="CMAIGrader.again('${E(id)}')" title="Fix your file first: it is checked again from what the platform holds">↻ Check again (${left} left)</button>
-          <button type="button" class="btn btn-ghost btn-sm" onclick="CMAIGrader.finish('${E(id)}')" title="Keep this score and see the answer key. No more attempts after this.">🔑 I'm done: show the answer key</button>` : ""}</div>
+          ${partialOf(r) || partialOf(best) ? "" : `<button type="button" class="btn btn-ghost btn-sm" onclick="CMAIGrader.finish('${E(id)}')" title="Keep this score and see the answer key. No more attempts after this.">🔑 I'm done: show the answer key</button>`}` : ""}</div>
     </div>`;
 }
 /* checked automatically: once per page visit, on the trainee's own screen, when the platform holds something for it */
@@ -231,8 +249,11 @@ const watchGrow = () => { const app = document.getElementById("app"); if(!app) r
     .observe(app, {childList: true, subtree: true}); };
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", watchGrow); else watchGrow();
 let draftT = null;
+// the course's day (Eastern, as js/cm-auto-grade.js counts it), for the partial hand-ins' daily limit
+const today = () => { try{ return new Intl.DateTimeFormat("en-CA", {timeZone: "America/New_York"}).format(new Date()); }catch(e){ return new Date().toISOString().slice(0, 10); } };
+const GRADE_FIELDS = ["score", "tier", "summary", "strengths", "gaps", "better", "growth", "at", "subs", "open"];
 window.CMAIGrader = {
-  KEY, MAX_TRIES,
+  KEY, MAX_TRIES, MAX_PARTIAL_DAY,
   view,
   prefill,
   grow,
@@ -248,8 +269,19 @@ window.CMAIGrader = {
   again(id){ if((G.blocks[id] || {}).done) return; editing[id] = true; repaint();
     setTimeout(() => { if(waitsForInput(id)) status(id, "Correct what needs it, then press Submit →."); else window.CMAIGrader.submit(id); }, 0); },
   // the trainee keeps this score: no more attempts, and the answer key opens
+  // 📤 Submit for grading (js/cm-cms-submit.js, after js/cm-submit-whole.js's confirm): a new hand-in of the whole activity,
+  // graded now even when a grade is on it already (the slide would otherwise show the old grade); open: the tasks not
+  // finished yet (a partial hand-in, never final)
+  handIn(id, opts){
+    const r = recOf(id), open = ((opts && opts.open) || []).map(x => String(x).slice(0, 300)).filter(Boolean).slice(0, 20);
+    r.handIn = {open, at: new Date().toISOString()};
+    autoDone[id] = true; editing[id] = true;
+    save();
+    setTimeout(() => window.CMAIGrader.submit(id), 0);
+  },
   async finish(id){
     const r = G.blocks[id]; if(!r || typeof r.score !== "number") return;
+    if(partialOf(r) || partialOf(r.last)) return;   // a hand-in with tasks unfinished is never final
     r.done = true; editing[id] = false; await save();
     if(window.cmCaseFlow && typeof cmCaseFlow.reveal === "function" && !isTrainer()) cmCaseFlow.reveal(id); else repaint();
   },
@@ -257,8 +289,14 @@ window.CMAIGrader = {
     const f = find(id); if(!f || busy[id]) return;
     syncLog(id);
     const text = prefill(id) || "Nothing was recorded on the platform for this activity.";
-    const r = recOf(id); r.draft = text; await save();
-    if(((r.tries || 0) >= MAX_TRIES || r.done) && !isTrainer()){ status(id, "You've used all " + MAX_TRIES + " graded attempts on this activity. Your last score counts."); return; }
+    const r = recOf(id); r.draft = text;
+    const open = r.handIn && Array.isArray(r.handIn.open) ? r.handIn.open : [], partial = open.length > 0;
+    await save();
+    if(((r.tries || 0) >= MAX_TRIES || r.done) && !isTrainer()){ delete r.handIn; save(); status(id, "You've used all " + MAX_TRIES + " graded attempts on this activity. Your best score counts."); return; }
+    if(partial && !isTrainer() && r.partialDay && r.partialDay.day === today() && r.partialDay.n >= MAX_PARTIAL_DAY){
+      delete r.handIn; editing[id] = false; save(); repaint();
+      if(typeof toast === "function") toast(`You've handed this activity in unfinished ${MAX_PARTIAL_DAY} times today. Finish the open tasks, then submit it.`);
+      status(id, `You've handed this activity in unfinished ${MAX_PARTIAL_DAY} times today. Finish the open tasks, then submit it: your best grade counts.`); return; }
     if(typeof runRubricEvaluation !== "function"){
       status(id, `Submitting isn't available on this page right now. Your work is saved. <button type="button" class="btn btn-ghost btn-sm" onclick="CMAIGrader.submit('${E(id)}')">Try again</button>`);
       return;
@@ -283,7 +321,8 @@ window.CMAIGrader = {
       + `Grade against this activity's rubric. AI criteria: ${(((b.rubric || {}).ai) || []).map(x => `${x[0]} (${x[1]}%): ${x[2]}`).join("; ")}. `
       + `UPL is a gate: if the trainee gives the client legal advice (case value, merits, legal consequences), score Risk Mitigation 0 and say so. `
       + `Write the feedback for a new Case Manager who is still learning: plain words, no grading terms, and nothing about "the submission" or "the record" as such: talk about their work on John Doe's file. `
-      + `Where an answer-key item has no evidence, say plainly what is missing and where in the CMS or which tool to do it, as a "not yet". Each challenge says what happened, why it matters on this file and exactly how to fix it.`;
+      + `Where an answer-key item has no evidence, say plainly what is missing and where in the CMS or which tool to do it, as a "not yet". Each challenge says what happened, why it matters on this file and exactly how to fix it.`
+      + (partial ? ` The trainee handed this in before finishing these tasks of the activity (they will submit again once they have): ${open.map(plain).join(" | ")}. Grade what is there; name what is still to do as a "not yet", without lecturing them for handing in early.` : "");
     try{
       // what is sent is the platform's own record, not typed words: the typed-answer guard (assessSubmissionQuality,
       // index.html: too short, repeated words) is not for it. It runs before runRubricEvaluation's first await, so it is
@@ -296,15 +335,23 @@ window.CMAIGrader = {
       // work log keeps them: the Scorecard reads them for its 🧪 Skill Activities columns and the 100-point model's dimensions
       const part = (v, max) => Number.isFinite(Number(v)) ? Math.max(0, Math.min(100, Math.round(100 * Number(v) / max))) : null;
       const subs = {accuracy: part(rep.accuracyScore, 35), presence: part(rep.presenceScore, 30), risk: part(rep.riskScore, 20), efficiency: part(rep.efficiencyScore, 15)};
-      Object.assign(r, {score: Math.round(rep.totalScore), tier: rep.gradeTier || "", summary: String(rep.summary || "").slice(0, 600), strengths: (rep.strengths || []).slice(0, 3),
-        gaps: (rep.blindspots || []).slice(0, 3), better: (rep.better || []).slice(0, 3), growth: (rep.growthSuggestions || []).slice(0, 2), at: new Date().toISOString(), tries: (r.tries || 0) + 1});
-      if(Object.values(subs).every(v => v != null)) r.subs = subs; else delete r.subs;
-      delete r.failed;
+      const now = {score: Math.round(rep.totalScore), tier: rep.gradeTier || "", summary: String(rep.summary || "").slice(0, 600), strengths: (rep.strengths || []).slice(0, 3),
+        gaps: (rep.blindspots || []).slice(0, 3), better: (rep.better || []).slice(0, 3), growth: (rep.growthSuggestions || []).slice(0, 2), at: new Date().toISOString()};
+      if(Object.values(subs).every(v => v != null)) now.subs = subs;
+      if(partial) now.open = open.slice();
+      // a partial hand-in uses none of the graded attempts (and is counted against the day's limit of them instead)
+      if(partial){ r.partials = (r.partials || 0) + 1; r.partialDay = r.partialDay && r.partialDay.day === today() ? {day: r.partialDay.day, n: r.partialDay.n + 1} : {day: today(), n: 1}; }
+      else r.tries = (r.tries || 0) + 1;
+      // 🛡 the best attempt counts: a lower grade never replaces it (it is kept as .last, whose feedback the slide shows)
+      const had = typeof r.score === "number" ? r.score : null, lower = had != null && now.score < had;
+      if(lower) r.last = now;
+      else { GRADE_FIELDS.forEach(k => { if(k in now) r[k] = now[k]; else delete r[k]; }); delete r.last; }
+      delete r.failed; delete r.handIn;
       busy[id] = false; editing[id] = false;
       await save();
-      if(typeof toast === "function") toast(`Graded: ${r.score}/100. Your trainer sees it on your Scorecard.`);
-      // the answer key opens once this was the last attempt (as it did when a trainee finished the old self-check)
-      if(r.tries >= MAX_TRIES && window.cmCaseFlow && typeof cmCaseFlow.reveal === "function" && !isTrainer()) cmCaseFlow.reveal(id); else repaint();
+      if(typeof toast === "function") toast(lower ? `Graded: ${now.score}/100. Your best grade, ${r.score}, still counts.` : `Graded: ${r.score}/100. Your trainer sees it on your Scorecard.`);
+      // the answer key opens once this was the last attempt (as it did when a trainee finished the old self-check); never on a partial hand-in
+      if(!partial && r.tries >= MAX_TRIES && window.cmCaseFlow && typeof cmCaseFlow.reveal === "function" && !isTrainer()) cmCaseFlow.reveal(id); else repaint();
     }catch(e){
       busy[id] = false;
       if(btn) btn.disabled = false;
@@ -382,6 +429,10 @@ css.textContent = `
 .aig-score{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:120px;padding:12px;background:#1E2340;color:#fff;border-radius:14px;}
 .aig-score b{font:800 46px/1 var(--font-ui);}
 .aig-score span{font:800 16px var(--font-ui);color:#F3C99E;}
+.aig-score i.aig-best{margin-top:4px;font:800 16px var(--font-ui);font-style:normal;color:#F3C99E;}
+.aig-lastnote{margin:0 0 10px;padding:8px 12px;background:#fff;border:2px solid #C9D3EA;border-radius:12px;font:700 16px/1.4 var(--font-ui);color:#1E2340;}
+.aig-open{margin:0 0 10px;padding:10px 12px;background:#FBF3E7;border:2px dashed #DB8437;border-radius:12px;font:700 16px/1.4 var(--font-ui);color:#5A3510;}
+.aig-open ul{margin:6px 0;padding-left:20px;} .aig-open span{display:block;}
 .aig-score em{margin-top:6px;font:800 16px var(--font-ui);font-style:normal;color:#fff;background:#DB8437;border-radius:999px;padding:3px 10px;text-align:center;}
 .aig-fb{max-height:26vh;overflow:auto;}   /* scrolls inside: with a handoff's ⚖️ Litigation note above it the result still fits at 16px */
 .aig-fb h4,.aig-key h4{margin:0 0 6px;font:800 17px/1.3 var(--font-ui);color:#1E2340;}
