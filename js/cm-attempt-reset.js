@@ -90,7 +90,7 @@ function ask(traineeId, id){
   const d = document.createElement("div"); d.id = "ar-dlg"; d.className = "ar-ov";
   d.innerHTML = `<div class="ar-box" role="dialog" aria-modal="true" aria-labelledby="ar-h">
       <h3 id="ar-h">↺ Reset attempts: ${E(titleOf(id))}</h3>
-      <p>${E(name)} has used ${E(g.tries || 0)} of ${MAX()} graded attempts${g.done ? " and chose 🔑 I'm done" : ""}. A reset gives all ${MAX()} back and clears I'm done, so they can work on the activity and submit it again.
+      <p>${E(name)} has used ${E(g.tries || 0)} of ${MAX()} graded attempts${g.done ? " and chose 🔑 I'm done" : ""}. A reset gives all ${MAX()} back${g.done ? " and clears I'm done" : ""}, so they can work on the activity and submit it again.
         Their best grade so far, <b>${E(g.score)}%</b>, is kept: a lower grade never replaces it.</p>
       ${k ? `<p class="ar-key" data-ar-keyed="1">🔑 <b>${E(first)} has seen the answer key for this activity.</b> That's your call: a new attempt may draw on it.</p>` : ""}
       <label class="ar-lab">Reason (kept in the log, and shown to the trainee)<input id="ar-reason" type="text" maxlength="300" placeholder="e.g. Pressed Submit early"></label>

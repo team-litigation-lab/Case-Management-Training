@@ -590,7 +590,7 @@
     {
       "if": {
         "activity": "d1m1-open",
-        "check": 3
+        "check": 2
       },
       "then": {
         "activity": "d1m2-a1",
