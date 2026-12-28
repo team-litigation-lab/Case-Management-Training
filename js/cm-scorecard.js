@@ -893,16 +893,34 @@ function renderAll(){
   if(ALL.loading && Date.now() - ALL.at > STUCK_MS) ALL.loading = false;   // a load that never finished: start it again
   if(!ALL.rows && ALL.failed && !ALL.loading) return `<div class="scx-page scx-wide"><div class="card gs-card scx-card"><p class="bs-none scx-pad">The grades couldn't be collected just now (the connection didn't answer). <button type="button" class="btn btn-navy btn-sm" onclick="cmScorecard.refresh()">↻ Try again</button></p></div></div>`;
   if(!ALL.rows){ if(!ALL.loading) loadAll(); return `<div class="scx-page scx-wide"><div class="card gs-card scx-card"><p class="bs-none scx-pad">Collecting every trainee's grades…</p></div></div>`; }
+  const ask = asked();
   const batches = [...new Set(ALL.rows.map(r => batchOf(r.batch)).filter(Boolean))].sort();
   const rows = shownRows(), passed = rows.filter(r => r.m.pass).length;
-  // one trainee at a time: the one picked in the hero (or a 🏅 Scores row), else the first trainee shown
-  const on = rows.find(r => r.id === ALL.only) || rows.find(r => r.id === ALL.pick) || rows[0] || null, cards = on ? [on] : [];
+  // one trainee at a time: the one picked in the hero (or a 🏅 Scores row), else the first trainee shown; a trainee asked for
+  // by id who isn't scored gets no one else's card (asked)
+  const on = ask.missing ? null : rows.find(r => r.id === ALL.only) || rows.find(r => r.id === ALL.pick) || rows[0] || null, cards = on ? [on] : [];
   // (as the EA/PA course's Scorecards: Batch, then Trainee, then the buttons, in one row)
   const who = on ? `<label class="scx-bpick scx-tpick">Trainee ${whoPick(on)}</label>` : "";
   return `<div class="scx-page scx-wide">${sheetTop("Scorecards", ALL.batch ? `Batch <b>${E(ALL.batch)}</b>` : "All batches", `<label class="scx-bpick">Batch <select onchange="cmScorecard.batch(this.value)"><option value="">All batches</option>${batches.map(b => `<option ${b === ALL.batch ? "selected" : ""}>${E(b)}</option>`).join("")}</select></label>${who}<button onclick="cmScorecard.csv()">⬇ Download</button><button onclick="cmScorecard.csv(true)" title="Only the 🏅 Scores table">⬇ Scores only</button><button onclick="cmScorecard.refresh()">↻ Refresh</button>${window.cmRunNow ? cmRunNow.html("banner") : ""}`, `<span>${rows.length} trainee${rows.length === 1 ? "" : "s"}</span><span>${passed} passing</span>`, "")}
     <div class="card gs-card scx-card">
     ${sheetHtml(scoresSheet(rows, false))}
+    ${ask.missing ? `<p class="bs-none scx-pad scx-asked-missing">${E(ask.missing)}</p>` : ""}
     ${cards.length ? `<div class="bs-pts scx-pad">${cards.map(r => cardHtml(r, false)).join("")}</div>` : ""}</div></div>`;
+}
+// 🎯 a trainee asked for by id (cmScorecard.only: the Trainee Audit's 🏅 Scorecard button) is the card shown, never another
+// trainee's in its place. Before, one outside the batch picked in the hero (ALL.batch, kept from an earlier visit), or not on
+// the Scorecards at all, silently got the first trainee shown instead: e.g. the trainer's own empty test account, its card
+// reading "Slides not opened · Knowledge Check: not taken" every day as if it were theirs. Now one in another batch brings
+// their batch with them; an account merged into another opens the kept one; one not scored says so, with no card.
+function asked(){
+  if(!ALL.only || !ALL.rows || shownRows().some(r => r.id === ALL.only)) return {};
+  let r = ALL.rows.find(x => x.id === ALL.only);
+  if(!r){ const all = state.adminData || [], rec = all.find(x => x && x.id === ALL.only), into = rec && window.cmMergedAway ? cmMergedAway.away(rec, all) : null;
+    r = into ? ALL.rows.find(x => x.id === into) : null;
+    if(r){ ALL.only = ALL.pick = r.id; }
+    else return {missing: `${rec ? String(rec.name || rec.id) : ALL.only} isn't on the Scorecards: ${rec && rec.archived ? "their account is archived" : rec && rec.approved !== true ? "their account isn't approved" : "no scored account has this id"}. Only approved trainees, not archived and not merged into another account, are scored.`}; }
+  if(ALL.batch && batchOf(r.batch) !== ALL.batch) ALL.batch = batchOf(r.batch) || "";
+  return {};
 }
 function csv(only){
   // ⬇ Download: the 🏅 Scores table first, then everything the page folds in (js/cm-batch-sheet.js csvTables) and the
