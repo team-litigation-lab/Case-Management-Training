@@ -104,14 +104,17 @@ const WANT = { ai: 'cmAiCheck.run', studio: 'studioTestAI', drives: 'cmDriveWork
 
     // 4. it fits at 1366×768
     const fit = await page.evaluate(async () => { setAdminTab('scorecards'); await new Promise(r => setTimeout(r, 300));
-        const out = {}; for (const w of ['.cmsh-tabs', '.scx-banner']) { const d = document.querySelector(w + ' .cmrn'); if (!d) continue; d.querySelector('summary').click(); await new Promise(r => setTimeout(r, 150));
+        const out = {}; for (const w of ['.cmsh-tabs', '.scx-banner']) { const d = document.querySelector(w + ' .cmrn'); if (!d) continue; // (an earlier step can leave it open: a click would then close it, and a closed menu's stale box was measured)
+            if (d.open) { d.open = false; await new Promise(r => setTimeout(r, 50)); }
+            d.querySelector('summary').click(); await new Promise(r => setTimeout(r, 150));
+            if (!d.isConnected || !d.open) { out[w] = { notOpen: true }; continue; }
             const p = d.querySelector('.cmrn-pop').getBoundingClientRect();
             // (its type: bold and at least 16px, the course's rule for what a trainer reads, the summary included)
             const small = [d.querySelector('summary')].concat([...d.querySelectorAll('.cmrn-pop b, .cmrn-pop button, .cmrn-pop select, .cmrn-pop label, .cmrn-pop .cmrn-st')]).filter(e => e && e.getClientRects().length && e.textContent.trim())
                 .map(e => { const cs = getComputedStyle(e); return { t: e.textContent.trim().slice(0, 30), px: parseFloat(cs.fontSize), w: Number(cs.fontWeight) }; }).filter(x => x.px < 16 || x.w < 700);
             out[w] = { l: Math.round(p.left), r: Math.round(p.right), t: Math.round(p.top), b: Math.round(p.bottom), w: innerWidth, h: innerHeight, small }; d.open = false; }
         return out; });
-    Object.entries(fit).forEach(([w, p]) => { if (p.l < 0 || p.r > p.w || p.t < 0 || p.b > p.h) fail(`at 1366×768 the open ⚡ Run now (${w}) is outside the window: ${JSON.stringify(p)}`);
+    Object.entries(fit).forEach(([w, p]) => { if (p.notOpen) { fail(`⚡ Run now (${w}) did not open when its summary was clicked`); return; } if (p.l < 0 || p.r > p.w || p.t < 0 || p.b > p.h) fail(`at 1366×768 the open ⚡ Run now (${w}) is outside the window: ${JSON.stringify(p)}`);
         if (p.small.length) fail(`the ⚡ Run now menu (${w}) has type under 16px bold: ${JSON.stringify(p.small.slice(0, 6))}`); });
     if (Object.keys(fit).length !== 2) fail(`both ⚡ Run now menus should open: ${JSON.stringify(fit)}`);
 

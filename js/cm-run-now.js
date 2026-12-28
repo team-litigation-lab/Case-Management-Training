@@ -130,6 +130,20 @@ function fit(el){
   // a phone: ending at its button pushed it off the left edge instead, so it starts 8px in from the screen's edge
   if(r.left < 8){ p.style.right = "auto"; p.style.left = Math.round(8 - el.getBoundingClientRect().left) + "px"; }
 }
+// while it is open the page can still move under it (a card or the banner drawn late pushes the header down, and the
+// page's own box need not change size), so each frame it checks where its button is and fits again when that moved
+function follow(el){
+  fit(el);
+  if(el.__cmrnFollow) return;
+  let last = el.getBoundingClientRect().top + "," + innerHeight;
+  const tick = () => {
+    if(!el.isConnected || !el.open){ el.__cmrnFollow = 0; return; }
+    const now = el.getBoundingClientRect().top + "," + innerHeight;
+    if(now !== last){ last = now; fit(el); }
+    el.__cmrnFollow = requestAnimationFrame(tick);
+  };
+  el.__cmrnFollow = requestAnimationFrame(tick);
+}
 // the Admin header (js/cm-admin-shell.js): the menu at the end of the section pills
 function hookHeader(){
   const out = window.cmAdminOut; if(typeof out !== "function" || out.__cmrn) return;
@@ -144,7 +158,7 @@ function hookHeader(){
 hookHeader(); document.addEventListener("DOMContentLoaded", hookHeader); window.addEventListener("load", hookHeader);
 
 window.cmRunNow = {html, run, list: () => LIST.map(t => ({id: t.id, label: t.label, fn: t.fn, where: t.where, one: !!t.one})),
-  who(id){ S.who = id || ""; }, toggle(where, open, el){ S.open[where] = !!open; if(open && el) fit(el); }, state: S};
+  who(id){ S.who = id || ""; }, toggle(where, open, el){ S.open[where] = !!open; if(open && el) follow(el); }, state: S};
 
 const css = document.createElement("style"); css.id = "cm-run-now";
 css.textContent = `

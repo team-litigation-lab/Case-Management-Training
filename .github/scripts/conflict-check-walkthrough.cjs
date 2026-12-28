@@ -136,7 +136,8 @@ const BASE = process.argv[2] || 'http://localhost:8787/';
   if (!(await page.$('#lessonSlideWrap .cm-sc-open'))) fail('Open the Matter\'s page in the 🧪 Practice Lab should carry the walkthrough');
   await page.evaluate(() => { const d = DAYS.find(x => x.cf && x.cf.n === 1); cmTaskLab.open(d.id, d.lessons.findIndex(l => l.cf && l.cf.block.id === 'd1m1-drive')); });
   await page.waitForTimeout(800);
-  if (await page.$('#lessonSlideWrap .cm-sc-open')) fail('another activity\'s page should not carry the walkthrough');
+  // (every other activity carries its own ✔ Step checks, js/cm-step-checks-tasks.js: never the walkthrough)
+  if (/Conflict Check/.test(await page.evaluate(() => { const b = document.querySelector('#lessonSlideWrap .cm-sc-open'); return b ? b.textContent : ''; }))) fail('another activity\'s page should not carry the walkthrough');
 
   // the per-step checks are reusable (js/cm-step-checks.js): another activity registers its own steps, data only, and its page
   // gets its own button and panel, with what's missing, while the Conflict Check's results stay its own
