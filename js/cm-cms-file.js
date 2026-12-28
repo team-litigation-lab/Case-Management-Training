@@ -23,6 +23,9 @@
    first day a taught activity's 📤 panel offers it), is still to do while the day is open and counts 0 once the day's Knowledge Check is passed (the day is closed with
    that entry missing from the file). The Backup Drive activities are graded from the Drive itself (📂 Backup Drive).
    A day's grade is the average of its areas; the file's grade is the average of the days graded.
+   Core items only (the owner: "let's go easy on the case files"): where the file is read from the CMS (js/cm-cms-read.js),
+   only its core (10-point) items are graded; an item marked optional (a 5-point item) is listed as a "💡 Optional" tip
+   under the day, never counted, never "missing".
 
    What the CMS reported is kept on the trainee's own record (progress:<id>.data["cms-file"], a PERSONAL_KEY), so the
    trainer's view grades the same file: the trainee writes only their own progress data, as every auto-graded result.
@@ -138,20 +141,22 @@ function itemName(i, me){ if(i.doc || i.name) return i.name; return me && !i.rev
 function html(res, me){
   if(!res || !res.days.some(x => x.reached || x.pct != null)) return "";
   const days = res.days.filter(x => x.reached || x.pct != null).map(x => {
-    const miss = []; x.areas.forEach(ar => ar.items.filter(i => i.pending || i.pct === 0).forEach(i => miss.push({ar, i})));
-    const areas = x.areas.map(ar => `<tr><td class="cmf-a">${ar.a.icon} ${E(ar.a.label)}</td><td class="cmf-v ${tone(ar.pct)}">${ar.pct == null ? "—" : ar.pct + "%"}</td>
-      <td class="cmf-n">${ar.graded} graded${ar.missing ? ` · <b class="cmf-miss">${ar.missing} missing</b>` : " · complete"}</td></tr>`).join("");
+    // (an optional item is a tip, never missing: 💡 listed on its own, after what the file is missing)
+    const miss = [], tips = []; x.areas.forEach(ar => ar.items.forEach(i => { if(i.optional){ if(!(i.pct >= 100)) tips.push({ar, i}); } else if(i.pending || i.pct === 0) miss.push({ar, i}); }));
+    const areas = x.areas.map(ar => `<tr><td class="cmf-a">${ar.a.icon} ${E(ar.a.label)}</td><td class="cmf-v ${tone(ar.pct)}">${ar.pct == null ? (ar.graded || ar.missing ? "—" : "optional") : ar.pct + "%"}</td>
+      <td class="cmf-n">${ar.graded} graded${ar.missing ? ` · <b class="cmf-miss">${ar.missing} missing</b>` : ar.graded ? " · complete" : ""}${ar.optional ? ` · <span class="cmf-opt">💡 ${ar.optional} optional</span>` : ""}</td></tr>`).join("");
     // (what the file is missing, as a table: the item, where it goes in the CMS and from which activity, and why it is missing)
     const ml = miss.slice(0, 40).map(({ar, i}) => `<tr><th scope="row">${ar.a.icon} ${E(itemName(i, me))}</th><td>${i.act ? E(i.act) : E(ar.a.label)}</td>
       <td>${i.screen ? E(`CMS → ${i.screen}`) : i.doc ? E(String(i.note || "").replace(/^.*?under\s+/, "Doc Hub → ").replace(/^Not filed:.*$/, "Doc Hub")) : "—"}</td><td class="cmf-why">${E(i.note)}</td></tr>`).join("");
     return `<details class="cmf-day"${x.missing ? " open" : ""}><summary><b>Day ${x.n}</b> <span>${E(String(x.d.title).replace(/^Case Flow Day \d+ · /, ""))}</span>
         <em class="${tone(x.pct)}">${x.pct == null ? "not graded yet" : x.pct + "%"}</em><i>${x.missing ? `${x.missing} to add` : "✓ complete"}${x.closed ? "" : " · day open"}</i></summary>
       <table class="cmf-t"><tbody>${areas}</tbody></table>
-      ${ml ? `<div class="cmf-todo"><b>${me ? "What your file is missing" : "What the file is missing"}</b><div class="cmf-todo-wrap"><table class="cmf-todo-t"><thead><tr><th>Missing</th><th>From</th><th>Where it goes</th><th>Why it's missing</th></tr></thead><tbody>${ml}</tbody></table></div>${miss.length > 40 ? `<small>and ${miss.length - 40} more.</small>` : ""}</div>` : ""}</details>`; }).join("");
+      ${ml ? `<div class="cmf-todo"><b>${me ? "What your file is missing" : "What the file is missing"}</b><div class="cmf-todo-wrap"><table class="cmf-todo-t"><thead><tr><th>Missing</th><th>From</th><th>Where it goes</th><th>Why it's missing</th></tr></thead><tbody>${ml}</tbody></table></div>${miss.length > 40 ? `<small>and ${miss.length - 40} more.</small>` : ""}</div>` : ""}
+      ${tips.length ? `<div class="cmf-tips"><b>💡 Optional: good practice, not graded</b> <small>(never lowers the score)</small><ul>${tips.slice(0, 40).map(({ar, i}) => `<li>💡 Optional: ${E(itemName(i, me))}${i.screen ? ` <span>CMS → ${E(i.screen)}</span>` : ""}</li>`).join("")}</ul>${tips.length > 40 ? `<small>and ${tips.length - 40} more.</small>` : ""}</div>` : ""}</details>`; }).join("");
   return `<table class="bs-pt-t cmf-sec"><colgroup><col class="bs-pt-c1"><col class="bs-pt-c2"><col></colgroup><tbody>
     <tr class="bs-pt-sec"><th colspan="3">🗂 CMS Case File: John Doe's file in the CMS</th></tr>
     <tr><td class="bs-pt-m">The file's grade</td><td class="bs-pt-v ${tone(res.pct)}">${res.pct == null ? "—" : res.pct + "%"}</td>
-      <td class="bs-pt-f">The average of ${res.graded} day${res.graded === 1 ? "" : "s"} graded. Each day is graded against what a correct CMS file holds by then: the case opened and verified, the parties and Conflict Check, the insurance stack and claim numbers, the SOL and every deadline calendared, the case notes and logs, the liens and ledger, the litigation record, and every document filed under its category and named to convention. An entry not made counts 0 once the day is passed.${me ? " Answers stay hidden (▢▢▢) until you finish the activity." : ""}</td></tr>
+      <td class="bs-pt-f">The average of ${res.graded} day${res.graded === 1 ? "" : "s"} graded. Each day is graded against what a correct CMS file holds by then: the case opened and verified, the parties and Conflict Check, the insurance stack and claim numbers, the SOL and every deadline calendared, the case notes and logs, the liens and ledger, the litigation record, and every document filed under its category and named to convention. An entry not made counts 0 once the day is passed. Only the core items count (the ones whose mistake costs the client money or a deadline); the rest are 💡 optional good practice, shown as tips and never lowering the grade.${me ? " Answers stay hidden (▢▢▢) until you finish the activity." : ""}</td></tr>
     <tr><td colspan="3" class="cmf-days">${days}</td></tr></tbody></table>`;
 }
 
@@ -183,7 +188,9 @@ css.textContent = `
 .cmf-t{width:calc(100% - 20px);margin:8px 10px;border-collapse:collapse;font:600 15px 'Inter',Arial,sans-serif;}
 .bs-pt .cmf-t td{border:1px solid #AEB6C6;padding:6px 9px;} .cmf-a{font-weight:800;color:#1E2340;width:45%;} .cmf-v{font-weight:800;width:90px;text-align:right;}
 .cmf-v.gs-hi{background:#E6F4EA;color:#0B5D1E;} .cmf-v.gs-mid{background:#FFF4E0;color:#7A4B00;} .cmf-v.gs-lo{background:#FDE8E8;color:#A50E0E;} .cmf-v.gs-na{color:#5F6368;}
-.cmf-n{color:#2E3450;} .cmf-miss{color:#A50E0E;}
+.cmf-n{color:#2E3450;} .cmf-miss{color:#A50E0E;} .cmf-opt{color:#475569;}
+.cmf-tips{margin:4px 10px 10px;padding:8px 12px;border-radius:8px;background:#F4F6FB;border:1px solid #C9D1E6;font:700 16px/1.45 'Inter',Arial,sans-serif;color:#1E2340;}
+.cmf-tips ul{margin:4px 0 0;padding-left:20px;} .cmf-tips li{margin:3px 0;} .cmf-tips li span{color:#475569;} .cmf-tips small{font-size:16px;color:#475569;}
 .cmf-todo{margin:4px 10px 10px;padding:8px 12px;border-radius:8px;background:#FFF7E6;border:1px solid #F5D49A;font:600 14.5px/1.45 'Inter',Arial,sans-serif;color:#1E2340;}
 .cmf-todo > b{font-weight:800;} .cmf-todo ul{margin:4px 0 0;padding-left:20px;} .cmf-todo li{margin:3px 0;} .cmf-todo li span{color:#475569;font-weight:600;} .cmf-todo small{font-size:14px;}
 .cmf-todo-wrap{overflow-x:auto;margin-top:6px;border:1px solid #F5D49A;border-radius:8px;background:#fff;}

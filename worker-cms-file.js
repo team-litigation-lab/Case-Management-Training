@@ -29,6 +29,12 @@
    Check is passed (closed) counts a missing item 0; on the open day a missing item is "still to do" and also counts 0
    (the score is out of the whole day, never only what is in the file so far). Once a closed day's item has been in the file it stays
    credited (Track A's settlement figures, replaced by Track B's on Days 4–5, aren't lost).
+   CORE ITEMS ONLY (the owner: "let's go easy on the case files, trainees find it hard to comply in a timely manner"). A
+   day's score counts its core items alone: the 10-point items (CRITICAL), whose wrong value costs the client money or a
+   deadline. Every 5-point item is optional good practice: still read and shown, marked "💡 Optional", never counted in
+   the score (not lowering it, nor added on top: the score stays out of the core points), never "missing", never an alert.
+   Results kept before (cmsread:<id>) are scored by this rule as they are served (coreRule, on "mine", "reportAll") and
+   written again by the next hourly read.
 
    WHEN. Every hour, from worker.js scheduled() (cmsFileHourly), before the Drive work: within CMS_READ_KV_BUDGET KV
    operations (default 150, beside the Drive work's 800 under the 1,000 an invocation) and CMS_READ_CALLS calls to the CMS
@@ -270,8 +276,9 @@ export function datesIn(text) {
    client money, a deadline) makes the whole item ✗ 0. A record with none of its fields filled is missing (still to do).
    Dates, claim numbers and vehicle years are the course's (2026); each trainee's are worked out from them (datesOf). */
 /* 📐 the points: an item whose wrong value costs the client money or a deadline (the dates that bar or set the case, the
-   limits, the bills, the lien and settlement figures, the docketed deadlines) is worth 10; every other item 5. A day's score
-   is the points earned of ALL the day's points (an item still to do counts 0, so an unfinished file is never 100%). The
+   limits, the bills, the lien and settlement figures, the docketed deadlines) is worth 10: a core item; every other item 5:
+   optional good practice, shown as a tip and never counted. A day's score is the points earned of ALL the day's core
+   points (a core item still to do counts 0, so an unfinished file is never 100%). The
    result carries each item's points and tab, so 🏅 Scorecard's 🗂 CMS Grading shows the rubric the grade was made with,
    grouped by the file's tabs (js/cm-grade-cards.js). */
 const P = "parties", INS = "ins", TR = "treat", N = "notes", TK = "tasks", L = "liens", ST = "settle", LIT = "lit";
@@ -611,8 +618,11 @@ export const RUBRIC = [
   it("d5-pd", 5, "pd", "Property Damage → PD Claim", 5, "Margaret's PD claim: estimate $6,940.00 + supplement $2,315.00 = $9,255.00 (Riverton Collision Center) · rental $1,260.00 paid · disputed: Loss of Use $2,016.00, Diminished Value $3,600.00 vs $792.00 · outcome open", "Margaret's PD claim: repair, rental and what is disputed", "cf §2 Property Damage · profile \"Property Damage: Margaret's Civic\" · RS45 · RS46 · RS47 · d5m2-l1",
     obj((F) => fK(F, "kx-pd-claim"), [["Repair estimate", /estimate/, mx.money(9255, [[6940, "the first estimate only; the supplement adds $2,315.00"]])], ["Shop", /shop/, mx.name("Riverton Collision")], ["Rental", /rental/, mx.money(1260, [], (v) => moneyIn(v).has(4200))], ["Disputed", null, mx.any(mx.money(2016), mx.money(3600))]], { fb: [INS, N] })),
 ];
-/* the 10-point items: a wrong value costs the client money or a deadline */
+/* the 10-point items: a wrong value costs the client money or a deadline. Only these are graded (the core items); a
+   5-point item is optional: shown as a tip, never counted (isOptional: an item of a result, kept before or now) */
 export const CRITICAL = new Set(RUBRIC.filter((x) => x.pts === 10).map((x) => x.id));
+export const isOptional = (i) => !!i && (i.optional === true || (i.optional !== false && Number(i.pts || 5) < 10));
+export const OPTIONAL_NOTE = "💡 Optional: good practice, not graded";
 // (shown grouped by tab: the rubric is kept in the card's order, day by day and tab by tab)
 RUBRIC.forEach((x, i) => { x.n = i; x.area = (TAB[x.tab] || TAB.notes).area; x.tabLabel = (TAB[x.tab] || TAB.notes).label; });
 RUBRIC.sort((a, b) => a.day - b.day || TAB[a.tab].i - TAB[b.tab].i || a.n - b.n);
@@ -814,26 +824,48 @@ export function gradeCase(read, who, now = Date.now()) {
     const items = RUBRIC.filter((it) => it.day === n).map((it) => {
       let r = null; try { r = check(it, S, T, F); } catch (e) { r = null; }
       const o = { id: it.id, area: it.area, tab: it.tab, tabLabel: it.tabLabel, screen: it.screen, name: own(it.label, T), hint: it.hint, pts: it.pts, src: it.src };
+      if (!CRITICAL.has(it.id)) o.optional = true;   // 💡 a 5-point item: a tip, never counted
       if (r) return Object.assign(o, { pct: r.pct }, r.note ? { note: r.note, noteMe: r.noteMe || r.note } : { note: r.pct === 100 ? "In the file" : "" }, r.wrong ? { wrong: true } : {});
+      if (o.optional) return Object.assign(o, { pct: null, pending: true, note: `${OPTIONAL_NOTE}: not in the file`, noteMe: `${OPTIONAL_NOTE}: worth adding when you can` });
       return shut ? Object.assign(o, { pct: 0, note: `Missing: Day ${n} is passed without it`, noteMe: `Missing: Day ${n} is passed without it` })
         : Object.assign(o, { pct: null, pending: true, note: "Still to do", noteMe: "Still to do" });
     });
-    const sc = items.filter((i) => i.pct != null);
     items.forEach((i) => { i.earned = i.pct == null ? null : Math.round(i.pts * i.pct) / 100; });
-    days.push(Object.assign({ n, closed: shut, missing: items.filter((i) => i.pending || i.pct === 0).length, items }, ptsOf(items)));
+    days.push(Object.assign({ n, closed: shut, items }, ptsOf(items)));
   }
   const g = days.filter((d) => d.pct != null);
   return Object.assign(base, { status: "graded", cmsStatus, pasted: !!(cs.pasted && read.pastedFound === true), username: clip(read.username, 80), caseId: clip(cs.caseId || cs.id, 60), clientName: clip(cs.clientName, 80), phase: clip(cs.phase, 40),
     isDraft: !!cs.isDraft, updatedAt: cs.updatedAt || null, cases: cases.length, days, pct: mean(g.map((d) => d.pct)), graded: g.length });
 }
-/* a day's points: {pct: earned of every item of the day, earned, due (= total), total} */
+/* a day's points: {pct: earned of every core item of the day, earned, due (= total), total, missing (core items to do or
+   at 0), optional (the optional items, their tips: not in the file or not right)} */
 export function ptsOf(items) {
-  // out of EVERY item of the day, an item still to do counting 0: a file with one item in it is not 100% (the owner:
-  // "it should not show 100% if the work is incomplete")
-  const total = items.reduce((t, i) => t + (i.pts || 5), 0), earned = Math.round(items.reduce((t, i) => t + (i.pts || 5) * (i.pct || 0), 0)) / 100;
+  // out of EVERY core item of the day, one still to do counting 0: a file with one item in it is not 100% (the owner:
+  // "it should not show 100% if the work is incomplete"); an optional item is left out, so it never lowers the score
+  const core = items.filter((i) => !isOptional(i));
+  const total = core.reduce((t, i) => t + (i.pts || 5), 0), earned = Math.round(core.reduce((t, i) => t + (i.pts || 5) * (i.pct || 0), 0)) / 100;
   // (and never rounded up to 100 while a point is missing)
   const pct = total ? Math.round((100 * earned) / total) : null;
-  return { pct: pct === 100 && earned < total ? 99 : pct, earned, due: total, total };
+  return { pct: pct === 100 && earned < total ? 99 : pct, earned, due: total, total, missing: core.filter((i) => i.pending || i.pct === 0).length,
+    optional: items.filter((i) => isOptional(i) && !(i.pct >= 100)).length };
+}
+/* a result, kept before or now, scored by the core-items rule as it is served: each 5-point item marked optional (a tip:
+   not "missing", not "still to do" on a closed day), each day's points over its core items, the file's mean */
+export function coreRule(result) {
+  if (!result || result.status !== "graded" || !Array.isArray(result.days)) return result;
+  result.days.forEach((d) => {
+    d.items = (d.items || []).map((i) => {
+      if (!isOptional(i)) return i;
+      // (a result kept before said "Missing: Day n is passed without it" or "Still to do": now a tip)
+      const k = Object.assign({}, i, { optional: true }), tip = { note: `${OPTIONAL_NOTE}: not in the file`, noteMe: `${OPTIONAL_NOTE}: worth adding when you can` };
+      if (i.pct === 0 && !i.wrong && /^Missing: Day/.test(i.note || "")) Object.assign(k, { pct: null, earned: null, pending: true }, tip);
+      else if (i.pending && i.note === "Still to do") Object.assign(k, tip);
+      return k;
+    });
+    Object.assign(d, ptsOf(d.items));
+  });
+  const g = result.days.filter((d) => d.pct != null); result.pct = mean(g.map((d) => d.pct)); result.graded = g.length;
+  return result;
 }
 /* a closed day's item once in the file stays credited (prev: the result kept before), even when the file now reads
    otherwise: Track A's settlement figures, replaced by Track B's on Days 4–5, aren't lost */
@@ -843,9 +875,10 @@ export function keepBest(next, prev) {
     if (!d.closed) return; const pd = prev.days.find((x) => x.n === d.n); if (!pd) return;
     d.items = d.items.map((i) => { const p = (pd.items || []).find((x) => x.id === i.id);
       if (!(p && typeof p.pct === "number" && (i.pct == null || p.pct > i.pct))) return i;
+      if (isOptional(i) && !(p.pct > 0)) return i;   // (an optional item kept at 0 is no credit: it stays a tip)
       const k = Object.assign({}, i, { pct: p.pct, note: p.note, noteMe: p.noteMe || p.note, earned: Math.round(i.pts * p.pct) / 100, kept: p.kept || prev.readAt || prev.at || true });
       delete k.wrong; delete k.pending; return k; });
-    Object.assign(d, ptsOf(d.items)); d.missing = d.items.filter((i) => i.pending || i.pct === 0).length;
+    Object.assign(d, ptsOf(d.items));
   });
   const g = next.days.filter((d) => d.pct != null); next.pct = mean(g.map((d) => d.pct)); next.graded = g.length;
   return next;
@@ -1032,13 +1065,13 @@ export async function cmsFileApi(env, D, tok, b) {
     if (b.refresh && (age > SELF_EVERY_MS || (b.pasted && age > PASTE_EVERY_MS))) {
       try { const r = await readOne(env, D, tok.id, { by: "trainee" }); if (r.result) result = r.result; } catch (e) { /* the last result stands */ }
     }
-    return D.json({ result: result || null });
+    return D.json({ result: coreRule(result) || null });   // (scored by the core-items rule, a result kept before too)
   }
   if (tok.role !== "a") return D.json({ error: "Only a trainer can read every trainee's CMS file." }, 403);
   if (action === "reportAll") {
     const ids = Array.isArray(b.traineeIds) ? b.traineeIds.filter((x) => typeof x === "string").map((x) => x.slice(0, 120)).slice(0, 500) : [];
     const results = {};
-    await Promise.all(ids.map(async (id) => { const r = await readJson(kv, READ_KEY(id)); if (r) results[id] = r; }));
+    await Promise.all(ids.map(async (id) => { const r = await readJson(kv, READ_KEY(id)); if (r) results[id] = coreRule(r); }));
     return D.json({ results, run: runView(await readJson(kv, RUN_KEY)) });
   }
   if (action === "runNow") {
@@ -1049,7 +1082,7 @@ export async function cmsFileApi(env, D, tok, b) {
     const id = typeof b.traineeId === "string" ? b.traineeId.slice(0, 120) : "";
     if (!id) return D.json({ error: "Which trainee?" }, 400);
     const r = await readOne(env, D, id, { by: "trainer" });
-    return D.json(r.result ? { result: r.result } : { result: null, why: r.why, code: r.code || "" });
+    return D.json(r.result ? { result: coreRule(r.result) } : { result: null, why: r.why, code: r.code || "" });
   }
   return D.json({ error: "Unknown action." }, 400);
 }

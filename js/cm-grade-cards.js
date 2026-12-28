@@ -21,7 +21,8 @@
        one score (feedback:<id>.caseFlow[<block>]) is shared across the trainer rows by their points;
      · the Backup Drive's rows: the grade itself (worker.js gradeDay rows, in the Drive report), or, where only a total
        was kept (progress "drive-grades"), the activity's rubric.ai rows and the total, said so;
-     · the CMS file: the read's own items with their points (worker-cms-file.js RUBRIC, CRITICAL);
+     · the CMS file: the read's own items with their points (worker-cms-file.js RUBRIC, CRITICAL): core items only, a
+       5-point item a "💡 Optional" row (good practice, not graded: no points, never ✗);
      · the Action Plan: its required steps (CM_CF_EXHIBITS.notes[<block>].plan.required), one point each.
    An activity not graded yet is one muted line. It replaces the 🗂 CMS Case File table in "How this is scored", so nothing
    shows twice. window.cmGradeCards: {html, model, driveGrades, driveSetup, caseId}. */
@@ -200,8 +201,11 @@ function driveCards(c){
 }
 
 /* ---------- 🗂 the CMS file ---------- */
-// the day's points as 🏅 Scores and the feedback count them: the read's items and the documents filed (js/cm-cms-read.js ptsPct)
-const dayPts = (rd, d) => { const its = rd && rd.areas ? [].concat(...rd.areas.map(a => a.items)) : null; if(!its || !its.length) return {earned: d.earned, due: d.due};
+// the day's points as 🏅 Scores and the feedback count them: the read's core items and the documents filed (js/cm-cms-read.js
+// ptsPct); a 💡 optional item is never counted
+// (the Worker marks each 5-point item optional as it serves the read, a result kept before too: worker-cms-file.js coreRule)
+const optional = i => !!i && (i.optional === true || (i.optional !== false && i.pts != null && Number(i.pts) < 10));
+const dayPts = (rd, d) => { const its = rd && rd.areas ? [].concat(...rd.areas.map(a => a.items)).filter(i => !i.optional) : null; if(!its || !its.length) return {earned: d.earned, due: d.due};
   let due = 0, earned = 0; its.forEach(i => { const w = Number(i.pts) || 5; due += w; earned += w * (Number(i.pct) || 0) / 100; }); return {earned, due}; };
 const caseIdSaved = c => { const v = (c.data || {})["cms-case-id"]; return v && v.id ? String(v.id) : ""; };
 function cmsCards(c, me){
@@ -213,12 +217,15 @@ function cmsCards(c, me){
     // (grouped by the file's tabs: a sub-header row where the tab changes)
     const rows = [];
     (d.items || []).forEach((i, k, a) => { if(i.tabLabel && (!k || a[k - 1].tabLabel !== i.tabLabel)) rows.push(head(i.tabLabel));
+      // (💡 an optional item: shown, marked optional, never points: it never lowers the score)
+      if(optional(i)){ rows.push({crit: `💡 Optional: ${me ? (i.hint || i.name) : i.name}`, opt: true, done: i.pct >= 100, note: plain(me ? (i.noteMe || i.note) : i.note), where: i.screen}); return; }
       rows.push({crit: me ? (i.hint || i.name) : i.name, pts: i.pts || 5, earned: i.pct == null ? null : fin(i.earned) ? i.earned : r1((i.pts || 5) * i.pct / 100),
         wait: i.pct == null ? "still to do" : "", note: plain(me ? (i.noteMe || i.note) : i.note), where: i.screen}); });
     if(docs && docs.items.length) rows.push(head(`📤 Documents filed: the course's own check (${docs.pct == null ? "none due yet" : docs.pct + "%"})`),
       ...docs.items.map(i => ({crit: i.name, pts: null, earned: i.pct, wait: i.pct == null ? "still to do" : "", note: plain(i.note), pctRow: true})));
     out.push({day: d.n, icon: "🗂", kind: "CMS", title: `Day ${d.n}: John Doe's file by the end of the day`, score: rd && rd.pct != null ? rd.pct : d.pct,
-      pts: (p => p.due ? `${r1(p.earned)} / ${p.due} points` : "")(dayPts(rd, d)), at: R.readAt || R.at, rows, sub: d.closed ? "day passed: a missing item counts 0" : "day open: an item still to do counts 0 until it is in the file"});
+      pts: (p => p.due ? `${r1(p.earned)} / ${p.due} points` : "")(dayPts(rd, d)), at: R.readAt || R.at, rows,
+      sub: `${d.closed ? "day passed: a missing core item counts 0" : "day open: a core item still to do counts 0 until it is in the file"} · core items only: 💡 optional items are good practice, never counted`});
   });
   return {res, R, out};
 }
@@ -254,6 +261,8 @@ function model(c, me){
 }
 function rowHtml(x){
   if(x.head) return `<tr class="gc-sub"><th colspan="5">${E(x.head)}</th></tr>`;
+  if(x.opt) return `<tr class="gc-opt"><th scope="row">${E(x.crit)}</th><td class="gc-n">optional</td><td class="gc-n"><i>not graded</i></td>
+    <td class="gc-m">${x.done ? "✓" : "💡"}</td><td class="gc-note">${E(x.note || "")}${x.where ? `<small>CMS → ${E(x.where)}</small>` : ""}</td></tr>`;
   const full = x.pts != null && x.earned != null && (x.pctRow ? x.earned >= 100 : x.earned >= x.pts), none = x.earned != null && x.earned <= 0;
   const mark = x.noteRow ? "💬" : x.earned == null ? "○" : full ? "✓" : none ? "✗" : "◐";
   const pts = x.pts == null ? "" : x.pctRow ? "" : E(x.pts), got = x.earned == null ? `<i>${E(x.wait || "—")}</i>` : x.pctRow ? `${E(x.earned)}%` : E(r1(x.earned));
@@ -335,6 +344,7 @@ css.textContent = `
 .gc-t .gc-n{text-align:right;font-variant-numeric:tabular-nums;} .gc-t .gc-m{text-align:center;font-weight:900;font-size:19px;line-height:1.1;}
 .gc-t .gc-n i{font-style:normal;color:#5F6368;font-size:16px;}
 .gc-t tr.gc-sub th{background:#1E2340;color:#fff;font:800 16px 'Inter',Arial,sans-serif;}
+.gc-t tr.gc-opt th,.gc-t tr.gc-opt td{color:#475569;} .gc-t tr.gc-opt .gc-m{color:#8A6D00;}
 .gc-t tr.gc-full .gc-m{color:#0B5D1E;} .gc-t tr.gc-zero .gc-m{color:#A50E0E;} .gc-t tr.gc-part .gc-m{color:#8A4B0F;} .gc-t tr.gc-wait .gc-m{color:#5F6368;}
 .gc-t tr.gc-tr th{color:#5A3A0A;}
 .gc-note small{display:block;color:#4A5068;font-size:16px;}
