@@ -16146,5 +16146,7 @@ window.addEventListener("error", (ev)=>{ if(state.isAdmin && ev && ev.message &&
 <script src="/js/cm-vm-file.js"></script>
 <!-- 📤 Submit for grading in CaseWorX's tool window, only when an activity's 🚀 Launch opened it; none on the slide (after cm-vm-transcribe.js) -->
 <script src="/js/cm-cms-submit.js"></script>
+<!-- 📤 Submit grades the whole activity: the confirm lists the tasks not finished; an early hand-in is never final, the best grade counts (after cm-cms-submit.js) -->
+<script src="/js/cm-submit-whole.js"></script>
 </body>
 </html>
