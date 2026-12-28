@@ -12,8 +12,10 @@
                      the activities that took several attempts
      General Attribute Rating  three Case Management attributes, ★ out of 5 from the model's dimensions (ATTRS below);
                      "N/A (insufficient data)" with fewer than 2 graded items behind it
-     Red Flag        a safety-gate breach (UPL, privilege, hard dates, trust money, a trainer's critical item), far behind
-                     the batch, or no graded output; else "None." and a line on what went well
+     Red Flag        a safety-gate breach (UPL, privilege, hard dates, trust money, a trainer's critical item), each one
+                     named: the critical item, the day, the activity and its item, and what was done against what was expected
+                     (up to 3, then "and N more on the Scorecard"); far behind the batch, or no graded output; else "None."
+                     and a line on what went well
      Endorsement     tiered from the Overall, the pass and the red flags (endorse below)
      Progress        "Until Day N" (the last Case Flow day reached) and "Days passed x/5" (cmScorecard.kcPassed)
    The trainer clicks any Strength, Challenges, Red Flag or Endorsement cell to rewrite it; the edit is kept in
@@ -123,6 +125,18 @@ const batchPct = (x, far) => { if(x.pct == null) return null; if(!far) return x.
 const GATE = {upl: "gave the client legal advice, which only the attorney may do", priv: "shared privileged or private client information",
   date: "a hard date was missed or not set", trust: "client trust money was mishandled"};
 const andList = xs => xs.length > 1 ? xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1] : xs[0] || "";
+// one breach, named (the Red Flag): its critical item and day, where it happened (the activity and its item, or the trainer's
+// day review), then what was done against what was expected when the record says it, in the third person (the Scorecard's
+// note is written to the trainee): "Hard date, Day 3: Release Clause Audit — Keystone's draft release · Payment date. Called
+// it "keep"; it should be "add"." Why it matters and what to do instead stay on the trainee's 🏅 Scorecard.
+const CRIT_NAME = {upl: "Legal advice (UPL)", priv: "Privilege", date: "Hard date", trust: "Trust money"};
+const breachOf = b => {
+  const where = clip(String(b.name || "").replace(/^Case Flow Day \d+ · /, "").replace(/ · —: /, " · ").replace(/^Trainer's review, Day \d+$/, "the trainer's day review"), 110).replace(/[.\s]+$/, "");
+  let what = clip(String(b.note || "").replace(/^Breach:\s*/, "").replace(/\byou called it "nothing"/g, "left it unmarked").replace(/\byou called it\b/g, "called it").replace(/\byour trainer\b/g, "the trainer")
+    .replace(/\byour\b/g, "the").replace(/\byou\b/g, "the trainee"), 140).replace(/[.\s]+$/, "");
+  if(what) what = what.charAt(0).toUpperCase() + what.slice(1) + ".";
+  return `${CRIT_NAME[b.id] || "Critical item"}${b.day ? `, Day ${b.day}` : ""}: ${where}.${what ? " " + what : ""}`;
+};
 function finish(rows){
   const far = Math.max(0, ...rows.map(x => x.until));
   rows.forEach(x => {
@@ -130,10 +144,10 @@ function finish(rows){
     x.scoredDays = (x.dayS || []).filter(d => d.S != null && (!far || d.n <= far)).length; x.far = far;
     x.behind = far >= 2 && far - x.until >= 2;
     const flags = [];
-    // (a general statement of each risk — no day, activity or quote: those are on the trainee's 🏅 Scorecard. Worked out
-    // from the record as it is now, so a flag the trainee repairs is gone the next time the report is drawn)
-    if(x.breaches.length){ const ids = [...new Set(x.breaches.map(b => b.id))];
-      flags.push(`⛔ Safety gate breached: ${andList(ids.map(id => GATE[id] || "a critical item was missed"))}.`); }
+    // (each risk said in general terms, then each breach named: the owner, "identify the breach here". Worked out from the
+    // record as it is now, so a flag the trainee repairs is gone the next time the report is drawn)
+    if(x.breaches.length){ const ids = [...new Set(x.breaches.map(b => b.id))], named = x.breaches.slice(0, 3).map(breachOf), more = x.breaches.length - named.length;
+      flags.push(`⛔ Safety gate breached: ${andList(ids.map(id => GATE[id] || "a critical item was missed"))}. ${named.join(" ")}${more > 0 ? ` And ${more} more on the Scorecard.` : ""}`); }
     if(!x.items) flags.push("No graded output yet: nothing handed in to grade.");
     if(x.behind) flags.push("Far behind the batch's pace.");
     x.redflag = flags.length ? flags.join(" ") : `None. ${x.status === "pass" ? "Every critical item assessed so far was met." : "Keeping pace with the batch."}`;
