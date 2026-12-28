@@ -525,7 +525,7 @@ function register(){
     const spec = {title: "✔ Check your work, step by step", button: "✔ Step checks",
       lead: "John Doe's file. One check for each step of Your Task. These checks are for you: they aren't saved, scored or sent anywhere, and they don't submit your work.",
       steps: steps.map((st, i) => ({id: `t${i}`, task: i, label: T(st.label) + (isSelf(st) ? " (self-check)" : ""),
-        how: [strip(yt[i] || ""), "Checked against: " + [...new Set(st.parts.map(srcOf))].join(" · ")   // each source once (the drive and the day's drive grade are one place)].filter(Boolean),
+        how: [strip(yt[i] || ""), "Checked against: " + [...new Set(st.parts.map(srcOf))].join(" · ")].filter(Boolean),   // each source once (the drive and the day's drive grade are one place)
         html: () => st.parts.map((p, j) => inputsHtml(id, p, `t${i}p${j}`)).join(""),
         wait: st.parts.some(p => kindOf(p) === "cms" || (p.any && p.any.some(q => kindOf(q) === "cms"))) ? "Reading your file as CaseWorX last read it…" : undefined,
         check: async ctx => {
