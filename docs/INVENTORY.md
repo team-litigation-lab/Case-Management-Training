@@ -284,7 +284,7 @@ None.
 | `worker-guards.cjs` | Worker guards (a renewal stays on the trainee's own record, a trainee's review is the auto-review, certificates are their own, a bad body is a 400) |
 | `worker-null-body.cjs` | A JSON body that isn't an object (null, a number, a string, a list) is never a 500 on any Worker route, signed in or not, trainee or trainer |
 
-## Browser checks (111)
+## Browser checks (112)
 
 | Check | What it covers |
 |---|---|
@@ -344,6 +344,7 @@ None.
 | `kc-once.cjs` | A Knowledge Check takes one attempt: the first score is recorded, a second submit is refused, no Retake |
 | `kc-rejected.cjs` | ⚠ A Knowledge Check attempt the Worker couldn't record (saved with no picks, from a tab older than the Worker's scoring) is not dropped without a word: the trainee is told it couldn't be recorded and asked to take it again, the check opens again on that device, and the retake is saved |
 | `kc-reset.cjs` | A trainer's 🔁 Reset Knowledge Check (Trainee Audit → a trainee's detail) gives the trainee one new attempt: Retake unlocks once, the best score is kept, every reset is logged |
+| `kc-result-page.cjs` | The Knowledge Check's result page keeps its Answer Review, and has 🔁 Retake once a trainer has reset the check |
 | `links.cjs` | Every link and button resolves: on every Case Flow slide, its 📖 Reference panel and the 🧪 Practice page, an in-app route exists, a /decks/ /documents/ /js/ file is served (200), a button's onclick calls a function that exists, and no href="#" is a dead end (an external link, Canva or Google, is a well-formed URL) |
 | `litigation-note.cjs` | The Litigation note ("Case Managers handling Litigation and Pre-Litigation are sometimes different individuals…"): word for word at the start of the Litigation section and on every handoff step (an activity's: in the 🧪 Practice Lab), a pop-up there once for a trainee, and the slides still fit |
 | `micro-frameworks.cjs` | Micro-frameworks on the lessons (Milestone Steps, Rule vs. Exception, one CM Red Flag a slide with its owner; type ≥ 16px; no Trigger ➔ Task ➔ Tool ➔ Checkpoint cards or table and the word "Trigger" on no slide, title or 📖 Additional Reference; no Milestone Steps slide) and Why It Matters as the opening of a drawn lesson's one slide |
