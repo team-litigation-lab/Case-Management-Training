@@ -24,7 +24,6 @@ function traineeDayN(){
   const open = ds.find(d => !((state.progress || {})[d.id] || {}).done);
   return cfN(open || ds[ds.length - 1]);
 }
-const firstName = rec => String((rec && (rec.firstName || rec.name)) || "Trainee").trim().split(/\s+/)[0];
 
 /* ---------- Admin → Trainee Audit: 📁 Case on each row ---------- */
 function renderCaseAssignControl(rec){

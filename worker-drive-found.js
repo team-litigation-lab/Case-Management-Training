@@ -199,7 +199,7 @@ export function docOfName(name, docs) {
    folder (its spelling, when it isn't the firm's, is said and costs a little); a misplaced one is half; a missing one
    none. Day 1's course documents on the drive weigh a fifth, when there are any: each in its folder. */
 export function gradeFound(F, ctx) {
-  const { standard, why = {}, pass = 70, docs = {}, homes = {}, hand = [], names = {}, later = {} } = ctx;
+  const { standard, why = {}, pass = 70, docs = {}, hand = [], names = {}, later = {} } = ctx;
   const problems = [], spelled = [], gone = standard.filter((p) => F.names[p] == null);
   let pts = 0;
   // a few folders missing are said one by one, with why each is there; many, in one line (so the rest is still read)
