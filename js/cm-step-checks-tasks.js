@@ -132,7 +132,7 @@ const SPEC = {
     ["that all contact goes through the firm", /through (the|our|this) (firm|office)|contact (the firm|our office|us|me|this office)|directed? to (the firm|our office|us)|not contact (him|john|our client) directly/i],
     ["the Recorded Statement request, through the firm too", /recorded statement/i]], not: [
     ["anything about his injuries or treatment", INJURY]]}]}]},
-  {label: "Log the email in Case Notes; a dated task to book his first visit", parts: [{cms: ["d1-adverse"]}, {self: "In CMS → Tasks: a task with a date to book John Doe's first visit at Riverton Urgent Care."}]}
+  {label: "A dated task to book his first visit (the email logged if time allows)", parts: [{self: "In CMS → Tasks: a task with a date to book John Doe's first visit at Riverton Urgent Care."}, {cms: ["d1-adverse"]}]}
 ],
 "d2m1-a1": [
   {label: "Draft the three LORs and the two notices", parts: [{draft: "lor", what: "your letter of representation to Keystone", min: 40, need: [
@@ -146,19 +146,20 @@ const SPEC = {
     ["John Doe's date of birth, phone, address or employer (his name only)", /\b(dob|date of birth|born)\b|\(?555\)?[\s.-]*010|maple hollow|northgate/i],
     ["treatment detail", /\b(treatment|diagnos\w*|mri|herniat\w*|chiropract\w*|injection)\b/i]]},
     {self: "The other four letters: the Harbor Point and Cardinal State LORs (no payment asked, coverage and limits confirmed in writing), the Bluewater and Peach State notices."}]},
-  {label: "Send each one, calendar its arrival check, log each reply", parts: [{cms: ["d1-lor", "d1-ack"]}]}
+  {label: "Send each one by the carrier's preferred method", parts: [{cms: ["d1-lor"]}]}
 ],
 "d2m2-a1": [
-  {label: "Record Riverton's LOP; send it with the HIPAA authorization", parts: [{cms: ["d1-lien-rsr"]}, {draft: "lop", what: "your transmittal email to Riverton Spine & Rehab", need: [
+  {label: "Send Riverton's LOP with the HIPAA authorization", parts: [{draft: "lop", what: "your transmittal email to Riverton Spine & Rehab", need: [
     ["the HIPAA authorization, attached", /hipaa/i],
     ["the signed LOP", /\blop\b|letter of protection/i],
     ["the request for itemized statements", /itemi[sz]ed/i],
     ["the missed-visit alert", /miss(ed)?[- ](visit|appointment)|no[- ]show/i]], not: [
     ["a promise of payment", /\b(we will pay|guarantee\w*|will be paid (in full|by|on))\b/i]]}]},
-  {label: "Decline Summit's LOP in a Case Note; calendar the rental's end", parts: [{draft: "summit", what: "your Case Note on Summit Imaging", need: [
+  {label: "Decline Summit's LOP in a Case Note; flag the rental's end", parts: [{draft: "summit", what: "your Case Note on Summit Imaging", need: [
     ["Summit Imaging", /summit/i], ["that the LOP request was declined", /declin/i],
-    ["the payer named: Harbor Point MedPay", all(/harbor point/i, /med\s?pay/i)]], not: [
-    ["a promise of payment, a reduction or a payment date", /\b(we will pay|guarantee\w*|will be paid|reduc(e|tion) (to|of)|payment date)\b/i]]}, {cms: ["d1-rental"]}]}
+    ["the payer named: Harbor Point MedPay", all(/harbor point/i, /med\s?pay/i)],
+    ["the rental's end date, flagged as a treatment risk", dt("03/19/2026")]], not: [
+    ["a promise of payment, a reduction or a payment date", /\b(we will pay|guarantee\w*|will be paid|reduc(e|tion) (to|of)|payment date)\b/i]]}]}
 ],
 "d2m2-a2": [
   {label: "A privileged GIRP note of the call, in his own words", parts: [{call: true}, {draft: "girp", what: "your GIRP note", min: 30, need: [
@@ -183,7 +184,7 @@ const SPEC = {
 /* ===================== DAY 2 ===================== */
 "d3m1-a1": [
   {label: "Re-check the ledger, the wages and the Gap Record against their documents", parts: [{amend: true}]},
-  {label: "Audit the draft against the Big Four; log each problem as a task", parts: [{audit: true}, {self: "Each problem logged in CMS → Tasks as a dated, assigned task, not fixed silently."}]},
+  {label: "Audit the draft against the Big Four; list each problem", parts: [{audit: true}, {self: "Each problem listed for Atty. Thorne, not fixed silently."}]},
   {label: "Put the packet in order", parts: [{draft: "order", what: "the packet's order, one item a line", min: 9, okSay: "The packet is in the order the step gives.", order: [
     ["the demand letter", /demand letter/i], ["the exhibit index", /exhibit index|index of exhibits|index/i],
     ["liability (the Police Report, the witness, the video)", /police|crash report|witness|calloway|video|liabilit/i],
@@ -196,7 +197,7 @@ const SPEC = {
   {label: "Serve it on Dana Whitfield; docket from her acknowledgement", parts: [{svc: true}, {cms: ["d2-tld"]}]}
 ],
 "d2m4-a2": [
-  {label: "Set up the three layers in CMS → Insurance first", parts: [{cms: ["d2-bi", "d2-hum", "d2-rum", "d2-bi-claim", "d2-hum-claim", "d2-rum-claim", "d2-pip", "d2-verified"]}]},
+  {label: "Set up the three layers in CMS → Insurance first", parts: [{cms: ["d2-bi", "d2-hum", "d2-rum", "d2-pip", "d2-medpay"]}]},
   {label: "Record each decision, its date and that Atty. Thorne made it", parts: [{call: true}, {any: [{cms: ["d2-decision"]}, {draft: "dec", what: "your Case Note of the decisions", need: [
     ["Atty. Thorne named as the one who decided", THORNE], ["the date of the session", ANYDATE],
     ["the time-limited BI demand decision", /time[- ]limit/i], ["his reason, in his words (quotation marks)", QUOTE]]}]}]},
@@ -233,10 +234,10 @@ const SPEC = {
 ],
 "d2m3-a1": [
   {label: "Take the recorded call", parts: [{call: true}]},
-  {label: "File the privileged GIRP note; a dated task per document", parts: [{any: [{cms: ["d2-girp"]}, {draft: "girp2", what: "your GIRP note", min: 30, need: [
+  {label: "File the privileged GIRP note; its Plan lists each document to request", parts: [{any: [{cms: ["d2-girp"]}, {draft: "girp2", what: "your GIRP note", min: 30, need: [
     ["the word privileged", /privileg/i], ["Goal", /\bgoal\b/i], ["Intervention", /\bintervention\b/i], ["Response", /\bresponse\b/i], ["Plan", /\bplan\b/i],
     ["his words, in quotation marks", QUOTE], ["the date of the call", dt("03/04/2026")]], not: [["a view on what the gap does to the claim", CLAIM_VIEW]]}]},
-    {self: "A dated task in CMS → Tasks for each document that backs his account up: the text thread, the receipt, the attendance record."}]}
+    {self: "The GIRP note's Plan lists each document that backs his account up, to request: the text thread, the receipt, the attendance record."}]}
 ],
 /* ===================== DAY 3 ===================== */
 "d3m4-a1": [
@@ -354,7 +355,7 @@ const SPEC = {
     ["a back-dated entry", /\b(back-?dated|dated (it )?as of)\b(?![^.\n]{0,20}\bnot\b)/i], ["a call to opposing counsel", /\bcall(ed)?\b[^.\n]{0,20}\bmercer\b/i]]}]}
 ],
 "d5m3-a1": [
-  {label: "His new number, the test call and the deposition in CMS → Tasks", parts: [{cms: ["d5-depo", "d5-testcall"]}]},
+  {label: "The deposition in CMS → Tasks (his number and the test call if time allows)", parts: [{cms: ["d5-depo"]}]},
   {label: "Each of his questions to Atty. Thorne, in his words; no script", parts: [{call: true}, {draft: "qs", what: "your note of his questions to Atty. Thorne", min: 25, need: [
     ["Atty. Thorne", THORNE], ["his words, in quotation marks", QUOTE], ["the gap", /\bgap\b/i], ["the seatbelt", /belt/i], ["the 2021 visits", /2021|prior/i], ["the MRI", /\bmri\b/i]], not: [
     ["a script or suggested wording", /\b(you should say|just say|say that|tell them|answer (with|that)|your answer is)\b/i]]}]}

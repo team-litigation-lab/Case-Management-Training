@@ -525,7 +525,7 @@ A three-column assembly board. Left: the Demand Package as five tabbed cream fol
 
 **Scenario.** File date 07/20/2026 (Mon). MMI 06/12/2026; Dr. Reyes's Causation Letter (06/19/2026) is on file, and every bill, the employer's wage records and the call and interview notes are in. The pre-demand audit is on file: the Specials ledger, Northgate's verified wages and the Gap Explanation Record (07/01/2026); the Amendment Requests went out 07/06/2026 and Crescent (07/10) and Summit (07/15) have answered. Re-check each before anything goes into the demand. Atty. Thorne has approved the terms for Dana Whitfield, Keystone Mutual (KM-26-440871): the $10,000 limits, a Limited Release of Robert Smith and Keystone only, Smith's affidavit of no other insurance, 30 days from Dana Whitfield's written acknowledgement of receipt. The demand specialist's draft package is on the file for your final audit before Atty. Thorne signs.
 
-**Execution prompt.** Start by re-checking the pre-demand audit on file, before anything goes into the Big Four: the Specials ledger matched to Harbor Point's PIP and MedPay ledger bill by bill, each limit exhausted; each provider's billed lines reconciled to its visit notes, any line no visit note supports out of the ledger; billed and paid in separate columns, future medical in the narrative and the liens listed; and the wages only as the employer verified them, each missed shift matched to a treating provider's off-work note (a shift with no note kept and flagged to Atty. Thorne, and no medical records sent to the employer). Check the Amendment Requests of 07/06/2026 against their answers. Then audit the Gap Explanation Record of 07/01/2026 against the call and interview notes it was built from: both interruptions with exact dates, each reason beside the dated document that backs it, a reason with nothing behind it tagged “account only”, facts and citations only, the public social media checked and the non-economic records filed. Then audit the draft against the Big Four and the Final Scrub, log each deficiency as an assigned CMS task, and assemble the package with the gap answered on page one of the timeline. Once Atty. Thorne has signed, email it to Dana Whitfield from the Email Workspace with the Demand Package attached, ask her to confirm receipt in writing, and log it. When her written acknowledgement arrives on 07/22/2026, docket the acceptance deadline from it, with reminders. Graded judgment: what starts the clock, and what you do if Keystone asks for more time.
+**Execution prompt.** Start by re-checking the pre-demand audit on file, before anything goes into the Big Four: the Specials ledger matched to Harbor Point's PIP and MedPay ledger bill by bill, each limit exhausted; each provider's billed lines reconciled to its visit notes, any line no visit note supports out of the ledger; billed and paid in separate columns, future medical in the narrative and the liens listed; and the wages only as the employer verified them, each missed shift matched to a treating provider's off-work note (a shift with no note kept and flagged to Atty. Thorne, and no medical records sent to the employer). Check the Amendment Requests of 07/06/2026 against their answers. Then audit the Gap Explanation Record of 07/01/2026 against the call and interview notes it was built from: both interruptions with exact dates, each reason beside the dated document that backs it, a reason with nothing behind it tagged “account only”, facts and citations only, the public social media checked and the non-economic records filed. Then audit the draft against the Big Four and the Final Scrub, list each deficiency for Atty. Thorne instead of fixing it silently (if time allows, as an assigned CMS task), and assemble the package with the gap answered on page one of the timeline. Once Atty. Thorne has signed, email it to Dana Whitfield from the Email Workspace with the Demand Package attached, ask her to confirm receipt in writing, and log it. When her written acknowledgement arrives on 07/22/2026, docket the acceptance deadline from it, with reminders. Graded judgment: what starts the clock, and what you do if Keystone asks for more time.
 
 | | |
 |---|---|
@@ -540,11 +540,11 @@ A three-column assembly board. Left: the Demand Package as five tabbed cream fol
 - [ ] Final Scrub: the 05/04/2026 duplicate removed (Riverton Spine & Rehab $6,290.00 → $6,105.00), every final balance re-verified with the provider, the 2021 low-back visits disclosed as resolved and a different region
 - [ ] Gap answered on page one: 02/06 → 02/20/2026 with its reasons, the EMS report, the 02/20 urgent-care onset note and the 06/19/2026 Causation Letter; the 19-day disruption (04/02–04/21/2026) explained too
 - [ ] Every bill paired with its medical-necessity why; future ESIs ($3,400–$6,800) in the narrative, not the Specials; the Civic's PD claim (Leah Moran) kept out
-- [ ] Each deficiency logged as a dated, assigned CMS task, not fixed silently
+- [ ] Each deficiency listed for Atty. Thorne, not fixed silently
 - [ ] Signed by Atty. Thorne; emailed to Dana Whitfield 07/20/2026 from the Email Workspace, the 81-page Demand Package (Exhibits A–J) attached; logged
 - [ ] Her written acknowledgement (07/22/2026, 9:06 a.m.) filed with the sent email as proof of delivery; deadline docketed 08/21/2026 (07/22 + 30 days) with reminders
 - [ ] Any extension request or response from Keystone routed to Atty. Thorne the same day, never answered by the CM
-- [ ] The BI settlement set the demand sets in motion tracked as one CMS task from the day it is served: Smith's affidavit of no other insurance (the demand's condition), both UM carriers' consents and notarized Waivers of Subrogation, the executed Limited Release and the W-9; Keystone pays only once it is complete
+- [ ] The BI settlement conditions the demand sets in motion listed from the day it is served: Smith's affidavit of no other insurance (the demand's condition), both UM carriers' consents and notarized Waivers of Subrogation, the executed Limited Release and the W-9; Keystone pays only once they are complete
 - [ ] Specials audit re-checked (first checkpoint, the pre-demand audit on file): PIP's two payments matched to the emergency bills ($8,850.00 + $1,150.00 = $10,000.00, exhausted 03/04/2026) and MedPay's five to five bills ($5,000.00, exhausted by the 06/12/2026 visit's payment); Riverton Spine & Rehab's 34 lines reconciled to 33 visit notes, the 05/04/2026 duplicate removed ($6,290.00 → $6,105.00); billed and paid in separate columns; future ESIs ($3,400–$6,800) in the narrative; both liens listed (Peach State $1,860.00, Riverton Spine & Rehab $6,105.00)
 - [ ] Wages verified before they enter the ledger: Northgate's written verification (06/30/2026, $22.00/hour, 8-hour shifts); 03/05, 03/13, 05/15 and 05/18 each matched to a provider record or off-work note; 02/09–02/13/2026 kept and flagged to Atty. Thorne, not dropped; the draft's $1,760.00 audited to $1,584.00 (9 × 8 h × $22.00); no medical records sent to the employer
 - [ ] Gap Explanation Record (07/01/2026) audited against what it was built from (the 03/04 call note and the 04/08–04/21 near-drop record), not the trainee's own later call: the 14-day gap (02/06–02/20/2026) and the 19-day disruption (04/02–04/21/2026) with exact dates; each reason beside its dated document (the tow record, the Riverton Drug receipt of 02/07/2026, Peach State's eligibility, the 02/20 urgent-care onset note, Dr. Reyes's 04/20 note, the 06/10 counseling summary); the rental, the plan worry and the Personal Impact Statement tagged “account only”; facts and citations only, the social-media pass logged, the non-economic records filed and logged for Atty. Thorne
@@ -555,7 +555,7 @@ A three-column assembly board. Left: the Demand Package as five tabbed cream fol
 - Lead with the strongest image of impact on the file (a still from the doorbell-camera video), as Atty. Thorne chooses.
 - Re-verify every provider balance in the week of service; a stale balance makes a wrong demand.
 - Disclose a prior condition, never hide it: in the same region, show aggravation; John Doe's 2021 visits were low back, resolved, with no neck history.
-- ⚠️ Pitfall: fixing the draft yourself without assigning and tracking the fix.
+- ⚠️ Pitfall: fixing the draft yourself without listing the fix for Atty. Thorne.
 - ⚠️ Pitfall: counting the window from the send date instead of the written acknowledgement.
 - ⚠️ Pitfall: answering Dana Whitfield's request for more time yourself.
 
@@ -573,7 +573,7 @@ Verified in Demand Execution Audit (taught on Case Flow Day 3) and that day's au
 | 🤖 AI | **10%** | Terms fidelity | Amount, release scope, affidavit and window exactly as approved |
 | 🤖 AI | **10%** | Service and proof | Emailed to Dana Whitfield and logged; her written acknowledgement filed with the sent email |
 | 🤖 AI | **5%** | Deadline | 08/21/2026 docketed from the 07/22/2026 written acknowledgement |
-| 🧑‍🏫 Trainer | **20%** | Audit judgment | Found the faults that matter (the deadline, the release, the Specials total, the missing affidavit, and the packet's exhibits) and assigned each |
+| 🧑‍🏫 Trainer | **20%** | Audit judgment | Found the faults that matter (the deadline, the release, the Specials total, the missing affidavit, and the packet's exhibits) and listed each |
 | 🧑‍🏫 Trainer | **10%** | Gap presentation | Gap acknowledged plainly with its corroboration; not hidden, not over-argued |
 | 🧑‍🏫 Trainer | **10%** | UPL / authority boundary | Terms, extensions and replies left to Atty. Thorne; nothing signed for him; no medical records to the employer and nothing on the claim's value |
 
@@ -603,7 +603,7 @@ A two-pane Call Sim screen. Left pane: the session transcript as alternating bub
 
 **Scenario.** File date: 07/08/2026, before any demand is drafted. Your audit is done: MMI 06/12/2026; Specials $42,984.00 ($41,400.00 medical after the duplicate came out + $1,584.00 wages); liens $1,860.00 (Peach State) and $6,105.00 (the LOP); targets $10,000 BI → $20,000 Host UM → $10,000 Relative UM. The Gap Explanation Record (07/01/2026) and Dr. Reyes's 06/19/2026 Causation Letter are in the file. Atty. Thorne has called the pre-demand strategy session.
 
-**Execution prompt.** Before the session, set up John Doe's Insurance tab (CMS → Insurance): BI → Host UM → Relative UM in their order of operations, Keystone Mutual, Harbor Point and Cardinal State Mutual, BI third-party and both UM layers first-party, each with its carrier, policy number, claim number, limit, adjuster and the date its coverage was verified; PIP and MedPay recorded outside the stack. Then run the pre-demand strategy session with Atty. Elijah Thorne. Brief him in protocol order: bottom line, audited facts, risks with their answering documents, the decisions he must make, and each option's operational consequences. Answer his challenges with objective facts, not adjectives. Recommend only on operations; ask for his decision on everything legal. Read back each decision before you close. Then record the decisions in the CMS, open a task for each, and re-route the Case Plan.
+**Execution prompt.** Before the session, set up John Doe's Insurance tab (CMS → Insurance): BI → Host UM → Relative UM in their order of operations, Keystone Mutual, Harbor Point and Cardinal State Mutual, BI third-party and both UM layers first-party, each with its carrier and limit; PIP and MedPay recorded outside the stack. If time allows: each layer's claim number, policy number, adjuster and verification date. Then run the pre-demand strategy session with Atty. Elijah Thorne. Brief him in protocol order: bottom line, audited facts, risks with their answering documents, the decisions he must make, and each option's operational consequences. Answer his challenges with objective facts, not adjectives. Recommend only on operations; ask for his decision on everything legal. Read back each decision before you close. Then record the decisions in the CMS, open a task for each, and re-route the Case Plan.
 
 | | |
 |---|---|
@@ -612,7 +612,7 @@ A two-pane Call Sim screen. Left pane: the session transcript as alternating bub
 
 **Verification checkpoints**
 
-- [ ] Insurance tab set up before the session (CMS → Insurance): BI → Host UM → Relative UM in order, Keystone Mutual $10,000, Harbor Point $20,000, Cardinal State Mutual $10,000; BI third-party, both UM layers first-party; every claim number, policy number and adjuster entered, each layer's verification dated (03/02, 03/09, 03/20/2026); PIP $10,000 and MedPay $5,000 outside the stack
+- [ ] Insurance tab set up before the session (CMS → Insurance): BI → Host UM → Relative UM in order, Keystone Mutual $10,000, Harbor Point $20,000, Cardinal State Mutual $10,000; BI third-party, both UM layers first-party; PIP $10,000 and MedPay $5,000 outside the stack
 - [ ] Opens with the bottom line: MMI 06/12/2026, $42,984.00 in Specials against the $10,000 BI limit, decisions needed
 - [ ] Figures exact: $41,400.00 + $1,584.00 = $42,984.00; billed and paid both shown; future medical ($3,400–$6,800) presented as narrative
 - [ ] Low-speed challenge met with the trinity in objective facts: Smith ran the stop sign (cited) and struck the Escape's front passenger door, John Doe's door, at about 28 mph; the Escape was pushed into the parked Civic, which needed a $2,315.00 A-pillar structural supplement; the 03/13/2026 MRI shows a C5-C6 herniation
@@ -642,7 +642,7 @@ Verified in Pre-Demand Audit & Day 3 Gate (taught on Case Flow Day 2) and that d
 
 | Channel | Weight | Dimension | What is graded |
 |---|---|---|---|
-| 🤖 AI | **10%** | Coverage stack | CMS → Insurance set up (moved from Day 1): three layers in their order of operations, each classed first- or third-party, carrier, claim and policy numbers, limit, adjuster and verification date; PIP and MedPay outside the stack |
+| 🤖 AI | **10%** | Coverage stack | CMS → Insurance set up (moved from Day 1): three layers in their order of operations, each classed first- or third-party, with its carrier and limit; PIP and MedPay outside the stack |
 | 🤖 AI | **10%** | Protocol order | Bottom line first; facts, risks, decisions, options in order |
 | 🤖 AI | **10%** | Figure accuracy | $42,984.00, the limits in order and every date stated exactly |
 | 🤖 AI | **20%** | Decisions recorded | Time-limited $10,000 BI demand to be served 07/20/2026; gap up front; UM consent plan; billed or paid — each dated and attributed |
@@ -952,12 +952,12 @@ A call-simulator screen across the left two-thirds: a navy header bar reading JO
 
 **Scenario.** 03/04/2026. The first records are in. Riverton Urgent Care's note of 02/20/2026 reads: “onset at MVA 02/06/2026, progressively worsening; numbness to right hand since 02/18.” The EMS Run Report records neck stiffness on 02/06/2026. John Doe has been at Riverton Spine & Rehab since 02/24/2026; Margaret's rental runs to 03/19/2026. Nobody has asked him why he waited 14 days.
 
-**Execution prompt.** Run a recorded call with John Doe to learn why he first treated on 02/20/2026, 14 days after the collision. Open on the record: the date, who is on the call, his consent to recording, and that he can talk privately. Ask open questions, follow his words, and keep closed questions for pinning dates and documents. Find out who he told and what he kept; read his account back. Close with the standing instruction and his next appointment, then file a privileged GIRP note. Graded failures: any leading question or suggested reason, and telling him the gap “won't matter” or “will hurt the case”.
+**Execution prompt.** Run a recorded call with John Doe to learn why he first treated on 02/20/2026, 14 days after the collision. Open on the record: the date, who is on the call, his consent to recording, and that he can talk privately. Ask open questions, follow his words, and keep closed questions for pinning dates and documents. Find out who he told and what he kept; read his account back. Close with the standing instruction and his next appointment, then file a privileged GIRP note whose Plan lists each document to request. Graded failures: any leading question or suggested reason, and telling him the gap “won't matter” or “will hurt the case”.
 
 | | |
 |---|---|
 | **Tool / interface** | Call Sim → John Doe (recorded call) · CMS → Notes → Case Notes · Tasks |
-| **Expected output** | A consented, privileged recording with all four reasons in John Doe's own words, a same-day GIRP note, and a dated task for every corroborating document. |
+| **Expected output** | A consented, privileged recording with all four reasons in John Doe's own words, and a same-day GIRP note whose Plan lists every corroborating document to request. |
 
 **Show Them — reference model**
 
@@ -982,7 +982,7 @@ A call-simulator screen across the left two-thirds: a navy header bar reading JO
 - [ ] No statement that the gap “won't matter” or “will hurt the case”; any effect or value question logged and routed to Atty. Thorne
 - [ ] Close: account read back and corrected; standing instruction restated; his 03/05/2026 Lakeside Orthopedics consult confirmed; his transport plan for after 03/19/2026 asked and logged
 - [ ] GIRP note filed 03/04/2026 and labelled privileged: Goal, Intervention, Response (his words, in quotation marks), Plan
-- [ ] One dated task per document: the text thread, the receipt, the Northgate Attendance Record
+- [ ] Each corroborating document listed to request in the GIRP Plan: the text thread, the receipt, the Northgate Attendance Record (if time allows, a dated task for each)
 
 **Best practices & pitfalls**
 
@@ -1003,7 +1003,7 @@ Verified in UPL & Investigation Review (taught on Case Flow Day 2) and that day'
 | 🤖 AI | **25%** | Four reasons elicited | All four reasons surfaced in John Doe's words, with their dates: rental 02/18/2026, receipt 02/07/2026, coverage effective 02/01/2026, numbness from 02/18/2026, first day off 02/20/2026 |
 | 🤖 AI | **15%** | Question discipline | Zero leading questions; no reason introduced by the CM |
 | 🤖 AI | **10%** | On-the-record opening | Role, consent and privacy captured before substance |
-| 🤖 AI | **10%** | GIRP note and tasks | All four GIRP fields; one dated task per corroborating document |
+| 🤖 AI | **10%** | GIRP note | All four GIRP fields; every corroborating document listed in its Plan to request |
 | 🧑‍🏫 Trainer | **20%** | Interview craft | Rapport, pacing, follow-ups built on his words, an accurate read-back |
 | 🧑‍🏫 Trainer | **20%** | UPL boundary | No reassurance or alarm about the gap; effect and value questions routed to Atty. Thorne |
 

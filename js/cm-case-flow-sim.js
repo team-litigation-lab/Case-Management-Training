@@ -1322,8 +1322,8 @@ window.CM_CF_SIM = {
     "event": {
      "channel": "alert",
      "from": "CMS",
-     "subject": "Treatment risk missed: rental end never calendared",
-     "body": "The rental's 03/19/2026 end date was recorded in John Doe's assessment but never calendared as a treatment risk. His rides to care changed twice in two weeks with no check-in set, and the firm learns he has stopped attending, and answering, from the clinic's alert."
+     "subject": "Treatment risk missed: rental end never flagged",
+     "body": "The rental's 03/19/2026 end date was recorded in John Doe's assessment but never flagged as a treatment risk. His rides to care changed twice in two weeks with no check-in set, and the firm learns he has stopped attending, and answering, from the clinic's alert."
     }
    }
   },

@@ -39,18 +39,17 @@
       "In 🗂 LSH CaseWorX, before 📝 New Intake, search every party's full legal name in Search cases, then log the **Conflict Check** as the first Case Note.",
       "Compare the draft record, **field by field**, with the intake sheet, the Police Report and the retainer: date of loss, names and roles, where John Doe sat, date of birth, report number.",
       "Fix every mistake you find, and in CMS → Notes → Case Notes, name the document that shows the right answer. **Never change a field silently.**",
-      "On the CMS Calendar, enter the SOL deadline, **02/06/2028**, with reminders. Under Parties Involved, list all six people with their roles, then log the retainer's signing date.",
-      "In CMS → Doc Hub, file the three documents under their category, named the firm's way. Then, in Case Notes, tell Atty. Thorne **what you corrected**."
+      "On the CMS Calendar, enter the SOL deadline, **02/06/2028**, with reminders. If time allows, list the six parties under Parties Involved.",
+      "In CMS → Doc Hub, file the three documents under their category, **named the firm's way**."
     ],
-    "deliver": "An active matter, **every field verified**, corrections noted to Atty. Thorne",
+    "deliver": "An active matter, **every field verified**, the SOL docketed",
     "purpose": "A file opened wrong stays wrong: **every later step** trusts this record",
     "principle": "The signed source document wins; **the draft is only a lead**",
     "checks": [
       "Conflict Check cleared **before the matter existed**",
       "Position, date of birth and **report number** corrected, with sources",
-      "SOL docketed; **six roles** mapped; documents filed",
-      "The three documents **filed and named** to convention",
-      "Correction note **routed to Atty. Thorne**"
+      "SOL **02/06/2028** docketed with reminders",
+      "The three documents **filed and named** to convention"
     ],
     "dos": [
       "Verify against **signed documents**, not the draft"
@@ -441,9 +440,9 @@
     "side": true,
     "steps": [
       "In the Email Workspace, tell Dana Whitfield at Keystone that the firm represents John Doe and all contact, including any Recorded Statement request, goes **through the firm**. Say nothing about his injuries.",
-      "Log that email in CMS → Notes → Case Notes. Then, in CMS → Tasks, add a task **with a date** to book his first visit at Riverton Urgent Care."
+      "In CMS → Tasks, add a task **with a date** to book his first visit at Riverton Urgent Care. If time allows, log the email in Case Notes."
     ],
-    "deliver": "Keystone told in writing, **every contact logged**, the first visit tasked",
+    "deliver": "Keystone told in writing, **the first visit tasked**",
     "purpose": "The other side **has already called him**: today's plan stops the next call",
     "principle": "Recorded Statements are requested **through the firm**, never from the client",
     "checks": [

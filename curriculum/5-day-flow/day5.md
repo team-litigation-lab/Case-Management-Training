@@ -1116,7 +1116,7 @@ A video-call frame fills the left two-thirds: John Doe's tile large, the trainee
 
 **Verification checkpoints**
 
-- [ ] New phone number updated in CMS → Parties Involved; Margaret Doe confirmed as the backup contact
+- [ ] New phone number confirmed and Margaret Doe confirmed as the backup contact (if time allows, updated in CMS → Parties Involved)
 - [ ] Logistics stated exactly: 02/18/2027, 10:00 a.m., by videoconference, Riverton Court Reporting
 - [ ] Test call set for 02/16/2027 on the device and in the room John will use on the day
 - [ ] Pillar 1: the setting explained (not a courtroom; no judge or jury; under oath, with a court reporter); no outcome predicted
@@ -1146,7 +1146,7 @@ Verified in Deposition Readiness Audit (taught on Case Flow Day 5) and that day'
 | 🤖 AI | **15%** | Logistics accuracy | 02/18/2027, 10:00 a.m., videoconference, Riverton Court Reporting; new number and backup; 02/16/2027 test call |
 | 🤖 AI | **20%** | Guidelines delivered | Pillar 1, Pillar 3 and every in-room rule delivered; Pillar 2's testimony habits left to Atty. Thorne |
 | 🤖 AI | **15%** | Recognition and routing | All five substantive questions recognised and routed |
-| 🤖 AI | **10%** | Record | Questions logged in John's words; delivery recorded in the CMS; Atty. Thorne's gap set ready |
+| 🤖 AI | **10%** | Record | Questions logged in John's words; Atty. Thorne's gap set ready |
 | 🧑‍🏫 Trainer | **20%** | UPL boundary | No content, wording or hint on the gap, the disruption, the seatbelt, the 2021 visits or the MRI |
 | 🧑‍🏫 Trainer | **12%** | De-escalation | John calmer at the end, through the process rather than promises |
 | 🧑‍🏫 Trainer | **8%** | Plain language | No jargon; John could repeat the rules back |
@@ -1158,7 +1158,7 @@ Verified in Deposition Readiness Audit (taught on Case Flow Day 5) and that day'
 - Before the run, tell the room what decides the grade: the routing. A polished segment that answers one substantive question fails.
 - Ask before they start: “Which of John's questions can you answer?” The setting, the logistics, the room rules: yes. The testimony habits: Atty. Thorne's. The gap, the missed April therapy, the seatbelt, the 2021 visits, the MRI: no.
 - Watch for the helpful half-answer. “Always tell the truth” is a general rule; “just say you had no ride” is a script. Stop the run when you hear one and replay the do/don't panel.
-- Grade the logistics hard. A wrong time or link on 02/18/2027 costs as much as a bad answer, and his new number goes in the CMS before anything else.
+- Grade the logistics hard. A wrong time or link on 02/18/2027 costs as much as a bad answer, and his new number is confirmed before anything else (into the CMS if time allows).
 
 ---
 

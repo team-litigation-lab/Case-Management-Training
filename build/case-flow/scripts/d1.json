@@ -119,10 +119,10 @@
       "say": "• 02/09/2026: email from On the Records; new client John Doe, front-seat passenger, collision 02/06/2026 at Maple Hollow Rd and Birch Ave\n• Attached: New Client Intake Sheet, signed retainer (HIPAA authorization signed with it), Riverton PD crash report\n• A colleague's draft intake record is already in the CMS, and it has mistakes\n• Atty. Thorne wants the matter active today"
     },
     "task": {
-      "say": "• Conflict Check first: Search cases on every party's full legal name before 📝 New Intake; log it as the first Case Note\n• Check the draft field by field against the three documents: date of loss, names, roles, position, date of birth, report number\n• Fix each error and note its source; never fix silently\n• Three documents only: intake sheet, Police Report, retainer (HIPAA signed with it)\n• Calendar the 02/06/2028 deadline with reminders; map six roles; log the retainer's date; file the three documents named the firm's way\n• Send Atty. Thorne a correction note in Case Notes"
+      "say": "• Conflict Check first: Search cases on every party's full legal name before 📝 New Intake; log it as the first Case Note\n• Check the draft field by field against the three documents: date of loss, names, roles, position, date of birth, report number\n• Fix each error and note its source; never fix silently\n• Three documents only: intake sheet, Police Report, retainer (HIPAA signed with it)\n• Calendar the 02/06/2028 deadline with reminders; file the three documents named the firm's way\n• If time allows: the six parties under Parties Involved and the retainer's date; never hold the room for them"
     },
     "check": {
-      "say": "• Conflict Check done before the matter existed, on full legal names\n• Date of loss 02/06/2026 confirmed against the Police Report; deadline 02/06/2028 calendared with reminders\n• Position corrected to front-seat passenger; date of birth and swapped report number fixed, each with its source\n• Six roles mapped; retainer logged with signing date 02/09/2026, HIPAA signed with it; the three documents named before filing",
+      "say": "• Conflict Check done before the matter existed, on full legal names\n• Date of loss 02/06/2026 confirmed against the Police Report; deadline 02/06/2028 calendared with reminders\n• Position corrected to front-seat passenger; date of birth and swapped report number fixed, each with its source\n• The three documents named the firm's way before filing; the parties and the retainer's date are extras if time allowed",
       "ask": "Where in Case Notes would Atty. Thorne see why the date of birth changed?"
     }
   },
@@ -140,10 +140,10 @@
   },
   "d1m3-a1": {
     "task": {
-      "say": "• Skill activity, a few minutes: two steps, one entry logged; the assumption it starts from is on the next slide\n• Step 1: In the Email Workspace, tell Dana Whitfield the firm represents John Doe: no direct contact, and any Recorded Statement goes through the firm\n• Step 2: Log that email in CMS › Notes › Case Notes. In CMS › Tasks, add a dated task to book his Riverton Urgent Care visit"
+      "say": "• Skill activity, a few minutes: two steps, one entry logged; the assumption it starts from is on the next slide\n• Step 1: In the Email Workspace, tell Dana Whitfield the firm represents John Doe: no direct contact, and any Recorded Statement goes through the firm\n• Step 2: In CMS › Tasks, add a dated task to book his Riverton Urgent Care visit; log the email only if time allows"
     },
     "case": {
-      "say": "• Assuming John Doe's voicemail is transcribed and Keystone has asked to record him, the firm's instruction and his first visit now need logging\n• Everything before that is taken as done: nobody rebuilds the file to get here\n• What they hand in: Keystone told in writing, every contact logged, the first visit tasked"
+      "say": "• Assuming John Doe's voicemail is transcribed and Keystone has asked to record him, the firm's instruction and his first visit now need logging\n• Everything before that is taken as done: nobody rebuilds the file to get here\n• What they hand in: Keystone told in writing, the first visit tasked"
     },
     "check": {
       "say": "• Submit: they submit the entry they logged; graded on the two steps under the assumption, not on work the exercise didn't ask for\n• It looks for: Dana told in writing: no direct contact; Recorded Statement routed through the firm; First visit tasked with a date\n• The one thing to watch for: Telling Dana anything about his injuries"
@@ -297,10 +297,10 @@
   },
   "d2m1-a1": {
     "task": {
-      "say": "• Skill activity, a few minutes: two steps, one entry logged; the assumption it starts from is on the next slide\n• Step 1: In CMS › Doc Hub › Others, draft three letters of representation and two notices, one for each carrier\n• Each with its Attn line, insured, claim number (from the claim-call log) and date of loss, asking for limits and Declaration Pages\n• Step 2: After Atty. Thorne signs, send each one, calendar a check that it arrived, and log each reply with its date in Case Notes"
+      "say": "• Skill activity, a few minutes: two steps, one entry logged; the assumption it starts from is on the next slide\n• Step 1: In CMS › Doc Hub › Others, draft three letters of representation and two notices, one for each carrier\n• Each with its Attn line, insured, claim number (from the claim-call log) and date of loss, asking for limits and Declaration Pages\n• Step 2: After Atty. Thorne signs, send each one by its preferred method; calendaring arrival checks and logging replies only if time allows"
     },
     "case": {
-      "say": "• Assuming claims are open with Keystone (BI and PD), Harbor Point (Host UM, PIP) and Cardinal State, no adjuster assigned\n• Five letters must go out on 02/17/2026\n• Everything before that is taken as done: nobody rebuilds the file to get here\n• What they hand in: five letters signed, sent and logged, follow-ups calendared"
+      "say": "• Assuming claims are open with Keystone (BI and PD), Harbor Point (Host UM, PIP) and Cardinal State, no adjuster assigned\n• Five letters must go out on 02/17/2026\n• Everything before that is taken as done: nobody rebuilds the file to get here\n• What they hand in: five letters signed and sent, each correctly addressed"
     },
     "check": {
       "say": "• Submit: they submit the entry they logged; graded on the three steps under the assumption, not on work the exercise didn't ask for\n• It looks for: Cardinal State: “Attn: Claims Department”; Correct insured on each; Keystone: John Doe's name only\n• And: No UM letter asks for payment; All signed and sent 02/17/2026\n• The one thing to watch for: One letter copied five times, insured left as Robert Smith"

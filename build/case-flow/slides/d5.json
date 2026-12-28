@@ -187,7 +187,7 @@
     "situation": "Assuming John Doe has **a new number** and his video deposition is 02/18/2027, you log the prep logistics and route the questions he asks you.",
     "side": true,
     "steps": [
-      "In CMS → Tasks, log his new number, the **02/16/2027 test call** and the 10:00 a.m. videoconference deposition with Riverton Court Reporting.",
+      "In CMS → Tasks, log the **02/18/2027, 10:00 a.m.** videoconference deposition with Riverton Court Reporting. If time allows, add his new number and the 02/16/2027 test call.",
       "Send each question he asked to Atty. Thorne in John's own words. Answer none of them yourself, and give him **no script** or suggested wording."
     ],
     "deliver": "Logistics logged and **his questions routed** in his words",
