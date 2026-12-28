@@ -5,7 +5,9 @@
    • A second submit is refused: the recorded result shows instead, with "One attempt only — your score is recorded."
      Before refusing, the trainee's record on the server is read too, so a second device can't take it again.
    • Opening the Knowledge Check again (the day's last slide, ✓ Finish Training, 🔁 Retake) shows the recorded result.
-   • The results page has no Retake Quiz button and no "retake" wording.
+   • The results page has no Retake Quiz button and no "retake" wording; once a trainer has reset the check it says so and
+     has 🔁 Retake the Knowledge Check instead. Its Answer Review is drawn again whenever the page is (a save, a reset),
+     and 👁 Review Score opens it too, with the recorded attempt's own picks.
    • A trainer (signed in as admin, not previewing) is not limited: they try the checks as often as they like.
    A day not passed stays closed until the trainer opens the next day for the trainee (🔓 Open Lessons). Only a trainer
    reopens a check: 🔁 Reset Knowledge Check in Trainee Audit (js/cm-kc-reset.js, trainee:<id>.kcReset) allows ONE new
@@ -50,6 +52,7 @@ function showRecorded(id){
   state.quizAnswers = {};
   if(picks) picks.forEach((v, i) => { if(typeof v === "number") state.quizAnswers[i] = v; });
   state.kcNoReview = picks ? null : d.id;
+  state.kcPicksDay = d.id;
 }
 const noReview = d => !!d && state.kcNoReview === d.id && !trainer();
 const NO_REVIEW = "The question-by-question review of this recorded attempt isn't available (it was taken before answers were kept with the score). Your score is recorded.";
@@ -72,6 +75,20 @@ if(typeof window.downloadQuizResultPdf === "function"){
   };
 }
 window.cmKcOnce = {taken, official: id => official(progOf(id)), ONCE, attemptsIn};
+
+/* The Answer Review under a result: submitQuiz draws it once, so a page drawn again (or a result opened with 👁 Review
+   Score) had none. state.kcPicksDay is the day whose picks state.quizAnswers holds: never another day's. */
+function review(d){
+  const el = document.getElementById("answerFeedback");
+  if(el && !el.childElementCount && state.quizSubmitted && state.dayId === d.id && state.kcPicksDay === d.id && typeof window.renderAnswerFeedback === "function") window.renderAnswerFeedback(d);
+}
+if(typeof window.reviewMyScore === "function"){
+  const __review = window.reviewMyScore;
+  window.reviewMyScore = function(id){
+    if(trainer() || !attemptsIn(progOf(id))){ state.kcPicksDay = null; return __review.apply(this, arguments); }
+    showRecorded(id); window.scrollTo({top: 0, behavior: "smooth"}); render();
+  };
+}
 
 /* ✓ Finish Training / 🔁 Retake on a day card, and Retake Quiz: the recorded result */
 if(typeof window.finishTrainingForDay === "function"){
@@ -129,6 +146,7 @@ const submit = async function(id){
   const p0 = progOf(id);
   if(!trainer() && p0 && reopened(id) && !(Array.isArray(p0.history) && p0.history.length) && typeof p0.score === "number") p0.history = [{score: p0.score, passed: !!p0.done, date: p0.date || null}];
   const r = await __submit.apply(this, arguments);
+  state.kcPicksDay = Number(id);
   // the first attempt is the official score (submitQuiz keeps the best of several; with one attempt they're the same,
   // and this keeps it so whatever is on the record)
   const p = progOf(id);
@@ -149,19 +167,22 @@ window.submitQuiz = submit;
 try{ submitQuiz = submit; }catch(e){}
 
 /* The results: no Retake Quiz button, no retake wording; a day already taken opens on its recorded result */
+const RETAKE = /<button[^>]*onclick="retakeQuiz\((\d+)\)"[^>]*>[^<]*<\/button>/g;
+const LOCKED = `<span class="kc-once-note" title="Ask your trainer to reset this check">🔒 ${E(ONCE)}</span>`;
+const AGAIN = `<button type="button" class="btn btn-primary btn-sm kc-again" onclick="finishTrainingForDay($1)" title="Your trainer reset this check: one new attempt (your best score is kept)">🔁 Retake the Knowledge Check</button>`;
 const STRIP = [
-  [/<button[^>]*onclick="retakeQuiz\(\d+\)"[^>]*>[^<]*<\/button>/g, `<span class="kc-once-note" title="Ask your trainer to reset this check">🔒 ${E(ONCE)}</span>`],
   [/,? ?then retake when you(?:'|&#39;|’)re ready\./g, ". Your score is recorded."],
   [/, retake if you like, or keep going\./g, ". Your score is recorded."],
   [/ A retake is optional\./g, " Your score is recorded."],
   [/title="Your best score is kept; you can retake it any time">✓ Passed · best /g, `title="${E(ONCE)}">✓ Passed · `]
 ];
-const clean = html => STRIP.reduce((h, [re, to]) => h.replace(re, to), String(html));
+const clean = (html, d) => STRIP.reduce((h, [re, to]) => h.replace(re, to), String(html).replace(RETAKE, d && !trainer() && reopened(d.id) ? AGAIN : LOCKED));
 if(typeof window.renderQuiz === "function"){
   const __quiz = window.renderQuiz;
   const quiz = function(d){
     if(d && taken(d.id) && !state.quizSubmitted && !state.quizSubmitting) showRecorded(d.id);
-    return clean(__quiz.apply(this, arguments));
+    if(d && state.quizSubmitted) Promise.resolve().then(() => review(d));   // once the page holds the result drawn here
+    return clean(__quiz.apply(this, arguments), d);
   };
   window.renderQuiz = quiz;
   try{ renderQuiz = quiz; }catch(e){}
@@ -171,10 +192,12 @@ if(typeof window.renderQuiz === "function"){
 if(typeof window.renderQuizNextStep === "function" || typeof renderQuizNextStep === "function"){
   const __next = typeof renderQuizNextStep === "function" ? renderQuizNextStep : window.renderQuizNextStep;
   const next = function(d, passed){
-    if(passed || !d || trainer()) return clean(__next.apply(this, arguments));
+    if(passed || !d || trainer()) return clean(__next.apply(this, arguments), d);
     const n = d.cf ? d.cf.n : d.id, name = d.cf ? "Case Flow Day" : "Day", last = d.cf ? !(typeof DAYS !== "undefined" && DAYS.some(x => x.cf && x.cf.n === n + 1)) : d.id >= (DAYS || []).length;
-    const lines = [`<b>${E(ONCE)}</b> This check can't be taken again unless your trainer resets it: ask your trainer to reset this check.`,
-      last ? "Ask your trainer about your next step." : `${name} ${n + 1} opens on a pass, or when your trainer opens it for you. Ask your trainer.`];
+    const again = reopened(d.id);
+    const lines = [again ? `<b>Your trainer reset this check: you have one new attempt.</b> Read the review below first, then press 🔁 Retake the Knowledge Check. Your best score is kept.`
+        : `<b>${E(ONCE)}</b> This check can't be taken again unless your trainer resets it: ask your trainer to reset this check.`,
+      last ? "Ask your trainer about your next step." : `${name} ${n + 1} opens on a pass, or when your trainer opens it for you.${again ? "" : " Ask your trainer."}`];
     if(d.cf && d.cf.gate) lines.push(`<b>Gate:</b> ${E(d.cf.gate)}.`);
     return `<div class="quiz-next-step qns-stop"><div class="qns-title">Not yet passing — 70% is required to mark ${name} ${n} complete.</div>${lines.map(x => `<p>${x}</p>`).join("")}</div>`;
   };
