@@ -10,6 +10,9 @@
                      strengths (cf-ai-grades / the work log, cmScorecard.skillActs) and the Knowledge Checks passed
      Challenges      the weakest dimensions, the lowest graded items, the AI's gaps, a Knowledge Check not passed, and
                      the activities that took several attempts
+     Trainer's Feedback  the trainer's own words: the trainee's 💬 summary feedback (feedback:<id>.summary, js/cm-summary-feedback.js)
+                     condensed, Strengths / To work on / Next steps on one line; else the latest 📤 Send progress note; with
+                     "— <trainer>, <date>" under it; "No trainer feedback yet" when there is none
      General Attribute Rating  three Case Management attributes, ★ out of 5 from the model's dimensions (ATTRS below);
                      "N/A (insufficient data)" with fewer than 2 graded items behind it
      Red Flag        a safety-gate breach (UPL, privilege, hard dates, trust money, a trainer's critical item), far behind
@@ -19,6 +22,8 @@
    The trainer clicks any Strength, Challenges, Red Flag or Endorsement cell to rewrite it; the edit is kept in
    rankings:<batch> ({edits: {<trainee id>: {strength, challenges, redflag, endorsement}}}, admin-only on the Worker: a
    key in neither OWN nor PUBLIC_READ, which traineeWrite refuses) and ↺ Regenerate puts the generated text back.
+   A Trainer's Feedback cell edits the trainee's summary itself (saveFeedback: feedback:<id>.summary, never rankings:<batch>),
+   so this report and the trainee's 🏅 Scorecard card never disagree.
    📋 Copy as image puts the table alone (no toolbar) on the clipboard as a PNG (an SVG foreignObject drawn on a canvas,
    no library), ⬇ Download PNG saves it, ⬇ CSV the same rows.
    🔗 Share link freezes what the table shows (snapshot(): the table's text and nothing else) as a public, read-only link
@@ -52,7 +57,7 @@ const starTxt = n => "★".repeat(n) + "☆".repeat(5 - n);
 const NA = "N/A (insufficient data)";
 const RESULT = {pass: "PASS", pending: "Pass pending (no critical item assessed yet)", below: "Not yet (below 80%)", gate: "Not yet (safety gate)", none: "Not scored yet"};
 const FIELDS = ["strength", "challenges", "redflag", "endorsement"];
-const COLS = ["Rank", "Trainee's Name", "Batch Score", "Strength", "Challenges", "General Attribute Rating", "Red Flag", "Endorsement", "Progress"];
+const COLS = ["Rank", "Trainee's Name", "Batch Score", "Strength", "Challenges", "Trainer's Feedback", "General Attribute Rating", "Red Flag", "Endorsement", "Progress"];
 
 /* what each dimension says about how a trainee works, in general terms (the Strength and Challenges summaries) */
 const GOOD = {pc: "follows the firm's procedures in order and on time", na: "spots what a file needs and the risks in it",
@@ -155,21 +160,25 @@ function endorse(x){
 }
 
 /* ---------- the table (the admin page and the shared page draw the same one) ---------- */
-// snap: {title, batch, date, rows: [{rank, name, overall, result, strength, challenges, attrs: [{label, stars}], redflag,
+// snap: {title, batch, date, rows: [{rank, name, overall, result, strength, challenges, feedback, feedbackBy, attrs: [{label, stars}], redflag,
 // endorsement, tier, progress, passed}]}; ed (admin only): {ids: [trainee id per row], over: {<id>: {<field>: true}}}
 function tableHtml(snap, ed, foot){
   const cell = (r, i, f, cls) => { const id = ed && ed.ids[i], o = ed && ((ed.over[id] || {})[f]);
     return `<td class="rk-c ${cls || ""}"><div class="rk-t${ed ? " rk-ed" : ""}"${ed ? ` data-id="${E(id)}" data-f="${f}" tabindex="0" title="Click to edit"` : ""}>${E(r[f])}</div>${o ? `<button type="button" class="rk-tool rk-regen" data-id="${E(id)}" data-f="${f}" title="Put the generated text back">↺ Regenerate</button>` : ""}</td>`; };
   const tone = t => ({high: "rk-tier-hi", endorsed: "rk-tier-ok", coaching: "rk-tier-mid", not: "rk-tier-lo"})[t] || "";
+  // 💬 Trainer's Feedback: an edit starts from all of it (data-full), not the clipped cell, and saves the trainee's summary
+  const fbTd = (r, i) => { const id = ed && ed.ids[i], has = !!String(r.feedback || "").trim();
+    return `<td class="rk-c rk-fb"><div class="rk-t${ed ? " rk-ed" : ""}${has ? "" : " rk-nofb"}"${ed ? ` data-id="${E(id)}" data-f="feedback" data-full="${E(r.feedbackFull || "")}" tabindex="0" title="Click to edit: saved as the trainee's summary feedback, which their 🏅 Scorecard card shows"` : ""}>${has ? E(r.feedback) : "No trainer feedback yet"}</div>${has && r.feedbackBy ? `<small class="rk-fb-by">${E(r.feedbackBy)}</small>` : ""}</td>`; };
   return `<div class="rk-sheet" id="rkSheet">
   <div class="rk-title"><span>${E(snap.title)}</span><small>${E(snap.date)}</small></div>
-  <table class="rk-table"><colgroup><col style="width:4.5%"><col style="width:10.5%"><col style="width:7.5%"><col style="width:18.5%"><col style="width:16.5%"><col style="width:14.5%"><col style="width:9.5%"><col style="width:11.5%"><col style="width:7%"></colgroup>
+  <table class="rk-table"><colgroup><col style="width:4%"><col style="width:9.5%"><col style="width:7%"><col style="width:15%"><col style="width:13.5%"><col style="width:12%"><col style="width:12.5%"><col style="width:9.5%"><col style="width:10.5%"><col style="width:6.5%"></colgroup>
   <thead><tr>${COLS.map(h => `<th>${E(h.toUpperCase())}</th>`).join("")}</tr></thead>
   <tbody>${snap.rows.length ? snap.rows.map((r, i) => `<tr class="rk-row" data-rank="${E(r.rank)}">
     <td class="rk-c rk-rank">${E(r.rank)}</td>
     <td class="rk-c rk-name">${E(r.name)}</td>
     <td class="rk-c rk-ov"><b>${E(r.overall)}</b><span class="rk-res ${/^PASS/.test(r.result) ? "rk-pass" : /safety/.test(r.result) ? "rk-gate" : ""}">${E(r.result)}</span></td>
     ${cell(r, i, "strength")}${cell(r, i, "challenges")}
+    ${fbTd(r, i)}
     <td class="rk-c rk-attrs">${(r.attrs || []).map(a => `<div class="rk-attr"><span>${E(a.label)}</span><b class="${a.stars === NA ? "rk-na" : "rk-stars"}">${E(a.stars)}</b></div>`).join("")}</td>
     ${cell(r, i, "redflag", /^None\./.test(r.redflag) ? "rk-ok" : "rk-flag")}${cell(r, i, "endorsement", "rk-end " + tone(r.tier))}
     <td class="rk-c rk-prog"><b>${E(r.progress)}</b><span>${E(r.passed)}</span></td></tr>`).join("") : `<tr><td class="rk-c rk-empty" colspan="${COLS.length}">No scored trainees in this batch yet.</td></tr>`}</tbody></table>
@@ -216,6 +225,10 @@ function load(ppl){
 }
 const ctxOf = r => { const x = extraOf(r) || {}, y = L.extra[r.id] || {};
   return {rec: r, cf: r.caseFlow || {days: {}}, data: x.data || {}, callsim: y.callsim, sim: y.sim, fb: x.fbRec || {days: x.fb || {}}}; };
+// 💬 Trainer's Feedback: the trainee's summary feedback, condensed, else the latest 📤 Send progress note (js/cm-summary-feedback.js),
+// clipped like the other cells (all of it kept for an edit)
+const fbCell = p => { const SF = window.cmSummaryFeedback, c = SF && SF.cellOf && p ? SF.cellOf(ctxOf(p).fb) : null;
+  return {feedback: c ? clip(c.full, 200) : "", feedbackFull: c ? c.full : "", feedbackBy: c ? c.by : ""}; };
 // the rows as shown: generated, then the trainer's edits over them
 function current(){
   const ppl = people(), ok = load(ppl), label = curBatch() ? labelOf(curBatch()) : "All batches", s = slug(label);
@@ -224,6 +237,7 @@ function current(){
   const rows = gen.map(x => { const o = edits[x.id] || {}; over[x.id] = {};
     const r = {rank: String(x.rank), name: x.name, overall: x.pct == null ? "—" : x.pct + "%", result: (RESULT[x.status] || "") + (x.pct != null && x.far && x.scoredDays < x.far ? ` · ${x.overallPct}% on the ${x.scoredDays} day${x.scoredDays === 1 ? "" : "s"} scored, of ${x.far}` : ""), attrs: x.attrs.map(a => ({label: a.label, stars: a.stars})),
       tier: x.tier, progress: x.until ? `Until Day ${x.until}` : "Not started", passed: `Days passed ${x.passed}/${cfDays().length}`};
+    Object.assign(r, fbCell(ppl.find(p => p.id === x.id)));
     // (a Red Flag a trainer wrote gives way by itself once the trainee has repaired it: the generated one is "None." again)
     FIELDS.forEach(f => { let v = typeof o[f] === "string" && o[f].trim() ? o[f] : null;
       if(f === "redflag" && v != null && /^None\./.test(x.redflag) && !/^None\./.test(v.trim())) v = null;
@@ -233,7 +247,7 @@ function current(){
     snap: {title: `TRAINEE RANKINGS & PROGRESS REPORT – ${label.toUpperCase()} – CM TRAINING`, batch: label, date: today(), rows}};
 }
 // what a share link holds: the table's text, and nothing else
-const SNAP_ROW = ["rank", "name", "overall", "result", "strength", "challenges", "attrs", "redflag", "endorsement", "tier", "progress", "passed"];
+const SNAP_ROW = ["rank", "name", "overall", "result", "strength", "challenges", "feedback", "feedbackBy", "attrs", "redflag", "endorsement", "tier", "progress", "passed"];
 function snapshot(cur){
   cur = cur || current();
   return {title: cur.snap.title, batch: cur.snap.batch, date: cur.snap.date,
@@ -248,13 +262,24 @@ function pageHtml(){
   if(L.linksFor !== cur.label){ L.linksFor = cur.label; L.links = null; loadLinks(); }
   return banner(cur.label, tools) + `${L.msg ? `<p class="rk-msg" role="status">${E(L.msg)}</p>` : ""}${linksHtml()}
     <div class="rk-wrap">${cur.ok ? "" : `<p class="rk-note">Collecting the latest grades… the table fills in as they come.</p>`}${tableHtml(cur.snap, {ids: cur.ids, over: cur.over}, `Legal Support Help · Case Management Training · ${cur.snap.date} · confidential`)}</div>
-    <p class="rk-note rk-tool">Click a Strength, Challenges, Red Flag or Endorsement cell to edit it; ↺ Regenerate puts the generated text back. Ranked by the Overall (the 100-point model). The toolbar and these notes are not in the image.</p>`;
+    <p class="rk-note rk-tool">Click a Strength, Challenges, Red Flag or Endorsement cell to edit it; ↺ Regenerate puts the generated text back. A Trainer's Feedback cell is the trainee's summary feedback: an edit saves it there (keep "Strengths:", "To work on:" and "Next steps:" to fill those parts). Ranked by the Overall (the 100-point model). The toolbar and these notes are not in the image.</p>`;
 }
 const banner = (label, tools) => `<div class="ft-banner cmsh-banner rk-banner"><div><p class="ft-banner-k">Legal Support Help · Case Management Training</p><h2>🏆 Rankings &amp; Progress Report</h2>
   <p class="ft-banner-sub">${label ? `Batch <b>${E(label)}</b> · ` : ""}🏅 Scorecard · Admin</p></div>${tools ? `<div class="ft-banner-ctl rk-bar">${tools}</div>` : ""}</div>`;
 
 /* ---------- the trainer's edits: rankings:<batch> ---------- */
+// 💬 a Trainer's Feedback cell saves the trainee's summary feedback (feedback:<id>.summary, js/cm-summary-feedback.js
+// saveText), never a copy in rankings:<batch>: the report and their 🏅 Scorecard card read the same record
+async function saveFeedback(id, text){
+  const SF = window.cmSummaryFeedback, p = (state.adminData || []).find(r => r && r.id === id);
+  let fb = null; try{ fb = SF && SF.saveText ? await SF.saveText(id, text) : null; }catch(e){ fb = null; }
+  const x = p && extraOf(p); if(fb && x){ x.fbRec = fb; x.fb = fb.days || {}; }
+  L.msg = fb ? "" : "The trainer's feedback couldn't be saved. Check the connection and try again.";
+  repaint();
+  return !!fb;
+}
 async function saveEdit(id, f, text){
+  if(f === "feedback") return saveFeedback(id, text);
   const cur = current(), key = "rankings:" + cur.slug, g = cur.gen.find(x => x.id === id); if(!g) return;
   let rec = null; try{ rec = await sharedGet(key); }catch(e){ rec = null; }
   rec = rec && typeof rec === "object" ? rec : {}; rec.edits = rec.edits || {}; rec.batch = cur.label;
@@ -280,11 +305,12 @@ document.addEventListener("keydown", e => {
   if(t.isContentEditable && e.key === "Enter" && !e.shiftKey){ e.preventDefault(); t.blur(); }
 });
 function startEdit(t){
+  if(t.dataset.full != null){ t.textContent = t.dataset.full; t.classList.remove("rk-nofb"); }   // (💬 all of the trainer's feedback, not the clipped cell)
   L.editing = true; t.contentEditable = "true"; t.dataset.was = t.textContent; t.focus();
   try{ const r = document.createRange(); r.selectNodeContents(t); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }catch(e){}
   t.addEventListener("blur", () => { t.contentEditable = "false"; L.editing = false;
-    if(t.dataset.cancel){ t.textContent = t.dataset.was; delete t.dataset.cancel; return; }
-    if(t.textContent !== t.dataset.was) saveEdit(t.dataset.id, t.dataset.f, t.textContent); }, {once: true});
+    if(t.dataset.cancel){ t.textContent = t.dataset.was; delete t.dataset.cancel; if(t.dataset.full != null) repaint(); return; }
+    if(t.textContent !== t.dataset.was) saveEdit(t.dataset.id, t.dataset.f, t.textContent); else if(t.dataset.full != null) repaint(); }, {once: true});
 }
 
 /* ---------- 📋 the table as a PNG: an SVG foreignObject drawn on a canvas, no library ---------- */
@@ -323,7 +349,7 @@ async function download(){ try{ const b = await pngBlob(); save(b, fileBase() + 
 function csvText(snap){
   const q = v => { const t = String(v == null ? "" : v); return `"${(/^[=+\-@\t\r]/.test(t) ? "'" + t : t).replace(/"/g, '""')}"`; };
   const lines = [[snap.title].map(q).join(","), [snap.date].map(q).join(","), COLS.map(q).join(",")]
-    .concat(snap.rows.map(r => [r.rank, r.name, `${r.overall} ${r.result}`, r.strength, r.challenges, r.attrs.map(a => `${a.label}: ${a.stars}`).join("; "), r.redflag, r.endorsement, `${r.progress}; ${r.passed}`].map(q).join(",")));
+    .concat(snap.rows.map(r => [r.rank, r.name, `${r.overall} ${r.result}`, r.strength, r.challenges, String(r.feedbackFull || r.feedback || "").trim() ? `${r.feedbackFull || r.feedback}${r.feedbackBy ? " " + r.feedbackBy : ""}` : "No trainer feedback yet", r.attrs.map(a => `${a.label}: ${a.stars}`).join("; "), r.redflag, r.endorsement, `${r.progress}; ${r.passed}`].map(q).join(",")));
   return "﻿" + lines.join("\r\n");
 }
 function csv(snap){ snap = snap || current().snap; const b = new Blob([csvText(snap)], {type: "text/csv"}); save(b, fileBase() + ".csv"); return b; }
@@ -405,6 +431,8 @@ const SHEET_CSS = `
 .rk-ed{cursor:text;outline:none;}
 .rk-ed:hover{background:#FFF3E6;box-shadow:0 0 0 2px #F4C08E;}
 .rk-ed[contenteditable="true"]{background:#FFFBEA;box-shadow:0 0 0 2px #DB8437;}
+.rk-fb .rk-t{font-weight:600;} .rk-nofb{color:#6B7190;font-style:italic;font-weight:600;}
+.rk-fb-by{display:block;margin-top:5px;font-size:11.5px;font-weight:700;color:#5B6178;}
 .rk-regen{display:inline-block;margin-top:5px;border:0;background:none;color:#B5651D;font:700 12px Arial,Helvetica,sans-serif;cursor:pointer;padding:0;text-decoration:underline;}
 .rk-attr{margin-bottom:6px;} .rk-attr:last-child{margin-bottom:0;}
 .rk-attr span{display:block;font-size:12px;color:#2E3450;}

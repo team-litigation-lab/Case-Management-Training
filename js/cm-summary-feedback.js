@@ -16,13 +16,15 @@
        – 📤 Send progress (js/cm-send-progress.js) opens with its 💬 Trainer's feedback filled in from the summary (the
          card's boxes as they stand), so it is written once.
        – ⬇ Download: a "💬 Trainer feedback" table lists every item (🏅 Scores stays the table on the page).
+       – 🏆 Rankings & Progress Report (js/cm-rankings.js): its 💬 Trainer's Feedback column is this summary, condensed (else
+         the latest 📤 Send progress note), and an edit of that cell saves the summary here (cellOf, saveText): one copy.
    • Stored in the trainee's feedback:<id> as summary: {text, strengths, work, next, by, at}: the trainer's part of the
      record (worker.js OWNED.feedback keeps it in feedback-admin:<id>), so a trainee's save can never write, change or drop it.
    • The trainee: 🏅 My Performance opens with 💬 Summary from your trainer (above ✅ the passing score) and every note
      from their trainer under it, and 📒 My Progress Log opens with the same summary and notes (above 📬 Progress from
      your trainer). Private trainer notes are never shown to the trainee (and the Worker never sends them).
    Everything shown is escaped. window.cmSummaryFeedback: {items, summaryOf, draft, chips, save, store, chip, fill, cardHtml,
-   traineeHtml, noteText, state}.
+   traineeHtml, noteText, cellOf, parse, saveText, state}.
    ============================================================ */
 (function(){
 "use strict";
@@ -186,7 +188,7 @@ function fill(id){
 const who = () => state.traineeName || "Trainer";
 // 💾 the summary written into feedback:<id>, read again just before (the trainee's reviews and other trainers' feedback are
 // kept): v = {text, strengths, work, next}, all empty removes it. Every copy this page holds of the record then has it (the
-// 🏅 Scorecard's row, the Trainee Audit's), so every page says the same. The saved record.
+// 🏅 Scorecard's row, the Trainee Audit's), so the card and the 🏆 Rankings & Progress Report say the same. The saved record.
 async function store(id, v){
   if(!isTrainer()) throw new Error("only a trainer writes a summary");
   v = Object.fromEntries(["text"].concat(FIELDS.map(f => f[0])).map(f => [f, trim(v && v[f], f === "text" ? 4000 : 2000)]));
@@ -213,6 +215,30 @@ async function save(id){
     redraw(); return true;
   }catch(e){ if(st) st.textContent = "Not saved: check your connection and try again."; return false; }
 }
+/* 🏆 the Rankings & Progress Report's 💬 Trainer's Feedback cell (js/cm-rankings.js): the summary, condensed (Strengths /
+   To work on / Next steps on one line), else the latest 📤 Send progress note. {full: all of it (the report clips it for the
+   table with its own clip(); an edit of the cell starts from all of it), by: "— <trainer>, <date>"}. An edit of the cell
+   (saveText) is the summary again: the words before the first label are the overall summary, each label's words its box. */
+const LABELS = {strengths: "Strengths", work: "To work on", next: "Next steps"};
+const flat = t => String(t || "").split(/\n+/).map(x => x.replace(/^\s*[•\-*]\s*/, "").trim()).filter(Boolean).map(x => /[.!?…:;]$/.test(x) ? x : x + ".").join(" ");
+const byLine = (by, at) => `— ${by || "Trainer"}${when(at) ? ", " + when(at) : ""}`;
+function cellOf(fb){
+  const s = summaryOf(fb);
+  if(s){ const full = [flat(s.text)].concat(FIELDS.filter(([f]) => s[f]).map(([f]) => `${LABELS[f]}: ${flat(s[f])}`)).filter(Boolean).join(" ");
+    return {full, by: byLine(s.by, s.at), src: "summary"}; }
+  const r = (Array.isArray(fb && fb.reports) ? fb.reports : []).filter(x => x && String(x.note || "").trim()).sort((a, b) => String(a.at || "").localeCompare(String(b.at || ""))).pop();
+  if(r) return {full: String(r.note).replace(/\s+/g, " ").trim(), by: byLine(r.by, r.at) + " · 📤 Send progress", src: "report"};
+  return {full: "", by: "", src: ""};
+}
+function parse(text){
+  const t = String(text == null ? "" : text).replace(/\s+/g, " ").trim(), o = {text: "", strengths: "", work: "", next: ""};
+  const key = l => Object.keys(LABELS).find(k => LABELS[k].toLowerCase() === l.toLowerCase());
+  const re = /(^|\s)(Strengths|To work on|Next steps):\s*/gi; let f = "text", from = 0, m;
+  while((m = re.exec(t))){ o[f] = (o[f] + " " + t.slice(from, m.index)).trim(); f = key(m[2]); from = re.lastIndex; }
+  o[f] = (o[f] + " " + t.slice(from)).trim();
+  return o;
+}
+const saveText = (id, text) => store(id, parse(text));
 // the card drawn again with the summary just saved (the scorecard keeps open sections open)
 function redraw(){
   if(typeof render !== "function") return;
@@ -336,7 +362,7 @@ wire();
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire);
 window.addEventListener("load", wire);
 
-window.cmSummaryFeedback = {items, summaryOf, draft, chips, save, store, chip, fill, cardHtml, traineeHtml, noteText, state: S};
+window.cmSummaryFeedback = {items, summaryOf, draft, chips, save, store, chip, fill, cardHtml, traineeHtml, noteText, cellOf, parse, saveText, state: S};
 
 const css = document.createElement("style"); css.id = "cm-summary-feedback";
 css.textContent = `

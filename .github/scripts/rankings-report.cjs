@@ -59,7 +59,7 @@ const BATCH = 'B112026';
     const r = await page.evaluate(() => {
         const rows = [...document.querySelectorAll('#rkSheet .rk-row')].map(tr => {
             const td = [...tr.children].map(x => x.innerText.trim());
-            return { rank: td[0], name: td[1], overall: td[2], strength: td[3], challenges: td[4], attrs: td[5], flag: td[6], end: td[7], prog: td[8] };
+            return { rank: td[0], name: td[1], overall: td[2], strength: td[3], challenges: td[4], feedback: td[5], attrs: td[6], flag: td[7], end: td[8], prog: td[9] };
         });
         const title = (document.querySelector('#rkSheet .rk-title') || {}).innerText || '';
         const ov = Object.fromEntries(state.adminData.map(x => [x.name.split(' ')[0], (() => { const e = x.__extra; return cmScorecard.overall({ rec: x, cf: x.caseFlow || { days: {} }, data: e.data, fb: e.fbRec }).pct; })()]));
@@ -109,6 +109,8 @@ const BATCH = 'B112026';
     if (by.Dee && !/legal advice/.test(by.Dee.flag)) fail(`Dee's Red Flag should say in general terms what the breach was: ${by.Dee.flag}`);
     if (by.Ann && !(/Until Day 5/.test(by.Ann.prog) && /Days passed 5\/5/.test(by.Ann.prog))) fail(`Ann's progress: ${by.Ann.prog}`);
     if (by.Eve && !/Days passed 0\/5/.test(by.Eve.prog)) fail(`Eve's progress: ${by.Eve.prog}`);
+    // (💬 Trainer's Feedback, after Challenges: none of these trainees has any, js/cm-summary-feedback.js cellOf; summary-feedback.cjs covers it filled, escaped and edited)
+    if (r.rows.some(x => x.feedback !== 'No trainer feedback yet')) fail(`with no trainer feedback, the Trainer's Feedback cells should say "No trainer feedback yet": ${JSON.stringify(r.rows.map(x => x.feedback))}`);
     if (r.fit.doc > r.fit.win || r.fit.sheet > r.fit.win || r.fit.tw > r.fit.tcw + 1) fail(`the table should fit 1366 wide: ${JSON.stringify(r.fit)}`);
 
     // 3. an edit, kept after a reload; ↺ Regenerate
@@ -150,7 +152,7 @@ const BATCH = 'B112026';
         const stored = await (await fetch('/api/share/get', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: r && r.token }) })).json();
         return { r, keys: Object.keys(snap), rowKeys: [...new Set(snap.rows.flatMap(x => Object.keys(x)))], json: JSON.stringify(snap), stored: JSON.stringify(stored), ids: state.adminData.map(x => x.id) }; });
     if (!sh.r || !/^[a-f0-9]{32}$/.test(sh.r.token || '')) fail(`🔗 Share link should give a 128-bit token: ${JSON.stringify(sh.r)}`);
-    const ROW = ['rank', 'name', 'overall', 'result', 'strength', 'challenges', 'attrs', 'redflag', 'endorsement', 'tier', 'progress', 'passed'];
+    const ROW = ['rank', 'name', 'overall', 'result', 'strength', 'challenges', 'feedback', 'feedbackBy', 'attrs', 'redflag', 'endorsement', 'tier', 'progress', 'passed'];
     if (JSON.stringify(sh.keys) !== JSON.stringify(['title', 'batch', 'date', 'rows'])) fail(`the snapshot: only title, batch, date, rows: ${sh.keys}`);
     if (sh.rowKeys.some(k => !ROW.includes(k))) fail(`the snapshot's rows hold more than the table: ${sh.rowKeys}`);
     if (sh.ids.some(id => sh.json.includes(id) || sh.stored.includes(id))) fail('the snapshot should hold no trainee id');

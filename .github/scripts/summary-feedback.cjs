@@ -1,5 +1,5 @@
-// @check browser — 💬 Summary feedback: a trainer writes and saves a trainee's summary on their 🏅 Scorecard card (✨ drafted from the scorecard, quick picks), kept trainer-owned on the Worker (a trainee can't write, forge or drop it); the card lists every manual feedback with who and when; 📤 Send progress opens with it; the trainee's 🏅 My Performance and 📒 Progress Log show it and the notes (no private note); all escaped; fits 1366×768
-// js/cm-summary-feedback.js, with the trainee's graded work saved the way the page
+// @check browser — 💬 Summary feedback: a trainer writes and saves a trainee's summary on their 🏅 Scorecard card (✨ drafted from the scorecard, quick picks), kept trainer-owned on the Worker (a trainee can't write, forge or drop it); the card lists every manual feedback with who and when; 📤 Send progress opens with it; the trainee's 🏅 My Performance and 📒 Progress Log show it and the notes (no private note); the 🏆 Rankings report's Trainer's Feedback column shows it (filled, empty, escaped) and an edit there saves the same summary; all escaped; fits 1366×768
+// js/cm-summary-feedback.js (and its column in js/cm-rankings.js), with the trainee's graded work saved the way the page
 // saves it and manual feedback of every kind in their feedback:<id> (a 🧑‍🏫 note on a graded activity and on a Skill Builder,
 // a 📤 Send progress note, a sent day review with a private trainer note, a 💬 note on a day's graded piece):
 //   0. the Worker (worker-harness): a trainer's summary is stored and the trainee reads it; the trainee's saves (a stale copy
@@ -12,6 +12,11 @@
 //      "💬 Trainer feedback" table; the section fits 1366 wide in type of 16px or more;
 //   2. the trainee: 🏅 My Performance opens with 💬 Summary from your trainer (above ✅ the passing score) and the notes under
 //      it, escaped, with no private trainer note; 📒 My Progress Log opens with the summary (then 📬 Progress from your trainer);
+//   3. 🏆 Rankings & Progress Report: a Trainer's Feedback column right after Challenges: the summary condensed with
+//      "— <trainer>, <date>", the latest Send progress note where there is no summary, "No trainer feedback yet" in grey
+//      italics where there is none, a long one clipped, HTML shown as text; clicking a cell edits all of it and saves the
+//      trainee's summary in feedback:<id> (none in rankings:<batch>), which the 🏅 Scorecard card then shows; ⬇ CSV, the
+//      snapshot, the PNG and a share link (report.html?s=, signed out) carry the column; the report still fits 1366 wide.
 // SFB_SHOT_DIR=<dir> saves sfb-trainer.png (the trainer's card) and sfb-trainee.png (My Performance) at 1366×768.
 // Usage: node .github/scripts/summary-feedback.cjs [baseUrl]   (with .github/scripts/server.mjs running; needs Playwright)
 const path = require('path');
@@ -180,8 +185,93 @@ async function workerPart() {
         if (!log.inboxAfter) fail('📬 Progress from your trainer should follow the summary in 📒 My Progress Log');
         if (log.text.includes('Private: watch the dates')) fail('the private trainer note should never show in the Progress Log'); }
 
+    // 3. 🏆 Rankings & Progress Report: the Trainer's Feedback column
+    const RK = await page.evaluate(async ({ BATCH, tag, id }) => {
+        const now = new Date().toISOString(), real = await sharedGet('trainee:' + id), rfb = await sharedGet('feedback:' + id);
+        const mk = (key, name, fbRec) => ({ id: `${key}-${tag}--${BATCH.toLowerCase()}`, name: `${name} ${tag}`, batch: BATCH, approved: true, registeredAt: now, dayProgress: {}, __extra: { data: {}, fb: fbRec.days || {}, fbRec } });
+        const long = 'Long summary ' + Array.from({ length: 80 }, (_, i) => 'word' + i).join(' ');
+        state.isAdmin = true;
+        state.adminData = [Object.assign({}, real, { __extra: { data: {}, fb: (rfb || {}).days || {}, fbRec: rfb || {} } }),
+            mk('esc', 'Esc Ape', { summary: { text: '<script>window.__rkXss=1</script><img src=x onerror="window.__rkXss=1"> Great & "quoted"', by: 'Coach <i>Lee</i>', at: now } }),
+            mk('rep', 'Rep Only', { reports: [{ id: 'r1', at: now, by: 'Coach Kim', note: 'Only a progress note here.', snapshot: {} }] }),
+            mk('non', 'Non Feed', {}),
+            mk('lon', 'Lon Text', { summary: { text: long, strengths: 'Fine.', by: 'Coach Kim', at: now } })];
+        state.adminBatchFilter = ''; cmRankings.reset(); state.adminTab = 'rankreport'; goto('admin'); render();
+        for (let i = 0; i < 40 && !document.querySelector('#rkSheet .rk-row'); i++) await new Promise(r => setTimeout(r, 250));
+        await new Promise(r => setTimeout(r, 1200)); render(); await new Promise(r => setTimeout(r, 300));
+        const heads = [...document.querySelectorAll('#rkSheet thead th')].map(t => t.textContent.trim());
+        const fi = heads.indexOf("TRAINER'S FEEDBACK");
+        const rows = Object.fromEntries([...document.querySelectorAll('#rkSheet .rk-row')].map(tr => { const td = tr.children[fi] || document.createElement('td'), t = td.querySelector('.rk-t') || td;
+            return [tr.children[1].innerText.split(' ')[0], { text: t.innerText.trim(), by: (td.querySelector('.rk-fb-by') || {}).textContent || '', italic: getComputedStyle(t).fontStyle, color: getComputedStyle(t).color, nofb: t.classList.contains('rk-nofb'), els: td.querySelectorAll('script, img, i').length, full: t.dataset.full || '' }]; }));
+        const sheet = document.getElementById('rkSheet'), tb = document.querySelector('#rkSheet .rk-table');
+        const thOver = [...document.querySelectorAll('#rkSheet thead th')].filter(t => t.scrollWidth > t.clientWidth + 1).map(t => t.textContent.trim());
+        return { heads, fi, ci: heads.indexOf('CHALLENGES'), rows, xss: window.__rkXss, long: long.length,
+            fit: { doc: document.documentElement.scrollWidth, win: innerWidth, sheet: sheet ? Math.ceil(sheet.getBoundingClientRect().right) : 0, tw: tb ? tb.scrollWidth : 0, tcw: tb ? tb.clientWidth : 0, thOver } };
+    }, { BATCH, tag, id });
+    if (SHOTS) { await noToast(); await page.evaluate(() => { const s = document.getElementById('rkSheet'); if (s) window.scrollTo(0, s.getBoundingClientRect().top + scrollY - 70); }); await page.screenshot({ path: path.join(SHOTS, 'sfb-rankings.png') }); }
+    if (RK.fi < 0 || RK.fi !== RK.ci + 1) fail(`the report should have a TRAINER'S FEEDBACK column right after CHALLENGES: ${JSON.stringify(RK.heads)}`);
+    const R = RK.rows;
+    if (!R.Sam || !R.Sam.text.startsWith(OVERALL) || !/Strengths: /.test(R.Sam.text) || !/To work on: Set the callback every time\./.test(R.Sam.full) || !/Next steps: Finish Day 2\./.test(R.Sam.full)) fail(`Sam's cell should be the summary, condensed: ${JSON.stringify(R.Sam)}`);
+    if (!R.Sam || !/^— .+, \w{3} \d{1,2}, \d{4}$/.test(R.Sam.by)) fail(`the cell should end with "— <trainer>, <date>" in small type: ${R.Sam && R.Sam.by}`);
+    if (!R.Esc || !R.Esc.text.includes('<script>window.__rkXss=1</script>') || R.Esc.els || RK.xss || !R.Esc.by.includes('Coach <i>Lee</i>')) fail(`the cell should show HTML as text: ${JSON.stringify(R.Esc)} xss=${RK.xss}`);
+    if (!R.Rep || R.Rep.text !== 'Only a progress note here.' || !/Coach Kim/.test(R.Rep.by) || !/Send progress/.test(R.Rep.by)) fail(`with no summary, the cell should show the latest 📤 Send progress note: ${JSON.stringify(R.Rep)}`);
+    if (!R.Non || R.Non.text !== 'No trainer feedback yet' || R.Non.italic !== 'italic' || !R.Non.nofb || R.Non.by) fail(`with none, the cell should say "No trainer feedback yet" in grey italics: ${JSON.stringify(R.Non)}`);
+    if (!R.Lon || !R.Lon.text.endsWith('…') || R.Lon.text.length > 200 || !(R.Lon.full.length > RK.long)) fail(`a long feedback should be clipped in the cell (all of it kept for an edit): ${R.Lon && [R.Lon.text.length, R.Lon.text.slice(-20), R.Lon.full.length]}`);
+    if (RK.fit.doc > RK.fit.win || RK.fit.sheet > RK.fit.win || RK.fit.tw > RK.fit.tcw + 1 || RK.fit.thOver.length) fail(`the report should still fit 1366 wide, every header in its column: ${JSON.stringify(RK.fit)}`);
+    // ⬇ CSV, the snapshot (what a share link holds) and the PNG carry the column
+    const carry = await page.evaluate(async () => {
+        const csv = cmRankings.csvText(cmRankings.current().snap), snap = cmRankings.snapshot();
+        const b = await cmRankings.pngBlob(), sig = [...new Uint8Array(await b.slice(0, 8).arrayBuffer())].join(',');
+        return { head: (csv.split('\r\n')[2] || ''), rep: csv.split('\r\n').find(l => /Rep Only/.test(l)) || '', non: csv.split('\r\n').find(l => /Non Feed/.test(l)) || '', keys: [...new Set(snap.rows.flatMap(r => Object.keys(r)))], rep2: snap.rows.find(r => /Rep Only/.test(r.name)), sig };
+    });
+    if (!/"Challenges","Trainer's Feedback","General Attribute Rating"/.test(carry.head)) fail(`⬇ CSV should carry the Trainer's Feedback column after Challenges: ${carry.head}`);
+    if (!/"Only a progress note here\. — Coach Kim, [^"]+"/.test(carry.rep) || !/"No trainer feedback yet"/.test(carry.non)) fail(`⬇ CSV's Trainer's Feedback cells: ${carry.rep} | ${carry.non}`);
+    if (!carry.keys.includes('feedback') || !carry.keys.includes('feedbackBy') || carry.keys.includes('feedbackFull') || !carry.rep2 || carry.rep2.feedback !== 'Only a progress note here.') fail(`the snapshot should hold the cell (and nothing more): ${JSON.stringify(carry.keys)} ${JSON.stringify(carry.rep2)}`);
+    if (carry.sig !== '137,80,78,71,13,10,26,10') fail(`📋 Copy as image should still make a PNG: ${carry.sig}`);
+    // an edit from the report: the empty cell, then Sam's (which starts from all of the feedback, not the clipped cell)
+    const nonId = `non-${tag}--${BATCH.toLowerCase()}`;
+    await page.locator(`#rkSheet .rk-ed[data-f="feedback"][data-id="${nonId}"]`).click();
+    const empty = await page.evaluate(() => { const a = document.activeElement; return a && a.isContentEditable ? a.textContent : null; });
+    if (empty !== '') fail(`editing an empty Trainer's Feedback cell should start empty: ${JSON.stringify(empty)}`);
+    await page.keyboard.type('Edited from the report. Strengths: Calm on calls. To work on: Dates. Next steps: Day 3.');
+    await page.keyboard.press('Enter'); await page.waitForTimeout(1200);
+    const nfb = (await get('feedback:' + nonId)) || {}, ns = nfb.summary || {};
+    if (ns.text !== 'Edited from the report.' || ns.strengths !== 'Calm on calls.' || ns.work !== 'Dates.' || ns.next !== 'Day 3.' || !ns.by || !ns.at) fail(`an edit of the cell should save the trainee's summary in feedback:<id>: ${JSON.stringify(ns)}`);
+    const rk = await get('rankings:' + BATCH);
+    if (rk && /feedback|Edited from the report/.test(JSON.stringify(rk.edits || {}))) fail(`the Trainer's Feedback should never be copied into rankings:<batch>: ${JSON.stringify(rk.edits)}`);
+    const nonCell = await page.evaluate(() => { const tr = [...document.querySelectorAll('#rkSheet .rk-row')].find(x => /Non Feed/.test(x.children[1].textContent)); const t = tr && tr.querySelector('.rk-fb .rk-t'); return t ? { text: t.innerText.trim(), nofb: t.classList.contains('rk-nofb'), by: (tr.querySelector('.rk-fb-by') || {}).textContent || '' } : null; });
+    if (!nonCell || !nonCell.text.startsWith('Edited from the report. Strengths: Calm on calls.') || nonCell.nofb || !nonCell.by) fail(`the cell should show the saved summary: ${JSON.stringify(nonCell)}`);
+    const samCell = page.locator(`#rkSheet .rk-ed[data-f="feedback"][data-id="${id}"]`);
+    await samCell.click();
+    const startText = await page.evaluate(() => { const a = document.activeElement; return a && a.isContentEditable ? a.textContent : null; });
+    if (!R.Sam || startText !== R.Sam.full) fail(`editing a cell should start from all of the feedback: ${JSON.stringify(startText && startText.slice(0, 120))}`);
+    await page.keyboard.press('Control+A'); await page.keyboard.type('Report edit: keep it up. Strengths: Intake notes. To work on: Callback windows. Next steps: Day 2 calls.');
+    await page.keyboard.press('Enter'); await page.waitForTimeout(1200);
+    const sfb = ((await get('feedback:' + id)) || {}).summary || {};
+    if (sfb.text !== 'Report edit: keep it up.' || sfb.strengths !== 'Intake notes.' || sfb.work !== 'Callback windows.' || sfb.next !== 'Day 2 calls.') fail(`the report's edit should save Sam's summary: ${JSON.stringify(sfb)}`);
+    // a share link carries the column, signed out
+    const sh = await page.evaluate(async () => { window.__rkNoConfirm = true; return cmRankings.share(); });
+    if (!sh || !sh.token) fail(`🔗 Share link should give a token: ${JSON.stringify(sh)}`);
+    else {
+        const anon = await browser.newContext({ viewport: { width: 1366, height: 768 } });
+        const ap = await anon.newPage(); ap.on('pageerror', e => fail(`shared page error: ${e.message}`));
+        await ap.goto(new URL('report.html?s=' + sh.token, BASE).href, { waitUntil: 'load' }); await ap.waitForTimeout(1200);
+        const pub = await ap.evaluate(() => { const heads = [...document.querySelectorAll('#rkSheet thead th')].map(t => t.textContent.trim()), fi = heads.indexOf("TRAINER'S FEEDBACK");
+            const cell = n => { const tr = [...document.querySelectorAll('#rkSheet .rk-row')].find(x => x.children[1].textContent.startsWith(n)); return tr ? tr.children[fi].innerText.trim() : ''; };
+            return { fi, rep: cell('Rep Only'), esc: cell('Esc Ape'), els: document.querySelectorAll('#rkSheet .rk-fb script, #rkSheet .rk-fb img').length, xss: window.__rkXss, edit: document.querySelectorAll('.rk-ed').length, fit: document.documentElement.scrollWidth <= innerWidth }; });
+        if (pub.fi !== 5 || !/^Only a progress note here\.\s*— Coach Kim/.test(pub.rep)) fail(`the shared report should carry the Trainer's Feedback column: ${JSON.stringify(pub)}`);
+        if (!pub.esc.includes('<script>') || pub.els || pub.xss) fail(`the shared report should show the feedback as text: ${JSON.stringify(pub)}`);
+        if (pub.edit || !pub.fit) fail(`the shared report stays read-only and fits 1366 wide: ${JSON.stringify(pub)}`);
+        await page.evaluate(async t => cmRankings.revoke(t), sh.token);
+        await anon.close();
+    }
+
+    // the 🏅 Scorecard card says the same
+    await toTrainer();
+    const same = await page.evaluate((d) => Object.fromEntries([...document.querySelectorAll(`#bs-pt-${d} .sfb-trainer textarea[data-f]`)].map(t => [t.dataset.f, t.value])), dom);
+    if (same.text !== 'Report edit: keep it up.' || same.strengths !== 'Intake notes.' || same.next !== 'Day 2 calls.') fail(`the 🏅 Scorecard card should show the summary the report saved: ${JSON.stringify(same)}`);
     await browser.close();
     if (failures.length) { console.log(`\n${failures.length} failure(s):`); failures.forEach((f, i) => console.log(`${i + 1}. ${f}`)); process.exit(1); }
-    console.log('💬 Summary feedback: saved on the card (drafted, quick picks) and kept trainer-owned on the Worker; every manual feedback on the card with who and when; Send progress opens with it; the trainee sees it on My Performance and in the Progress Log; escaped; fits 1366×768.');
+    console.log('💬 Summary feedback: saved on the card (drafted, quick picks) and kept trainer-owned on the Worker; every manual feedback on the card with who and when; Send progress opens with it; the trainee sees it on My Performance and in the Progress Log; the Rankings report\'s Trainer\'s Feedback column shows it (filled, empty, escaped) and saves an edit to the same summary; escaped; fits 1366×768.');
     console.log('All good.');
 })().catch(e => { console.error(e); process.exit(1); });
