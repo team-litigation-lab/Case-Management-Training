@@ -80,13 +80,20 @@ const BASE = process.argv[2] || 'http://localhost:8787/';
   await press('search'); t = await res('search');
   if (!/not searched yet/.test(t) || !/both ways round/.test(t)) fail(`step 2 with nothing done should list what's missing: "${t}"`);
   for (let i = 0; i < 4; i++) await page.selectOption(`.cm-sc-pop [data-cc-s="${i}"]`, 'nomatch');
+  // a carrier row each: the firm acting for one is not clear; only the insurer on other files (or no files) is
+  if ((await page.$$('.cm-sc-pop [data-cc-c]')).length !== 3) fail('step 2 should have a row for each of the three carriers');
+  for (let i = 0; i < 3; i++) await page.selectOption(`.cm-sc-pop [data-cc-c="${i}"]`, i === 1 ? 'firm' : 'insurer');
+  await press('search'); t = await res('search');
+  if (!/host driver's carrier: read each file that came up again/.test(t)) fail(`step 2 should question a carrier the firm acts for: "${t}"`);
+  await page.selectOption('.cm-sc-pop [data-cc-c="1"]', 'insurer'); await page.selectOption('.cm-sc-pop [data-cc-c="2"]', 'nomatch');
   await page.check('.cm-sc-pop .cm-cc-both'); await page.check('.cm-sc-pop .cm-cc-first'); await press('search');
   if (!/This step is right/.test(await res('search'))) fail(`step 2 right should pass: "${await res('search')}"`);
   // step 3
   const answers = await page.evaluate(() => CM_CONFLICT_CHECK.READS.map(r => r.a));
   for (let i = 0; i < answers.length; i++) await page.selectOption(`.cm-sc-pop [data-cc-r="${i}"]`, i === 3 ? 'clear' : answers[i]);
   await press('read'); t = await res('read');
-  if (!/Not yet/.test(t) || !/Result 4: Unsure/.test(t)) fail(`step 3 should say which result was misread and why: "${t}"`);
+  if (!/Not yet/.test(t) || !/Result 4: “Clear” is not the right reading: re-read the rule/.test(t)) fail(`step 3 should say which result was misread and point to the rule: "${t}"`);
+  if (/Unsure|treat it as a hit/.test(t)) fail(`step 3 should not give the right reading away: "${t}"`);
   await page.selectOption('.cm-sc-pop [data-cc-r="3"]', answers[3]); await press('read');
   if (!/This step is right/.test(await res('read'))) fail(`step 3 right should pass: "${await res('read')}"`);
   // step 4 and 5 in CaseWorX: a reason, never a crash (the test server has no CMS)
@@ -94,8 +101,12 @@ const BASE = process.argv[2] || 'http://localhost:8787/';
   if (!/Not yet/.test(t) || t.length < 40) fail(`✔ Check in CaseWorX should give a plain reason when CaseWorX can't be read: "${t}"`);
   await page.fill('.cm-sc-pop .cm-cc-note', 'Conflict check on John Doe, Robert Smith and Margaret Doe: clear.'); await press('log');
   t = await res('log');
-  if (!/host driver/.test(t) || !/date it was run/.test(t) || !/Who ran it/.test(t)) fail(`step 5 should say what the note is missing: "${t}"`);
-  await page.fill('.cm-sc-pop .cm-cc-note', 'Conflict Check run 02/09/2026 12:40 p.m., before the matter was opened: John Doe, Robert Smith, Kevin Alvarez, Margaret Doe searched both ways round; No files match on each: clear. Run and cleared by C. Walker.'); await press('log');
+  if (!/host driver/.test(t) || !/date it was run/.test(t) || !/Who ran it/.test(t) || !/carriers you checked by hand/.test(t)) fail(`step 5 should say what the note is missing: "${t}"`);
+  const FULL = 'Conflict Check run 02/09/2026 12:40 p.m., before the matter was opened: John Doe, Robert Smith, Kevin Alvarez, Margaret Doe searched both ways round; Keystone Mutual, Harbor Point and Cardinal State Mutual by hand; No files match on each: clear. Run and cleared by C. Walker.';
+  await page.fill('.cm-sc-pop .cm-cc-note', FULL.replace('No files match on each: clear', 'HIT on Robert Smith, escalated')); await press('log');
+  t = await res('log');
+  if (!/reports a hit\. On a hit the matter is not opened/.test(t)) fail(`step 5: a note reporting a hit should fail, saying a hit opens nothing to log on: "${t}"`);
+  await page.fill('.cm-sc-pop .cm-cc-note', FULL); await press('log');
   if (!/This step is right/.test(await res('log'))) fail(`step 5 right should pass: "${await res('log')}"`);
   await press('log', 'cms'); await page.waitForTimeout(1200);
   // step 6

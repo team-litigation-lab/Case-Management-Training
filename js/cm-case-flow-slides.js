@@ -355,11 +355,17 @@ window.CM_CF_SLIDES = {
   "image": "checklist-qa",
   "hook": "The firm can't act against its own client: **clear every name first**.",
   "points": [
-   "Search **every party's full legal name**, both ways round",
-   "Run it **before the matter exists**; everything else waits",
-   "No files match is clear; **every doubt** goes to Atty. Thorne",
-   "Log **date, names, result and who cleared it** in Case Notes"
+   "Search **every party's full legal name** and carrier, both ways round",
+   "Results: clear, not a match, hit, unsure; **unsure counts as a hit**",
+   "Hit: **open nothing**, escalate to Atty. Thorne; all clear opens the matter",
+   "Then log **every name and result** as the file's first Case Note"
   ],
+  "ruleEx": {
+   "rule": "A carrier is clear when it shows **only as the insurer** on other files: the firm faces carriers every day",
+   "exception": "It is a hit only if a file has **the firm acting for that carrier**",
+   "onFile": "Keystone Mutual and Harbor Point: only insurers on other files, so clear; Cardinal State Mutual: no files",
+   "confirm": "A carrier hit goes to Atty. Thorne"
+  },
   "upl": "Whether a match **bars the case** is Atty. Thorne's call",
   "dos": [
    "Take every name **from the papers**",
@@ -476,7 +482,7 @@ window.CM_CF_SLIDES = {
    "Inside Doe-John, make the nine numbered folders, from 01 Intake & Retainer to 09 Litigation & ADR, named and ordered **exactly as the standard** has them.",
    "Beside 01 Clients, add **02 Firm Administration** with its two folders, 01 Policies & SOPs and 02 Compliance & CLE, then 03 Templates and 04 Closed Files.",
    "In 📂 My Backup Drive, submit your folders for grading, fix anything it flags, and run **✓ Check my drive** until nothing is missing.",
-   "In CMS → Notes → Case Notes, write which folder the signed retainer, the Police Report and the HIPAA authorization each belong in, and **why each goes there**."
+   "In CMS → Notes → Case Notes, write which folder the signed retainer (its HIPAA authorization signed on it) and the Police Report each belong in, and **why each goes there**."
   ],
   "deliver": "A linked drive **built to standard**, confirmed by a clean check",
   "purpose": "A covering Case Manager must **find any document in seconds**",
@@ -486,7 +492,7 @@ window.CM_CF_SLIDES = {
    "Every folder **named and numbered** to the standard",
    "**Doe-John** under 01 Clients, nine folders inside",
    "**✓ Check my drive**: no folder missing",
-   "Three documents **placed, with reasons**"
+   "Retainer and Police Report **placed, with reasons**"
   ],
   "dos": [
    "Run **✓ Check my drive** whenever you file"

@@ -60,22 +60,41 @@ else {
   let r = G.gradeNames('John Doe\nRobert Smith\nKevin Alvarez\nMargaret Doe\nKeystone Mutual\nHarbor Point\nCardinal State Mutual');
   if (!r.ok) fail(`step 1: a full list should pass: ${JSON.stringify(r)}`);
   r = G.gradeNames('John Doe\nSmith\nBob Smith\nMargaret Doe');
-  if (r.ok || !has(r, /host driver/) || !has(r, /“Smith” is one name/) || !has(r, /nickname/) || !r.notes.some((n) => /carriers/.test(n))) fail(`step 1 should say what's missing (the host driver, a last name alone, a nickname, the carriers): ${JSON.stringify(r)}`);
+  if (r.ok || !has(r, /host driver/) || !has(r, /“Smith” is one name/) || !has(r, /nickname/) || !has(r, /carriers, checked by hand: 0 of the 3/)) fail(`step 1 should say what's missing (the host driver, a last name alone, a nickname, the carriers): ${JSON.stringify(r)}`);
+  if (r.miss.some((m) => /Keystone|Harbor|Cardinal/.test(m))) fail(`step 1 should count the carriers missing, not give their names away: ${JSON.stringify(r.miss)}`);
   if (has(r, /client/)) fail(`step 1: John Doe was listed: ${JSON.stringify(r.miss)}`);
-  if (!G.gradeNames('Doe, John\nSMITH, Robert\nAlvarez, Kevin\nDoe, Margaret').ok) fail('step 1: names written last name first should count');
-  const all = { 0: 'nomatch', 1: 'nomatch', 2: 'nomatch', 3: 'nomatch' };
-  if (!G.gradeSearch({ res: all, both: true, first: true }).ok) fail('step 2: every name searched, both ways, first, should pass');
-  r = G.gradeSearch({ res: { 0: 'nomatch', 1: 'nomatch', 2: 'none' }, both: false, first: false });
+  if (!G.gradeNames('Doe, John\nSMITH, Robert\nAlvarez, Kevin\nDoe, Margaret\nKeystone Mutual\nHarbor Point\nCardinal State Mutual').ok) fail('step 1: names written last name first should count');
+  const all = { 0: 'nomatch', 1: 'nomatch', 2: 'nomatch', 3: 'nomatch' }, car = { 0: 'insurer', 1: 'insurer', 2: 'nomatch' };
+  if (!G.gradeSearch({ res: all, car, both: true, first: true }).ok) fail('step 2: every name and carrier searched, both ways, first, should pass');
+  r = G.gradeSearch({ res: { 0: 'nomatch', 1: 'nomatch', 2: 'none' }, car: { 0: 'insurer', 1: 'firm' }, both: false, first: false });
   if (r.ok || !has(r, /host driver.*: not searched/) || !has(r, /resident relative.*: not searched/) || !has(r, /both ways/) || !has(r, /before 📝 New Intake/)) fail(`step 2 should list what's missing: ${JSON.stringify(r)}`);
+  if (!has(r, /host driver's carrier: read each file that came up again/) || !has(r, /resident relative's carrier: not searched/) || has(r, /at-fault driver's carrier/)) fail(`step 2 should check each carrier (searched; only the insurer on other files or no files is clear, the firm acting for it is not): ${JSON.stringify(r)}`);
+  if ((G.CARRIERS || []).map((c) => c.name).join('|') !== CARRIERS.join('|')) fail(`the walkthrough's carriers should be the lesson's: ${JSON.stringify(G.CARRIERS)}`);
+  const how = (k) => (G.STEPS.find((x) => x.k === k) || { how: [] }).how.join(' ');
+  if (!/carrier is clear when it shows only as the insurer on other files; it is a hit only if a file has the firm acting for that carrier/.test(how('read'))) fail(`step 3's Clear should teach the carrier rule: ${how('read')}`);
+  if (!/carriers/.test(how('names')) || !/carrier/.test(how('search'))) fail('steps 1 and 2 should say the carriers are listed and searched by hand');
   const right = Object.fromEntries(G.READS.map((x, i) => [i, x.a]));
   if (!G.gradeRead(right).ok) fail('step 3: every result read right should pass');
-  r = G.gradeRead(Object.assign({}, right, { 3: 'clear' }));
-  if (r.ok || !has(r, /Result 4: Unsure, so treat it as a hit/)) fail(`step 3: a date-of-birth match read as clear should fail with why: ${JSON.stringify(r)}`);
+  r = G.gradeRead(Object.assign({}, right, { 3: 'clear', 0: 'hit' }));
+  if (r.ok || !has(r, /Result 4: “Clear” is not the right reading: re-read the rule/) || !has(r, /Result 1: “Hit: stop and escalate” is not the right reading: re-read the rule/)) fail(`step 3: a misread result should say which reading is wrong and point to the rule: ${JSON.stringify(r)}`);
+  // a wrong pick never gives the right reading away (its option label or the explanation of the answer)
+  const LABEL = { clear: /\bclear\b/i, notmatch: /not a match/i, hit: /\bhit\b/i, unsure: /unsure/i };
+  for (const [k, x] of G.READS.entries()) for (const wrong of ['clear', 'notmatch', 'hit', 'unsure'].filter((w) => w !== x.a)) {
+    const m = (G.gradeRead(Object.assign({}, right, { [k]: wrong })).miss || []).join(' '), said = m.replace(/“[^”]*”/, '');
+    if (LABEL[x.a].test(said) || m.includes(x.why)) fail(`step 3: a wrong pick on result ${k + 1} (${wrong}) gives the answer (${x.a}) away: “${m}”`);
+  }
   if (!['clear', 'notmatch', 'hit', 'unsure'].every((a) => G.READS.some((x) => x.a === a))) fail('step 3 should practise all four readings: clear, not a match, hit, unsure');
   const NOTE = 'Conflict Check run 02/09/2026, 12:40 p.m., before the matter was opened. Searched John Doe / Doe, John; Robert Smith / Smith, Robert; Kevin Alvarez / Alvarez, Kevin; Margaret Doe / Doe, Margaret; Keystone Mutual, Harbor Point, Cardinal State Mutual. Result: No files match on every name: clear. Run and cleared by Pat Lee, Case Manager.';
   if (!G.gradeNote(NOTE).ok) fail(`step 5: a full note should pass: ${JSON.stringify(G.gradeNote(NOTE))}`);
   r = G.gradeNote('Conflict check on John Doe, Robert Smith, Margaret Doe: clear.');
-  if (r.ok || !has(r, /host driver/) || !has(r, /date/) || !has(r, /Who ran it/)) fail(`step 5 should say what the note is missing: ${JSON.stringify(r)}`);
+  if (r.ok || !has(r, /host driver/) || !has(r, /date/) || !has(r, /Who ran it/) || !has(r, /carriers you checked by hand.*0 of the 3/)) fail(`step 5 should say what the note is missing: ${JSON.stringify(r)}`);
+  // a note reporting a hit fails: on John Doe's file every name is clear, and on a hit nothing is opened to log it on
+  for (const HITN of [NOTE.replace('No files match on every name: clear.', 'HIT on Robert Smith, escalated.'), NOTE.replace('No files match on every name: clear.', 'Possible conflict: Robert Smith; escalated to Atty. Thorne.')]) {
+    r = G.gradeNote(HITN);
+    if (r.ok || !has(r, /reports a hit\. On a hit the matter is not opened/)) fail(`step 5: a note reporting a hit should fail and say a hit means nothing is opened: ${JSON.stringify(r)}`);
+    if (r.miss.some((m) => /\bclear\b/i.test(m))) fail(`step 5: the hit feedback should not give the answer (clear) away: ${JSON.stringify(r.miss)}`);
+  }
+  for (const ok of [NOTE.replace('Result:', 'No hits, nothing escalated, no ⚖ Possible conflict of interest panel. Result:')]) if (!G.gradeNote(ok).ok) fail(`step 5: “no hits” is not a hit: ${JSON.stringify(G.gradeNote(ok))}`);
   if (!G.gradePanel('none').ok || !G.gradePanel('escalate').ok || G.gradePanel('self').ok || G.gradePanel('').ok) fail('step 6: no panel and Escalate pass; waving a match through yourself does not');
 }
 
@@ -83,11 +102,15 @@ else {
 const M = await import(pathToFileURL(path.join(ROOT, 'worker-cms-file.js')).href);
 const steps = (notes, caseId = 'LSH-2026-MVA-000123') => Object.fromEntries(M.conflictStepsOf({ notes }, { caseId }).map((s) => [s.id, s]));
 const AUTO = { date: '02/09/2026', staff: 'Intake Specialist', text: 'New intake (Motor Vehicle Accident intake form) by pat. The full intake is on file: Profile → 📋 Intake form.' };
-const CCN = { date: '02/09/2026', staff: 'Case Manager', text: 'Conflict Check run 02/09/2026 12:40 p.m. before the matter was opened: John Doe, Robert Smith, Kevin Alvarez, Margaret Doe and the carriers searched both ways round. No files match: clear. Run and cleared by Pat Lee.' };
+const CCN = { date: '02/09/2026', staff: 'Case Manager', text: 'Conflict Check run 02/09/2026 12:40 p.m. before the matter was opened: John Doe, Robert Smith, Kevin Alvarez, Margaret Doe searched both ways round, and the carriers Keystone Mutual, Harbor Point and Cardinal State Mutual by hand. No files match: clear (the carriers only as insurers on other files). Run and cleared by Pat Lee.' };
 let s = steps([AUTO, CCN, { date: '02/09/2026', text: 'Retainer and HIPAA signed 02/09/2026.' }]);
 for (const k of ['open', 'names', 'record', 'first']) if (!s[k] || !s[k].ok) fail(`CaseWorX: a correct first Conflict Check note should pass "${k}": ${JSON.stringify(s[k])}`);
 s = steps([AUTO, { date: '02/09/2026', text: 'Conflict check: John Doe, Robert Smith, Margaret Doe, no files match.' }]);
 if (s.names.ok || !/host driver/.test(s.names.say) || s.record.ok || !/who ran it/.test(s.record.say)) fail(`CaseWorX: a note without the host driver or who cleared it should say so: ${JSON.stringify([s.names, s.record])}`);
+s = steps([AUTO, { date: '02/09/2026', text: CCN.text.replace('No files match: clear', 'HIT on Robert Smith, escalated') }]);
+if (s.record.ok || !/reports a hit\. On a hit the matter is not opened/.test(s.record.say)) fail(`CaseWorX: a Conflict Check note reporting a hit should fail "record" (on a hit nothing is opened): ${JSON.stringify(s.record)}`);
+s = steps([AUTO, { date: '02/09/2026', text: CCN.text.replace(/, and the carriers[^.]*by hand/, '') }]);
+if (s.record.ok || !/each carrier checked by hand/.test(s.record.say)) fail(`CaseWorX: a note without the carriers should say so: ${JSON.stringify(s.record)}`);
 s = steps([AUTO, { date: '02/09/2026', text: 'Called John Doe about his treatment.' }, CCN]);
 if (s.first.ok || !/1 other note written above it/.test(s.first.say)) fail(`CaseWorX: a Conflict Check note under the trainee's own earlier note isn't first: ${JSON.stringify(s.first)}`);
 s = steps([AUTO, CCN, { date: '02/08/2026', text: 'Left a message for the client.' }]);

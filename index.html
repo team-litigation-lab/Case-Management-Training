@@ -12861,7 +12861,7 @@ function slideLabel(d, i){
 }
 /* Speech-friendly text: whole sentences, never cut mid-thought, no "…". */
 function speakable(t, max){
-  t = String(t||"").replace(/\s+/g," ").trim().replace(/^[\-•*\d.)\s]+/, "");
+  t = String(t||"").replace(/\s+/g," ").trim().replace(/^(?:[\-•*]\s*|\d{1,2}[.)]\s+)+/, "");   // a list marker ("-", "•", "1." or "2)"), never the start of a date
   max = max || 220;
   if(t.length <= max) return t;
   let firstSentence = "";

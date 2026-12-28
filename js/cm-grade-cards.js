@@ -88,7 +88,7 @@ function aiCard(c, b, icon, kind){
   const comp = g && t ? Math.round(g.score * 0.6 + t.score * 0.4) : null;
   return {icon, kind, title, block: b.id, score: g ? g.score : t.score, pts: g ? `${g.score} / 100` : "",
     at: (g && g.at) || (t && t.at) || "", rows,
-    sub: [g && g.tier ? g.tier : "", g && g.tries ? `attempt ${g.tries}` : "", comp != null ? `with the trainer: ${comp}% (AI × 0.60 + trainer × 0.40)` : (R.trainer || []).length ? "the trainer's 40% is awaited" : ""].filter(Boolean).join(" · ")};
+    sub: [g && g.tier ? g.tier : "", g && g.tries ? `best grade · ${g.tries} of 3 attempts used` : "", comp != null ? `with the trainer: ${comp}% (AI × 0.60 + trainer × 0.40)` : (R.trainer || []).length ? "the trainer's 40% is awaited" : ""].filter(Boolean).join(" · ")};
 }
 /* 📋 the Action Plan: its required steps, one point each */
 function planCards(c){
