@@ -59,7 +59,7 @@ jobs:
 
   smoke:
     name: Smoke test in a browser
-    runs-on: ubuntu-24.04   # Playwright 1.56.1 can't install Chromium on ubuntu-latest (26.04) yet
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
@@ -68,9 +68,11 @@ jobs:
           node-version: 22
       - name: Install the Worker's dependencies (server.mjs runs worker.js, which imports @anthropic-ai/sdk)
         run: npm ci
+      # (Not 1.56.1: with its Chromium 141 the browser's garbage collection can drop what a waiting evaluate waits on, and a check
+      # then failed now and then with "Execution context was destroyed, most likely because of a navigation", though nothing navigated.)
       - name: Install Playwright and Chromium
         run: |
-          npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/pw" playwright@1.56.1 jspdf@4.2.1
+          npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/pw" playwright@1.63.0 jspdf@4.2.1
           "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
       - name: Every browser check in .github/scripts, against the local Worker (each declares itself with "// @check browser — …"; see run-checks.mjs)
         env:
