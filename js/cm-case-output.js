@@ -240,7 +240,7 @@ function decorate(root){
     const card = a.closest(".bs-pt[data-id]"), b = document.createElement("button");
     b.type = "button"; b.className = "cos-card-btn"; b.setAttribute("data-cos-for", card.getAttribute("data-id"));
     b.textContent = "📄 Case Output Summary"; b.title = "This trainee's case output, day by day";
-    a.insertAdjacentElement("afterend", b);
+    a.parentNode.appendChild(b);   // (at the end of the rubric link's line, after its sentence, not inside it)
   });
 }
 document.addEventListener("click", e => { const b = e.target && e.target.closest && e.target.closest("[data-cos-for]"); if(b){ e.preventDefault(); forTrainee(b.getAttribute("data-cos-for")); } });
@@ -313,7 +313,7 @@ css.textContent = `
 .cos-mlist{display:inline;} .cos-mi{display:inline-block;margin:2px 8px 2px 0;padding:1px 9px;border-radius:8px;background:#fff;border:1px solid #F5D49A;}
 .cos-more{display:inline;} .cos-more summary{display:inline;cursor:pointer;color:#B5651F;font-weight:800;}
 .cos-wait p,.cos-none p{font-size:16px;}
-.cos-card-btn{margin:0 6px;padding:2px 12px;font-size:16px;vertical-align:baseline;}
+.cos-card-btn{margin:0 0 0 10px;padding:2px 12px;font-size:16px;vertical-align:baseline;}
 .cos-only{margin:0 0 8px;padding:6px 12px;border-radius:8px;background:#FFF3E6;border:1px solid #DB8437;font:700 16px 'Inter',Arial,sans-serif;color:#1E2340;} .cos-all{margin-left:6px;padding:2px 12px;}
 /* (the admin screen's own paragraph and label weights are lighter: the summary keeps its type bold) */
 .cmsh-screen .cos-only,.cmsh-screen .cos-help p,.cmsh-screen .cos-count,.cmsh-screen .cos-src,.cmsh-screen .cos-search,.cmsh-screen .cos-nomatch,.cmsh-screen .cos-warn{font-weight:700 !important;font-size:16px !important;}

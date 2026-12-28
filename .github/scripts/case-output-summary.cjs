@@ -202,14 +202,16 @@ const CASE = 'LSH-2026-MVA-000321';
     await page.evaluate((id) => { const b = [...document.querySelectorAll('[data-cos-open]')].find(x => x.getAttribute('data-cos-open') === id); if (b) b.click(); }, ANN);
     await page.waitForFunction((id) => state.adminTab === 'scorecards' && [...document.querySelectorAll('.bs-pt')].some(x => x.getAttribute('data-id') === id), ANN, { timeout: 20000 }).catch(() => fail('🏅 Open scorecard card did not open Ann\'s Scorecard card'));
 
-    // 6. on the trainer's card: 📄 Case Output Summary right beside 📐 Open the Feedback Rubric, opening that trainee's summary alone
+    // 6. on the trainer's card: 📄 Case Output Summary on 📐 Open the Feedback Rubric's line, after its sentence, opening that trainee's summary alone
     await page.waitForFunction((id) => !!document.querySelector(`.bs-pt[data-id="${id}"] .bs-pt-rlink`), ANN, { timeout: 20000 }).catch(() => {});
     const cb = await page.evaluate((id) => { const card = document.querySelector(`.bs-pt[data-id="${id}"]`), a = card && card.querySelector('.bs-pt-rlink'), b = a && a.nextElementSibling;
         const s = b ? getComputedStyle(b) : null;
-        return { rubric: !!a, beside: !!(b && b.matches('.cos-card-btn')), text: b ? b.textContent.trim() : '', for: b ? b.getAttribute('data-cos-for') : '', px: s ? parseFloat(s.fontSize) : 0, w: s ? Number(s.fontWeight) : 0 }; }, ANN);
+        const after = b ? String((b.nextSibling && b.nextSibling.textContent) || '').trim() : 'no button';
+        return { rubric: !!a, beside: !!(b && b.matches('.cos-card-btn')), last: !after, after, text: b ? b.textContent.trim() : '', for: b ? b.getAttribute('data-cos-for') : '', px: s ? parseFloat(s.fontSize) : 0, w: s ? Number(s.fontWeight) : 0 }; }, ANN);
     if (!cb.rubric) fail('Ann\'s Scorecard card has no 📐 Open the Feedback Rubric link');
     else if (!cb.beside || cb.text !== '📄 Case Output Summary' || cb.for !== ANN) fail(`the 📄 Case Output Summary button isn't right beside 📐 Open the Feedback Rubric on Ann's card: ${JSON.stringify(cb)}`);
     else if (cb.px < 16 || cb.w < 700) fail(`the card's 📄 Case Output Summary button is ${cb.px}px weight ${cb.w}`);
+    if (cb.beside && !cb.last) fail(`the card's 📄 Case Output Summary button splits the rubric link's sentence (text after it: "${cb.after}")`);
     if (SHOT) { await page.evaluate((id) => { const b = document.querySelector(`.bs-pt[data-id="${id}"] .cos-card-btn`); if (b) window.scrollTo(0, b.getBoundingClientRect().top + scrollY - 300); }, ANN); await page.waitForTimeout(300); await page.screenshot({ path: SHOT.replace(/\.png$/, '-card.png') }); }
     await page.evaluate((id) => { const b = document.querySelector(`.bs-pt[data-id="${id}"] .cos-card-btn`); if (b) b.click(); }, ANN);
     await page.waitForFunction(() => state.adminTab === 'caseoutput' && document.querySelectorAll('.cos-card').length > 0, null, { timeout: 20000 }).catch(() => fail('the card\'s 📄 Case Output Summary button didn\'t open the summary'));
