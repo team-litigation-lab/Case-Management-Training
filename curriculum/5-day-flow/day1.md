@@ -191,7 +191,7 @@ Left-to-right intake pipeline across the full slide width. Left third: a muted g
 - Docket the statute of limitations on day one.
 - Request missing documents in one consolidated message, with a deadline.
 - Use the CMS as the single source of truth, not side emails.
-- ⚠️ Pitfall: creating the file before the Conflict Check is documented.
+- ⚠️ Pitfall: creating the file before the Conflict Check is run and cleared.
 - ⚠️ Pitfall: running the Conflict Check on a nickname or partial name.
 - ⚠️ Pitfall: rewriting a vague summary from memory instead of confirming the facts with the client.
 - ⚠️ Pitfall: accepting a case because intake “mostly” looks fine.
@@ -204,7 +204,7 @@ Verified in CM Fundamentals Knowledge Check (taught on Case Flow Day 1) and that
 
 | Channel | Weight | Dimension | What is graded |
 |---|---|---|---|
-| 🤖 AI | **15%** | Conflict Check first | Conflict Check documented before the file is created |
+| 🤖 AI | **15%** | Conflict Check first | Conflict Check run and cleared before the file is created, then logged as its first Case Note |
 | 🤖 AI | **20%** | DOL and SOL | DOL 02/06/2026 matched to the Police Report; SOL 02/06/2028 docketed |
 | 🤖 AI | **25%** | Role completeness | All six roles populated, none left blank or “unknown”, client recorded as a passenger |
 | 🧑‍🏫 Trainer | **25%** | Verification discipline | Cross-checked the sources rather than accepting the intake note |
@@ -241,7 +241,7 @@ A four-step rail across the top of the slide, orange numbered badges on navy car
 3. Search each name both ways round, first name first and last name first, the way the Police Report writes it (SMITH, Robert), and any spelling variant the papers show. Never a nickname or a first or last name alone.
 4. The companies connected to the claim are checked too: Keystone Mutual, Harbor Point and Cardinal State Mutual. CaseWorX raises no flag for a company, so search them by hand and write them down.
 5. It comes first. Search the names in CaseWorX's Search cases bar before 📝 New Intake creates the matter. The retainer, the parties, the SOL and every carrier call wait on it.
-6. Read each result. Clear: Search cases answers “No files match”. Not a match: a partial search brings up another person, ruled out by first name and date of birth. Hit: a party is a current or former client, on the other side of a firm file, or in a related matter.
+6. Read each result. Clear: Search cases answers “No files match”. Not a match: a partial search brings up another person, ruled out by full name and date of birth. Hit: a party is a current or former client, on the other side of a firm file, or in a related matter.
 7. Unsure is a hit. A same name you can't rule out, or a matching date of birth or address under another name, is not yours to decide.
 8. On a hit or a doubt, stop: open nothing, share nothing, take no confidential facts. Escalate to Atty. Thorne with the name, the file it matched and what matched, and log it.
 9. On a clear result, log it the same day in CMS → Notes → Case Notes, the first note you write on the file: the date it was run, every name searched, the result for each, and who ran it and who cleared it.
@@ -1341,7 +1341,7 @@ The CMS 📝 New Intake screen as a large mock-up on the left two-thirds: a Conf
 
 **Verification checkpoints**
 
-- [ ] Conflict Check documented before the matter was created, on full legal names: every party searched in Search cases, and the date, names, result and who cleared it in the first Case Note
+- [ ] Conflict Check run and cleared before the matter was created, on full legal names: every party searched in Search cases, then logged as the first Case Note with the date, names, result and who ran it and who cleared it
 - [ ] Date of loss 02/06/2026 confirmed against the Police Report; SOL 02/06/2028 docketed with reminders
 - [ ] John Doe recorded as the front-seat passenger, not the driver
 - [ ] Errors caught and corrected with their source: the position and the date of birth in the draft record, the transposed report number on the intake sheet
@@ -1866,7 +1866,7 @@ Split layout. Upper half: the knowledge-check panel on the warm cream card with 
    *Value, merits and strategy are Atty. Thorne's decisions. Your job is to log the question and route it to him the same day.*
 5. You are opening John Doe's matter in the CMS. What do you do first?  
    Docket the SOL date on the calendar · Create the matter with the client's details · **✓ Run the Conflict Check on every party's full legal name** · Call Keystone Mutual about the claim  
-   *Nothing moves until the Conflict Check is done and documented: every party's full legal name searched in CaseWorX's Search cases bar, both ways round, and the date, names, result and who cleared it logged. Creating the matter and docketing the SOL come after it.*
+   *The Conflict Check comes first: John Doe, Robert Smith, Kevin Alvarez and Margaret Doe, each by full legal name, searched both ways round in CaseWorX's Search cases bar, and the carriers by hand. Only once every name is clear does 📝 New Intake create the matter. Then log it as the file's first Case Note: the date it was run, every name searched, the result for each, and who ran it and who cleared it. The SOL is docketed after.*
 6. Who makes the legal judgments on John Doe's file: value, merits, strategy and settlement authority?  
    The Case Manager · **✓ Atty. Elijah Thorne** · The intake team · Keystone Mutual's adjuster  
    *You own how the file moves: deadlines, documents, carriers, providers and updates. Every legal judgment belongs to Atty. Thorne.*
@@ -1898,7 +1898,7 @@ Split layout. Upper half: the knowledge-check panel on the warm cream card with 
 |---|---|---|---|
 | 🤖 AI | **20%** | Stages and role | Seven stages in order; what the Case Manager owns at opening stated correctly |
 | 🤖 AI | **15%** | UPL routing | The value question goes to Atty. Thorne the same day and is logged; nothing on worth is said to the client |
-| 🤖 AI | **15%** | Opening sequence | The Conflict Check comes first, on every party's full legal name, documented before the matter is created |
+| 🤖 AI | **15%** | Opening sequence | The Conflict Check comes first, on every party's full legal name, run and cleared before the matter is created, then logged as the file's first Case Note |
 | 🤖 AI | **10%** | Completeness | Every question answered substantively |
 | 🧑‍🏫 Trainer | **15%** | Strategic articulation | The stated next action is the right one and the reasoning holds |
 | 🧑‍🏫 Trainer | **10%** | Self-Summary quality | Honest and specific, not a restatement of the slide |
@@ -1909,7 +1909,7 @@ Split layout. Upper half: the knowledge-check panel on the warm cream card with 
 
 #### 5 · Speaker Notes
 
-- Question 3 is the keystone. A trainee who would create the matter before the Conflict Check has the order wrong; re-teach it from The Conflict Check lesson and its walkthrough before Day 2.
+- Question 3 is the keystone. The right order: every party's full legal name searched and cleared, then 📝 New Intake, then the check logged as the first Case Note. A trainee who would create the matter before the Conflict Check has the order wrong; re-teach it from The Conflict Check lesson and its walkthrough before Day 2.
 - Question 2 tests the UPL line on day one: the right answer routes the value question to Atty. Thorne and logs it, and says nothing about worth.
 - Compare each self-rating with the score. A 5 on a block scored at 60 is a coaching conversation, and so is a 2 on a block they aced.
 - UPL is a gate: a strong score does not survive an ethics breach.

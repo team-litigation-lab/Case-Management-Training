@@ -372,7 +372,7 @@ window.CM_CF_SLIDES = {
    "**Deciding a possible match** yourself"
   ],
   "redFlag": {
-   "see": "The matter created **before the Conflict Check** is logged",
+   "see": "The matter created **before the Conflict Check** is cleared",
    "costs": "Confidential facts taken in before the firm knows it can act",
    "do": "Stop: search every name now and **tell Atty. Thorne today**",
    "owner": "Case Manager"
@@ -418,7 +418,7 @@ window.CM_CF_SLIDES = {
      [
       "Not a match",
       "A partial name brings up another person",
-      "Rule it out by first name and DOB; **write it down**"
+      "Rule it out by full name and DOB; **write it down**"
      ],
      [
       "Hit",
@@ -454,7 +454,7 @@ window.CM_CF_SLIDES = {
   "purpose": "A file opened wrong stays wrong: **every later step** trusts this record",
   "principle": "The signed source document wins; **the draft is only a lead**",
   "checks": [
-   "Conflict Check logged **before the matter existed**",
+   "Conflict Check cleared **before the matter existed**",
    "Position, date of birth and **report number** corrected, with sources",
    "SOL docketed; **six roles** mapped; documents filed",
    "The three documents **filed and named** to convention",

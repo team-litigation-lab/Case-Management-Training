@@ -28,15 +28,17 @@ const PEOPLE = [   // the papers: the New Client Intake Sheet and the Police Rep
 ];
 const NICK = /^(bob|bobby|rob|robby|kev|maggie|meg|peggy|marge|johnny|jack)$/i;
 const CARRIERS = /keystone|harbor\s*point|cardinal/i;
-// step 3: what came back, and what it means (the results a trainee can meet in CaseWorX's Search cases)
+// step 3: what came back, and what it means. 1 and 2 are what John Doe's file gives in CaseWorX's Search cases (every party's
+// full legal name: No files match; a name alone: other people); 3 and 4 are practice from another intake, so no party of
+// John Doe's (or a party's date of birth) is ever the "right" hit (.github/scripts/conflict-check-kc.mjs)
 const READS = [
   {q: "You search Robert Smith, then Smith, Robert. Search cases says: No files match \"Robert Smith\".", a: "clear",
     why: "No files match on the full legal name, both ways round, is a clear result for that name. Write it down."},
   {q: "You search Doe on its own. Two files come up: Jane Doe (DOB 04/19/1990) and James Doe (DOB 02/11/1979).", a: "notmatch",
     why: "Not a match: neither first name nor date of birth is John's (08/14/1991) or Margaret's. A last name alone brings up other people; rule each out, write it down, and search the full name."},
-  {q: "After 💾 Save Intake, CaseWorX shows ⚖ Possible conflict of interest: Robert Smith is the client on another firm file.", a: "hit",
+  {q: "Practice, on someone else's intake: after 💾 Save Intake, CaseWorX shows ⚖ Possible conflict of interest: the other side, Dale Prescott, is the client on another firm file.", a: "hit",
     why: "A hit: the other side is a firm client. Stop, share nothing, press Escalate to attorney and tell Atty. Thorne the name, the file and what matched, today."},
-  {q: "A date-of-birth search for 07/19/1979 brings up a file with another name, but the same date of birth and the same street address.", a: "unsure",
+  {q: "Practice, on someone else's intake: a search brings up a file under another name, but with the other driver's date of birth and street address.", a: "unsure",
     why: "Unsure, so treat it as a hit: you can't rule it out by name alone when the date of birth and address match. Atty. Thorne decides; you report the name, the file and what matched."}
 ];
 const READ_OPTS = [["clear", "Clear"], ["notmatch", "Not a match (ruled out)"], ["hit", "Hit: stop and escalate"], ["unsure", "Unsure: treat it as a hit"]];
@@ -51,8 +53,8 @@ const STEPS = [
       "Read what comes back: No files match \"…\" means no file has that name; a list of files means read each one (step 3); ⚠ Same name on more than one file means look harder."]},
   {k: "read", t: "Read what came back",
     how: ["Clear: No files match, for the full name both ways round.",
-      "Not a match: another person came up; rule them out by first name and date of birth, and write it down.",
-      "Hit: a party is a client, or on the other side of a firm file, or a related matter. Unsure counts as a hit. Stop, and escalate to Atty. Thorne the same day."]},
+      "Not a match: another person came up; rule them out by full name and date of birth, and write it down.",
+      "Hit: a party is a current or former client, on the other side of a firm file, or in a related matter. Unsure counts as a hit. Stop, and escalate to Atty. Thorne the same day."]},
   {k: "open", t: "Only once every name is clear: open the matter",
     how: ["In the sidebar: 📝 New Intake → Motor Vehicle Accident → fill the intake form from the papers → 💾 Save Intake.",
       "CaseWorX gives the case its Case ID and writes its own first note, New intake (…). That note is CaseWorX's, not your Conflict Check."]},
