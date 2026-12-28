@@ -321,7 +321,7 @@ const SC_COLS = [["kc", "✍️ Knowledge Check"], ["lc", "🧩 Learning Checks"
 // what each column measures: the Score Card's note (the owner's "table that specifies what the metrics were")
 const SC_WHAT = {kc: "the day's Knowledge Check, its best score (70% passes the day)",
   lc: "each module's Learning Check: the review × 0.60 + the trainer's score × 0.40 (the automated half until the trainer scores it).",
-  "sa,call": "each Skill Activity graded by the grader and each graded call of the day, the latest attempt of each, averaged",
+  "sa,call": "each Skill Activity graded by the grader and each graded call of the day, the best attempt of each Skill Activity and the latest of each call, averaged",
   ap: "each action plan written in the day's Notes & Action Plan: the share of the steps it must hold",
   bd: "Day 1's folders, then each day's Backup File Maintenance, graded from the trainee's Drive (the latest of the saved and the Worker's nightly grade, a trainer's grade winning; a passed day with none counts 0)",
   cmsf: "John Doe's file in the CMS, graded against what a correct file holds by that day (a CMS activity with nothing ticked on Check Your Work takes its graded score here; the day score counts that grade once, under 🧪)",
@@ -513,7 +513,7 @@ const kcLine = x => x.kc != null ? `${dayLabel(x.d)}: best ${x.kc}% of ${x.tries
 // the columns by kind of work: each the average of cmScorecard.compute's graded items of its grading systems
 const KINDS = [
   ["✍️ Knowledge Checks %", ["kc"], "each day's Knowledge Check, its best score (70% passes the day)", "best Knowledge Check per day"],
-  ["🧪 Practical activities %", ["sa", "cc"], "the Skill Activities (the grader) and the graded calls on John Doe's file, the latest attempt of each", "Skill Activities and calls"],
+  ["🧪 Practical activities %", ["sa", "cc"], "the Skill Activities (the grader) and the graded calls on John Doe's file, the best attempt of each Skill Activity, the latest of each call", "Skill Activities and calls"],
   ["📂 Backup Drive %", ["bd"], "Day 1's folders and each day's Backup File Maintenance, graded from the trainee's Drive", "folders and Backup File Maintenance"],
   ["🗂 CMS file %", ["cms"], "John Doe's case file in the CMS, against what a correct file holds by that day", "the CMS file against a correct one"],
   ["📝 Action Plan %", ["ap"], "each action plan: the share of the steps it must hold", "the steps each plan holds"]];

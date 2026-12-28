@@ -3,7 +3,7 @@
    Foundational's task trackers and monitoring sheets have no place here; these are this course's own grading systems:
      ✍️ Knowledge Checks      each Case Flow day's quiz (70% passes)
      🧩 Learning Checks       each module's composite (Automated × 0.60 + trainer × 0.40), the automated half until the trainer scores it
-     🧪 Skill Activities      each graded Skill Activity on John Doe's file, its latest attempt: the grader's
+     🧪 Skill Activities      each graded Skill Activity on John Doe's file, its best attempt: the grader's
                               (cf-ai-grades, js/cm-ai-grader.js) and the older labs' (the work log), counted once
      🗂 CMS Case File         John Doe's file in the CMS, graded day by day (js/cm-cms-file.js): the case as the CMS reports it,
                               each CMS activity's Check Your Work items by area, every document filed (doc-filing)
@@ -114,12 +114,13 @@ const blockOf = id => { const X = (window.CM_AIG_EXTRA || {})[id]; if(X && X.b) 
 const titleKey = t => String(t || "").replace(/\b(?:AI|the)\s+/g, "").replace(/\s+/g, " ").trim();
 const labKey = e => { const m = /Case Flow Day (\d) · (.+?) — Skill Building\s*$/.exec(e.label || ""); return m ? `${m[1]}|${titleKey(m[2])}` : String(e.label || e.toolId || "Skill Activity"); };
 const labDayOf = e => { const m = /Case Flow Day (\d)/.exec(e.label || ""); if(m) return +m[1]; const v = parseInt(e.dayId, 10); return v >= 11 && v <= 15 ? v - 10 : v >= 1 && v <= 5 ? v : null; };
-// 🧪 each Skill Activity's latest attempt: the grader's (cf-ai-grades, js/cm-ai-grader.js: {blocks: {<id>: {score, at, …}}})
+// 🧪 each Skill Activity's best attempt (an early or partial hand-in never caps it: js/cm-ai-grader.js keeps the best; ties go
+// to the grader's record, then the latest): the grader's (cf-ai-grades, js/cm-ai-grader.js: {blocks: {<id>: {score, at, …}}})
 // and the work log's "lab" entries (index.html wrapEvaluators: every runRubricEvaluation, the older labs' and the grader's
 // own attempts, "Day <id> · Case Flow Day <n> · <title> — Skill Building"). One activity is one key (its day and title),
 // so an AI Grader attempt and its work-log line are counted once; the takeaway's review (— CM Self-Summary) is not scored.
 function skillActs(c){
-  const seen = {}, lines = {}, keep = (k, x) => { if(!seen[k] || String(x.at || "") >= String(seen[k].at || "")) seen[k] = Object.assign(x, {key: k}); };
+  const seen = {}, lines = {}, keep = (k, x) => { const o = seen[k]; if(!o || x.pct > o.pct || (x.pct === o.pct && (x.from === "the grader" || (o.from !== "the grader" && String(x.at || "") >= String(o.at || ""))))) seen[k] = Object.assign(x, {key: k}); };
   ((c.data || {})["work-log"] || []).forEach(e => { if(!e || e.kind !== "lab" || !fin(e.score) || /Self-Summary/.test(e.label || "")) return;
     const m = /Case Flow Day (\d) · (.+?) — Skill Building\s*$/.exec(e.label || ""), day = labDayOf(e), k = labKey(e);
     if(!lines[k] || String(e.at || "") >= String(lines[k].at || "")) lines[k] = e;
@@ -164,7 +165,7 @@ const SOURCES = [
         out.push({name: (names[id] ? `Day ${names[id].n}: ${names[id].title}` : id), pct, auto: s.c == null,
           note: s.c != null ? `Automated ${pctTxt(num(s.a))} · Trainer ${pctTxt(num(s.t))}` : "Automated only: awaiting the trainer's 40%"}); }));
       return out; }},
-  {id: "sa", icon: "🧪", label: "Skill Activities", about: "Each graded Skill Activity on John Doe's file (the grader), the latest attempt of each.", dims: ["na", "cp", "cd"], how: "The rubric: Accuracy 35 + Presence 30 (plan quality), Risk 20, Efficiency 15.",
+  {id: "sa", icon: "🧪", label: "Skill Activities", about: "Each graded Skill Activity on John Doe's file (the grader), the best attempt of each (an early hand-in never caps it).", dims: ["na", "cp", "cd"], how: "The rubric: Accuracy 35 + Presence 30 (plan quality), Risk 20, Efficiency 15.",
     items: c => skillActs(c).map(x => Object.assign({}, x, {name: x.day ? `Day ${x.day}: ${x.name}` : x.name, note: [x.tier, x.from === "the grader" && x.tries ? `Graded · attempt ${x.tries}` : x.from, fmt(x.at)].filter(Boolean).join(" · ")}))},
   {id: "cms", icon: "🗂", label: "CMS Case File", about: "John Doe's case file in the CMS, graded day by day against what a correct file holds by then: the case opened and verified, parties & Conflict Check, the insurance stack and claim numbers, the SOL and deadlines calendared, case notes and logs, liens, the litigation record, and every document filed under its category and named to convention.",
     dims: ["pc", "na", "cd"], how: "Per day, the average of its areas: Check Your Work items ticked 100% / not 0%; a document 100% first time right, then 100% ÷ attempts; the case as the CMS reports it; an entry missing when the day is passed 0.",
@@ -382,8 +383,10 @@ const MODEL = (function(){
     Object.values(R.injects || {}).forEach(x => { if(!x || !x.outcome) return;
       add("pc", "⏰ Timeliness", dn(x.dayId) || taught(x.blockId), `${x.who || "Injected"} call`, x.outcome === "answered" ? 100 : 0, x.outcome === "answered" ? "Injected call answered" : "Injected call missed"); });
     // the work log: the grader's sub-scores, split by what they measure (the latest of each activity)
-    const latest = {}; (data["work-log"] || []).forEach(e => { if(!e || (e.kind !== "lab" && e.kind !== "roleplay")) return; const k = e.kind + "|" + (e.label || e.toolId || "");
-      if(!latest[k] || String(e.at || "") >= String(latest[k].at || "")) latest[k] = e; });
+    // (a Skill Activity's line: its best attempt, as skillActs counts it; a call's: its latest)
+    const latest = {}; (data["work-log"] || []).forEach(e => { if(!e || (e.kind !== "lab" && e.kind !== "roleplay")) return; const k = e.kind + "|" + (e.label || e.toolId || ""), o = latest[k];
+      const better = e.kind === "lab" && o && fin(e.score) && fin(o.score) && e.score !== o.score ? e.score > o.score : String(e.at || "") >= String((o || {}).at || "");
+      if(!o || better) latest[k] = e; });
     // (a Skill Activity whose latest attempt is a newer AI Grader grade than this line counts by that grade, below: skillActs)
     const sa = skillActs(c), newer = new Set(sa.filter(x => x.from === "the grader" && !x.logged).map(x => x.key));
     // (each part with the grader's own words beside it: under 70% the first gap it found, else the first thing done well)
@@ -564,7 +567,7 @@ function shortSheet(rows, me){
         cfDays().map(d => { const x = m.days.find(y => y.n === d.cf.n) || {}, k = dayKc(r.c, d);
           return mc(x.S, x.S == null ? `Day ${d.cf.n}: nothing scored yet` : `Day ${d.cf.n}: ${x.S}%${k == null ? "" : ` · Knowledge Check ${k}%`}`); }),
         [pcell(kc, kc == null ? "No Knowledge Check taken yet" : "The average of the days' Knowledge Checks (one attempt each)"),
-         pcell(sa, sa == null ? "No activity graded yet" : "The average of the graded activities (the grader's score, latest attempt of each)"),
+         pcell(sa, sa == null ? "No activity graded yet" : "The average of the graded activities (the grader's score, best attempt of each)"),
          mc(m.overall, overallTip(m), "gs-calc gs-bold"),
          {v: MODEL.STATUS[m.status], f: `Pass = Overall ≥ ${MODEL.PASS}% and the safety gate at 100%`, cls: m.status === "pass" ? "gs-hi" : m.status === "none" ? "" : m.status === "pending" ? "gs-mid" : "gs-lo"}]); }),
     rowCls: rows.map(r => !me && ALL.pick === r.id ? "gs-picked" : ""),
