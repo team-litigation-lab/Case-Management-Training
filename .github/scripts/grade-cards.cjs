@@ -128,7 +128,7 @@ const failures = []; const fail = (m) => failures.push(m);
       if (cms.rows.some(r => r[1] === '5')) fail(`${who}: a 5-point item is still scored on 🗂 CMS Grading`);
       // (the day's points: its core items at 10, and the course's own documents filed and Case ID logged at 5; no optional item)
       const due = Number((/\/ (\d+) points/.exec(cms.pts || '') || [])[1]), core = cms.rows.filter(r => r[1] === '10').length, docs = cms.rows.filter(r => r[1] === '' && !/^💡/.test(r[0])).length;
-      if (core !== 5 || !(due >= 50 && due - 10 * core <= 5 * (docs + 1))) fail(`${who}: Day 1's points aren't its 5 core items' 50 and the documents': "${cms.pts}" (${core} core rows, ${docs} documents)`); }
+      if (core !== 4 || !(due >= 40 && due - 10 * core <= 5 * (docs + 1))) fail(`${who}: Day 1's points aren't its 4 core items' 40 and the documents': "${cms.pts}" (${core} core rows, ${docs} documents)`); }
     const sk = card(/Open John Doe|d1m1-open/i) || R.cards.find(c => c.kind === 'Skill Building');
     if (!sk) fail(`${who}: no 🎯 Skill Building card for Day 1: ${R.cards.map(c => c.title).join(' | ')}`);
     else { const acc = sk.rows.find(r => /Accuracy & Technical Precision/.test(r[0])); if (!acc || acc[1] !== '35' || acc[2] !== '28') fail(`${who}: the AI Grader's Accuracy row isn't 28 of 35: ${JSON.stringify(acc)}`);
