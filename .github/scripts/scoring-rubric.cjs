@@ -110,7 +110,7 @@ const PARAPHRASE = 'John Doe called. Someone from an insurance company phoned hi
     check(plan[1].areas.includes('parties') && plan[2].areas.includes('ins') && Object.values(plan).some(d => d.areas.includes('cal')) && Object.values(plan).some(d => d.areas.includes('notes')), 'the areas include Parties & Conflict Check, the insurance stack, the calendar and the case notes');
     await page.evaluate(async () => {
         const r = (await storeGet('case-flow')) || {};
-        r.ticks = { 'd1m1-open': [true, true, true, true, false] }; r.revealed = { 'd1m1-open': true };
+        r.ticks = { 'd1m1-open': [true, true, true, false] }; r.revealed = { 'd1m1-open': true };
         r.work = { 'd1m1-open': { ref: 'LSH-2026-PI-000777', tool: 'cms', at: new Date().toISOString() } };
         await storeSet('case-flow', r);
         state.docFiling = { RS01: { attempts: 1, filed: true, name: 'LSH-2026-PI-000777_Doe-John_Case-Files_2026-02-09.pdf', category: 'Case Files' }, RS02: { attempts: 2, filed: true, name: 'x', category: 'Case Files' } };
@@ -123,7 +123,7 @@ const PARAPHRASE = 'John Doe called. Someone from an insurance company phoned hi
         return { open: d(open), shut: d(shut), kept: data['cms-file'], personal: PERSONAL_KEYS.includes('cms-file') && PERSONAL_KEYS.includes('cms-upload') }; });
     check(F.kept && F.kept.caseId === 'LSH-2026-PI-000777' && F.kept.client === 'Doe, John' && F.personal, 'the case the CMS reported is kept on the trainee\'s own record (cms-file, synced with their progress)');
     check(F.open.areas.open === 100, `Day 1's case opened & verified: the ID logged, the CMS's case, the client, the DOL, the IDs matching = 100%: ${JSON.stringify(F.open.areas)}`);
-    check(F.open.areas.parties === 80, `Parties & Conflict Check: 4 of 5 Check Your Work items ticked = 80%: ${F.open.areas.parties}`);
+    check(F.open.areas.parties === 75, `Parties & Conflict Check: 3 of 4 Check Your Work items ticked = 75%: ${F.open.areas.parties}`);
     // an unfinished file is never 100% (the owner: "it should not show 100% if the work is incomplete"): while the day is open the
     // rest is marked still to do AND counts 0, so the two filed documents (100% and 50%) don't make the area 75%
     check(F.open.areas.docs < 75 && F.open.areas.docs > 0 && F.open.pend > 0 && F.open.pct < 100, `documents: first time right 100%, two attempts 50%, the rest still to do while the day is open and counted 0 (under 75%): ${F.open.areas.docs}%, ${F.open.pend} to do, the day ${F.open.pct}%`);
