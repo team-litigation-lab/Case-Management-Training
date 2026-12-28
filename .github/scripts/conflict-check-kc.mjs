@@ -126,6 +126,21 @@ ALL.forEach(([src, list]) => list.forEach(([where, text]) => sentences(text).for
   if (alone) NAMES.forEach((n) => { if (alone[2].includes(n)) fail(`${src}: “${s.trim()}”: a name alone brings up other people (${Object.values(FACTS.partial).flat().join(', ')}), not ${n}`); });
 })));
 
+// the order, step by step: names → search → read → open the matter (once every name is clear) → log it as the first
+// Case Note. No source puts the log before the matter: the speaker notes once said "names, search, read, log. Then the
+// matter opens", the talking points "names, search, read, log, then 📝 New Intake creates the matter" and the slide's
+// visual a rail "① NAMES ② SEARCH ③ READ ④ LOG → OPEN THE MATTER"
+{ const LOG = /\b(?:log|logs|logged|logging|LOG)\b/, OPENS = /\bopen(?:s|ed)? the matter\b|\bmatter (?:opens|is opened|is created)\b|📝 New Intake (?:creates|create)\b|\bcreate the matter\b|OPEN THE MATTER/i;
+  const srcs = [['the lesson (d1m1-cc)', LESSON.concat(plain(cc.visual))], ['the walkthrough', WALK], ['Open the Matter (d1m1-open)', OPEN], ['KC', KC.map((k) => k.text)]];
+  for (const [src, list] of srcs) list.forEach((t) => String(t).split(/(?<=[.!?])\s+(?=[A-Z📝①])|\n|•/).forEach((seg) => {
+    const l = seg.search(LOG), o = seg.search(OPENS);
+    if (l >= 0 && o > l && !/\bonce\b|\bafter\b/i.test(seg.slice(l, o))) fail(`${src}: “${seg.trim().slice(0, 200)}”: the order is names, search, read, then open the matter once every name is clear, then log it as the first Case Note: the log can't come before the matter`);
+  }));
+  const ccOrder = [cc.notes.join(' '), plain(cc.visual), scripts['d1m1-cc'].rules.say].join(' ');
+  if (!/OPEN THE MATTER[^.]*LOG IT AS THE FIRST CASE NOTE/.test(plain(cc.visual))) fail(`the d1m1-cc visual's rail should end ④ OPEN THE MATTER, then ⑤ LOG IT AS THE FIRST CASE NOTE: “${cc.visual}”`);
+  if (!/read[^.]*clear[^.]*(?:matter open|📝 New Intake creates the matter)[^.]*first Case Note/.test(ccOrder)) fail('the d1m1-cc speaker notes and talking points should give the order names, search, read, open the matter once every name is clear, then log it as the first Case Note');
+}
+
 // the lesson's table: every person searched both ways round answers No files match: clear
 NAMES.forEach((n) => {
   const row = (cc.show.rows || []).find((r) => r[0].includes(n));

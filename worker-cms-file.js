@@ -962,8 +962,12 @@ export const CC_PEOPLE = [
   { name: "Kevin Alvarez", role: "the host driver (Police Report, Unit 2)" },
   { name: "Margaret Doe", role: "the resident relative (the intake sheet's household)" }
 ];
+const CC_CARRIERS = [{ re: /keystone/i, role: "the at-fault driver's carrier" }, { re: /harbor\s*point/i, role: "the host driver's carrier" }, { re: /cardinal/i, role: "the resident relative's carrier" }];
 const CC_RESULT = /no (?:files?|cases?|matches?|match(?:es)?) (?:match|found)|no files match|no match(?:es)?|\bclear(?:ed)?\b|no conflicts?|none found|nothing found|not a match/i;
-const CC_HIT = /possible conflict|\bhit\b|escalat/i;
+// a note that reports a hit (js/cm-conflict-check.js reportsHit): on John Doe's file every name is clear, and on a hit nothing is opened
+const CC_HIT = /\bhits?\b|possible conflict|escalat\w*|conflicts? found|\bmatch(?:es)? found|\bis a (?:current |former )?client\b/i;
+const CC_NOT_HIT = /\b(?:no|not(?: a)?|none|nothing|never|without)\s+(?:\S+\s+){0,3}?(?:hits?|possible conflicts?|escalat\w*|conflicts?(?: found)?|match(?:es)? found)\b/gi;
+const ccHit = (t) => CC_HIT.test(String(t || "").replace(CC_NOT_HIT, " "));
 const CC_WHO = /\bby\b|\binitials?\b/i;
 const CC_AUTO = /^\s*new intake \(/i;   // the Case Note CaseWorX writes itself when 💾 Save Intake creates the case (intake-form.js)
 export function conflictStepsOf(F, meta = {}) {
@@ -982,10 +986,12 @@ export function conflictStepsOf(F, meta = {}) {
   const names = { id: "names", ok: !missingNames.length, missing: missingNames,
     say: !missingNames.length ? "Your Conflict Check note names every party's full legal name." : `Your Conflict Check note is missing the full legal name of ${missingNames.join("; ")}. Search it in Search cases and add it to the note.` };
   const dated = !!note.date && datesIn(note.date).length > 0 || datesIn(note.text).length > 0;
-  const result = CC_RESULT.test(note.text) || CC_HIT.test(note.text), who = CC_WHO.test(note.text);
-  const recMiss = [].concat(dated ? [] : ["the date it was run"], missingNames.length ? ["every name searched"] : [], result ? [] : ["the result (No files match: clear, or the hit and who it went to)"], who ? [] : ["who ran it and who cleared it (run by …, cleared by …)"]);
-  const record = { id: "record", ok: !recMiss.length, missing: recMiss,
-    say: !recMiss.length ? "Your note has the date, the names, the result and who cleared it." : `Your Conflict Check note doesn't have ${recMiss.join("; ")}.` };
+  const hit = ccHit(note.text), result = CC_RESULT.test(note.text), who = CC_WHO.test(note.text);
+  const carriers = CC_CARRIERS.filter((c) => !c.re.test(note.text)).map((c) => c.role);
+  const recMiss = [].concat(dated ? [] : ["the date it was run"], missingNames.length ? ["every name searched"] : [], carriers.length ? [`each carrier checked by hand, by name, with its result (missing: ${carriers.join("; ")})`] : [], hit || result ? [] : ["the result for each name (No files match: clear, or what came up and how it was ruled out)"], who ? [] : ["who ran it and who cleared it (run by …, cleared by …)"]);
+  const record = { id: "record", ok: !hit && !recMiss.length, missing: hit ? ["a hit reported on an opened file"].concat(recMiss) : recMiss,
+    say: hit ? "Your Conflict Check note reports a hit. On a hit the matter is not opened, so there would be no file to log it on: re-read what Search cases showed for each name on John Doe's file, and log what it showed." + (recMiss.length ? ` It also doesn't have ${recMiss.join("; ")}.` : "")
+      : !recMiss.length ? "Your note has the date, every name and carrier, the result and who cleared it." : `Your Conflict Check note doesn't have ${recMiss.join("; ")}.` };
   // the first note YOU write: before it only CaseWorX's own New intake note, and no note dated earlier than it
   const day = (r) => { const d = datesIn(r.date)[0]; return d == null ? datesIn(r.text)[0] : d; };
   const mine = day(note), before = rows.filter((r) => r.i < note.i && !CC_AUTO.test(r.text)), earlier = mine == null ? [] : rows.filter((r) => r !== note && day(r) != null && day(r) < mine);

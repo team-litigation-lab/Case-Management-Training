@@ -691,7 +691,7 @@ window.CM_CASE_FLOW = {
         },
         ops: [
           ["Raw file received from “On the Records”", "Run and clear the Conflict Check (logged as the first Case Note once the matter exists), then verify DOL, parties and signatures against the source documents", "CaseWorX → Search cases, then CMS → 📝 New Intake", "Conflict Check cleared before the file exists, then logged first; DOL matches the Police Report"],
-          ["Matter created", "Docket the SOL and log the retainer and the claim-specific HIPAA authorization", "CMS → Calendar · Doc Hub", "SOL 02/06/2028 on the calendar; both signatures logged"],
+          ["Matter created", "Docket the SOL and log the retainer, with the HIPAA authorization signed on it", "CMS → Calendar · Doc Hub", "SOL 02/06/2028 on the calendar; both signatures logged"],
           ["Parties identified", "Map all six roles and record the client's position in the vehicle", "CMS → Parties Involved", "No party left “unknown”; position recorded from the Police Report"],
           ["Documents arrive", "Name each to the firm's convention and file it under its CMS category", "CMS → Doc Hub", "Every document findable by its convention name"]
         ],
@@ -729,7 +729,7 @@ window.CM_CASE_FLOW = {
         kind: "lesson", id: "d1m1-cc",
         title: "The Conflict Check: Whose Names, What Order, What a Hit Means",
         topic: "Clearing every name before the matter exists",
-        visual: "A four-step rail across the top of the slide, orange numbered badges on navy cards: ① NAMES ② SEARCH ③ READ ④ LOG, then a padlock that opens onto a fifth card, OPEN THE MATTER, drawn in grey until the first four are ticked. Under the rail, the CaseWorX Search cases bar as a wide mock-up with “Robert Smith” typed into it and its answer beneath: No files match. To the right, three stacked result chips: CLEAR in green, HIT in red, UNSURE in amber, the last two joined by one arrow to a card: ATTY. ELIJAH THORNE DECIDES.",
+        visual: "A five-step rail across the top of the slide, orange numbered badges on navy cards: ① NAMES ② SEARCH ③ READ, then a padlock that opens onto ④ OPEN THE MATTER, drawn in grey until every name reads clear, then ⑤ LOG IT AS THE FIRST CASE NOTE. Under the rail, the CaseWorX Search cases bar as a wide mock-up with “Robert Smith” typed into it and its answer beneath: No files match. To the right, three stacked result chips: CLEAR in green, HIT in red, UNSURE in amber, the last two joined by one arrow to a card: ATTY. ELIJAH THORNE DECIDES.",
         tell: {
           why: "A firm cannot act against its own client, current or former. The Conflict Check is how the firm finds out, before John Doe tells it anything confidential, that it is free to take his case. A conflict found after the matter is open can force the firm off the case, and John Doe loses time and trust.",
           rules: [
@@ -788,7 +788,7 @@ window.CM_CASE_FLOW = {
         },
         notes: [
           "Ask the room why the firm would refuse a client it has never met. Land it: the firm cannot act against its own client, current or former.",
-          "Walk the four steps on the rail before anything else: names, search, read, log. Then the matter opens.",
+          "Walk the rail before anything else: names, search, read; only once every name is clear does the matter open; then log the check as its first Case Note.",
           "Show what a partial name does in Search cases: Robert alone brings up Robert Chen and Robert Lee; Doe alone, Jane Doe and James Doe. None is a party here, and each is ruled out, never ignored.",
           "Close on the record: a Conflict Check nobody wrote down did not happen."
         ]
@@ -853,12 +853,12 @@ window.CM_CASE_FLOW = {
         transition: "John Doe's matter is active in the CMS. Before the day's documents pile up, the file gets its backup: the firm's folders, built the firm's way.",
         title: "Backup File Maintenance: the Firm's Folders and Hierarchy",
         topic: "Skill Activity — link the drive and build the backup the way the firm keeps it",
-        visual: "A Google Drive folder tree as a large mock-up on the left two-thirds: LSH Case Backups at the root, then 01 Clients opened to Doe-John with its nine numbered sub-folders stacked in order, and below it 02 Firm Administration, 03 Templates and 04 Closed Files. Three document chips on orange leader lines drop into their folders: the signed retainer and the HIPAA authorization into 01 Intake & Retainer, the Police Report into 02 Police, Witness & Video. On the right, a stopwatch card reads FOUND IN SECONDS and a green ✓ CHECK MY DRIVE stamp.",
+        visual: "A Google Drive folder tree as a large mock-up on the left two-thirds: LSH Case Backups at the root, then 01 Clients opened to Doe-John with its nine numbered sub-folders stacked in order, and below it 02 Firm Administration, 03 Templates and 04 Closed Files. Two document chips on orange leader lines drop into their folders: the signed retainer, its HIPAA authorization noted on it, into 01 Intake & Retainer, the Police Report into 02 Police, Witness & Video. On the right, a stopwatch card reads FOUND IN SECONDS and a green ✓ CHECK MY DRIVE stamp.",
         act: {
           scenario: "02/09/2026, 4:30 p.m. John Doe's matter went active in the CMS this afternoon, and his intake documents are filed there. The firm keeps every case file on a backup drive as well, built to one standard, so that whoever covers the file can put a hand on any document in seconds: a Case Manager out sick, a colleague taking the call, Atty. Thorne in a hearing. Nothing is on the backup for John Doe yet.",
-          prompt: "Link your Google Drive to the platform with 🔗 Link my Google Drive on the Backup File Maintenance slide, then build the firm's backup hierarchy exactly to the firm standard, by hand: every folder named and numbered as the standard has it, nested where it belongs and in order. The target is 01 Clients, holding the client folder Doe-John (last name first) with its nine folders, 01 Intake & Retainer, 02 Police, Witness & Video, 03 Medical Records, 04 Bills & Invoices, 05 Insurance, Demands & Negotiation, 06 Liens & Reimbursement, 07 Wages & Costs, 08 Property Damage and 09 Litigation & ADR; then 02 Firm Administration, holding 01 Policies & SOPs and 02 Compliance & CLE; then 03 Templates and 04 Closed Files. Submit it for grading, fix anything it returns, and confirm it with ✓ Check my drive. Then record in Case Notes where three of today's documents belong and why: the signed retainer, the Police Report and the HIPAA authorization.",
+          prompt: "Link your Google Drive to the platform with 🔗 Link my Google Drive on the Backup File Maintenance slide, then build the firm's backup hierarchy exactly to the firm standard, by hand: every folder named and numbered as the standard has it, nested where it belongs and in order. The target is 01 Clients, holding the client folder Doe-John (last name first) with its nine folders, 01 Intake & Retainer, 02 Police, Witness & Video, 03 Medical Records, 04 Bills & Invoices, 05 Insurance, Demands & Negotiation, 06 Liens & Reimbursement, 07 Wages & Costs, 08 Property Damage and 09 Litigation & ADR; then 02 Firm Administration, holding 01 Policies & SOPs and 02 Compliance & CLE; then 03 Templates and 04 Closed Files. Submit it for grading, fix anything it returns, and confirm it with ✓ Check my drive. Then record in Case Notes where two of today's documents belong and why: the signed retainer (with the HIPAA authorization John Doe signed on it) and the Police Report.",
           tool: "Backup Drive · CMS → Notes → Case Notes",
-          output: "A linked Google Drive holding the firm's hierarchy for John Doe's case, graded and confirmed by a clean drive check, and a Case Note placing the retainer, the Police Report and the HIPAA authorization in their folders.",
+          output: "A linked Google Drive holding the firm's hierarchy for John Doe's case, graded and confirmed by a clean drive check, and a Case Note placing the retainer (its HIPAA authorization signed with it) and the Police Report in their folders.",
           checkpoints: [
             "A Google Drive folder of your own shared with the platform as Editor and linked",
             "Every folder named and numbered exactly as the firm standard has it, nothing invented: a properly structured case file, named to the firm's naming convention (Day 1 deck p7–p8)",
@@ -866,14 +866,14 @@ window.CM_CASE_FLOW = {
             "Folders in the standard's order, 01 to 09 and 01 to 04, with the firm folders after the client work",
             "The hierarchy submitted and graded as built",
             "✓ Check my drive run with no folder missing",
-            "The signed retainer and the HIPAA authorization placed in 01 Intake & Retainer, the Police Report in 02 Police, Witness & Video, each with its reason in Case Notes"
+            "The signed retainer, with the HIPAA authorization signed on it, placed in 01 Intake & Retainer, the Police Report in 02 Police, Witness & Video, each with its reason in Case Notes"
           ]
         },
         ops: [
           ["Matter active in the CMS", "Link your Google Drive folder to the platform", "Backup Drive", "Shared as Editor and linked"],
           ["Drive linked, no structure yet", "Build the firm's hierarchy, named, numbered, nested and in order", "Backup Drive", "Graded as built, nothing invented"],
           ["Structure built", "Confirm it with ✓ Check my drive; put back anything missing", "Backup Drive", "No folder missing"],
-          ["Documents filed in the CMS", "Record where each belongs on the backup", "CMS → Notes → Case Notes", "Retainer, HIPAA, Police Report placed with reasons"]
+          ["Documents filed in the CMS", "Record where each belongs on the backup", "CMS → Notes → Case Notes", "Retainer (HIPAA signed on it) and Police Report placed with reasons"]
         ],
         best: [
           "Build to the standard, not to taste: a covering Case Manager finds a document because every file is laid out the same way.",
@@ -889,14 +889,14 @@ window.CM_CASE_FLOW = {
             ["Drive confirmed", 20, "✓ Check my drive run with no folder missing"]
           ],
           trainer: [
-            ["Document placement", 25, "Retainer, HIPAA authorization and Police Report each placed in the right folder, with the reason"],
+            ["Document placement", 25, "The retainer (its HIPAA authorization signed on it) and the Police Report each placed in the right folder, with the reason"],
             ["Findability", 15, "Can find any named document on the backup in seconds when asked"]
           ]
         },
         notes: [
           "Show the target on the slide and let the room build it by hand. The panel does not prefill it; typing it is the skill.",
           "When the grade comes back with problems, have them read the reasons aloud. Each one is a firm rule, not a typo.",
-          "The test is speed: call out a document (the HIPAA authorization, the Police Report) and time how long it takes to open its folder.",
+          "The test is speed: call out a document (the signed retainer, the Police Report) and time how long it takes to open its folder.",
           "Delete a folder in your own demo drive and run ✓ Check my drive, so the room sees what a lost folder looks like and how to put it back."
         ]
       },
@@ -1283,7 +1283,7 @@ window.CM_CASE_FLOW = {
          a: 2, r: "The client gives the adverse carrier no Recorded Statement. Only the Property Damage claim is carved out; his injuries and the facts of the loss go through the firm."},
         {q: "Keystone asks the firm to confirm the claimant on the Civic. Whose Property Damage and rental claim is it?",
          opts: ["John Doe's, because he called about the rental first", "The owner's, as the Police Report and intake records show", "Kevin Alvarez's, because he was the host driver", "Robert Smith's carrier decides whose claim it is"],
-         a: 1, r: "The claim is the owner's, as the Police Report's Unit 3 box and the Intake Supplement show. John Doe, a passenger who owns no car, has none. Record it and tell the attorney."},
+         a: 1, r: "The claim is the owner's, as the Police Report's Unit 3 box and the New Client Intake Sheet show. John Doe, a passenger who owns no car, has none. Record it and tell the attorney."},
         {q: "Which Property Damage item belongs in John Doe's bodily-injury file?",
          opts: ["Margaret Doe's rental agreement and its daily rate", "The damage photos, the Repair Estimate and any supplement", "Margaret Doe's Loss of Use claim", "The repair negotiation with Keystone's PD adjuster"],
          a: 1, r: "Photos, the Repair Estimate and any supplement show how hard the impact was, which is evidence for his injury claim. The rental, Loss of Use and repair negotiation stay on Margaret Doe's PD claim."},
@@ -1442,7 +1442,7 @@ window.CM_CASE_FLOW = {
         tell: {
           why: "John Doe was the Escape's front-seat passenger and owns no car, so he has no Property Damage claim. The damaged car is Margaret Doe's Civic, on her own claim with Keystone's PD adjuster, Leah Moran. PD still touches our file in two ways: as evidence of how hard the impact was, and where its dates reach his care. Everything else stays on Margaret's claim, and whether the firm helps her with it is Atty. Thorne's decision, not the Case Manager's.",
           rules: [
-            "Start from the records: the Police Report's unit boxes and the Intake Supplement show who drove, who rode and who owns each vehicle. John Doe rode in the Escape; the Civic is Margaret Doe's.",
+            "Start from the records: the Police Report's unit boxes and the New Client Intake Sheet show who drove, who rode and who owns each vehicle. John Doe rode in the Escape; the Civic is Margaret Doe's.",
             "Our case is John Doe's bodily-injury (BI) claim, Keystone claim KM-26-440871. The Civic's claim is Margaret Doe's, under Keystone's $25,000 PD liability, which sits outside the $40,000 stack.",
             "Feeds the BI claim: the vehicle damage severity, photos with a clear point of impact, the Repair Estimate and any supplement as proof of impact force, the tow from the scene, and the Police Report's units. Index them on John Doe's file as evidence.",
             "Stays on Margaret Doe's PD claim: her rental, Loss of Use, Diminished Value, storage and towing, and the repair or total-loss negotiation. They are not the firm's BI work, and none of them changes John Doe's figures.",
@@ -1482,7 +1482,7 @@ window.CM_CASE_FLOW = {
         sources: ["D2#6", "D5#34", "D5#35", "LSH Claims Specialist: LOR Property Damage carve-out, Property Damage severity as evidence for the injury claim"],
         rubric: {
           ai: [
-            ["Records first", 20, "Who rode and who owns each vehicle taken from the Police Report and the Intake Supplement"],
+            ["Records first", 20, "Who rode and who owns each vehicle taken from the Police Report and the New Client Intake Sheet"],
             ["Sort accuracy", 25, "Severity evidence placed on John Doe's file; rental, Loss of Use, Diminished Value and the repair negotiation left on Margaret Doe's claim"],
             ["Coordination", 15, "The rental's last covered day calendared as a treatment risk, with rides planned"]
           ],
@@ -1493,7 +1493,7 @@ window.CM_CASE_FLOW = {
         },
         notes: [
           "Open with the question in the title and take a show of hands: does Property Damage touch our case? Most say no. The answer is “yes, but not as his claim.”",
-          "Make the room prove ownership from the Police Report's unit boxes and the Intake Supplement before anyone sorts a single item.",
+          "Make the room prove ownership from the Police Report's unit boxes and the New Client Intake Sheet before anyone sorts a single item.",
           "Run the sort as a game: read each item, the room calls BI evidence, Margaret's claim, or coordinate. The rental's last covered day is the trap; it is hers, but it reaches his care.",
           "This is a transition, not PD handling. Anyone who starts computing Loss of Use or arguing a repair figure has left John Doe's file; bring them back."
         ]
@@ -2640,10 +2640,10 @@ window.CM_CASE_FLOW = {
           ]
         },
         ops: [
-          ["Claims opened by phone 02/16–02/17/2026", "Log each claim number, adjuster (or “none yet”) and preferred delivery method", "CMS → Insurance · Notes → Case Notes", "Every claim has a number, an adjuster or “none yet”, and a method"],
+          ["Claims opened by phone 02/16–02/17/2026", "Log each claim number, adjuster (or “none yet”) and preferred delivery method in a Case Note; the Insurance tab is set up on Day 2", "CMS → Notes → Case Notes", "Every claim has a number, an adjuster or “none yet”, and a method"],
           ["LOR set drafted", "Route all five letters for Atty. Thorne's signature", "CMS → Doc Hub → Others · Tasks", "Signed by counsel before sending; none signed by the CM"],
           ["Letters served 02/17/2026", "Log method and time; calendar the acknowledgement check", "CMS → Notes → Case Notes · Calendar", "Follow-up dated 02/20/2026 for any carrier still silent"],
-          ["Acknowledgement arrives", "File it; record any disclosure, coverage statement or limit with its source", "CMS → Doc Hub · Insurance", "Source and date on every coverage fact"]
+          ["Acknowledgement arrives", "File it; record any disclosure, coverage statement or limit with its source in a Case Note", "CMS → Doc Hub · Notes → Case Notes", "Source and date on every coverage fact"]
         ],
         best: [
           "Confirm on every claim call: claim number, the adjuster's name and spelling, direct phone, fax, email and preferred method. A claim not opened on the call gets a follow-up within 24–48 hours.",
@@ -3444,7 +3444,7 @@ window.CM_CASE_FLOW = {
         },
         ops: [
           ["A provider asks for an LOP", "Run the Payer Order; prepare the LOP on counsel's template only for care PIP, MedPay and Peach State can't carry", "CMS → Doc Hub → Others (routed to Atty. Thorne for approval)", "Payer check recorded before routing; nothing sent without Atty. Thorne's approval"],
-          ["PIP or MedPay pays a bill", "Post the payment, the running total and the balance left", "CMS → Insurance → PIP / UM/UIM Coverage Stack", "Running totals tie to Harbor Point's payments: PIP's $10,000.00 reached on 03/04/2026, MedPay's $5,000.00 on the 06/12/2026 visit, $0.00 left on each"],
+          ["PIP or MedPay pays a bill", "Post the payment, the running total and the balance left in the PIP ledger Case Note; the Insurance tab is set up on Day 2", "CMS → Notes → Case Notes", "Running totals tie to Harbor Point's payments: PIP's $10,000.00 reached on 03/04/2026, MedPay's $5,000.00 on the 06/12/2026 visit, $0.00 left on each"],
           ["An LOP provider's itemized statement arrives", "Update the balance and check every line against the visits you tracked", "CMS → Liens → Outstanding Case Liens", "Balance current (through 04/02/2026: 16 visits × $185.00 = $2,960.00); every billed date is an attended visit"],
           ["A new referral or provider", "Warm handoff: book it with John Doe on the line and confirm the payer before the first visit", "Call Sim → John Doe · CMS → Treatment → Medical Chronology", "Appointment and payer recorded before the visit date"]
         ],
@@ -3494,7 +3494,7 @@ window.CM_CASE_FLOW = {
             "A plan's reimbursement claim is what it paid, never what was billed: Peach State's claim on Crescent's bill starts at $1,860.00. When its itemized lien arrives, match every line to an EOB; a line no EOB supports, or one unrelated to the collision, goes to Atty. Thorne.",
             "The EOB's AC1 remark asks for the plan's accident questionnaire. Route it to Atty. Thorne before John Doe returns it: what it says about the accident and the other insurance is a statement on the file.",
             "PIP sends no EOB, but Harbor Point reports its payments the same way: its payment history (RS31) lists each check by date of service, payee, amount billed, amount paid and the limit remaining. PIP paid the emergency department and the ambulance at Riverton's PIP fee schedule (the rest written off, no balance billing); MedPay paid every later bill at the amount billed, in the order received.",
-            "Keep the firm's PIP Log (CMS → Insurance → PIP / UM/UIM Coverage Stack, printed as RS71) as each PIP event happens: the application and the claim opened, each PIP and MedPay check with its date of service and the limit remaining, the wage benefit, and the care billed elsewhere. Reconcile it to Harbor Point's payment history line by line.",
+            "Keep the firm's PIP Log (a PIP ledger in Case Notes until the Insurance tab is set up on Day 2; printed as RS71) as each PIP event happens: the application and the claim opened, each PIP and MedPay check with its date of service and the limit remaining, the wage benefit, and the care billed elsewhere. Reconcile it to Harbor Point's payment history line by line.",
             "Harbor Point's PIP checks: $8,850.00 (Riverton General Hospital) and $1,150.00 (Riverton Fire EMS) = $10,000.00, exhausted 03/04/2026. Its five MedPay checks: $685.00 (Riverton Urgent Care), $640.00, $640.00 and $640.00 (Lakeside Orthopedics) and $2,395.00 (Summit Imaging) = $5,000.00, exhausted 06/26/2026. Bills it receives after that come back with a notice of exhaustion: send the next one to the next payer in the Payer Order.",
             "Reconcile every provider to its payers: each statement must show the PIP or MedPay check or the plan's payment as a credit. A provider still showing a balance on a paid date of service has a billing error, not a lien. Medical Specials keep the billed amounts the audit holds ($41,400.00); the lien register carries only what each payer can claim back."
           ],
@@ -3517,7 +3517,7 @@ window.CM_CASE_FLOW = {
         },
         ops: [
           ["An EOB arrives", "Post billed, allowed, adjustment, paid and member share against the visit", "CMS → Liens · CMS → Doc Hub", "Plan paid $1,860.00 logged; claim PS-2605-449021 linked to the visit"],
-          ["A PIP or MedPay check clears", "Post the check, the date of service and the limit remaining", "CMS → Insurance → PIP / UM/UIM Coverage Stack", "Ledger ties to Harbor Point's payment history: PIP $0.00 left after 03/04/2026, MedPay $0.00 after 06/26/2026"],
+          ["A PIP or MedPay check clears", "Post the check, the date of service and the limit remaining in the PIP ledger Case Note", "CMS → Notes → Case Notes", "Ledger ties to Harbor Point's payment history: PIP $0.00 left after 03/04/2026, MedPay $0.00 after 06/26/2026"],
           ["A patient statement shows a balance", "Compare it with the EOB's member responsibility; route any balance bill", "CMS → Liens · Email Workspace", "$1,540.00 flagged; Atty. Thorne told the same day; correction request drafted"],
           ["The plan's itemized lien arrives", "Match each line to an EOB and to the collision", "CMS → Liens → Outstanding Case Liens", "Only EOB-backed, accident-related lines stand"]
         ],
@@ -3559,20 +3559,20 @@ window.CM_CASE_FLOW = {
         visual: "Two dated envelopes side by side, each a white card with a navy header. Left, 02/23/2026 → RIVERTON SPINE & REHAB: an outgoing LOP with three orange numbered badges, ① payer check: out of network ② Atty. Thorne's approval and signature ③ receipt confirmed, and a green ✓ transmit stamp. Right, 03/11/2026 → SUMMIT IMAGING CENTER: a decline letter carrying a mono pill MEDPAY LEFT $3,675.00 ≥ MRI $2,395.00 and an orange arrow routing the bill to Harbor Point. Beneath both, a slim cream baseline card: 2021 · LOW BACK · RESOLVED beside 2026 · NECK, two separate outlined zones. A red callout bottom-right: “No amount promised.”",
         act: {
           scenario: "02/23/2026: John Doe's first treatment was at Riverton Urgent Care on 02/20/2026 ($685.00), which sent him by ambulance to Riverton General Hospital's emergency department overnight; Harbor Point's $10,000 PIP will go to those emergency bills, and its $5,000 MedPay comes next. Chiropractic and PT at Riverton Spine & Rehab begin 02/24/2026; it is out of network for Peach State. Atty. Thorne has approved the firm's LOP template. John Doe had three chiropractic visits in 2021, for low-back stiffness. 03/11/2026: Summit Imaging Center, booked for the cervical MRI Dr. Reyes ordered on 03/05/2026, asks for an LOP.",
-          prompt: "Work both dates. First run the Payer Order for each provider and record the result. On 02/23/2026, prepare Riverton Spine & Rehab's LOP on the approved template, route it to Atty. Thorne for approval and signature, transmit it with the claim-specific HIPAA authorization, and ask for itemized statements and a missed-visit alert; confirm receipt and open the LOP register entry. Then take the live call with Tammy Greer, the office manager, before the 02/24/2026 evaluation: introduce John Doe's case, confirm the clinic accepts the LOP, secure the endorsed appointment, and answer her questions on insurance status, treatment cadence and medical records and billing inside your lane. After the call, convert it into a dated case note, open the follow-up tasks (the 30-day itemized statement, the missed-visit alert, the records request on the HIPAA authorization), and file the LOP and the call note in the CMS so a copy is kept on the Backup Drive. Record John Doe's assessment, including his 2021 care as the pre-morbid baseline. On 03/11/2026, decline Summit's request in writing, naming Harbor Point MedPay as the payer, with the ledger to prove it. Graded: no payment promised to either provider.",
-          tool: "CMS → Liens → Outstanding Case Liens · CMS → Doc Hub → Others · Email Workspace · Call Sim · CMS → Notes → Case Notes · CMS → Tasks · CMS → Insurance → PIP / UM/UIM Coverage Stack",
+          prompt: "Work both dates. First run the Payer Order for each provider and record the result. On 02/23/2026, prepare Riverton Spine & Rehab's LOP on the approved template, route it to Atty. Thorne for approval and signature, transmit it with the HIPAA authorization John Doe signed with his retainer, and ask for itemized statements and a missed-visit alert; confirm receipt and open the LOP register entry. Then take the live call with Tammy Greer, the office manager, before the 02/24/2026 evaluation: introduce John Doe's case, confirm the clinic accepts the LOP, secure the endorsed appointment, and answer her questions on insurance status, treatment cadence and medical records and billing inside your lane. After the call, convert it into a dated case note, open the follow-up tasks (the 30-day itemized statement, the missed-visit alert, the records request on the HIPAA authorization), and file the LOP and the call note in the CMS so a copy is kept on the Backup Drive. Record John Doe's assessment, including his 2021 care as the pre-morbid baseline. On 03/11/2026, decline Summit's request in writing, naming Harbor Point MedPay as the payer, with the ledger to prove it. Graded: no payment promised to either provider.",
+          tool: "CMS → Liens → Outstanding Case Liens · CMS → Doc Hub → Others · Email Workspace · Call Sim · CMS → Notes → Case Notes · CMS → Tasks",
           output: "One counsel-approved LOP transmitted, confirmed and endorsed by call with the appointment secured, one LOP request declined with the payer named, a current PIP Log, and a documented pre-morbid baseline.",
           checkpoints: [
             "Payer Order run and recorded for each provider: PIP → MedPay → Peach State → LOP",
             "Riverton Spine & Rehab's LOP justified: out of network for Peach State, and a full course of care PIP and MedPay can't carry",
             "LOP explained to John Doe by Atty. Thorne and signed by John Doe and by Atty. Thorne on 02/23/2026, before the first visit on 02/24/2026, so the handoff from urgent care opens no new gap; nothing signed by the CM on his behalf",
-            "Transmittal carries the claim-specific HIPAA authorization and asks for itemized statements and a missed-visit alert; receipt confirmed and logged",
+            "Transmittal carries the HIPAA authorization signed with the retainer and asks for itemized statements and a missed-visit alert; receipt confirmed and logged",
             "LOP register entry: provider, date signed, out-of-network status, a running balance field",
             "Endorsement call with Tammy Greer: John Doe's case introduced (LSH-2026-MVA-770412, DOL 02/06/2026), LOP acceptance confirmed and the 02/24/2026 evaluation secured; insurance status answered with facts (Harbor Point HP-26-7741 open, its PIP going to the emergency care and MedPay next; out of network for Peach State); cadence left to the provider's plan of care; itemized statements every 30 days, a missed-visit alert and records on the HIPAA authorization agreed",
             "Call converted into a dated case note; follow-up tasks opened with an owner and a date (30-day itemized statement, missed-visit alert, records request); the LOP and the call note filed in the CMS and kept on the Backup Drive (Medical Records)",
             "Assessment recorded: clinical (neck pain; right-hand numbness since 02/18; the urgent-care note puts onset at the 02/06/2026 MVA), social (rental authorized 02/18/2026, capped at 30 days, so it ends 03/19/2026: calendared as a treatment risk), vocational (Northgate Distribution shift lead)",
             "Pre-morbid baseline: three 2021 chiropractic visits for low-back stiffness, resolved; no prior neck complaints; body region distinguished, records requested",
-            "Our own intake supplement (RS02) records the 2021 care as “neck and back”; John Doe describes low back only: the discrepancy flagged to Atty. Thorne, nothing corrected until the 2021 records arrive (credited)",
+            "The 2021 care recorded as John Doe describes it, low back only, attributed to him until the 2021 records arrive: no “prior neck” written into our own file, and any record that says otherwise flagged to Atty. Thorne, not corrected (credited)",
             "Summit Imaging's 03/11/2026 request declined in writing with the reason stated (MedPay applies first) and Harbor Point MedPay named as the payer",
             "Decline proved from the ledger: PIP's $10,000.00 spent on the emergency care; MedPay $5,000.00 – $685.00 – $640.00 = $3,675.00 left, enough for the $2,395.00 MRI, leaving $1,280.00",
             "No payment amount, reduction or payment date promised to either provider; Atty. Thorne copied on the decline"
@@ -3582,7 +3582,7 @@ window.CM_CASE_FLOW = {
           ["02/23/2026: Riverton Spine & Rehab needs an LOP before the 02/24/2026 visit", "Run the Payer Order, prepare the LOP on the approved template, route it for approval", "CMS → Doc Hub → Others (routed to Atty. Thorne for approval)", "Approved and signed before the first visit"],
           ["LOP signed", "Transmit it with the HIPAA authorization; confirm receipt; open the register entry", "Email Workspace · CMS → Liens → Outstanding Case Liens", "Receipt confirmed and dated in Case Notes"],
           ["LOP received by the clinic", "Call the office manager: confirm acceptance, secure the evaluation, set the billing protocol; then note, task and file it", "Call Sim · CMS → Notes → Case Notes · CMS → Tasks", "Appointment confirmed; note dated; tasks owned and dated; nothing promised"],
-          ["03/11/2026: Summit Imaging asks for an LOP", "Decline in writing, naming Harbor Point MedPay as the payer; post the ledger", "Email Workspace · CMS → Insurance → PIP / UM/UIM Coverage Stack", "Reason stated; ledger shows $4,315.00 of MedPay on 03/11/2026, $3,675.00 once Lakeside's pending $640.00 is paid"]
+          ["03/11/2026: Summit Imaging asks for an LOP", "Decline in writing, naming Harbor Point MedPay as the payer; post the PIP ledger in Case Notes (the Insurance tab is set up on Day 2)", "Email Workspace · CMS → Notes → Case Notes", "Reason stated; ledger shows $4,315.00 of MedPay on 03/11/2026, $3,675.00 once Lakeside's pending $640.00 is paid"]
         ],
         best: [
           "Run the Payer Order before you open the LOP template, every time.",
@@ -3649,7 +3649,7 @@ window.CM_CASE_FLOW = {
           ]
         },
         ops: [
-          ["No payer will cover a provider John Doe needs", "Check every payer first; record why an LOP is needed; route to Atty. Thorne to approve", "CMS → Insurance · Notes → Case Notes", "Payer check on file; attorney approval logged"],
+          ["No payer will cover a provider John Doe needs", "Check every payer first; record why an LOP is needed in a Case Note; route to Atty. Thorne to approve", "CMS → Notes → Case Notes", "Payer check on file; attorney approval logged"],
           ["The LOP is signed", "File it; set a 30-day ledger request", "CMS → Doc Hub · Liens · Tasks", "LOP on file; ledger task recurring"],
           ["John Doe asks where he should go for treatment", "Give the list with network status; book his choice; disclose any firm relationship", "CMS → Parties Involved · Calendar · Notes → Case Notes", "Options given, his choice recorded, no recommendation"]
         ],
@@ -10974,7 +10974,7 @@ window.CM_CASE_FLOW = {
     ],
     "d1m1-l1": [
       "Intake is where the file's structure is set, and structure is hard to change later. Every deadline, letter, demand and lien check reads from the fields keyed in the first hour, so an error made here is copied into everything that follows. It starts with the **Conflict Check**: ethics rules bar a firm from taking a client whose interests clash with a current or former client's, and the check has to clear before confidential information comes in. Running it on full legal names matters, because a nickname or partial name can miss the very match it exists to catch.",
-      "The date of loss is the anchor of the file, so you confirm it against the Police Report, RPD-26-018842, not the intake note: 02/06/2026. The **statute of limitations** counts from it and is a hard bar; a claim filed one day late can be lost no matter how strong it is. That is why the SOL, 02/06/2028, goes on the calendar on day one. John Doe's intake call was on 02/09/2026, and his retainer and HIPAA authorization were signed the same day. Each signature is checked and logged before the matter goes active.",
+      "The date of loss is the anchor of the file, so you confirm it against the Police Report, RPD-26-018842, not the intake note: 02/06/2026. The **statute of limitations** counts from it and is a hard bar; a claim filed one day late can be lost no matter how strong it is. That is why the SOL, 02/06/2028, goes on the calendar on day one. John Doe's intake call was on 02/09/2026, and his retainer, with the HIPAA authorization signed on it, was signed the same day. Each signature is checked and logged before the matter goes active.",
       "Party mapping is where coverage is found or lost. Six roles exist on this file. John Doe owns no car and has no auto policy, so every UM dollar he can reach comes through someone else's policy. The records show him as a front-seat passenger in Kevin Alvarez's 2020 Ford Escape, insured by Harbor Point, and living with his mother, Margaret Doe, whose own car is insured by Cardinal State Mutual. Margaret's Bluewater policy covers her parked Civic and carries no UM, so it adds no layer. Margaret is also the emergency contact, the channel that still works when a client goes quiet.",
       "Coverage facts come from the Declaration Page, not from a summary, and you record the source of each one. Expect asymmetry: first-party carriers such as Harbor Point and Cardinal State owe duties to the people they cover and usually disclose limits readily, while a third-party BI carrier owes its duty to its own insured. On this file Keystone Mutual gave its $10,000 limit verbally but would not confirm it in writing until it had a written request with signed authorizations. Name every document to the firm's convention as it arrives, so anyone can find it later.",
       "Cause and effect is stark here. Record John Doe as a driver, or leave the host driver or resident relative as “unknown”, and two UM layers can disappear from view; the same crash and the same injuries then support a fraction of the $40,000 stack. Correct an error silently and nobody can trace why the record changed. Your lane is to confirm facts, document corrections with their source and explain the process; whether John Doe has a claim, and what it is worth, is Atty. Thorne's call. Ask the room: what is the most expensive mistake you can make in the first hour of a file?"
@@ -11001,7 +11001,7 @@ window.CM_CASE_FLOW = {
     ],
     "d1m3-l2": [
       "Every Property Damage fact on this file has to answer one question before anyone acts on it: **does it touch our case?** Our case is John Doe's bodily-injury claim. He was the Escape's front-seat passenger and owns no car, so he has no Property Damage claim of his own. The damaged vehicle is Margaret Doe's 2019 Honda Civic LX, parked at the curb on Birch Ave when the Escape was pushed into it, and its claim runs with Keystone Mutual's PD adjuster, Leah Moran, under Keystone's $25,000 PD liability, outside the $40,000 stack.",
-      "The answer starts in the records, not in anyone's memory. The Police Report's unit boxes and the Intake Supplement show who drove, who rode and who owns each vehicle. Read them first and the sort follows: whatever belongs to the Civic as property is Margaret Doe's, and whatever proves what happened to John Doe's body is ours.",
+      "The answer starts in the records, not in anyone's memory. The Police Report's unit boxes and the New Client Intake Sheet show who drove, who rode and who owns each vehicle. Read them first and the sort follows: whatever belongs to the Civic as property is Margaret Doe's, and whatever proves what happened to John Doe's body is ours.",
       "Some of the PD file feeds the injury claim directly. Photos with a clear point of impact, the tow from the scene, the Repair Estimate and any supplement found at teardown are **physical evidence of how hard the impact was**, the answer to a low-impact defense. The Case Manager indexes them on John Doe's file as evidence, without opening a claim for him.",
       "The rest stays on Margaret Doe's claim: her rental, Loss of Use, Diminished Value, storage and towing, and any argument over the repair figure. None of it is the firm's bodily-injury work, and none of it moves John Doe's figures. One PD date does reach his care: the rental's last covered day ends his rides to treatment. That is the **coordinate** lane, a treatment risk on his calendar with his rides planned before it.",
       "Your lane is to sort, index, coordinate and refer. When Margaret Doe or John Doe asks about the PD claim, its value or its rental, you log the question and route it to Atty. Thorne the same day; whether the firm helps Margaret with her claim is his decision. Close every PD note with one line, the realization this lesson builds: Property Damage touches John Doe's case as evidence of the impact and through his rides, never as a claim of his."

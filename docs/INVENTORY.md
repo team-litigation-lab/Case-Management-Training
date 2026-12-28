@@ -185,7 +185,7 @@ None.
 
 `/api/account-merge` · `/api/ai` · `/api/ai-check` · `/api/auth/admin` · `/api/auth/portal` · `/api/auth/refresh` · `/api/auth/status` · `/api/auth/tool-ticket` · `/api/auth/trainee` · `/api/checkin` · `/api/claude` · `/api/cms-file` · `/api/drive` · `/api/kc-reset` · `/api/kc-restore` · `/api/ranking` · `/api/share/get` · `/api/storage/delete` · `/api/storage/get` · `/api/storage/get-many` · `/api/storage/list` · `/api/storage/set` · `/api/version` · `/blueprint.pdf` · `/report` · `/report.html` · `/version`
 
-## Node checks (100)
+## Node checks (102)
 
 | Check | What it covers |
 |---|---|
@@ -222,6 +222,7 @@ None.
 | `conflict-check-steps.mjs` | Day 1's Conflict Check: its lesson (d1m1-cc) is taught before the matter is opened and names every party, and its 🧭 walkthrough grades each step (names, search, reading the result, the matter, the Case Note, the ⚖ panel) without ever changing the day's score |
 | `day-decks.cjs` | Every Canva deck page, Days 1-5, is on the platform on its own day: each page of Day N's deck (title and agenda pages too; a closing Thank You page is in the notes and the video but on no slide) is one Case Flow Day N lesson's slide, with its picture and talking points; nothing beside the lessons, no picture unused |
 | `day-names.cjs` | A day is shown as Day 1 … Day 5 (the Case Flow day), never by its internal id ("Day 11", "Opened \| Day 15", "Random Task — Day 14"): every "Day ${…id}" on a page goes through dayNo / dayText |
+| `day1-sources.mjs` | Day 1 works from the three sources it still hands out (the intake sheet RS01, the Police Report RS07, the retainer RS05 with its HIPAA authorization signed on it): no Day 1 block's doc packet, prompt, checkpoints, ops, rules, rubric, notes, slide copy or Knowledge Check item asks for the Intake Supplement (RS02), a separate HIPAA form (RS06) or CMS → Insurance |
 | `debrief-narration.cjs` | The Case Debrief's narration (build/debrief/debrief.json) is what its video says: each slide's notes are its captions in decks/debrief/debrief-narrated.vtt, word for word (punctuation, case and whitespace aside); the notes write each term as written (the "say" map voices it), run 90 to 230 words a slide, and every slide has its picture; the Litigation note on its slide is js/cm-litigation-note.js's, word for word, and said aloud |
 | `doc-versions.cjs` | Every case document's current file is listed by its bytes in worker-drive-versions.js (the versions the Backup Drive grader accepts), the list is in step with build/case-flow/documents/versions.cjs, and no version main lists is dropped |
 | `drafting-program.cjs` | ✉️ LOR Drafting and 🏥 Med Provider Drafting open the Portal's shared Drafting tool with ?program=CM (Med Provider on its own tab), in a new tab, signed in, so their results reach this course's Scorecard |
@@ -241,6 +242,7 @@ None.
 | `fallout-checkpoints.mjs` | every ⚡ fallout names the checkpoint that really triggers it: the trainee engine and the trainer's Presenter note read the same 0-based slide checks, each Day 1 fallout points at the matching one, the read-aloud scripts keep a date whole, and no change note ("moved here from Day 1") reaches a trainee |
 | `feedback-pieces-guard.cjs` | 💬 A trainer's feedback on a graded piece (feedback:<id>.pieces) is the trainer's: the trainee reads it, and their own save of feedback:<id> never changes it |
 | `feedback-red-flags.mjs` | the feedback table's 🚩 red flags name the real risks (a wrong Case ID, legal advice, a disclosure, a date not set, a document not filed), quote the finding, skip a note saying it didn't happen, and split "to improve" from "what could have been done better" |
+| `filed-docs.mjs` | the documents an activity counts as filed are the ones its task says to file: Open the Matter files its three sources (RS01, RS07, RS05) while the draft intake record it checks (RS03) stays in its packet to read; the 📤 File these panel, the 📤 Submit confirm and the AI Grader all count window.cmFiledDocs |
 | `full-name-cert.cjs` | 🎓 The registered full name: a Portal sign-in whose full name is now just the first + last name clears the old fullName, and a trainee's own certificate record is issued in the name the certificate shows (as a trainer's issue is) |
 | `index-grade-keep.cjs` | Grades in index.html land where they belong: a Knowledge Check keeps the day's random-task scores, a JSON grade with a note after it still parses, a Case Flow call is logged on its own day, a task graded across its expiry isn't also missed, and deleting calendar blocks doesn't resolve conflicts |
 | `inventory.cjs` | The code inventory (docs/INVENTORY.md) is in step with the files: run node build/inventory.cjs after adding, removing or renaming one |

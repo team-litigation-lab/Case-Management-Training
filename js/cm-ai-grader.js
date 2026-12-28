@@ -136,7 +136,7 @@ function prefill(id){
   if(sv){ add("Service email", sv.body); if(sv.filed) add("Service confirmation filed", sv.filed.name); }
   const ls = (R.listen || {})[id]; if(ls && (ls.answers || []).some(Boolean)) add("Listening Check answers", ls.answers.filter(Boolean).join(" · "));
   const au = (R.audits || {})[id]; if(au && (au.notes || []).some(Boolean)) add("Audit notes", au.notes.filter(Boolean).join(" · "));
-  const filing = (typeof state === "object" && state.docFiling) || {}, docs = (window.CM_CF_DOC_PACKETS || {})[id] || [];
+  const filing = (typeof state === "object" && state.docFiling) || {}, docs = typeof window.cmFiledDocs === "function" ? window.cmFiledDocs(id) : (window.CM_CF_DOC_PACKETS || {})[id] || [];
   const filed = docs.map(d => filing[d]).filter(r => r && r.filed).map(r => `${r.name} (${r.category}${r.attempts > 1 ? `, ${r.attempts} tries` : ""})`);
   if(filed.length) add(`Filed in the CMS (${filed.length} of ${docs.length} source files)`, filed.join("; "));
   (window.CM_AIG_EVIDENCE || []).forEach(fn => { try{ (fn(id) || []).forEach(([h, t]) => add(h, t)); }catch(e){} });
