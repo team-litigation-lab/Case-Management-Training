@@ -9,7 +9,10 @@
      (cmCaseFlow.mode(id, "check"), as Submit → did), and the window goes side by side so both are on screen;
    · CaseWorX itself is not changed: many modules open it, and outside a CM Training activity (another tool, CaseWorX
      opened from the 🧰 Tools menu, or another course) there is no Submit;
-   · a voicemail activity (js/cm-vm-transcribe.js) hands in once its Listening Check is checked, as before.
+   · a voicemail activity (js/cm-vm-transcribe.js) hands in once its Listening Check is checked, as before;
+   · it grades the WHOLE activity, and says so: a trainee is asked first (js/cm-submit-whole.js ask: the tasks, the ones not
+     finished listed, "Submit anyway?"), and it is then a new hand-in, graded now even with a grade on it already
+     (CMAIGrader.handIn): a partial one is never final, and the best grade counts.
    Wraps cmCaseFlow.tool and window.openTool. */
 (function(){
 "use strict";
@@ -53,11 +56,17 @@ function paint(){
     btn.addEventListener("click", submit);
     const close = [...bar.querySelectorAll("button")].pop(); if(close) close.before(btn); else bar.appendChild(btn);
   }
-  btn.textContent = "📤 Submit for grading"; btn.title = `Hand in your work on "${w.l.cf.block.title}": it is scored and you see what to improve`;
-  btn.dataset.block = forBlock; btn.setAttribute("aria-label", `Submit for grading: ${title}`);
+  btn.textContent = "📤 Submit activity for grading"; btn.title = `Hands in the whole activity, "${w.l.cf.block.title}" (every task on its Your Task, not only the one you just did): it is scored and you see what to improve. You can submit again; your best grade counts.`;
+  btn.dataset.block = forBlock; btn.setAttribute("aria-label", `Submit the whole activity for grading: ${title}`);
 }
-function submit(){
-  const w = forBlock && where(forBlock); if(!w) return say("Open CaseWorX from the activity's 🚀 Launch to hand it in.");
+async function submit(){
+  let w = forBlock && where(forBlock); if(!w) return say("Open CaseWorX from the activity's 🚀 Launch to hand it in.");
+  const id = forBlock, trainer = typeof state === "object" && !!(state.isAdmin || state.adminPreview);
+  if(!trainer && window.cmSubmitWhole && window.CMAIGrader && typeof CMAIGrader.handIn === "function"){
+    const a = await cmSubmitWhole.ask(id); if(!a || !a.ok) return;
+    forBlock = id; w = where(id); if(!w) return;
+    CMAIGrader.handIn(id, {open: a.open});
+  }
   if(!document.body.classList.contains("cm-tf-split") && typeof window.cmToolSplit === "function") cmToolSplit(true);   // the grader beside CaseWorX
   cmCaseFlow.mode(forBlock, "check");
   // the activity is on screen on its day's slide, or in the 🧪 Practice Lab (which draws it in the same #lessonSlideWrap):
