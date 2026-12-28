@@ -29,9 +29,10 @@ const ANSWERS = ['$10,000', '02/06/2028', 'Elijah Thorne', '08/14/1991', 'RPD-26
   id = await page.evaluate(() => state.traineeId);
   if (!id) fail('sign-in did not complete');
   await page.evaluate(() => { const k = document.getElementById('ktLogin'); if (k) k.remove(); });
-  // the trainee's own file: some of Day 1 right, the BI limit wrong, the rest missing
+  // the trainee's own file: some of Day 1 right, the date of birth wrong (the BI limit, wrong too, is Day 2's since the
+  // Insurance tab moved there), the rest missing
   const fx = { key: id, found: true, username: 'nn', pastedCaseId: 'LSH-2026-MVA-000778', pastedFound: true, cases: [{ id: 'c8', caseId: 'LSH-2026-MVA-000778', pasted: true, clientName: 'John Doe', phase: 'Intake', updatedAt: '2026-12-20T15:00:00Z',
-    fields: { clientName: 'John Doe', dateOfLoss: '02/06/2026', sol: '', caseType: 'MVA', biClaims: [{ Carrier: 'Keystone Mutual', 'Policy Limits': '$25,000' }], providers: [{ facility: 'Riverton Urgent Care' }], keyedRows: { 'kx-parties': [{ 'Full Name': 'Robert Smith' }] } } }] };
+    fields: { clientName: 'John Doe', dateOfLoss: '02/06/2026', sol: '', caseType: 'MVA', profile: { dob: '08/14/1990' }, biClaims: [{ Carrier: 'Keystone Mutual', 'Policy Limits': '$25,000' }], providers: [{ facility: 'Riverton Urgent Care' }], keyedRows: { 'kx-parties': [{ 'Full Name': 'Robert Smith' }] } } }] };
   read = Object.assign(M.gradeCase(fx, { key: id, cf: { caseYear: 2026 }, closed: [1], open: 2, caseId: 'LSH-2026-MVA-000778' }), { at: new Date().toISOString(), readAt: new Date().toISOString() });
   const d1 = (read.days || []).find((d) => d.n === 1);
   const short = d1 ? d1.items.filter((i) => i.pct !== 100) : [];

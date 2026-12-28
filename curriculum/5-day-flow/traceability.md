@@ -14,14 +14,14 @@ Every topic of the existing *Case Management Training (5-Day)* course, and where
 | `D1#2` | The General Case Management Process | ✅ BUILT | d1m1-role, d1m4-l2 |
 | `D1#3` | Key Duties of a Case Manager | ✅ BUILT | d1m1-role, d1m1-l1, d1m3-a2 |
 | `D1#4` | Understanding Case Phases | ✅ BUILT | d1m1-role, d1m1-l1 |
-| `D1#5` | Case Phase: Intake — Establishing Control | ✅ BUILT | d1m1-l1, d1m1-open, d1m1-kc |
-| `D1#6` | The Real Intake Workflow | ✅ BUILT | d1m1-l1, d1m1-open |
+| `D1#5` | Case Phase: Intake — Establishing Control | ✅ BUILT | d1m1-l1, d1m1-cc, d1m1-open, d1m1-kc |
+| `D1#6` | The Real Intake Workflow | ✅ BUILT | d1m1-l1, d1m1-cc, d1m1-open |
 | `D1#7` | Intake & Initial Client Contact — Gatekeepers of Case Quality | ✅ BUILT | d1m1-l1, d1m1-open |
 | `D1#8` | Case Acceptance Determination | ✅ BUILT | d1m4-l1, d1m4-a2, d1m4-kc |
 | `D1#9` | Common Intake Bottlenecks — Overview | ✅ BUILT | d1m2-l1 |
 | `D1#10` | Bottleneck: Incomplete Client Information | ✅ BUILT | d1m1-l1 |
 | `D1#11` | Bottleneck: Delayed Client Follow-Up | ✅ BUILT | d1m2-l1, d1m2-a1, d1m2-kc |
-| `D1#12` | Bottleneck: Conflict Check Delays | ✅ BUILT | d1m1-l1, d1m1-open, d1m1-drive, d1m1-kc, d2m2-files, d2-drive, d3-drive, d4-drive, d5-drive |
+| `D1#12` | Bottleneck: Conflict Check Delays | ✅ BUILT | d1m1-l1, d1m1-cc, d1m1-open, d1m1-drive, d1m1-kc, d2m2-files, d2-drive, d3-drive, d4-drive, d5-drive |
 | `D1#13` | Bottleneck: Intake Form Errors | ✅ BUILT | d1m1-l1, d1m1-open, d1m1-drive, d2m2-files, d2-drive, d3-drive, d4-drive, d5-drive |
 | `D1#14` | Bottleneck: Case Eligibility Uncertainty | ✅ BUILT | d1m4-l1 |
 | `D1#15` | Bottleneck: Communication Gaps | ✅ BUILT | d1m1-l1, d2m1-first |
@@ -230,6 +230,7 @@ Theory the course does not carry, taken from the LSH firm curriculum and cited o
 - LSH Claims Specialist: communication skills and professionalism — clarity without jargon, calm reassurance
 - Newly authored: a dedicated, practical UPL lesson: fact sharing vs. legal advice, and the hear-log-route habit
 - LSH Claims Specialist: pre-claim data set, Declaration Page, coverage asymmetry
+- LSH CaseWorX: Search cases, the ⚖ conflict check and Case Notes
 - LSH firm standard: backup drive folder hierarchy
 - LSH Claims Specialist: No Contact Protocol, Steps 1–3
 - D5 agenda: MIA Clients

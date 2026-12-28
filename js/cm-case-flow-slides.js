@@ -351,16 +351,104 @@ window.CM_CF_SLIDES = {
    }
   }
  },
+ "d1m1-cc": {
+  "image": "checklist-qa",
+  "hook": "The firm can't act against its own client: **clear every name first**.",
+  "points": [
+   "Search **every party's full legal name**, both ways round",
+   "Run it **before the matter exists**; everything else waits",
+   "No files match is clear; **every doubt** goes to Atty. Thorne",
+   "Log **date, names, result and who cleared it** in Case Notes"
+  ],
+  "upl": "Whether a match **bars the case** is Atty. Thorne's call",
+  "dos": [
+   "Take every name **from the papers**",
+   "Search each name **both ways round**",
+   "Write the result **for every name**"
+  ],
+  "donts": [
+   "Creating the matter, **then running the check**",
+   "Searching **a first or last name alone**",
+   "**Deciding a possible match** yourself"
+  ],
+  "redFlag": {
+   "see": "The matter created **before the Conflict Check** is logged",
+   "costs": "Confidential facts taken in before the firm knows it can act",
+   "do": "Stop: search every name now and **tell Atty. Thorne today**",
+   "owner": "Case Manager"
+  },
+  "theory": {
+   "lead": "A Conflict Check searches the firm's own files for **every person and company** on a claim, before the firm takes the case.",
+   "concepts": [
+    {
+     "term": "Why It Comes First",
+     "text": "A conflict found after the client confides **can force the firm off**"
+    },
+    {
+     "term": "Whose Names",
+     "text": "The client, the other side, everyone whose policy pays: **full legal names**, both ways"
+    },
+    {
+     "term": "Reading the Result",
+     "text": "Clear, not a match, hit or unsure: **a doubt is a hit**"
+    },
+    {
+     "term": "The Record",
+     "text": "Date, names searched, each result and **who cleared it**, in Case Notes"
+    }
+   ],
+   "pages": [
+    "D1#8",
+    "D1#14"
+   ],
+   "framework": {
+    "title": "Reading a Conflict Check result",
+    "kind": "table",
+    "head": [
+     "Result",
+     "What CaseWorX shows",
+     "What you do"
+    ],
+    "rows": [
+     [
+      "Clear",
+      "No files match, for the full name both ways",
+      "Log it; **then open the matter**"
+     ],
+     [
+      "Not a match",
+      "A partial name brings up another person",
+      "Rule it out by first name and DOB; **write it down**"
+     ],
+     [
+      "Hit",
+      "A party is a client, or on a firm file's other side",
+      "**Stop**: open nothing; escalate to Atty. Thorne"
+     ],
+     [
+      "Unsure",
+      "Same name you can't rule out, or a matching DOB",
+      "**Treat it as a hit**: Atty. Thorne decides"
+     ],
+     [
+      "Second net",
+      "A Possible conflict of interest panel after the save",
+      "Escalate to attorney; **nothing shared** until cleared"
+     ]
+    ],
+    "note": "Every result, a clear one too, goes in the file's first Case Note: **date, names, result, who cleared it**."
+   }
+  }
+ },
  "d1m1-open": {
   "image": "data-entry",
   "situation": "02/09/2026. John Doe's raw file is in, and a colleague has keyed **a draft intake record** into the CMS. Atty. Thorne wants the matter **active today**.",
   "steps": [
-   "Open 🗂 LSH CaseWorX and go to New Case. Before you do anything else, run the **Conflict Check** on every party's full legal name and record the result.",
-   "Compare the draft record, **field by field**, with the intake documents and the Police Report: date of loss, names and roles, where John Doe sat, date of birth, report number.",
+   "In 🗂 LSH CaseWorX, before 📝 New Intake, search every party's full legal name in Search cases, then log the **Conflict Check** as the first Case Note.",
+   "Compare the draft record, **field by field**, with the intake sheet, the Police Report and the retainer: date of loss, names and roles, where John Doe sat, date of birth, report number.",
    "Fix every mistake you find, and in CMS → Notes → Case Notes, name the document that shows the right answer. **Never change a field silently.**",
-   "On the CMS Calendar, enter the SOL deadline, **02/06/2028**, with reminders. Under Parties Involved, list all six people with their roles, then log the retainer and HIPAA authorization.",
-   "In CMS → Insurance, enter the three layers in order. Record anything not known yet as a gap with a calendared follow-up, mark the projection preliminary, and **never guess a limit**.",
-   "In CMS → Doc Hub, file each intake document under its category, named the firm's way. Then, in Case Notes, tell Atty. Thorne **what you corrected**."
+   "On the CMS Calendar, enter the SOL deadline, **02/06/2028**, with reminders. Under Parties Involved, list all six people with their roles, then log the retainer's signing date.",
+   "In CMS → Doc Hub, file the three documents under their category, named the firm's way. Then, in Case Notes, tell Atty. Thorne **what you corrected**."
   ],
   "deliver": "An active matter, **every field verified**, corrections noted to Atty. Thorne",
   "purpose": "A file opened wrong stays wrong: **every later step** trusts this record",
@@ -369,7 +457,7 @@ window.CM_CF_SLIDES = {
    "Conflict Check logged **before the matter existed**",
    "Position, date of birth and **report number** corrected, with sources",
    "SOL docketed; **six roles** mapped; documents filed",
-   "Insurance: each layer **in order, every gap recorded**, nothing guessed",
+   "The three documents **filed and named** to convention",
    "Correction note **routed to Atty. Thorne**"
   ],
   "dos": [
@@ -1968,9 +2056,8 @@ window.CM_CF_SLIDES = {
   "situation": "Assuming claims are open with Keystone (BI and PD), Harbor Point (Host UM, PIP) and Cardinal State (no adjuster assigned yet), **five letters** must go out today, 02/17/2026.",
   "side": true,
   "steps": [
-   "In CMS → Insurance, fill in each layer's claim number, adjuster and limit from the claim calls, noting **where each limit came from**. Keep the projection marked preliminary.",
    "In CMS → Doc Hub → Others, draft three letters of representation, to Keystone, Harbor Point and Cardinal State, and **two notices**, to Bluewater and Peach State.",
-   "After Atty. Thorne signs, send each one by the carrier's preferred method and calendar a check that it arrived. As replies come in, update **each layer's status** in CMS → Insurance."
+   "After Atty. Thorne signs, send each one by the carrier's preferred method and calendar a check that it arrived. As replies come in, log **each one, with its date**, in Case Notes."
   ],
   "deliver": "Five letters **signed, sent and logged**, each correctly addressed, follow-ups calendared",
   "purpose": "One wrong letter risks **the UM coverage** or hands Keystone his private details",
@@ -4199,6 +4286,7 @@ window.CM_CF_SLIDES = {
   "situation": "Assuming Atty. Thorne has decided on a **time-limited BI demand**, to be served 07/20/2026, you now record **each decision he made** and turn each into a task.",
   "side": true,
   "steps": [
+   "First, in CMS → Insurance, set up the three layers in order, **BI, Host UM, Relative UM**, each with its carrier, claim number, limit and verification date; PIP outside.",
    "In CMS → Notes → Case Notes, record each decision from the session, the date it was made, and that **Atty. Thorne made it**, in his words where he gave a reason.",
    "In CMS → Tasks, add one task for each decision, with an owner and a date. **Propose no demand amount**; that is Atty. Thorne's call."
   ],
@@ -4206,6 +4294,7 @@ window.CM_CF_SLIDES = {
   "purpose": "The demand follows this session: **an unrecorded decision** leaves the file adrift",
   "principle": "**Operations are yours to recommend**; every legal decision is Atty. Thorne's",
   "checks": [
+   "CMS → Insurance: **three layers in order**, each verified; PIP outside",
    "Decision recorded: **time-limited BI demand**, 07/20/2026",
    "UM plan: **no UM demand** before the BI tender",
    "**No demand figure proposed**"

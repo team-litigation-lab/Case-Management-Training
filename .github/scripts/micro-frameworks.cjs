@@ -26,7 +26,7 @@ const BASE = process.argv[2] || 'http://localhost:8787/';
 // Steps rail, in the six lessons whose Framework or Rules slide holds one; the 26 that had a Milestone Steps slide of
 // their own draw none now); Day 5's lessons are condensed: a Red Flag only
 const SPEC = {
-  'd1m1-role': 'rx rf', 'd1m1-upl': 'rx rf', 'd1m1-l1': 'rx rf', 'd1m4-l1': 'rx rf', 'd1m3-l1': 'rx rf',
+  'd1m1-role': 'rx rf', 'd1m1-upl': 'rx rf', 'd1m1-l1': 'rx rf', 'd1m1-cc': 'rf', 'd1m4-l1': 'rx rf', 'd1m3-l1': 'rx rf',
   'd1m3-l2': 'rx rf', 'd1m2-l1': 'rx rf', 'd1m2-l2': 'ms rx rf',
   'd2m1-l2': 'rf', 'd2m1-cov': 'rx rf', 'd2m1-l1': 'rf', 'd2m1-afd': 'rf', 'd2m1-liab': 'rx rf', 'd2m1-first': 'ms rf',
   'd1m4-tplan': 'rf', 'd1m4-tmap': 'rx rf', 'd1m4-tcare': 'rx rf', 'd1m4-l2': 'rx rf', 'd2m2-l1': 'rf', 'd2m2-eob': 'rx rf',

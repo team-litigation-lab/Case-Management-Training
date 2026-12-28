@@ -426,7 +426,7 @@ window.CM_CASE_FLOW = {
     title: "Case Flow Day 1 · Fundamentals, Intake, Claim Set Up & Treatment",
     phase: "Fundamentals, Intake, Claim Set Up & Treatment",
     objective: "Know the Case Manager's role and the case phases; meet John Doe and open his matter in the CMS with the Conflict Check first; work the intake and its bottlenecks; set up the claim: coverage and liability, the Policy Stack, the LORs and the Case Plan; sort the Property Damage side and keep John Doe reachable (the No Contact Protocol); then follow his treatment: who pays each bill, the LOPs, the 14-Day Gap and the Standard Treatment Map, to MMI.",
-    gate: "Matter opened in the CMS with the Conflict Check documented · acceptance decision recorded · the claims the file carries identified · onboarding directions delivered and assigned in the system · the Property Damage items sorted: severity evidence indexed on John Doe's file, Margaret Doe's PD questions referred · outreach to John Doe logged across channels, and the Final Warning Letter drafted · Policy Stack built in the CMS · LORs and notices out and logged · carrier correspondence received and the Coverage Stack audited · 14-Day Gap flagged · Case Plan routed to Atty. Thorne · bills routed in Payer Order, LOPs out · Peach State's reimbursement right flagged and the Regulatory Triple-Check cleared · treatment documented to MMI",
+    gate: "Matter opened in the CMS with the Conflict Check documented · acceptance decision recorded · the claims the file carries identified · onboarding directions delivered and assigned in the system · the Property Damage items sorted: severity evidence indexed on John Doe's file, Margaret Doe's PD questions referred · outreach to John Doe logged across channels, and the Final Warning Letter drafted · Policy Stack identified (it is set up in CMS → Insurance on Day 2) · LORs and notices out and logged · carrier correspondence received and logged · 14-Day Gap flagged · Case Plan routed to Atty. Thorne · bills routed in Payer Order, LOPs out · Peach State's reimbursement right flagged and the Regulatory Triple-Check cleared · treatment documented to MMI",
     discussion: "Robert Smith's carrier has already called John Doe, and he needs a car to get to work. What do you tell him today, in what order, and what has to be on the file before the claims are set up?",
     fileState: [
       "A raw file from “On the Records”: date of loss 02/06/2026, statute of limitations 02/06/2028; the client's position and the facts of loss are in the Police Report, to be read, not assumed.",
@@ -456,7 +456,7 @@ window.CM_CASE_FLOW = {
          a: 1, r: "Value, merits and strategy are Atty. Thorne's decisions. Your job is to log the question and route it to him the same day."},
         {q: "You are opening John Doe's matter in the CMS. What do you do first?",
          opts: ["Docket the SOL date on the calendar", "Create the matter with the client's details", "Run the Conflict Check on every party's full legal name", "Call Keystone Mutual about the claim"],
-         a: 2, r: "Nothing moves until the Conflict Check is done and documented, using every party's full legal name. Creating the matter and docketing the SOL come after it."},
+         a: 2, r: "Nothing moves until the Conflict Check is done and documented: every party's full legal name searched in CaseWorX's Search cases bar, both ways round, and the date, names, result and who cleared it logged. Creating the matter and docketing the SOL come after it."},
         {q: "Who makes the legal judgments on John Doe's file: value, merits, strategy and settlement authority?",
          opts: ["The Case Manager", "Atty. Elijah Thorne", "The intake team", "Keystone Mutual's adjuster"],
          a: 1, r: "You own how the file moves: deadlines, documents, carriers, providers and updates. Every legal judgment belongs to Atty. Thorne."},
@@ -661,7 +661,7 @@ window.CM_CASE_FLOW = {
           rules: [
             "Case Management is the end-to-end coordination, tracking and handling of a case from intake to resolution: timely progression, proper documentation and compliance, and effective communication between all parties. It is ownership, not data entry.",
             "You are the gatekeeper of case quality. Confirm the intake work is complete, accurate, properly documented and ready for activation. Incomplete intake goes back, not forward.",
-            "Run the Conflict Check before the file is created, on the full legal name of every party (Robert Smith, the host driver, the resident relative), and record its date and result. Nothing else moves until it is done.",
+            "Run the Conflict Check before the file is created, on the full legal name of every party (John Doe, Robert Smith, the host driver, the resident relative) and the carriers, and record its date, the names searched, the result and who cleared it. Nothing else moves until it is done: The Conflict Check lesson walks it step by step.",
             "Confirm the date of loss against the Police Report, not the intake note. The statute of limitations, every carrier deadline and the treatment timeline count from it.",
             "Compare the intake narrative with the Police Report and the client's statement, and check every signature and authorization before activation. Confirm and document any correction; never fix an inconsistency silently.",
             "Docket the statute of limitations on day one. On this file: 02/06/2028.",
@@ -690,7 +690,7 @@ window.CM_CASE_FLOW = {
           ]
         },
         ops: [
-          ["Raw file received from “On the Records”", "Run and document the Conflict Check, then verify DOL, parties and signatures against the source documents", "CMS → 📝 New Intake", "Conflict Check logged before the file exists; DOL matches the Police Report"],
+          ["Raw file received from “On the Records”", "Run and document the Conflict Check, then verify DOL, parties and signatures against the source documents", "CaseWorX → Search cases, then CMS → 📝 New Intake", "Conflict Check logged before the file exists; DOL matches the Police Report"],
           ["Matter created", "Docket the SOL and log the retainer and the claim-specific HIPAA authorization", "CMS → Calendar · Doc Hub", "SOL 02/06/2028 on the calendar; both signatures logged"],
           ["Parties identified", "Map all six roles and record the client's position in the vehicle", "CMS → Parties Involved", "No party left “unknown”; position recorded from the Police Report"],
           ["Documents arrive", "Name each to the firm's convention and file it under its CMS category", "CMS → Doc Hub", "Every document findable by its convention name"]
@@ -726,33 +726,100 @@ window.CM_CASE_FLOW = {
       },
 
       {
+        kind: "lesson", id: "d1m1-cc",
+        title: "The Conflict Check: Whose Names, What Order, What a Hit Means",
+        topic: "Clearing every name before the matter exists",
+        visual: "A four-step rail across the top of the slide, orange numbered badges on navy cards: ① NAMES ② SEARCH ③ READ ④ LOG, then a padlock that opens onto a fifth card, OPEN THE MATTER, drawn in grey until the first four are ticked. Under the rail, the CaseWorX Search cases bar as a wide mock-up with “Robert Smith” typed into it and its answer beneath: No files match. To the right, three stacked result chips: CLEAR in green, HIT in red, UNSURE in amber, the last two joined by one arrow to a card: ATTY. ELIJAH THORNE DECIDES.",
+        tell: {
+          why: "A firm cannot act against its own client, current or former. The Conflict Check is how the firm finds out, before John Doe tells it anything confidential, that it is free to take his case. A conflict found after the matter is open can force the firm off the case, and John Doe loses time and trust.",
+          rules: [
+            "The Conflict Check is a search of the firm's own files for every person and company connected to the claim, run before the firm takes the case.",
+            "Whose names: the client, John Doe; the at-fault driver, Robert Smith; the host driver, Kevin Alvarez; the resident relative, Margaret Doe. Take each full legal name from the New Client Intake Sheet and the Police Report, never from memory.",
+            "Search each name both ways round, first name first and last name first, the way the Police Report writes it (SMITH, Robert), and any spelling variant the papers show. Never a nickname or a first or last name alone.",
+            "The companies connected to the claim are checked too: Keystone Mutual, Harbor Point and Cardinal State Mutual. CaseWorX raises no flag for a company, so search them by hand and write them down.",
+            "It comes first. Search the names in CaseWorX's Search cases bar before 📝 New Intake creates the matter. The retainer, the parties, the SOL and every carrier call wait on it.",
+            "Read each result. Clear: Search cases answers “No files match”. Not a match: a partial search brings up another person, ruled out by first name and date of birth. Hit: a party is a current or former client, on the other side of a firm file, or in a related matter.",
+            "Unsure is a hit. A same name you can't rule out, or a matching date of birth or address under another name, is not yours to decide.",
+            "On a hit or a doubt, stop: open nothing, share nothing, take no confidential facts. Escalate to Atty. Thorne with the name, the file it matched and what matched, and log it.",
+            "On a clear result, log it the same day in CMS → Notes → Case Notes, the first note you write on the file: the date it was run, every name searched, the result for each, and who ran it and who cleared it.",
+            "After 💾 Save Intake, look under the case header. CaseWorX's own ⚖ check compares the client and the other side with every other file; on a clear file no “⚖ Possible conflict of interest” panel shows."
+          ],
+          upl: [
+            "You run the search and report what it found. Whether a match bars the case, or can be waived, is Atty. Thorne's decision alone."
+          ]
+        },
+        show: {
+          caption: "John Doe's Conflict Check, name by name, as CaseWorX answers it",
+          type: "table",
+          head: ["Searched (both ways round)", "Why this name", "What Search cases shows", "Result"],
+          rows: [
+            ["John Doe · Doe, John", "The client", "No files match", "Clear"],
+            ["Robert Smith · Smith, Robert", "The at-fault driver (Unit 1)", "No files match", "Clear"],
+            ["Kevin Alvarez · Alvarez, Kevin", "The host driver (Unit 2)", "No files match", "Clear"],
+            ["Margaret Doe · Doe, Margaret", "The resident relative; owns the Civic", "No files match", "Clear"],
+            ["Keystone Mutual · Harbor Point", "Robert Smith's and Kevin Alvarez's carriers", "Other files, each as an insurer", "Not a match: no file has the firm acting for them"],
+            ["Cardinal State Mutual", "Margaret Doe's carrier", "No files match", "Clear"]
+          ]
+        },
+        ops: [
+          ["The raw file arrives, before 📝 New Intake", "List every party's full legal name from the intake sheet and the Police Report, then search each in Search cases", "CaseWorX → Search cases", "Every name searched both ways round; each result written down"],
+          ["A search brings up a file", "Rule it out by first name and date of birth, or stop and escalate it to Atty. Thorne", "CaseWorX → Search cases · Notes → Case Notes", "No match decided alone; every doubt with Atty. Thorne"],
+          ["Every name is clear", "Create the matter, then log the check as the file's first Case Note", "CMS → 📝 New Intake · Notes → Case Notes", "Date, names, result and who cleared it on record; no ⚖ panel after the save"]
+        ],
+        best: [
+          "Take every name from the papers, not from memory.",
+          "Search each name both ways round, as the Police Report writes it.",
+          "Write the result for every name, a clear one too.",
+          "Pitfall: creating the matter, then running the check.",
+          "Pitfall: searching a nickname, or a first or last name alone.",
+          "Pitfall: deciding a possible match yourself instead of escalating it."
+        ],
+        sources: ["D1#5", "D1#6", "D1#12", "LSH CaseWorX: Search cases, the ⚖ conflict check and Case Notes"],
+        rubric: {
+          ai: [
+            ["Whose names", 20, "Every party's full legal name searched, both ways round, the carriers too"],
+            ["Order", 20, "The check run and cleared before the matter is created"],
+            ["The record", 20, "Date, every name searched, the result and who cleared it, in Case Notes"]
+          ],
+          trainer: [
+            ["Reading the result", 25, "Tells clear, not a match, hit and unsure apart, and escalates every hit and doubt"],
+            ["UPL boundary", 15, "Leaves whether a conflict bars the case to Atty. Thorne"]
+          ]
+        },
+        notes: [
+          "Ask the room why the firm would refuse a client it has never met. Land it: the firm cannot act against its own client, current or former.",
+          "Walk the four steps on the rail before anything else: names, search, read, log. Then the matter opens.",
+          "Show what a partial name does in Search cases: Robert alone brings up Robert Chen and Robert Lee; Doe alone, Jane Doe and James Doe. None is a party here, and each is ruled out, never ignored.",
+          "Close on the record: a Conflict Check nobody wrote down did not happen."
+        ]
+      },
+
+      {
         kind: "activity", id: "d1m1-open",
         transition: "The signed intake has just come in. Today we open John Doe's file in the CMS and check every field a colleague keyed in from it.",
         title: "Opening John Doe's File in the CMS",
         topic: "Skill Activity — from raw file to an active matter",
-        visual: "The CMS 📝 New Intake screen as a large mock-up on the left two-thirds: a Conflict Check panel at the top with a green LOGGED stamp, then the matter fields (DOL, SOL, client position) with two fields outlined in orange where the draft was wrong. On the right, a vertical checklist of the intake documents (intake sheet, supplement, CMS record, retainer, HIPAA, Police Report), each with a filed tick and its CMS category in mono type.",
+        visual: "The CMS 📝 New Intake screen as a large mock-up on the left two-thirds: a Conflict Check panel at the top with a green LOGGED stamp, then the matter fields (DOL, SOL, client position) with two fields outlined in orange where the draft was wrong. On the right, a short vertical checklist of the three source documents (intake sheet, Police Report, signed retainer), each with a filed tick and its CMS category in mono type, and the draft record beneath them marked CHECK, NOT A SOURCE.",
         act: {
-          scenario: "02/09/2026. The raw file from “On the Records” is in: the New Client Intake Sheet, the intake supplement, the signed retainer and claim-specific HIPAA authorization, and the Riverton PD crash report. A colleague keyed a draft intake record into the CMS. Atty. Thorne wants the matter active today.",
-          prompt: "Open John Doe's matter in the CMS. Run and document the Conflict Check on every party's full legal name before anything else. Verify the draft intake record field by field against the source documents (date of loss, names and roles, John Doe's position, date of birth, report number) and correct each error with its source, never silently. Docket the SOL (02/06/2028) with reminders, map all six roles, log the retainer and the HIPAA authorization, and file every intake document under its CMS category, named to the firm's convention. Then, at the Insurance checkpoint (CMS → Insurance), enter the three recovery layers the intake shows in their order of operations and class each first- or third-party. Nothing is opened yet, so record each gap as the intake has it (claim not yet opened, limit not yet reported, a policy number to follow), calendar the follow-up for each, guess no limit, mark the projection preliminary and record PIP outside the stack. Route a short note of what you corrected to Atty. Thorne.",
-          tool: "CMS → 📝 New Intake · Parties Involved · Calendar · Doc Hub · Notes → Case Notes",
-          output: "An active matter: Conflict Check logged first, every field verified against its source, six roles mapped, SOL docketed, intake documents filed, corrections noted to Atty. Thorne.",
+          scenario: "02/09/2026. The raw file from “On the Records” is in. You work from three documents: the New Client Intake Sheet, the Riverton PD crash report and the signed retainer (John Doe signed the HIPAA authorization with it, the same day). A colleague keyed a draft intake record into the CMS from them. Atty. Thorne wants the matter active today.",
+          prompt: "Open John Doe's matter in the CMS. Before anything else, and before 📝 New Intake creates the matter, run the Conflict Check: search every party's full legal name in CaseWorX's Search cases bar, both ways round, read each result, and log it as the file's first Case Note with its date, the names searched, the result and who cleared it. Verify the draft intake record field by field against the three source documents, the intake sheet, the Police Report and the retainer (date of loss, names and roles, John Doe's position, date of birth, report number), and correct each error with its source, never silently. Docket the SOL (02/06/2028) with reminders, map all six roles, log the retainer with its signing date (the HIPAA authorization was signed with it), and file the three documents under their CMS category, named to the firm's convention. The Insurance tab waits for Day 2. Route a short note of what you corrected to Atty. Thorne.",
+          tool: "CMS → 📝 New Intake · Search cases (run first: the Conflict Check) · Parties Involved · Calendar · Doc Hub · Notes → Case Notes",
+          output: "An active matter: Conflict Check logged first, every field verified against the three source documents, six roles mapped, SOL docketed, the three documents filed, corrections noted to Atty. Thorne.",
           checkpoints: [
-            "Conflict Check documented before the matter was created, on full legal names",
+            "Conflict Check documented before the matter was created, on full legal names: every party searched in Search cases, and the date, names, result and who cleared it in the first Case Note",
             "Date of loss 02/06/2026 confirmed against the Police Report; SOL 02/06/2028 docketed with reminders",
             "John Doe recorded as the front-seat passenger, not the driver",
             "Errors caught and corrected with their source: the position and the date of birth in the draft record, the transposed report number on the intake sheet",
             "All six roles mapped; none left “unknown”",
-            "Retainer and HIPAA authorization logged with their signing date (02/09/2026)",
-            "Every intake document filed under its CMS category and named to convention",
-            "Corrections summarized to Atty. Thorne in Case Notes",
-            "Insurance checkpoint (CMS → Insurance, after the six roles and before the note): BI → Host UM → Relative UM in their order of operations, Keystone Mutual, Harbor Point and Cardinal State Mutual; BI third-party, both UM layers first-party",
-            "Every Insurance field filled or its gap recorded as it stands on 02/09/2026, not left blank and not guessed: claim “not yet opened (open at set-up)” and limit “not yet reported” on every layer, Keystone's policy number “to follow” (certified Police Report requested), the Relative UM adjuster “No adjuster assigned yet”; a follow-up calendared for each gap; the projection marked preliminary; PIP recorded outside the stack"
+            "Retainer logged with its signing date (02/09/2026), the HIPAA authorization noted as signed with it",
+            "The three source documents (intake sheet, Police Report, retainer) filed under their CMS category and named to convention",
+            "Corrections summarized to Atty. Thorne in a short Case Note"
           ]
         },
         ops: [
-          ["Raw file received", "Run and document the Conflict Check on full legal names", "CMS → 📝 New Intake", "Conflict Check logged before the matter exists"],
+          ["Raw file received", "Run and document the Conflict Check on full legal names", "CaseWorX → Search cases, then CMS → 📝 New Intake", "Conflict Check logged before the matter exists"],
           ["Draft record keyed", "Verify every field against its source document and correct with the source", "CMS → Doc Hub → Case Files · Doc Hub", "No field accepted from the draft unchecked"],
-          ["Matter active", "Docket the SOL, map the parties, file the intake documents", "CMS → Calendar · Parties Involved · Doc Hub", "SOL 02/06/2028 with reminders; six roles; every document filed"]
+          ["Matter active", "Docket the SOL, map the parties, file the three source documents", "CMS → Calendar · Parties Involved · Doc Hub", "SOL 02/06/2028 with reminders; six roles; the three documents filed"]
         ],
         best: [
           "Verify against the Police Report and signed documents, not the draft.",
@@ -763,13 +830,12 @@ window.CM_CASE_FLOW = {
         sources: ["D1#5", "D1#6", "D1#7", "D1#12", "D1#13"],
         rubric: {
           ai: [
-            ["Conflict Check first", 15, "Documented before the matter was created, on full legal names"],
+            ["Conflict Check first", 20, "Every party's full legal name searched before the matter was created; the first Case Note gives the date, the names, the result and who cleared it"],
             ["Field verification", 20, "Position, date of birth and report number corrected with their sources"],
-            ["Matter set-up", 15, "SOL docketed with reminders, six roles mapped, intake documents filed by category"],
-            ["Coverage stack", 10, "Three layers in their order of operations, each classed first- or third-party, every gap recorded as the intake has it with a follow-up calendared, no limit guessed and the projection preliminary; PIP outside the stack"]
+            ["Matter set-up", 20, "SOL docketed with reminders, six roles mapped, the retainer logged with its date, the three source documents filed by category and named to convention"]
           ],
           trainer: [
-            ["Verification discipline", 25, "Checked every field against a document rather than the draft, and can explain why the passenger fact opens two UM layers (understands stacking)"],
+            ["Verification discipline", 25, "Checked every field against a document rather than the draft, and can explain why the passenger fact matters (it decides which policies the claim reaches, set up on Day 2)"],
             ["Communication", 15, "Corrections routed to Atty. Thorne in a short, factual note"]
           ]
         },
@@ -880,7 +946,7 @@ window.CM_CASE_FLOW = {
           ]
         },
         notes: [
-          "Question 3 is the keystone. A trainee who would create the matter before the Conflict Check has the order wrong; re-teach it before Day 2.",
+          "Question 3 is the keystone. A trainee who would create the matter before the Conflict Check has the order wrong; re-teach it from The Conflict Check lesson and its walkthrough before Day 2.",
           "Question 2 tests the UPL line on day one: the right answer routes the value question to Atty. Thorne and logs it, and says nothing about worth.",
           "Compare each self-rating with the score. A 5 on a block scored at 60 is a coaching conversation, and so is a 2 on a block they aced.",
           "UPL is a gate: a strong score does not survive an ethics breach."
@@ -2472,7 +2538,7 @@ window.CM_CASE_FLOW = {
     title: "Case Flow Day 2 · Pre-Demand, the BI Demand & BI Settlement",
     phase: "Pre-Demand, the BI Demand & BI Settlement",
     objective: "Probe the 14-Day Gap with John Doe on a recorded call, inside the UPL line, and complete the Gap Explanation Record from his own documented facts; audit the file to MMI and $42,984.00 in Specials; brief Atty. Thorne in the pre-demand strategy session; serve a time-limited BI demand that holds up; structure the Host UM and Relative UM demands behind it; then negotiate Track A to a $40,000 gross recovery with both UM consents. Then execute the BI settlement: the release, the disclosure and the settlement statement.",
-    gate: "Gap Explanation Record complete, from John Doe's own documented facts · Specials audited at $42,984.00 · demand strategy approved by Atty. Thorne · BI Time-Limited Demand served with proof of delivery · Host UM and Relative UM demands drafted · Track A negotiated to $40,000 gross, both UM consents in hand",
+    gate: "Insurance tab set up in the CMS: the three layers in order, each verified, PIP outside · Gap Explanation Record complete, from John Doe's own documented facts · Specials audited at $42,984.00 · demand strategy approved by Atty. Thorne · BI Time-Limited Demand served with proof of delivery · Host UM and Relative UM demands drafted · Track A negotiated to $40,000 gross, both UM consents in hand",
     discussion: "It is 07/20/2026. The Specials are audited and Atty. Thorne has approved a policy-limits demand to Keystone. What must be true before the Time-Limited Demand goes out, and what would let Keystone say it never had a fair chance to settle?",
     fileState: [
       "Treatment complete: MMI 06/12/2026; the 14-day initial gap and the 19-day disruption are on the file, and the Gap Explanation Record is still to be completed from John Doe's own documented facts.",
@@ -2675,11 +2741,10 @@ window.CM_CASE_FLOW = {
         visual: "A letter-assembly workbench. Centre: the firm-letterhead LOR template as a white page with six orange-badged slots — ① Attn ② Subject line ③ Client and insured ④ Injury notice and demand-to-follow ⑤ Requests: limits, Dec Pages, additional coverage, preservation ⑥ Signature, ATTY. ELIJAH THORNE. Left margin: five tabs, one per letter, the three stack carriers in navy and the two notices in grey. Right margin: a delivery rail of three chips — ROUTED FOR SIGNATURE → SENT BY PREFERRED METHOD → ACK DUE 02/19 · FOLLOW UP 02/20. Two red danger callouts: over slot ③ on Keystone's letter, “Name only”; over slot ④ on both UM letters, “Notice, not demand.”",
         act: {
           scenario: "File date 02/17/2026. Claims were opened by phone 02/16–02/17/2026: Keystone Mutual BI KM-26-440871 (Dana Whitfield) and PD (Leah Moran; PD liability accepted today), Harbor Point HP-26-7741 (Marcus Bell; Host UM and PIP), Cardinal State Mutual CS-26-20355 (no adjuster assigned). Each carrier's preferred delivery method is in Case Notes. John Doe has not started treatment.",
-          prompt: "First complete CMS → Insurance from the 02/16–02/17 claim calls: the claim number and adjuster on every layer, each limit as its set-up call gave it, with that call as its source, and the projection still preliminary. Then generate John Doe's letter set on the firm template: LORs to Keystone (BI, with the PD carve-out), Harbor Point (Host UM and PIP) and Cardinal State (Relative UM), and notices to Bluewater and Peach State Health Plan. Give each the right Attn line, insured, claim, policy or member number and date of loss, and the requests for limits, Declaration Pages, additional coverage and preservation. Route the set to Atty. Thorne for signature, send each by its preferred method, and calendar the acknowledgement checks. As each carrier's written answer arrives, record that layer's verification status in CMS → Insurance with the document and date that confirm it. Graded judgment: what Keystone's letter leaves out, and why no UM letter asks for payment.",
+          prompt: "Take each claim number, adjuster and insured from the 02/16–02/17 claim calls in Case Notes (the Insurance tab itself is set up on Day 2). Generate John Doe's letter set on the firm template: LORs to Keystone (BI, with the PD carve-out), Harbor Point (Host UM and PIP) and Cardinal State (Relative UM), and notices to Bluewater and Peach State Health Plan. Give each the right Attn line, insured, claim, policy or member number and date of loss, and the requests for limits, Declaration Pages, additional coverage and preservation. Route the set to Atty. Thorne for signature, send each by its preferred method, and calendar the acknowledgement checks. As each carrier's written answer arrives, log it in Case Notes with the document and its date (Day 2 enters it in CMS → Insurance). Graded judgment: what Keystone's letter leaves out, and why no UM letter asks for payment.",
           tool: "CMS → Doc Hub → Others · Email Workspace · CMS → Calendar",
           output: "Five signed, sent and logged letters, each correctly addressed, with the acknowledgement follow-ups on the calendar.",
           checkpoints: [
-            "Insurance completed first from the 02/16–02/17 claim calls: KM-26-440871, HP-26-7741 and CS-26-20355 on their layers; $10,000 / $20,000 / $10,000, total $40,000, each limit sourced to its set-up call; the projection still preliminary",
             "Five letters: LORs to Keystone, Harbor Point and Cardinal State; notices to Bluewater and Peach State",
             "Attn lines: Dana Whitfield (KM-26-440871), Marcus Bell (HP-26-7741), and “Attn: Claims Department” for Cardinal State (CS-26-20355), not a guessed name",
             "Insured named correctly on each: Robert Smith, Kevin Alvarez, Margaret Doe; Margaret Doe on Bluewater too",
@@ -2691,7 +2756,7 @@ window.CM_CASE_FLOW = {
             "Bluewater notice requests the Declaration Page and the signed UM rejection form (03/14/2024), and records the collision option ($500 deductible) for the Civic",
             "Same day: a written preservation request to Margaret Doe, the camera's owner, for the doorbell-camera video from 2214 Maple Hollow Rd (John Doe was asked at intake, 02/09)",
             "All five routed for Atty. Thorne's signature and sent 02/17/2026 by preferred method; acknowledgement due by 02/19/2026, follow-up calendared for 02/20/2026 if none",
-            "Verification status recorded in CMS → Insurance as each written answer arrives, with its document and date: Host UM confirmed by Harbor Point's 03/02/2026 letter, Relative UM coverage by Cardinal State's 03/09/2026 letter, BI preliminary until Keystone's Declaration Page of 03/20/2026; no layer marked confirmed without its document"
+            "Each written answer logged in Case Notes as it arrives, with its document and date: Harbor Point's 03/02/2026 letter, Cardinal State's 03/09/2026 letter, Keystone's Declaration Page of 03/20/2026; no layer called confirmed without its document (Day 2 enters them in CMS → Insurance)"
           ]
         },
         ops: [
@@ -2708,7 +2773,7 @@ window.CM_CASE_FLOW = {
         sources: ["D1#21", "LSH Claims Specialist: LOR drafting, contents, recipients and delivery", "LSH Claims Specialist: information protection on third-party claims, LOR acknowledgement", "Newly authored: UM notice at set-up (notice, not demand)"],
         rubric: {
           ai: [
-            ["Stack and verification", 10, "Insurance completed from the claim calls, each limit sourced and preliminary; each layer marked confirmed only with its document and date"],
+            ["Replies logged", 10, "Claim numbers and adjusters taken from the claim-call log; each carrier's written answer logged with its document and date, no layer called confirmed without it (the Insurance tab is set up on Day 2)"],
             ["Letter set complete", 10, "Five letters: three LORs and two notices"],
             ["Addressing and identifiers", 20, "Attn lines, insureds, claim, policy and member numbers and DOL all correct"],
             ["Requests and carve-out", 10, "Limits, additional coverage, Declaration Pages and preservation (including EDR data) requested; PD carve-out with 5 business days from the letter date to inspect, in Keystone's letter only"],
@@ -5081,10 +5146,11 @@ window.CM_CASE_FLOW = {
         visual: "A two-pane Call Sim screen. Left pane: the session transcript as alternating bubbles, navy for ATTY. ELIJAH THORNE and cream for the trainee; two of his bubbles are outlined in orange as challenges: “Keystone will call this low-speed” and “Why should they pay for a gap?” Right pane: a DECISION RECORD card filling as the session runs, rows with orange numbered badges — ① BI DEMAND · TIME-LIMITED · SERVE 07/20/2026 ② GAP · UP FRONT ③ UM · CONSENT PLAN ④ BILLED OR PAID — each stamped DECIDED BY ATTY. THORNE with a task chip. A red strip along the bottom: “The CM recommends operations. Counsel decides.”",
         act: {
           scenario: "File date: 07/08/2026, before any demand is drafted. Your audit is done: MMI 06/12/2026; Specials $42,984.00 ($41,400.00 medical after the duplicate came out + $1,584.00 wages); liens $1,860.00 (Peach State) and $6,105.00 (the LOP); targets $10,000 BI → $20,000 Host UM → $10,000 Relative UM. The Gap Explanation Record (07/01/2026) and Dr. Reyes's 06/19/2026 Causation Letter are in the file. Atty. Thorne has called the pre-demand strategy session.",
-          prompt: "Run the pre-demand strategy session with Atty. Elijah Thorne. Brief him in protocol order: bottom line, audited facts, risks with their answering documents, the decisions he must make, and each option's operational consequences. Answer his challenges with objective facts, not adjectives. Recommend only on operations; ask for his decision on everything legal. Read back each decision before you close. Then record the decisions in the CMS, open a task for each, and re-route the Case Plan.",
-          tool: "Call Sim → Atty. Elijah Thorne (strategy session) · CMS → Notes → Case Notes · CMS → Tasks",
+          prompt: "Before the session, set up John Doe's Insurance tab (CMS → Insurance; it moved here from Day 1): BI → Host UM → Relative UM in their order of operations, Keystone Mutual, Harbor Point and Cardinal State Mutual, BI third-party and both UM layers first-party, each with its carrier, policy number, claim number, limit, adjuster and the date its coverage was verified; PIP and MedPay recorded outside the stack. Then run the pre-demand strategy session with Atty. Elijah Thorne. Brief him in protocol order: bottom line, audited facts, risks with their answering documents, the decisions he must make, and each option's operational consequences. Answer his challenges with objective facts, not adjectives. Recommend only on operations; ask for his decision on everything legal. Read back each decision before you close. Then record the decisions in the CMS, open a task for each, and re-route the Case Plan.",
+          tool: "Call Sim → Atty. Elijah Thorne (strategy session) · CMS → Insurance · CMS → Notes → Case Notes · CMS → Tasks",
           output: "A recorded strategy session and a dated decision record, each decision attributed to Atty. Thorne with its tasks and owners.",
           checkpoints: [
+            "Insurance tab set up before the session (CMS → Insurance): BI → Host UM → Relative UM in order, Keystone Mutual $10,000, Harbor Point $20,000, Cardinal State Mutual $10,000; BI third-party, both UM layers first-party; every claim number, policy number and adjuster entered, each layer's verification dated (03/02, 03/09, 03/20/2026); PIP $10,000 and MedPay $5,000 outside the stack",
             "Opens with the bottom line: MMI 06/12/2026, $42,984.00 in Specials against the $10,000 BI limit, decisions needed",
             "Figures exact: $41,400.00 + $1,584.00 = $42,984.00; billed and paid both shown; future medical ($3,400–$6,800) presented as narrative",
             "Low-speed challenge met with the trinity in objective facts: Smith ran the stop sign (cited) and struck the Escape's front passenger door, John Doe's door, at about 28 mph; the Escape was pushed into the parked Civic, which needed a $2,315.00 A-pillar structural supplement; the 03/13/2026 MRI shows a C5-C6 herniation",
@@ -5099,6 +5165,7 @@ window.CM_CASE_FLOW = {
           ]
         },
         ops: [
+          ["Before the session", "Set up the Insurance tab: the three layers in order, each verified, PIP outside", "CMS → Insurance", "Every layer's carrier, claim number, limit and verification date entered"],
           ["Strategy session called", "Send the one-page memo and the exhibit index ahead", "Email Workspace", "Memo and index sent before the session"],
           ["Session under way", "Brief in protocol order; answer each challenge with a document", "Call Sim → Atty. Elijah Thorne (strategy session)", "Bottom line first; every challenge met with a sourced fact"],
           ["Decisions made", "Record, read back and task each decision", "CMS → Notes → Case Notes · CMS → Tasks", "Each decision dated and attributed; demand-service task due 07/20/2026"],
@@ -5115,8 +5182,9 @@ window.CM_CASE_FLOW = {
         sources: ["D2#3", "D2#6", "D2#8", "D2#9", "D2#10", "D2#12"],
         rubric: {
           ai: [
-            ["Protocol order", 15, "Bottom line first; facts, risks, decisions, options in order"],
-            ["Figure accuracy", 15, "$42,984.00, the limits in order and every date stated exactly"],
+            ["Coverage stack", 10, "CMS → Insurance set up (moved from Day 1): three layers in their order of operations, each classed first- or third-party, carrier, claim and policy numbers, limit, adjuster and verification date; PIP and MedPay outside the stack"],
+            ["Protocol order", 10, "Bottom line first; facts, risks, decisions, options in order"],
+            ["Figure accuracy", 10, "$42,984.00, the limits in order and every date stated exactly"],
             ["Decisions recorded", 20, "Time-limited $10,000 BI demand to be served 07/20/2026; gap up front; UM consent plan; billed or paid — each dated and attributed"],
             ["Tasks and re-route", 10, "A task per decision with owner and date; plan re-routed"]
           ],
@@ -10911,6 +10979,13 @@ window.CM_CASE_FLOW = {
       "Coverage facts come from the Declaration Page, not from a summary, and you record the source of each one. Expect asymmetry: first-party carriers such as Harbor Point and Cardinal State owe duties to the people they cover and usually disclose limits readily, while a third-party BI carrier owes its duty to its own insured. On this file Keystone Mutual gave its $10,000 limit verbally but would not confirm it in writing until it had a written request with signed authorizations. Name every document to the firm's convention as it arrives, so anyone can find it later.",
       "Cause and effect is stark here. Record John Doe as a driver, or leave the host driver or resident relative as “unknown”, and two UM layers can disappear from view; the same crash and the same injuries then support a fraction of the $40,000 stack. Correct an error silently and nobody can trace why the record changed. Your lane is to confirm facts, document corrections with their source and explain the process; whether John Doe has a claim, and what it is worth, is Atty. Thorne's call. Ask the room: what is the most expensive mistake you can make in the first hour of a file?"
     ],
+    "d1m1-cc": [
+      "A firm owes loyalty to every client it has, and keeps a duty of confidence to every client it has had. It cannot act against either. The **Conflict Check** is how a firm learns, before it takes a case, whether the new matter would put it against one of them. It runs first for a plain reason: once John Doe has told the firm his story, the firm holds his confidences. A conflict found after that point can force the firm off the case, and he loses time, momentum and trust in the people meant to help him.",
+      "Whose names? Every person and company connected to the claim. On John Doe's file the people are the client, John Doe; the at-fault driver, Robert Smith; the host driver, Kevin Alvarez, who owns and drove the 2020 Ford Escape John rode in; and the resident relative, his mother, Margaret Doe, who also owns the parked Civic. The companies are the carriers: Keystone Mutual, Harbor Point and Cardinal State Mutual. Each name comes from the papers, the New Client Intake Sheet and the Police Report, and is searched both ways round, because the Police Report writes SMITH, Robert, and a file may too.",
+      "In CaseWorX the search is the Search cases bar at the top of the case workspace. A full name that is on no file answers “No files match”. On John Doe's file that is the answer for every one of the four people, and for Cardinal State Mutual. Keystone Mutual and Harbor Point come up on other files, each as an insurer: the firm is on the other side of carriers every day, and no file has it acting for them, so that is not a match. A partial name shows why the full name matters: Robert alone brings up Robert Chen and Robert Lee, and Doe alone Jane Doe and James Doe. Each is ruled out by first name and date of birth, and written down, never ignored.",
+      "A real hit is a party who is a current or former client, a party on the other side of one of the firm's files, or a related matter, such as a household member's own claim out of the same crash. A doubt is treated as a hit. The Case Manager stops: no matter opened, no confidential facts taken, nothing said to the caller about the claim, and the name, the file it matched and what matched go to Atty. Thorne the same day. After 💾 Save Intake, CaseWorX runs its own ⚖ check of the client and the other side against every other file, a second net, not a replacement for the search.",
+      "The record is what makes the check real. The first Case Note on the file gives the date the check was run, every name searched, the result for each, and who ran it and who cleared it. A Conflict Check nobody wrote down did not happen, and a reviewer months later has nothing else to go on. The Case Manager's lane is to run the search completely and report exactly what it found; whether a match bars the case, or can be waived with the clients' informed consent, is Atty. Thorne's decision alone. Ask the room: why is the client's own name on the list?"
+    ],
     "d1m4-l1": [
       "Taking a case is a commitment: once a firm accepts it, the firm owes the client duties and deadlines start to bind it. That is why **acceptance** is a decision, not a drift. After the verification call confirms the facts of loss, the file is Accepted, Escalated for attorney or senior review, or Declined, with a reason someone else could follow. At this point you stop gathering and determine. An uncertain file is not left in limbo; you clarify the facts with the client, then escalate with a short summary of exactly what is ambiguous.",
       "The Case Plan states coverage, liability and projection together, because none of them means much alone. On John Doe's file, coverage is the $40,000 stack in its order: $10,000 BI with Keystone Mutual, $20,000 Host UM with Harbor Point, $10,000 Relative UM with Cardinal State Mutual. Keystone's limit was given verbally, not yet in writing, which is exactly why any projection stays preliminary. Liability is supported by the Police Report and its citation of Robert Smith, but it is not final until the driver statements and other evidence confirm it, so you never tell John Doe it is a sure thing.",
@@ -11354,9 +11429,9 @@ window.CM_CASE_FLOW = {
      side exercise. */
   sequence: [
     {n: 1, main: "d1m1-open", drive: "d1m1-drive", phases: [
-      {title: "Fundamentals, Intake, Claim Set Up & Treatment", lead: "Module 1", lanes: {"d2m1-l1": "claims", "d2m1-afd": "claims", "d2m1-first": "claims", "d2m2-l1": "care", "d2m2-eob": "care", "d2m2-lop": "care", "d2m2-cost": "care", "d1m4-l2": "claims", "d2m1-a1": "claims", "d2m2-a1": "care", "d1m4-a2": "claims", "d2m2-a2": "care", "d2m1-kc": "claims", "d1m4-kc": "claims"}, blocks: ["d1m1-role", "d1m1-l1", "d1m4-l1", "d1m4-tplan", "d1m4-tmap", "d1m4-tcare", "d2m1-l1", "d2m1-afd", "d2m1-first", "d1m3-l2", "d2m2-l1", "d2m2-eob", "d2m2-lop", "d2m2-cost", "d1m2-l1", "d1m4-l2", "d1m1-open", "d1m1-drive", "d1m3-a1", "d2m1-a1", "d2m2-a1", "d2m2-a2", "d1m4-a2", "d1m1-kc", "d2m1-kc", "d1m3-kc", "d1m2-kc", "d1m4-kc"],
+      {title: "Fundamentals, Intake, Claim Set Up & Treatment", lead: "Module 1", lanes: {"d2m1-l1": "claims", "d2m1-afd": "claims", "d2m1-first": "claims", "d2m2-l1": "care", "d2m2-eob": "care", "d2m2-lop": "care", "d2m2-cost": "care", "d1m4-l2": "claims", "d2m1-a1": "claims", "d2m2-a1": "care", "d1m4-a2": "claims", "d2m2-a2": "care", "d2m1-kc": "claims", "d1m4-kc": "claims"}, blocks: ["d1m1-role", "d1m1-l1", "d1m1-cc", "d1m4-l1", "d1m4-tplan", "d1m4-tmap", "d1m4-tcare", "d2m1-l1", "d2m1-afd", "d2m1-first", "d1m3-l2", "d2m2-l1", "d2m2-eob", "d2m2-lop", "d2m2-cost", "d1m2-l1", "d1m4-l2", "d1m1-open", "d1m1-drive", "d1m3-a1", "d2m1-a1", "d2m2-a1", "d2m2-a2", "d1m4-a2", "d1m1-kc", "d2m1-kc", "d1m3-kc", "d1m2-kc", "d1m4-kc"],
        practises: {"d1m1-open": "d1m1-l1", "d1m1-drive": "d1m1-l1", "d1m3-a1": "d1m1-l1", "d2m1-a1": "d2m1-l1", "d1m4-a2": "d1m4-l2", "d2m2-a1": "d2m2-l1", "d2m2-a2": "d1m2-l1"},
-       headings: {"d1m1-role": "Case Management Fundamentals", "d1m1-l1": "Intake & Case Acceptance", "d1m4-l1": "Claim Set Up & the Case Plan", "d2m1-l1": "Claim Set Up & the Case Plan", "d2m1-afd": "Claim Set Up & the Case Plan", "d2m1-first": "Claim Set Up & the Case Plan", "d1m3-l2": "Property Damage: Does It Touch Our Case?", "d1m2-l1": "Client Communications: the No Contact Protocol", "d2m2-l1": "Treatment: Who Pays the Bills", "d2m2-eob": "Treatment: Who Pays the Bills", "d2m2-lop": "Treatment: Who Pays the Bills", "d2m2-cost": "Treatment: Who Pays the Bills", "d1m4-l2": "The Treatment Phase", "d1m4-tplan": "The Treatment Phase", "d1m4-tmap": "The Treatment Phase", "d1m4-tcare": "The Treatment Phase", "d1m1-open": "Skill Building: Opening the File in the CMS", "d1m1-drive": "Skill Building: Backup File Maintenance", "d1m3-a1": "Skill Building: Intake & Case Acceptance", "d2m1-a1": "Skill Building: Claim Set Up", "d2m2-a1": "Skill Building: Who Pays the Bills", "d1m4-a2": "Skill Building: the Treatment Phase", "d2m2-a2": "Skill Building: the Treatment Phase"}}
+       headings: {"d1m1-role": "Case Management Fundamentals", "d1m1-l1": "Intake & Case Acceptance", "d1m1-cc": "Intake & Case Acceptance", "d1m4-l1": "Claim Set Up & the Case Plan", "d2m1-l1": "Claim Set Up & the Case Plan", "d2m1-afd": "Claim Set Up & the Case Plan", "d2m1-first": "Claim Set Up & the Case Plan", "d1m3-l2": "Property Damage: Does It Touch Our Case?", "d1m2-l1": "Client Communications: the No Contact Protocol", "d2m2-l1": "Treatment: Who Pays the Bills", "d2m2-eob": "Treatment: Who Pays the Bills", "d2m2-lop": "Treatment: Who Pays the Bills", "d2m2-cost": "Treatment: Who Pays the Bills", "d1m4-l2": "The Treatment Phase", "d1m4-tplan": "The Treatment Phase", "d1m4-tmap": "The Treatment Phase", "d1m4-tcare": "The Treatment Phase", "d1m1-open": "Skill Building: Opening the File in the CMS", "d1m1-drive": "Skill Building: Backup File Maintenance", "d1m3-a1": "Skill Building: Intake & Case Acceptance", "d2m1-a1": "Skill Building: Claim Set Up", "d2m2-a1": "Skill Building: Who Pays the Bills", "d1m4-a2": "Skill Building: the Treatment Phase", "d2m2-a2": "Skill Building: the Treatment Phase"}}
     ]},
     {n: 2, main: "d3m1-a1", drive: "d2-drive", phases: [
       {title: "Pre-Demand, the BI Demand & BI Settlement", lead: "Module 2", lanes: {"d2m3-l1": "care", "d2m3-cause": "care", "d2m3-a1": "care", "d2m2-files": "care", "d2m2-kc": "care", "d2m3-kc": "care"}, blocks: ["d2m4-l1", "d3m1-l1", "d3m2-l2", "d3m1-l2", "d2m3-l1", "d2m3-cause", "d3m1-a1", "d2m4-a2", "d2m2-files", "d2-drive", "d3m2-a1", "d3m2-rel", "d2m3-a1", "d2m2-kc", "d2m3-kc", "d2m4-kc"],

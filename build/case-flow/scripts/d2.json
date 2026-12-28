@@ -323,13 +323,13 @@
   },
   "d2m4-a2": {
     "task": {
-      "say": "• Skill activity, a few minutes: two steps, one entry logged; the assumption it starts from is on the next slide\n• Step 1: In CMS › Notes › Case Notes, write down each decision, the date it was made, and that Atty. Thorne made it\n• Step 2: In CMS › Tasks, add one task with an owner for each decision. Do not suggest any demand amount"
+      "say": "• Skill activity, a few minutes: three steps; the assumption it starts from is on the next slide\n• Step 1: First, in CMS › Insurance, set up BI, Host UM, Relative UM in order, each verified; PIP outside (moved from Day 1)\n• Step 2: In CMS › Notes › Case Notes, write down each decision, the date it was made, and that Atty. Thorne made it\n• Step 3: In CMS › Tasks, add one task with an owner for each decision. Do not suggest any demand amount"
     },
     "case": {
       "say": "• Assuming Atty. Thorne has decided on a time-limited BI demand, served 07/20/2026, his strategy decisions now need recording on the file\n• Everything before that is taken as done: nobody rebuilds the file to get here\n• What they hand in: a dated decision record, attributed to Atty. Thorne, tasked"
     },
     "check": {
-      "say": "• Submit: they submit the entry they logged; graded on the two steps under the assumption, not on work the exercise didn't ask for\n• It looks for: Decision recorded: time-limited BI demand, 07/20/2026; UM plan: no UM demand before the BI tender; No demand figure proposed\n• The one thing to watch for: Apologizing for the gap instead of explaining it"
+      "say": "• Submit: they submit the entry they logged; graded on the three steps under the assumption, not on work the exercise didn't ask for\n• It looks for: the three layers in order in CMS › Insurance\n• Decision recorded: time-limited BI demand, 07/20/2026; UM plan: no UM demand before the BI tender; No demand figure proposed\n• The one thing to watch for: Apologizing for the gap instead of explaining it"
     }
   },
   "d2m4-kc": {

@@ -405,30 +405,32 @@ export const RUBRIC = [
     obj((F) => F.police, [["Report #", /report.?n|number|^all$/, mx.text("RPD-26-018842", [[/018824/, "transposed on the intake sheet (RS01)"]]), true]], { fb: [P, "all"] })),
   it("d1-police", 1, "police", "Police Report", 5, "Riverton PD · Officer Thomas Garner #2217 · 02/06/2026 · Smith cited: failure to stop at a stop sign", "The police report: agency, officer, date, the contributing cause", "cf §2 The collision · cf §6 Riverton PD · RS07",
     obj((F) => F.police, [["Agency", /agency|^all$/, mx.re(/riverton/i, "Riverton PD")], ["Officer", /officer|^all$/, mx.name("Garner")], ["Date", /date|^all$|narrative/, mx.date("02/06/2026")], ["Contributing cause", /narrative|cause|^all$/, mx.re(/stop|fail(ed|ure)? to|ran|cit(ed|ation)|yield/i, "Failure to stop at a stop sign (cited)")]], { fb: [P] })),
-  // 🛡 insurance (the BI limit first: the card's first BI row)
-  it("d1-bi", 1, "ins", "Insurance → BI", 10, "BI: Keystone Mutual, limit $10,000", "The BI carrier and its limit", "cf §1 Recovery Stack · d2m1-a1 · RS27", old("card", { carrier: "Keystone", limit: 10000 })),
-  it("d1-hum", 1, "ins", "Insurance → PIP / UM/UIM", 10, "Host UM: Harbor Point, limit $20,000", "The Host UM carrier and its limit", "cf §1 Recovery Stack · d2m1-a1 · RS28", old("card", { carrier: "Harbor Point", limit: 20000 })),
-  it("d1-rum", 1, "ins", "Insurance → PIP / UM/UIM", 10, "Relative UM: Cardinal State Mutual, limit $10,000", "The Relative UM carrier and its limit", "cf §1 Recovery Stack · d2m1-a1 · RS29", old("card", { carrier: "Cardinal State", limit: 10000 })),
-  it("d1-bi-claim", 1, "ins", "Insurance → BI → Claim #", 5, "Keystone claim # KM-26-440871", "Keystone's claim number", "cf §1 Recovery Stack · d2m1-a1",
+  // 🛡 insurance (the BI limit first: the card's first BI row). The Insurance tab is set up on Day 2 (d2m4-a2, before the
+  //   pre-demand strategy session), no longer on Day 1 (the owner: Day 1 works from three documents and leaves coverage out),
+  //   so these items are Day 2's; the LORs' date (d1-lor) stays with Day 1's claim set-up letters.
+  it("d2-bi", 2, "ins", "Insurance → BI", 10, "BI: Keystone Mutual, limit $10,000", "The BI carrier and its limit", "d2m4-a2 (Day 2: CMS → Insurance set up before the strategy session) · cf §1 Recovery Stack · d2m1-a1 · RS27", old("card", { carrier: "Keystone", limit: 10000 })),
+  it("d2-hum", 2, "ins", "Insurance → PIP / UM/UIM", 10, "Host UM: Harbor Point, limit $20,000", "The Host UM carrier and its limit", "d2m4-a2 (Day 2: CMS → Insurance set up before the strategy session) · cf §1 Recovery Stack · d2m1-a1 · RS28", old("card", { carrier: "Harbor Point", limit: 20000 })),
+  it("d2-rum", 2, "ins", "Insurance → PIP / UM/UIM", 10, "Relative UM: Cardinal State Mutual, limit $10,000", "The Relative UM carrier and its limit", "d2m4-a2 (Day 2: CMS → Insurance set up before the strategy session) · cf §1 Recovery Stack · d2m1-a1 · RS29", old("card", { carrier: "Cardinal State", limit: 10000 })),
+  it("d2-bi-claim", 2, "ins", "Insurance → BI → Claim #", 5, "Keystone claim # KM-26-440871", "Keystone's claim number", "d2m4-a2 (Day 2: CMS → Insurance set up before the strategy session) · cf §1 Recovery Stack · d2m1-a1",
     row(cardsOf2, "Keystone", [["Claim #", /claim/, mx.text("KM-26-440871"), true]], { fb: [INS] })),
-  it("d1-hum-claim", 1, "ins", "Insurance → PIP / UM/UIM → Claim Number", 5, "Harbor Point claim # HP-26-7741", "Harbor Point's claim number", "cf §1 Recovery Stack · d2m1-a1",
+  it("d2-hum-claim", 2, "ins", "Insurance → PIP / UM/UIM → Claim Number", 5, "Harbor Point claim # HP-26-7741", "Harbor Point's claim number", "d2m4-a2 (Day 2: CMS → Insurance set up before the strategy session) · cf §1 Recovery Stack · d2m1-a1",
     row(cardsOf2, "Harbor Point", [["Claim #", /claim/, mx.text("HP-26-7741"), true]], { fb: [INS] })),
-  it("d1-rum-claim", 1, "ins", "Insurance → PIP / UM/UIM → Claim Number", 5, "Cardinal State claim # CS-26-20355", "Cardinal State's claim number", "cf §1 Recovery Stack · d2m1-a1",
+  it("d2-rum-claim", 2, "ins", "Insurance → PIP / UM/UIM → Claim Number", 5, "Cardinal State claim # CS-26-20355", "Cardinal State's claim number", "d2m4-a2 (Day 2: CMS → Insurance set up before the strategy session) · cf §1 Recovery Stack · d2m1-a1",
     row(cardsOf2, "Cardinal State", [["Claim #", /claim/, mx.text("CS-26-20355"), true]], { fb: [INS] })),
-  it("d1-bi-card", 1, "ins", "Insurance → BI", 5, "Keystone card: holder Robert Smith · policy KMI-PA-7731045 · adjuster Dana Whitfield", "The BI card: policy holder, policy number, adjuster", "cf §1 Recovery Stack · cf §6 Keystone · d2m1-a1 (insured named; policy number from the Dec Page 03/20/2026)",
+  it("d2-bi-card", 2, "ins", "Insurance → BI", 5, "Keystone card: holder Robert Smith · policy KMI-PA-7731045 · adjuster Dana Whitfield", "The BI card: policy holder, policy number, adjuster", "d2m4-a2 (Day 2: CMS → Insurance set up before the strategy session) · cf §1 Recovery Stack · cf §6 Keystone · d2m1-a1 (insured named; policy number from the Dec Page 03/20/2026)",
     row(cardsOf2, "Keystone", [["Policy holder", /holder|insured/, mx.name("Robert Smith")], ["Policy #", /policy\s*(#|n)/, mx.gap(mx.text("KMI-PA-7731045"))], ["Adjuster", /adjuster/, mx.name("Dana Whitfield")]], { fb: [INS] })),
-  it("d1-hum-card", 1, "ins", "Insurance → PIP / UM/UIM", 5, "Harbor Point card: Host UM · holder Kevin Alvarez · policy HPA-4402917 · adjuster Marcus Bell", "The Host UM card: coverage, holder, policy number, adjuster", "cf §1 Recovery Stack · cf §6 Harbor Point · d2m1-a1",
+  it("d2-hum-card", 2, "ins", "Insurance → PIP / UM/UIM", 5, "Harbor Point card: Host UM · holder Kevin Alvarez · policy HPA-4402917 · adjuster Marcus Bell", "The Host UM card: coverage, holder, policy number, adjuster", "d2m4-a2 (Day 2: CMS → Insurance set up before the strategy session) · cf §1 Recovery Stack · cf §6 Harbor Point · d2m1-a1",
     row(cardsOf2, "Harbor Point", [["Policy holder", /holder|insured/, mx.name("Kevin Alvarez")], ["Policy #", /policy\s*(#|n)/, mx.gap(mx.text("HPA-4402917"))], ["Adjuster", /adjuster/, mx.name("Marcus Bell")], ["Coverage", /coverage|type/, mx.re(/\bum\b|uninsured|underinsured|uim|host/i, "Host UM")]], { fb: [INS] })),
-  it("d1-rum-card", 1, "ins", "Insurance → PIP / UM/UIM", 5, "Cardinal State card: Relative UM · holder Margaret Doe · policy CSM-AU-5580213 · adjuster Teresa Okafor (assigned 03/03/2026)", "The Relative UM card: coverage, holder, policy number, adjuster", "cf §1 Recovery Stack · cf §6 Cardinal State · d1m1-open (\"No adjuster assigned yet\") · d2m1-a1",
+  it("d2-rum-card", 2, "ins", "Insurance → PIP / UM/UIM", 5, "Cardinal State card: Relative UM · holder Margaret Doe · policy CSM-AU-5580213 · adjuster Teresa Okafor (assigned 03/03/2026)", "The Relative UM card: coverage, holder, policy number, adjuster", "d2m4-a2 (Day 2: CMS → Insurance set up before the strategy session) · cf §1 Recovery Stack · cf §6 Cardinal State · d1m1-open (\"No adjuster assigned yet\") · d2m1-a1",
     row(cardsOf2, "Cardinal State", [["Policy holder", /holder|insured/, mx.name("Margaret Doe")], ["Policy #", /policy\s*(#|n)/, mx.gap(mx.text("CSM-AU-5580213"))], ["Adjuster", /adjuster/, mx.gap(mx.name("Teresa Okafor"))], ["Coverage", /coverage|type/, mx.re(/\bum\b|uninsured|underinsured|uim|relative/i, "Relative UM")]], { fb: [INS] })),
-  it("d1-pip", 1, "ins", "Insurance → PIP / UM/UIM (outside the stack)", 10, "PIP: Harbor Point, $10,000 (outside the stack)", "The PIP coverage and its limit", "cf §1 PIP (Riverton's rule) · RS65 · d1m1-open (PIP outside the stack)", { kind: "fn", fn: covOf(/\bpip\b|personal injury protection/i, 10000, "PIP") }),
-  it("d1-medpay", 1, "ins", "Insurance → PIP / UM/UIM (outside the stack)", 10, "MedPay: Harbor Point, $5,000", "The MedPay coverage and its limit", "cf §1 PIP (MedPay $5,000 each person) · RS28", { kind: "fn", fn: covOf(/med\s?-?pay|medical payments/i, 5000, "MedPay") }),
-  it("d1-health", 1, "ins", "Insurance → Health Insurance", 5, "Peach State Health Plan · member PSH-55017742 · group GRP-41208", "The health plan: carrier, member and group numbers", "cf §1 Health Plan · cf §6 Peach State · RS01",
+  it("d2-pip", 2, "ins", "Insurance → PIP / UM/UIM (outside the stack)", 10, "PIP: Harbor Point, $10,000 (outside the stack)", "The PIP coverage and its limit", "d2m4-a2 (Day 2: CMS → Insurance set up before the strategy session) · cf §1 PIP (Riverton's rule) · RS65 · PIP outside the stack", { kind: "fn", fn: covOf(/\bpip\b|personal injury protection/i, 10000, "PIP") }),
+  it("d2-medpay", 2, "ins", "Insurance → PIP / UM/UIM (outside the stack)", 10, "MedPay: Harbor Point, $5,000", "The MedPay coverage and its limit", "d2m4-a2 (Day 2: CMS → Insurance set up before the strategy session) · cf §1 PIP (MedPay $5,000 each person) · RS28", { kind: "fn", fn: covOf(/med\s?-?pay|medical payments/i, 5000, "MedPay") }),
+  it("d2-health", 2, "ins", "Insurance → Health Insurance", 5, "Peach State Health Plan · member PSH-55017742 · group GRP-41208", "The health plan: carrier, member and group numbers", "d2m4-a2 (Day 2: CMS → Insurance set up before the strategy session) · cf §1 Health Plan · cf §6 Peach State · RS01",
     obj((F) => F.healthInsurance, [["Carrier", /carrier/, mx.name("Peach State")], ["Member ID", /member/, mx.text("PSH-55017742"), true], ["Group #", /group/, mx.text("GRP-41208"), true]], { fb: [INS, L] })),
-  it("d1-bluewater", 1, "ins", "Insurance → Additional Coverage", 5, "Bluewater Auto (the Civic): holder Margaret Doe · policy BWA-209-66184 · UM/UIM rejected in writing 03/14/2024 · collision $500 deductible", "The Civic's own policy, on notice", "cf §2 The parked car · cf §6 Bluewater · RS30 · d2m1-a1 (the Bluewater notice)",
+  it("d2-bluewater", 2, "ins", "Insurance → Additional Coverage", 5, "Bluewater Auto (the Civic): holder Margaret Doe · policy BWA-209-66184 · UM/UIM rejected in writing 03/14/2024 · collision $500 deductible", "The Civic's own policy, on notice", "d2m4-a2 (Day 2: CMS → Insurance set up before the strategy session) · cf §2 The parked car · cf §6 Bluewater · RS30 · d2m1-a1 (the Bluewater notice)",
     row((F) => cardsOf2(F), "Bluewater", [["Policy holder", /holder|insured/, mx.name("Margaret Doe")], ["Policy #", /policy\s*(#|n)/, mx.text("BWA-209-66184")], ["UM rejected", null, mx.re(/reject/i, "UM/UIM rejected in writing (03/14/2024)")]], { fb: [INS] })),
   it("d1-lor", 1, "ins", "Insurance · Notes", 5, "LORs and notices sent 02/17/2026", "The date the letters of representation went out", "d2m1-a1 (all five sent 02/17/2026)", old("date", "02/17/2026", [N, INS, TK, "docs"])),
-  it("d1-verified", 1, "ins", "Insurance → verification", 5, "Coverage verified with its document and date: Harbor Point 03/02/2026 · Cardinal State 03/09/2026 · Keystone Dec Page 03/20/2026", "Each layer's verification, with its date", "d2m1-a1 (verification status) · cf §2 (03/02, 03/09, 03/20)",
+  it("d2-verified", 2, "ins", "Insurance → verification", 5, "Coverage verified with its document and date: Harbor Point 03/02/2026 · Cardinal State 03/09/2026 · Keystone Dec Page 03/20/2026", "Each layer's verification, with its date", "d2m4-a2 (Day 2: CMS → Insurance set up before the strategy session) · d2m1-a1 (verification status) · cf §2 (03/02, 03/09, 03/20)",
     note((F) => [cardsOf2(F).map(flat).join("\n") + "\n" + notesOf(F).join("\n")], [gDate("03/02/2026"), gDate("03/09/2026"), gDate("03/20/2026")], { fb: [INS, N] })),
   // 🚗 vehicles & property damage (Margaret's Civic: her claim, never John's)
   it("d1-pd-note", 1, "pd", "Property Damage → Notes · Case Notes", 5, "PD note: the Civic (2019 Honda Civic LX) is Margaret Doe's: she owns it; the PD claim and its rental are hers", "A PD note saying whose car it is", "cf §2 The parked car (\"owned outright\") · cf §2 Why passenger status matters (\"The Civic, its PD claim and its rental are Margaret's, never John's\") · d1m3-a1 (the packet's PD section: the claim belongs to the Civic's owner) · RS02",
@@ -468,7 +470,7 @@ export const RUBRIC = [
     note(notesOf, [gRe(/conflict/i, "Conflict Check"), gRe(/clear|no conflict|check(ed)?|run/i, "its result"), gName("Robert Smith")], { fb: [N] })),
   it("d1-corrections", 1, "notes", "Notes → Case Notes", 5, "Corrections noted to Atty. Thorne with their source: passenger (not driver), DOB 08/14/1991, report RPD-26-018842", "The corrections noted to Atty. Thorne", "d1m1-open (errors corrected with their source; corrections summarized to Atty. Thorne) · RS01 · RS03",
     note(notesOf, [gRe(/correct|amend|fix|chang/i, "corrected"), gRe(/passenger/i, "the position"), gAny("the DOB", gRe(/\bdob\b|birth/i), gDate("08/14/1991")), gRe(/018842|report/i, "the report number"), gRe(/thorne/i, "to Atty. Thorne")], { fb: [N] })),
-  it("d1-retainer", 1, "notes", "Notes → Case Notes", 5, "Retainer and HIPAA authorization logged, signed 02/09/2026", "The retainer and HIPAA authorization logged with their date", "d1m1-open (logged with their signing date) · RS05 · RS06",
+  it("d1-retainer", 1, "notes", "Notes → Case Notes", 5, "Retainer logged, signed 02/09/2026 (the HIPAA authorization signed with it)", "The retainer logged with its signing date", "d1m1-open (the retainer logged with its signing date; the HIPAA authorization noted as signed with it) · RS05",
     note(notesOf, [gRe(/retainer|fee agreement|hipaa/i, "the retainer / HIPAA"), gDate("02/09/2026")], { fb: [N, "docs"] })),
   it("d1-adverse", 1, "notes", "Notes → Case Notes", 5, "Keystone's adjuster told in writing the firm represents John (no direct contact); Atty. Thorne told the same day", "The adverse carrier's contact with the client logged and routed", "d1m3-a1 (Dana Whitfield told in writing; Atty. Thorne told the same day)",
     note(notesOf, [gRe(/whitfield|keystone|adjuster|adverse/i, "the adverse adjuster"), gRe(/represent|direct contact|recorded statement|through the firm/i, "represented: no direct contact"), gRe(/thorne/i, "Atty. Thorne told")], { fb: [N] })),
@@ -948,11 +950,79 @@ export async function cmsFileHourly(env, D, event) {
 /* the run as the trainer's view reads it: never the roster */
 const runView = (run) => (run ? { at: run.at || null, last: run.last || null, ok: !!run.ok, why: run.why || "", code: run.code || "", status: run.status || 0, by: run.by || "", trainees: run.trainees != null ? run.trainees : Object.values(run.roster || {}).filter(Boolean).length, asked: run.asked || 0, found: run.found || 0, graded: run.graded || 0, noCase: run.noCase || 0, written: run.written || 0 } : null);
 
+/* ---------- 🧭 the Conflict Check walkthrough's step checks (js/cm-conflict-check.js) ----------
+   The walkthrough on Day 1's Conflict Check lesson checks each of its CaseWorX steps against the trainee's own John Doe
+   file, read from the CMS the way the hourly grade reads it (readCms, the same case gradeCase picks, its Case Notes as
+   notesOf reads them, hasName and datesIn). It only tells the trainee whether the step is right and what is missing:
+   it writes NOTHING (no cmsread:<id>, no run, no progress), so the 🗂 CMS Case File grade, the Scorecard and the day's
+   score are exactly what they were (.github/scripts/conflict-check-steps.mjs proves it). Action "conflictSteps". */
+export const CC_PEOPLE = [
+  { name: "John Doe", role: "the client" },
+  { name: "Robert Smith", role: "the at-fault driver (Police Report, Unit 1)" },
+  { name: "Kevin Alvarez", role: "the host driver (Police Report, Unit 2)" },
+  { name: "Margaret Doe", role: "the resident relative (the intake sheet's household)" }
+];
+const CC_RESULT = /no (?:files?|cases?|matches?|match(?:es)?) (?:match|found)|no files match|no match(?:es)?|\bclear(?:ed)?\b|no conflicts?|none found|nothing found|not a match/i;
+const CC_HIT = /possible conflict|\bhit\b|escalat/i;
+const CC_WHO = /\bby\b|\binitials?\b/i;
+const CC_AUTO = /^\s*new intake \(/i;   // the Case Note CaseWorX writes itself when 💾 Save Intake creates the case (intake-form.js)
+export function conflictStepsOf(F, meta = {}) {
+  const rows = arr(F && F.notes).map((n, i) => ({ i, date: flat(n && typeof n === "object" && !Array.isArray(n) ? n.date : ""), text: flat(n && typeof n === "object" && !Array.isArray(n) && n.text != null ? n.text : n) }))
+    .filter((r) => r.text);
+  const on = rows.filter((r) => /conflict/i.test(r.text));
+  const score = (r) => CC_PEOPLE.filter((p) => hasName(r.text, p.name)).length * 4 + (CC_RESULT.test(r.text) ? 2 : 0) + (CC_WHO.test(r.text) ? 1 : 0);
+  const note = on.slice().sort((a, b) => score(b) - score(a) || a.i - b.i)[0] || null;
+  const opened = { id: "open", ok: !!meta.caseId, caseId: meta.caseId || "",
+    say: meta.caseId ? `Your John Doe matter is in CaseWorX: ${meta.caseId}.` : "No John Doe matter in CaseWorX yet: once every name is clear, create it with 📝 New Intake → 💾 Save Intake." };
+  if (!note) {
+    const none = { ok: false, say: "There is no Conflict Check in your Case Notes yet. In Notes → Case Notes, + Add Case Note: write “Conflict Check”, the date, every name you searched, the result and who ran and cleared it." };
+    return [opened, Object.assign({ id: "names", missing: CC_PEOPLE.map((p) => p.role) }, none), Object.assign({ id: "record", missing: ["the note itself"] }, none), Object.assign({ id: "first", missing: ["the note itself"] }, none)];
+  }
+  const missingNames = CC_PEOPLE.filter((p) => !hasName(note.text, p.name)).map((p) => p.role);
+  const names = { id: "names", ok: !missingNames.length, missing: missingNames,
+    say: !missingNames.length ? "Your Conflict Check note names every party's full legal name." : `Your Conflict Check note is missing the full legal name of ${missingNames.join("; ")}. Search it in Search cases and add it to the note.` };
+  const dated = !!note.date && datesIn(note.date).length > 0 || datesIn(note.text).length > 0;
+  const result = CC_RESULT.test(note.text) || CC_HIT.test(note.text), who = CC_WHO.test(note.text);
+  const recMiss = [].concat(dated ? [] : ["the date it was run"], missingNames.length ? ["every name searched"] : [], result ? [] : ["the result (No files match: clear, or the hit and who it went to)"], who ? [] : ["who ran it and who cleared it (run by …, cleared by …)"]);
+  const record = { id: "record", ok: !recMiss.length, missing: recMiss,
+    say: !recMiss.length ? "Your note has the date, the names, the result and who cleared it." : `Your Conflict Check note doesn't have ${recMiss.join("; ")}.` };
+  // the first note YOU write: before it only CaseWorX's own New intake note, and no note dated earlier than it
+  const day = (r) => { const d = datesIn(r.date)[0]; return d == null ? datesIn(r.text)[0] : d; };
+  const mine = day(note), before = rows.filter((r) => r.i < note.i && !CC_AUTO.test(r.text)), earlier = mine == null ? [] : rows.filter((r) => r !== note && day(r) != null && day(r) < mine);
+  const waiting = on.filter((r) => /escalated to the attorney/i.test(r.text) && !on.some((x) => /cleared by the attorney|not the same person/i.test(x.text)));
+  const firstMiss = [].concat(before.length ? [`${before.length} other note${before.length > 1 ? "s" : ""} written above it`] : [], earlier.length ? [`a note dated before it`] : [], waiting.length ? ["a ⚖ possible conflict escalated to the attorney and not yet cleared"] : []);
+  const first = { id: "first", ok: !!opened.ok && !firstMiss.length, missing: opened.ok ? firstMiss : ["the matter itself"],
+    say: !opened.ok ? opened.say : !firstMiss.length ? "The Conflict Check is the first note you wrote on the file, and nothing is waiting for the attorney." : `The Conflict Check should be logged before anything else on the file: ${firstMiss.join("; ")}.` };
+  return [opened, names, record, first];
+}
+const CC_LAST = new Map(), CC_EVERY_MS = 15 * 1000;   // a trainee's last step check (this isolate's memory, never stored): one CMS read each 15 s at most
+async function conflictStepsApi(env, D, kv, tok) {
+  if (tok.role !== "t") return D.json({ steps: null, why: "The step checks read a trainee's own John Doe file." });
+  const last = CC_LAST.get(tok.id);
+  if (last && Date.now() - last.t < CC_EVERY_MS) return D.json(last.body);
+  const res = await conflictStepsRead(env, D, kv, tok);
+  if (res.steps) { CC_LAST.set(tok.id, { t: Date.now(), body: res }); if (CC_LAST.size > 500) CC_LAST.delete(CC_LAST.keys().next().value); }
+  return D.json(res);
+}
+async function conflictStepsRead(env, D, kv, tok) {
+  const rec = await readJson(kv, `trainee:${tok.id}`), prog = await readJson(kv, `progress:${tok.id}`), r = rosterOf(tok.id, rec, prog);
+  if (!r || !r.f || !r.l) return { steps: null, why: "Your account isn't set up to read a CaseWorX file yet." };
+  const read = await readCms(env, [whoOf(tok.id, r)], { maxCalls: 1 });
+  if (!read.ok) return { steps: null, why: "CaseWorX couldn't be read right now. Try again in a minute." };
+  const one = read.results[tok.id] || {};
+  if (one.found === false) return { steps: null, why: "CaseWorX has no account for you yet: open 🗂 LSH CaseWorX once from the course." };
+  const all = Array.isArray(one.cases) ? one.cases : [], pasted = one.pastedFound === true ? all.find((c) => c && c.pasted) : null;
+  const cs = pasted || all.find((c) => c && !((c.content || {}).trainingLibraryId) && isJohnDoe((c.fields && c.fields.clientName) || c.clientName)) || null;
+  const F = cs && cs.fields && typeof cs.fields === "object" ? cs.fields : null;
+  return { steps: conflictStepsOf(F, { caseId: cs ? clip(cs.caseId || cs.id, 60) : "" }), at: new Date().toISOString() };
+}
+
 /* ---------- /api/cms-file ---------- */
 export async function cmsFileApi(env, D, tok, b) {
   const kv = D.kvOf(env);
   if (!kv) return D.json({ error: "Storage (LSH_KV) isn't bound to this Worker." }, 503);
   const action = String((b && b.action) || "mine");
+  if (action === "conflictSteps") return conflictStepsApi(env, D, kv, tok);   // 🧭 the Conflict Check walkthrough's step checks: reads, never writes
   if (action === "mine") {
     if (tok.role !== "t") return D.json({ result: null });
     let result = await readJson(kv, READ_KEY(tok.id));

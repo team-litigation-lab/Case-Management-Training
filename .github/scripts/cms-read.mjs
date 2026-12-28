@@ -226,8 +226,9 @@ wrongCase('the chronology out of date order', 2, (F) => { const c = F.chronology
   if (!(i.pct > 0 && i.pct < 100) || !/03\/13\/2026 Summit/.test(i.note) || !(r.days[1].pct < 100)) fail(`a date of service missing from the chronology isn't named (or the day still reads 100%): ${JSON.stringify(i)} ${r.days[1].pct}`); }
 { const F = perfectFields(2); F.chronology[4].facility = 'Riverton Urgent Care'; const i = item(gradeF(F, whoOpen(2)), 'd2-chrono');
   if (!i.wrong || !/03\/13\/2026 is under Riverton Urgent Care/.test(i.note)) fail(`a date of service under the wrong provider isn't named: ${JSON.stringify(i)}`); }
-wrongCase('a wrong Host UM limit', 1, (F) => { F.pipUmClaims[0]['Policy Limits'] = '$40,000'; }, 'd1-hum', /\$40,000\.00/, /\$20,000\.00/);
-wrongCase('a wrong Relative UM limit', 1, (F) => { F.pipUmClaims[1]['Policy Limits'] = '$20,000'; }, 'd1-rum', /\$20,000\.00/, /\$10,000\.00/);
+// the Insurance tab is set up on Day 2 (d2m4-a2; the owner's Day 1 trim moved it there), so its items are Day 2's
+wrongCase('a wrong Host UM limit', 2, (F) => { F.pipUmClaims[0]['Policy Limits'] = '$40,000'; }, 'd2-hum', /\$40,000\.00/, /\$20,000\.00/);
+wrongCase('a wrong Relative UM limit', 2, (F) => { F.pipUmClaims[1]['Policy Limits'] = '$20,000'; }, 'd2-rum', /\$20,000\.00/, /\$10,000\.00/);
 wrongCase('a PD note without Margaret\'s ownership', 1, (F) => { F.notes = F.notes.filter((n) => !/Civic/.test(n.text)); F.keyed['kx-pd-claim'].notes = ''; F.notes.push({ text: 'PD: the Civic damage claim opened with Keystone (Leah Moran); rental $42/day.' }); }, 'd1-pd-note', /Civic damage claim/, /owns the Civic/);
 wrongCase('a PD note that makes it John\'s', 1, (F) => { F.notes = F.notes.filter((n) => !/Civic/.test(n.text)); F.keyed['kx-pd-claim'].notes = 'John\'s car damage claim opened'; }, 'd1-pd-note', /John's car/);
 for (const t of ['Civic belongs to Margaret Doe; PD claim is hers.', 'PD: Margaret Doe is the registered owner of the 2019 Honda Civic.', 'Margaret Doe\'s Civic: property damage claim with Keystone.', 'Property damage on the car owned by Margaret Doe (mother).', 'margaret doe owns the honda']) {
@@ -235,7 +236,7 @@ for (const t of ['Civic belongs to Margaret Doe; PD claim is hers.', 'PD: Margar
   if (item(gradeF(F), 'd1-pd-note').pct !== 100) fail(`a PD ownership note written another way isn't credited: "${t}"`); }
 { const F = perfectFields(1); F.notes = F.notes.filter((n) => !/Civic/.test(n.text)); F.keyed['kx-pd-claim'].notes = ''; const i = item(gradeF(F), 'd1-pd-note');
   if (!i.pending) fail(`no PD note on the open day isn't "still to do": ${JSON.stringify(i)}`); }
-wrongCase('a transposed claim number', 1, (F) => { F.biClaims[0]['Claim #'] = 'KM-26-440817'; }, 'd1-bi-claim', /KM-26-440817/, /KM-26-440871/);
+wrongCase('a transposed claim number', 2, (F) => { F.biClaims[0]['Claim #'] = 'KM-26-440817'; }, 'd2-bi-claim', /KM-26-440817/, /KM-26-440871/);
 wrongCase('the intake sheet\'s transposed report number', 1, (F) => { F.police.reportNumber = 'RPD-26-018824'; }, 'd1-report', /018824/, /018842/);
 wrongCase('the draft record\'s DOB', 1, (F) => { F.profile.dob = '08/14/1990'; }, 'd1-dob', /08\/14\/1990/, /08\/14\/1991/);
 wrongCase('the client recorded as the driver', 1, (F) => { F.keyedRows['kx-parties'][4].Role = 'Driver'; F.keyedRows['kx-parties'][4]['Vehicle / Location'] = 'Driver'; }, 'd1-position', /driver/);
@@ -244,8 +245,8 @@ wrongCase('the interim lien figure', 2, (F) => { F.liens[1]['Lien Amount'] = '$3
 wrongCase('the draft wage figure', 2, (F) => { F.keyed['kx-wages']['lost-wages-claimed'] = '$1,760.00'; }, 'd2-wages', /\$1,760\.00/, /\$1,584\.00/);
 wrongCase('the demand\'s miscounted deadline', 2, (F) => { F.keyedRows['kx-demand'][0]['Response Due'] = '08/19/2026'; }, 'd2-demand', /08\/19\/2026/, /08\/21\/2026/);
 wrongCase('the arbitration brief on a Saturday', 4, (F) => { F.keyedRows['kx-adr'][1]['Brief / Summary Due'] = '06/12/2027'; }, 'd4-arb', /06\/12\/2027/, /06\/11\/2027/);
-wrongCase('a wrong BI limit', 1, (F) => { F.biClaims[0]['Policy Limits'] = '$25,000'; }, 'd1-bi', /\$25,000\.00/, /\$10,000\.00/);
-{ const F = perfectFields(1); F.pipUmClaims[0]['Policy Limits'] = '$40,000'; const r = gradeF(F), d = r.days[0], b = item(r, 'd1-hum');
+wrongCase('a wrong BI limit', 2, (F) => { F.biClaims[0]['Policy Limits'] = '$25,000'; }, 'd2-bi', /\$25,000\.00/, /\$10,000\.00/);
+{ const F = perfectFields(2); F.pipUmClaims[0]['Policy Limits'] = '$40,000'; const r = gradeF(F, whoOpen(2)), d = r.days.find((x) => x.n === 2), b = item(r, 'd2-hum');
   if (b.pts !== 10 || b.earned !== 0 || item(r, 'd1-smith').pts !== 5 || d.earned !== d.due - 10 || d.pct !== Math.round(100 * d.earned / d.due)) fail(`the points don't add up: ${JSON.stringify({ pts: b.pts, earned: b.earned, due: d.due, dayEarned: d.earned, pct: d.pct })}`); }
 // incomplete: never 100 (the owner: "it should not show 100% if the work is incomplete")
 { for (let n = 1; n <= 5; n++) { const F = perfectFields(n); F.tasks = []; F.notes = []; const d = gradeF(F, whoOpen(n)).days.find((x) => x.n === n); if (!(d.pct < 100)) fail(`Day ${n} with its notes and calendar empty reads ${d.pct}%`); }
@@ -267,7 +268,7 @@ if (!bare.days[0] || !(bare.days[0].pct <= 5) || !(bare.pct <= 5)) fail(`a file 
 // the older positional file (no named fields): still read, from its text, and never called wrong from it alone
 { const old = M.gradeCase({ key: 'jd', found: true, username: 'jdoe', cases: [day1Case()] }, who1), o1 = old.days[0];
   if (old.status !== 'graded' || old.caseId !== 'LSH-2026-MVA-000123' || old.username !== 'jdoe' || !(o1.pct > 20 && o1.pct < 100)) fail(`a positional file isn't read: ${old.status} ${o1 && o1.pct}`);
-  const lim = M.gradeCase({ key: 'jd', cases: [day1Case({ biLimit: '$25,000' })] }, who1), bi = item(lim, 'd1-bi');
+  const lim = M.gradeCase({ key: 'jd', cases: [day1Case({ biLimit: '$25,000' })] }, whoOpen(2)), bi = item(lim, 'd2-bi');
   if (bi.pct !== 0 || !/\$25,000\.00/.test(bi.note) || !/\$10,000\.00/.test(bi.note) || /\$10,000/.test(bi.noteMe || '')) fail(`a positional file's wrong BI limit isn't named: ${JSON.stringify(bi)}`);
   const iso = M.gradeCase({ key: 'jd', cases: [day1Case({ dol: 'Feb 6, 2026', sol: '2028-02-06' })] }, who1);
   if (item(iso, 'd1-dol').pct !== 100 || item(iso, 'd1-sol').pct !== 100) fail(`dates written another way aren't read: ${JSON.stringify([item(iso, 'd1-dol'), item(iso, 'd1-sol')])}`); }
@@ -286,9 +287,9 @@ const shiftAll = (v, k) => typeof v === 'string' ? (k === 'year' && /^20\d\d$/.t
 { const cf = { caseYear: 2029, dolOffset: 3, dolYear: 2029 }; let prev = null;
   for (let n = 1; n <= 5; n++) { const gy = M.keepBest(M.gradeCase({ key: 'y', cases: [fcase(shiftAll(perfectFields(n)))] }, Object.assign(whoOpen(n), { key: 'y', cf })), prev); prev = gy;
     for (const d of gy.days) if (d.pct !== 100) fail(`a 2029 trainee's own perfect file (Day ${n}) isn't 100 on Day ${d.n}: ${offList(d)}`); }
-  if (!/02\/05\/2029/.test(item(prev, 'd1-dol').name) || !/KM-29-440871/.test(item(prev, 'd1-bi-claim').name) || !/2023 Ford Escape/.test(item(prev, 'd1-veh-client').name)) fail(`the trainer's labels aren't in the trainee's own dates, claims and years: ${[item(prev, 'd1-dol').name, item(prev, 'd1-bi-claim').name, item(prev, 'd1-veh-client').name].join(' | ')}`);
-  const gy26 = M.gradeCase({ key: 'y', cases: [fcase(perfectFields(1))] }, { key: 'y', cf, closed: [], open: 1 });
-  if (item(gy26, 'd1-dol').pct !== 0 || item(gy26, 'd1-bi-claim').pct !== 0) fail(`a 2029 trainee's file with the course's 2026 DOL and claims isn't wrong: ${JSON.stringify([item(gy26, 'd1-dol'), item(gy26, 'd1-bi-claim')])}`); }
+  if (!/02\/05\/2029/.test(item(prev, 'd1-dol').name) || !/KM-29-440871/.test(item(prev, 'd2-bi-claim').name) || !/2023 Ford Escape/.test(item(prev, 'd1-veh-client').name)) fail(`the trainer's labels aren't in the trainee's own dates, claims and years: ${[item(prev, 'd1-dol').name, item(prev, 'd2-bi-claim').name, item(prev, 'd1-veh-client').name].join(' | ')}`);
+  const gy26 = M.gradeCase({ key: 'y', cases: [fcase(perfectFields(2))] }, { key: 'y', cf, closed: [1], open: 2 });
+  if (item(gy26, 'd1-dol').pct !== 0 || item(gy26, 'd2-bi-claim').pct !== 0) fail(`a 2029 trainee's file with the course's 2026 DOL and claims isn't wrong: ${JSON.stringify([item(gy26, 'd1-dol'), item(gy26, 'd2-bi-claim')])}`); }
 // no case, no account
 const nc = M.gradeCase({ key: 'jd', found: true, username: 'jdoe', cases: [] }, who1);
 if (nc.status !== 'no-case' || !/No John Doe case/.test(nc.why) || nc.pct !== null) fail(`no John Doe case isn't "no-case": ${JSON.stringify(nc)}`);
