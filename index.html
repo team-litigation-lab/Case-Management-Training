@@ -3345,9 +3345,10 @@ document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState=
    admin password checked on the server). If the Worker has no
    MASTER_ADMIN_PASSWORD set, the portal runs in the old open mode.
    ============================================================ */
-/* 🔓 a sign-in lasts until 8 hours go by with no activity (worker.js SESSION_IDLE_HOURS): both tokens are kept in localStorage,
+/* 🔓 a trainee is never signed out for being idle (worker.js TRAINEE_SESSION_HOURS: 30 days, renewed while the course is open);
+   a trainer is after 8 hours with no activity (SESSION_IDLE_HOURS): both tokens are kept in localStorage,
    so closing the tab or the browser signs no one out (the trainer's used to be in sessionStorage: every new tab, a sign-in);
-   one that ran out while no page was open (8 hours idle) is dropped as the page opens, which reads as signed out */
+   one that ran out while no page was open is dropped as the page opens, which reads as signed out */
 state.authToken = (()=>{ try{ const t = localStorage.getItem("lsh_auth_token")||""; if(t && !tokenRunOut(t)) return t; localStorage.removeItem("lsh_auth_token"); }catch(e){} return ""; })();
 state.adminToken = (()=>{ try{ const t = localStorage.getItem("lsh_admin_token")||sessionStorage.getItem("lsh_admin_token")||""; sessionStorage.removeItem("lsh_admin_token");
   if(t && !tokenRunOut(t)){ localStorage.setItem("lsh_admin_token", t); return t; } localStorage.removeItem("lsh_admin_token"); }catch(e){} return ""; })();
@@ -3360,8 +3361,8 @@ function authHeaders(){
   return Object.assign({"Content-Type":"application/json"}, t ? {"Authorization":"Bearer "+t} : {});
 }
 /* a session in use is renewed while its page is open (worker.js /api/auth/refresh), every ten minutes and as the tab comes
-   back into view: each fresh token runs 8 hours, so a long training day never ends a live call on "your session has expired",
-   and the session ends only 8 hours after the last page was closed (or slept). A token that ran out meanwhile (a laptop
+   back into view: each fresh token runs 8 hours for a trainer and 30 days for a trainee, so a long training day never ends a live
+   call on "your session has expired". A token that ran out meanwhile (a laptop
    asleep overnight with the tab open) is not renewed: the page opens again, signed out. */
 async function refreshTokens(){
   refreshTokens.at = Date.now();
