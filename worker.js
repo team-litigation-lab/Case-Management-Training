@@ -195,12 +195,13 @@ function adminPassStatus(env) {
   return "MASTER_ADMIN_PASSWORD" + (ignored.length ? ` (had ${ignored.join(", ")}: ignored)` : "") + odd;
 }
 function secretOf(env) { return env.SESSION_SECRET || adminPass(env); }
-/* 🔓 A sign-in lasts until 8 hours go by with no activity (the same rule as the LSH Training Portal's SESSION_IDLE_SECONDS).
-   Every token — a trainer's and a trainee's — runs 8 hours from when it was made, and an open page asks for a fresh one
-   every few minutes (/api/auth/refresh, index.html refreshTokens), so closing the tab or the browser doesn't sign anyone
-   out: coming back within 8 hours finds the token still good. 8 hours with no page open, and it has run out, and an
-   expired token is never renewed (a sign-in again: from the Portal). 🚪 Log out and a revoked access end it at once, as before. */
+/* 🔓 A trainee is never signed out for being idle (the same rule as the CMS): their token runs 30 days and is renewed each
+   time the course is open. A trainer's sign-in ends after 8 hours with no activity: their token runs 8 hours from when it
+   was made. An open page asks for a fresh one every few minutes (/api/auth/refresh, index.html refreshTokens), so closing
+   the tab or the browser doesn't sign anyone out. An expired token is never renewed (a sign-in again: from the Portal).
+   🚪 Log out and a revoked access end it at once, as before. */
 const SESSION_IDLE_HOURS = 8;
+const TRAINEE_SESSION_HOURS = 30 * 24;
 async function makeToken(env, role, subject, hours) {
   const exp = Date.now() + hours * 3600 * 1000;
   const body = `${role}.${encodeURIComponent(subject)}.${exp}`;
@@ -316,7 +317,7 @@ async function readPortalTicket(env, ticket, why = {}) {
   return { name: `${first} ${last}`, first, last, batch, uid, full };
 }
 // Like readToken, for a trainee's token only (same signature, same trainee). It used to take a token up to 60 days past its
-// expiry; now no grace: a token that has run out means 8 hours with no activity (SESSION_IDLE_HOURS), and the name + batch
+// expiry; now no grace: a token that has run out means 30 days without opening the course (TRAINEE_SESSION_HOURS), and the name + batch
 // renewal must not bring that session back (an open page never lets its token run out: /api/auth/refresh).
 const TOKEN_GRACE_MS = 0;
 async function readTraineeTokenGrace(env, request) {
@@ -2158,7 +2159,7 @@ export default {
           } else if (((await mergedInto(kv, id)) || {}).id !== chosen) return json({ error: "Name/batch don't match this session" }, 403);
         }
         if ((await blockedIds(env, true))[chosen]) return json({ error: BLOCK_MSG, code: "access-offboarded" }, 403);
-        return json({ id: chosen, token: await makeToken(env, "t", chosen, SESSION_IDLE_HOURS), existing: existing ? JSON.parse(existing) : null, batch: canonicalBatch(batch) || String(batch || "").trim() });
+        return json({ id: chosen, token: await makeToken(env, "t", chosen, TRAINEE_SESSION_HOURS), existing: existing ? JSON.parse(existing) : null, batch: canonicalBatch(batch) || String(batch || "").trim() });
       };
       if (path === "/api/auth/trainee") {
         if (!secure) return json({ error: "not-configured" }, 501);
@@ -2277,13 +2278,13 @@ export default {
       }
 
       /* ---------- a session that is still in use is renewed before it runs out ----------
-         The page asks for a fresh token every few minutes while it is open (every token lasts SESSION_IDLE_HOURS, 8 hours,
-         from when it was made), so a trainer's tab left open through a long day never drops a live call with "Sign-in
-         required", and a closed tab is still signed in when it comes back within 8 hours. An expired token is never
-         renewed (8 hours without activity): that still takes a sign-in. */
+         The page asks for a fresh token every few minutes while it is open (a trainer's lasts SESSION_IDLE_HOURS, 8 hours,
+         from when it was made; a trainee's TRAINEE_SESSION_HOURS, 30 days), so a trainer's tab left open through a long day never drops a live call with "Sign-in
+         required", and a closed tab is still signed in when it comes back in that time. An expired token is never
+         renewed: that still takes a sign-in. */
       if (path === "/api/auth/refresh") {
         if (!secure) return json({ token: "" });
-        return json({ token: await makeToken(env, tok.role, tok.id, SESSION_IDLE_HOURS) });
+        return json({ token: await makeToken(env, tok.role, tok.id, tok.role === "t" ? TRAINEE_SESSION_HOURS : SESSION_IDLE_HOURS) });
       }
 
       /* ---------- training tools open signed in (js/lsh-tool-links.js) ----------
