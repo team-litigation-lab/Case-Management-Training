@@ -11,7 +11,8 @@
      Challenges      the weakest dimensions, the lowest graded items, the AI's gaps, a Knowledge Check not passed, and
                      the activities that took several attempts
      Trainer's Feedback  the trainer's own words: the trainee's 💬 summary feedback (feedback:<id>.summary, js/cm-summary-feedback.js)
-                     condensed, Strengths / To work on / Next steps on one line; else the latest 📤 Send progress note; with
+                     condensed, Strengths / To work on / Next steps on one line; else the newest feedback the trainee can see, wherever
+                     it was given (📤 Send progress, a day review, a note on a graded activity…; never a private note); with
                      "— <trainer>, <date>" under it; "No trainer feedback yet" when there is none
      General Attribute Rating  three Case Management attributes, ★ out of 5 from the model's dimensions (ATTRS below);
                      "N/A (insufficient data)" with fewer than 2 graded items behind it
@@ -234,7 +235,7 @@ function load(ppl){
 }
 const ctxOf = r => { const x = extraOf(r) || {}, y = L.extra[r.id] || {};
   return {rec: r, cf: r.caseFlow || {days: {}}, data: x.data || {}, callsim: y.callsim, sim: y.sim, fb: x.fbRec || {days: x.fb || {}}}; };
-// 💬 Trainer's Feedback: the trainee's summary feedback, condensed, else the latest 📤 Send progress note (js/cm-summary-feedback.js),
+// 💬 Trainer's Feedback: the trainee's summary feedback, condensed, else the newest feedback they can see (js/cm-summary-feedback.js),
 // clipped like the other cells (all of it kept for an edit)
 const fbCell = p => { const SF = window.cmSummaryFeedback, c = SF && SF.cellOf && p ? SF.cellOf(ctxOf(p).fb) : null;
   return {feedback: c ? clip(c.full, 200) : "", feedbackFull: c ? c.full : "", feedbackBy: c ? c.by : ""}; };
