@@ -304,7 +304,7 @@ None.
 | `worker-guards.cjs` | Worker guards (a renewal stays on the trainee's own record, a trainee's review is the auto-review, certificates are their own, a bad body is a 400) |
 | `worker-null-body.cjs` | A JSON body that isn't an object (null, a number, a string, a list) is never a 500 on any Worker route, signed in or not, trainee or trainer |
 
-## Browser checks (118)
+## Browser checks (119)
 
 | Check | What it covers |
 |---|---|
@@ -358,6 +358,7 @@ None.
 | `exhibit-audit.cjs` | The exhibit audit, the completed package and the Service Confirmation (the set audited, the finished set revealed, the service confirmation filed and backed up; the CMS answered by the test) |
 | `fit.cjs` | Every slide fits on one screen and no slide hides or scrolls any of its text (laptop and large screen, every page of every day) |
 | `flow-order.cjs` | A day is all its lessons, then the daily loop (Case Profile, one Skill Building, the required Backup File Maintenance, Action Plan, one Practice Lab of the other skill activities), then the Knowledge Check; every block's slides in one fixed order; Next is always the next slide and the last slide's button opens the Knowledge Check |
+| `focus-action-plan.cjs` | The 🎯 Focus on table names the kind of each grade: a Skill Activity not handed in to the AI Grader never reads as an Action Plan at 0%, its own Action Plan's grade is shown, and a hand-in waiting for its grade is not "not handed in" |
 | `grade-cards.cjs` | 📐 Every grader's rubric on the 🏅 Scorecard (js/cm-grade-cards.js) and 🔗 Paste your CMS Case ID (js/cm-cms-case-id.js): 🗂 CMS Grading, 📂 Backup Grading and 🧪 Practice Lab grading render their rubric rows (points, earned, awaiting trainer) for the trainee and the trainer; the paste box validates and saves; the ask shows only to a trainee who finished Day 1's Skill Building without a Case ID |
 | `graded-calls.cjs` | Graded calls from the Call Sim (☎ LSH CommX) (read only by the trainee; the dashboard's Graded calls card) |
 | `kc-device-views.cjs` | 🛡 A Knowledge Check score only the trainee's device holds (progress:<id> day-progress, which the trainee writes as they like) is never shown as a score or a pass in the trainer's views: 👥 Trainee Audit, the trainee's work evidence and the Batch Sheet's 🕒 Recent progress take it from the Worker-scored record and label the device's copy unconfirmed |
