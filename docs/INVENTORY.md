@@ -306,12 +306,13 @@ None.
 | `worker-guards.cjs` | Worker guards (a renewal stays on the trainee's own record, a trainee's review is the auto-review, certificates are their own, a bad body is a 400) |
 | `worker-null-body.cjs` | A JSON body that isn't an object (null, a number, a string, a list) is never a 500 on any Worker route, signed in or not, trainee or trainer |
 
-## Browser checks (120)
+## Browser checks (121)
 
 | Check | What it covers |
 |---|---|
 | `account-repair-ui.cjs` | 🛠 Account Repair (its own Admin section): finds two accounts of one trainee, a redirected sign-in and a Knowledge Check missing from the record; its dry runs change nothing; a confirmed merge keeps every attempt and the Portal's current id, and the 🏅 Scorecard shows the recovered KC |
 | `activity-why.cjs` | 🎯 Why this activity: every practical activity's Your Task in the 🧪 Practice Lab carries its rationale card (why it matters, the risk if skipped, what it builds), between 📂 Your Case and ✅ What to do, bold and at least 16px |
+| `admin-arrival.cjs` | An admin coming in from the Portal stays signed in when an earlier request is refused late; a session that really ran out still signs out |
 | `admin-shell.cjs` | The Admin screen in sections, as Foundational (section pills, their tabs, a navy banner; opens on Scorecard → Scorecards, the one scores page (the old Batch Sheet tab opens it too), scores only; every admin action in Admin Master Control) |
 | `admin-xss.cjs` | What a trainee writes never runs in a trainer's page (Trainee Feedback, a trainee's submitted files) |
 | `ai-grader.cjs` | 🤖 the AI Grader on every Skill Building activity: its Your Task's Submit in the 🧪 Practice Lab takes the trainee's work (filled in from what the platform holds), grades it against the activity's rubric, shows the score with what went well and what to improve, keeps it, and puts it where trainers see activity scores; the old self-tick Check Your Work is gone |
