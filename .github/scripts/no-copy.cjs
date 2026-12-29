@@ -91,6 +91,26 @@ const uniq = () => Array.from({ length: 6 }, () => 'abcdefghijklmnopqrstuvwxyz'[
     if (!field.copyOk) fail('copying inside an answer field is blocked');
     if (!field.selectable) fail("an answer field's text can't be selected");
 
+    // a note's page (My Notes)
+    await page.evaluate(() => { goto('notes'); const m = document.getElementById('ktLogin'); if (m) m.remove(); });   // (without the 'Open your tools' window over it)
+    await page.waitForSelector('.wd-page', { timeout: 5000 }).catch(() => {});
+    await page.click('.wd-page'); await page.keyboard.type('Called the adjuster at 10');
+    // clicking in the middle of text already in an editable box puts the cursor there (the click starts on the text, not on the box around it)
+    const caretAfterClick = async (page, sel) => {
+        await page.evaluate((sel) => { const el = document.querySelector(sel); if (el) { el.blur(); getSelection().removeAllRanges(); el.style.scrollMarginTop = '300px'; el.scrollIntoView({ block: 'start', behavior: 'instant' }); } }, sel);
+        await page.waitForTimeout(400);   // (below the page's own top bar, and settled before the place to click is measured)
+        const at = await page.evaluate((sel) => {
+            const el = document.querySelector(sel); if (!el) return null;
+            const n = document.createTreeWalker(el, NodeFilter.SHOW_TEXT).nextNode(); if (!n || n.length < 6) return null;
+            const r = document.createRange(); r.setStart(n, 4); r.setEnd(n, 5); const b = r.getBoundingClientRect(); return { x: b.left + 1, y: b.top + b.height / 2 };
+        }, sel);
+        if (!at) return null;
+        await page.mouse.click(at.x, at.y);
+        return page.evaluate((sel) => { const s = getSelection(), el = document.querySelector(sel); return s.anchorNode && el.contains(s.anchorNode) && s.anchorNode.nodeType === 3 ? s.anchorOffset : -1; }, sel);
+    };
+    const caret = await caretAfterClick(page, '.wd-page');
+    if (caret !== 4) fail(`clicking inside a note's text doesn't put the cursor there for a trainee (${caret})`);
+
     // a case document the trainee opens carries the watermark too
     const doc = await ctx.newPage();
     doc.on('pageerror', e => fail(`case-doc.html page error: ${e.message}`));
