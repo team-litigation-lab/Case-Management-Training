@@ -3,6 +3,7 @@
 //   - the watermark is on the page and carries the trainee's name;
 //   - copying and right-clicking lesson text are prevented, and a printed page shows none of the course;
 //   - their own scorecard's 🖨 Print prints it (watermarked), and printing is blank again afterwards;
+//   - the 📐 Feedback Rubric (course material) has no 🖨 Print for them (an admin has it);
 //   - an answer field still takes typing and pasting, and copying inside it is allowed;
 //   - the course's own drag-and-drop cards (draggable="true") still start a drag;
 //   - a case document (case-doc.html) opened by the trainee carries the watermark too.
@@ -93,6 +94,12 @@ const uniq = () => Array.from({ length: 6 }, () => 'abcdefghijklmnopqrstuvwxyz'[
         if (own.mark === 'none') fail("a trainee's printed scorecard has no watermark");
         if (own.after !== 'none') fail('after printing their scorecard, printing the course is no longer blank for a trainee');
     }
+    // 📐 the Feedback Rubric (course material) has no 🖨 Print for a trainee: printing it would only give a blank page
+    const rubric = await page.evaluate(async () => { state.scxRubric = true; goto('scorecard'); render(); await new Promise(r => setTimeout(r, 300));
+        const b = [...document.querySelectorAll('.rbp-page button')].find(x => /Print/.test(x.textContent)); const out = { page: !!document.querySelector('.rbp-page'), shown: !!b && getComputedStyle(b).display !== 'none' };
+        state.scxRubric = false; return out; });
+    if (!rubric.page) fail("a trainee's 📐 Feedback Rubric page didn't open");
+    else if (rubric.shown) fail('a trainee sees 🖨 Print on the Feedback Rubric (course material: it would print blank)');
     await page.evaluate(async () => { goto('dashboard'); render(); await new Promise(r => setTimeout(r, 150)); });
 
     // an answer field takes typing and pasting
@@ -151,6 +158,10 @@ const uniq = () => Array.from({ length: 6 }, () => 'abcdefghijklmnopqrstuvwxyz'[
         const c = new ClipboardEvent('copy', { bubbles: true, cancelable: true }); text.dispatchEvent(c);
         const m = new MouseEvent('contextmenu', { bubbles: true, cancelable: true }); text.dispatchEvent(m);
         const out = { mark: !!document.getElementById('lsh-no-copy-mark'), copyOk: !c.defaultPrevented, menuOk: !m.defaultPrevented };
+        // (the Feedback Rubric page keeps its 🖨 Print for an admin)
+        document.getElementById('app').insertAdjacentHTML('beforeend', `<div id="ncRubric">${cmRubric.pageHtml()}</div>`);
+        const rb = [...document.querySelectorAll('#ncRubric button')].find(x => /Print/.test(x.textContent));
+        out.rubricPrint = !!rb && getComputedStyle(rb).display !== 'none'; document.getElementById('ncRubric').remove();
         state.isAdmin = false; render(); await sleep(150);
         out.backToTrainee = !!document.getElementById('lsh-no-copy-mark');
         return out;
@@ -158,6 +169,7 @@ const uniq = () => Array.from({ length: 6 }, () => 'abcdefghijklmnopqrstuvwxyz'[
     if (a.mark) fail('an admin has the trainee watermark');
     if (!a.copyOk) fail("an admin can't copy the course text");
     if (!a.menuOk) fail("an admin can't right-click the course text");
+    if (!a.rubricPrint) fail('an admin has no 🖨 Print on the Feedback Rubric');
     if (!a.backToTrainee) fail('the watermark did not come back for the trainee after the admin left');
 
     // signing out takes it away
