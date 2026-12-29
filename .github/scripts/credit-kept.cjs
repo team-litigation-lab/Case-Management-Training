@@ -68,6 +68,7 @@ const failures = []; const fail = (m) => failures.push(m);
         const K = window.cmCreditKept, EX = window.CM_CF_EXHIBITS, a = EX.amendments['d2m4-a1'];
         const marks = {}; a.requests.forEach(q => { marks[q.doc] = 'fix'; }); marks.RS14 = 'fix';   // one wrong call
         const before = K.screen('d2m4-a1', { screened: '2026-11-17T12:00:00.000Z', marks }), after = K.screen('d2m4-a1', { screened: '2026-11-19T12:00:00.000Z', marks });
+        const cut = ['d2m4-a1', 'd3m1-a1'].map(b => K.screen(b, { screened: '2026-12-30T12:00:00.000Z', marks }).of), moved = K.screen('d3m1-a1', { screened: '2026-12-01T12:00:00.000Z', marks }).of;
         const stamped = K.screen('d2m4-a1', { screened: '2026-11-19T12:00:00.000Z', marks, kept: { right: 9, of: 9, at: 'x' } });
         // the Scorecard reads it so
         const day = (b) => 2, ctx = { rec: {}, cf: { days: {} }, data: { 'case-flow': { amend: { 'd2m4-a1': { screened: '2026-11-17T12:00:00.000Z', marks, req: {} } } } } };
@@ -81,10 +82,11 @@ const failures = []; const fail = (m) => failures.push(m);
         // the key changes afterwards: the stamped score stands
         const was = au.items[0].verdict; au.items[0].verdict = was === 'ok' ? 'fix' : 'ok';
         const auditAfter = K.audit(ab, saved.audits[ab]); au.items[0].verdict = was;
-        return { before, after, stamped, ev, stamps: { audit: saved.audits[ab].kept, screen: saved.amend['d2m4-a1'].kept, choice: saved.service[eb].kept }, auditAfter, items: au.items.length };
+        return { before, after, cut, moved, stamped, ev, stamps: { audit: saved.audits[ab].kept, screen: saved.amend['d2m4-a1'].kept, choice: saved.service[eb].kept }, auditAfter, items: au.items.length };
     });
     if (cx.before.of !== 11 || cx.before.right !== 10) fail(`a screening handed in before RS97/RS98 were added is scored on its 11 records (10 right): ${JSON.stringify(cx.before)}`);
-    if (cx.after.of !== 13) fail(`a screening handed in since is scored on the 13 records: ${JSON.stringify(cx.after)}`);
+    if (cx.after.of !== 13) fail(`a screening handed in after that, before the cut, is scored on the 13 records: ${JSON.stringify(cx.after)}`);
+    if (cx.moved !== 13 || cx.cut.join() !== '6,6') fail(`the screening cut to six documents leaves earlier hand-ins on their 13: ${cx.moved}, ${cx.cut}`);
     if (cx.stamped.of !== 9 || !cx.stamped.kept) fail('a stamped score is the one read');
     if (!cx.ev.length || !/10 of 11/.test(cx.ev[0])) fail(`the Scorecard should read the screening on its own key (10 of 11): ${JSON.stringify(cx.ev)}`);
     if (!cx.stamps.audit || cx.stamps.audit.right !== cx.items || !cx.stamps.screen || cx.stamps.screen.of !== 11 || !cx.stamps.choice || cx.stamps.choice.ok !== true) fail(`saving the Case Flow record should stamp each score once: ${JSON.stringify(cx.stamps)}`);

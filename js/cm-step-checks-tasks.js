@@ -183,7 +183,7 @@ const SPEC = {
 ],
 /* ===================== DAY 2 ===================== */
 "d3m1-a1": [
-  {label: "Re-check the ledger, the wages and the Gap Record against their documents", parts: [{amend: true}]},
+  {label: "Check the five records and bills and the wage letter", parts: [{amend: true}]},
   {label: "Audit the draft against the Big Four; list each problem", parts: [{audit: true}, {self: "Each problem listed for Atty. Thorne, not fixed silently."}]},
   {label: "Put the packet in order", parts: [{draft: "order", what: "the packet's order, one item a line", min: 9, okSay: "The packet is in the order the step gives.", order: [
     ["the demand letter", /demand letter/i], ["the exhibit index", /exhibit index|index of exhibits|index/i],
