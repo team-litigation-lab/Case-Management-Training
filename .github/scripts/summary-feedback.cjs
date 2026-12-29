@@ -15,7 +15,7 @@
 //   2. the trainee: 🏅 My Performance opens with 💬 Summary from your trainer (above ✅ the passing score) and the notes under
 //      it, escaped, with no private trainer note; 📒 My Progress Log opens with the summary (then 📬 Progress from your trainer);
 //   3. 🏆 Rankings & Progress Report: a Trainer's Feedback column right after Challenges: the summary condensed with
-//      "— <trainer>, <date>", the latest Send progress note where there is no summary, "No trainer feedback yet" in grey
+//      "— <trainer>, <date>", the newest feedback from anywhere where there is no summary (never a private note), "No trainer feedback yet" in grey
 //      italics where there is none, a long one clipped, HTML shown as text; clicking a cell edits all of it and saves the
 //      trainee's summary in feedback:<id> (none in rankings:<batch>), which the 🏅 Scorecard card then shows; ⬇ CSV, the
 //      snapshot, the PNG and a share link (report.html?s=, signed out) carry the column; the report still fits 1366 wide.
@@ -195,8 +195,9 @@ async function workerPart() {
         if (log.text.includes('Private: watch the dates')) fail('the private trainer note should never show in the Progress Log'); }
 
     // 3. 🏆 Rankings & Progress Report: the Trainer's Feedback column
-    const RK = await page.evaluate(async ({ BATCH, tag, id }) => {
-        const now = new Date().toISOString(), real = await sharedGet('trainee:' + id), rfb = await sharedGet('feedback:' + id);
+    const RK = await page.evaluate(async ({ BATCH, tag, id, seed }) => {
+        const now = new Date().toISOString(), older = new Date(Date.now() - 3 * 864e5).toISOString(), newer = new Date(Date.now() - 36e5).toISOString();
+        const real = await sharedGet('trainee:' + id), rfb = await sharedGet('feedback:' + id);
         const mk = (key, name, fbRec) => ({ id: `${key}-${tag}--${BATCH.toLowerCase()}`, name: `${name} ${tag}`, batch: BATCH, approved: true, registeredAt: now, dayProgress: {}, __extra: { data: {}, fb: fbRec.days || {}, fbRec } });
         const long = 'Long summary ' + Array.from({ length: 80 }, (_, i) => 'word' + i).join(' ');
         state.isAdmin = true;
@@ -204,7 +205,13 @@ async function workerPart() {
             mk('esc', 'Esc Ape', { summary: { text: '<script>window.__rkXss=1</script><img src=x onerror="window.__rkXss=1"> Great & "quoted"', by: 'Coach <i>Lee</i>', at: now } }),
             mk('rep', 'Rep Only', { reports: [{ id: 'r1', at: now, by: 'Coach Kim', note: 'Only a progress note here.', snapshot: {} }] }),
             mk('non', 'Non Feed', {}),
-            mk('lon', 'Lon Text', { summary: { text: long, strengths: 'Fine.', by: 'Coach Kim', at: now } })];
+            mk('lon', 'Lon Text', { summary: { text: long, strengths: 'Fine.', by: 'Coach Kim', at: now } }),
+            // (no summary: the newest feedback from anywhere, never a private note) a day review sent after a 📤 note, with a
+            // private trainer note on it; a note on a graded activity alone; a private trainer note alone
+            mk('rev', 'Rev Newest', { reports: [{ id: 'r0', at: older, by: 'Coach Kim', note: 'An older progress note.', snapshot: {} }],
+                days: { [seed.d1]: { status: 'sent', rating: 'On Track', summary: 'This afternoon: careful intake, dates still to set.', strengths: ['Calm with the client'], areasToBuild: [], nextDayFocus: [], sentBy: 'Coach Kim', sentAt: newer, trainerNote: 'PRIVATE never in the report' } } }),
+            mk('act', 'Act Only', { activities: { [seed.act]: { comment: 'Activity note only.', by: 'Coach Lee', at: newer } } }),
+            mk('prv', 'Prv Only', { days: { [seed.d1]: { status: 'sent', auto: true, summary: 'The trainee\'s own auto-review.', trainerNote: 'PRIVATE only' } } })];
         state.adminBatchFilter = ''; cmRankings.reset(); state.adminTab = 'rankreport'; goto('admin'); render();
         for (let i = 0; i < 40 && !document.querySelector('#rkSheet .rk-row'); i++) await new Promise(r => setTimeout(r, 250));
         await new Promise(r => setTimeout(r, 1200)); render(); await new Promise(r => setTimeout(r, 300));
@@ -216,7 +223,7 @@ async function workerPart() {
         const thOver = [...document.querySelectorAll('#rkSheet thead th')].filter(t => t.scrollWidth > t.clientWidth + 1).map(t => t.textContent.trim());
         return { heads, fi, ci: heads.indexOf('CHALLENGES'), rows, xss: window.__rkXss, long: long.length,
             fit: { doc: document.documentElement.scrollWidth, win: innerWidth, sheet: sheet ? Math.ceil(sheet.getBoundingClientRect().right) : 0, tw: tb ? tb.scrollWidth : 0, tcw: tb ? tb.clientWidth : 0, thOver } };
-    }, { BATCH, tag, id });
+    }, { BATCH, tag, id, seed });
     if (SHOTS) { await noToast(); await page.evaluate(() => { const s = document.getElementById('rkSheet'); if (s) window.scrollTo(0, s.getBoundingClientRect().top + scrollY - 70); }); await page.screenshot({ path: path.join(SHOTS, 'sfb-rankings.png') }); }
     if (RK.fi < 0 || RK.fi !== RK.ci + 1) fail(`the report should have a TRAINER'S FEEDBACK column right after CHALLENGES: ${JSON.stringify(RK.heads)}`);
     const R = RK.rows;
@@ -225,6 +232,9 @@ async function workerPart() {
     if (!R.Esc || !R.Esc.text.includes('<script>window.__rkXss=1</script>') || R.Esc.els || RK.xss || !R.Esc.by.includes('Coach <i>Lee</i>')) fail(`the cell should show HTML as text: ${JSON.stringify(R.Esc)} xss=${RK.xss}`);
     if (!R.Rep || R.Rep.text !== 'Only a progress note here.' || !/Coach Kim/.test(R.Rep.by) || !/Send progress/.test(R.Rep.by)) fail(`with no summary, the cell should show the latest 📤 Send progress note: ${JSON.stringify(R.Rep)}`);
     if (!R.Non || R.Non.text !== 'No trainer feedback yet' || R.Non.italic !== 'italic' || !R.Non.nofb || R.Non.by) fail(`with none, the cell should say "No trainer feedback yet" in grey italics: ${JSON.stringify(R.Non)}`);
+    if (!R.Rev || !/^This afternoon: careful intake, dates still to set\. What you did well: Calm with the client\.$/.test(R.Rev.full || '') || /PRIVATE|older progress/.test(R.Rev.text + R.Rev.full + R.Rev.by) || !/Coach Kim/.test(R.Rev.by) || !/Day review/.test(R.Rev.by)) fail(`with no summary, the cell should show the newest feedback from anywhere (here a day review sent after a 📤 note), and never a private trainer note: ${JSON.stringify(R.Rev)}`);
+    if (!R.Act || R.Act.text !== 'Activity note only.' || !/Coach Lee/.test(R.Act.by)) fail(`a note on a graded activity, the only feedback, should show in the cell: ${JSON.stringify(R.Act)}`);
+    if (!R.Prv || R.Prv.text !== 'No trainer feedback yet' || /PRIVATE/.test(JSON.stringify(R.Prv))) fail(`a private trainer note should never show in the report: ${JSON.stringify(R.Prv)}`);
     if (!R.Lon || !R.Lon.text.endsWith('…') || R.Lon.text.length > 200 || !(R.Lon.full.length > RK.long)) fail(`a long feedback should be clipped in the cell (all of it kept for an edit): ${R.Lon && [R.Lon.text.length, R.Lon.text.slice(-20), R.Lon.full.length]}`);
     if (RK.fit.doc > RK.fit.win || RK.fit.sheet > RK.fit.win || RK.fit.tw > RK.fit.tcw + 1 || RK.fit.thOver.length) fail(`the report should still fit 1366 wide, every header in its column: ${JSON.stringify(RK.fit)}`);
     // ⬇ CSV, the snapshot (what a share link holds) and the PNG carry the column
