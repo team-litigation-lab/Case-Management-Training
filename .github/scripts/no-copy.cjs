@@ -2,6 +2,7 @@
 // js/lsh-no-copy.js and its wiring js/lsh-no-copy-wire.js. Checks, as a signed-in trainee:
 //   - the watermark is on the page and carries the trainee's name;
 //   - copying and right-clicking lesson text are prevented, and a printed page shows none of the course;
+//   - their own scorecard's 🖨 Print prints it (watermarked), and printing is blank again afterwards;
 //   - an answer field still takes typing and pasting, and copying inside it is allowed;
 //   - the course's own drag-and-drop cards (draggable="true") still start a drag;
 //   - a case document (case-doc.html) opened by the trainee carries the watermark too.
@@ -70,6 +71,29 @@ const uniq = () => Array.from({ length: 6 }, () => 'abcdefghijklmnopqrstuvwxyz'[
     const printed = await page.evaluate(() => getComputedStyle(document.getElementById('app')).display);
     await page.emulateMedia({ media: 'screen' });
     if (printed !== 'none') fail('a trainee printing the page gets the course on paper');
+
+    // 🖨 their own scorecard's Print button prints it (lshNoCopy.printOwn), watermark and all; printing anything else stays blank
+    await page.evaluate(async () => { goto('scorecard'); render(); await new Promise(r => setTimeout(r, 400)); });
+    await page.emulateMedia({ media: 'print' });
+    const own = await page.evaluate(() => {
+        const btn = [...document.querySelectorAll('.scx-page button')].find(b => /Print/.test(b.textContent));
+        const out = { btn: !!btn }, print0 = window.print;
+        window.print = () => { const app = document.getElementById('app'), m = document.getElementById('lsh-no-copy-mark');
+            out.app = getComputedStyle(app).display; out.mark = m ? getComputedStyle(m).display : 'none'; };
+        if (btn) btn.click();
+        window.print = print0;
+        window.dispatchEvent(new Event('afterprint'));
+        out.after = getComputedStyle(document.getElementById('app')).display;
+        return out;
+    });
+    await page.emulateMedia({ media: 'screen' });
+    if (!own.btn) fail("a trainee's My Scorecard has no 🖨 Print button");
+    else {
+        if (!own.app || own.app === 'none') fail("a trainee printing their own scorecard gets a blank page");
+        if (own.mark === 'none') fail("a trainee's printed scorecard has no watermark");
+        if (own.after !== 'none') fail('after printing their scorecard, printing the course is no longer blank for a trainee');
+    }
+    await page.evaluate(async () => { goto('dashboard'); render(); await new Promise(r => setTimeout(r, 150)); });
 
     // an answer field takes typing and pasting
     await page.evaluate(() => {
@@ -144,6 +168,6 @@ const uniq = () => Array.from({ length: 6 }, () => 'abcdefghijklmnopqrstuvwxyz'[
 
     await browser.close();
     if (failures.length) { console.log(`\n${failures.length} failure(s):`); failures.forEach((f, i) => console.log(`${i + 1}. ${f}`)); process.exit(1); }
-    console.log("A trainee's pages carry their name as a watermark, the course text can't be copied, right-clicked, selected, dragged or printed, answer fields still take typing and pasting, the course's drag-and-drop cards still drag, a case document is watermarked too — and an admin, or nobody signed in, is unrestricted.");
+    console.log("A trainee's pages carry their name as a watermark, the course text can't be copied, right-clicked, selected, dragged or printed (only their own scorecard prints), answer fields still take typing and pasting, the course's drag-and-drop cards still drag, a case document is watermarked too — and an admin, or nobody signed in, is unrestricted.");
     console.log('All good.');
 })().catch(e => { console.error(e); process.exit(1); });

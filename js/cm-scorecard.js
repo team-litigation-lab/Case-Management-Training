@@ -804,7 +804,7 @@ function renderMine(){
   const mineTop = loaded ? passHtml(r) + myScoresHtml(r) : "";
   const mineFb = loaded && window.cmBatchSheet && cmBatchSheet.feedbackHtml ? `<div class="scx-pad">${cmBatchSheet.feedbackHtml(r)}</div>` : "";
   const mineBatch = loaded && window.cmRankShare ? cmRankShare.traineeHtml() : "";
-  return `<div class="scx-page scx-wide">${sheetTop("My Scorecard", `${E(name)}${state.traineeBatch ? ` · Batch <b>${E(batchOf(state.traineeBatch))}</b>` : ""}`, `${window.cmRubric ? `<button onclick="state.scxRubric=true;render()">📐 Feedback Rubric</button>` : ""}<button onclick="window.print()">🖨 Print</button>`, loaded ? `<span>${E(MODEL.STATUS[r.m.status])}</span><span>${r.sc.done} / ${r.sc.total} days passed</span>` : "")}
+  return `<div class="scx-page scx-wide">${sheetTop("My Scorecard", `${E(name)}${state.traineeBatch ? ` · Batch <b>${E(batchOf(state.traineeBatch))}</b>` : ""}`, `${window.cmRubric ? `<button onclick="state.scxRubric=true;render()">📐 Feedback Rubric</button>` : ""}<button onclick="(window.lshNoCopy&&lshNoCopy.printOwn?lshNoCopy.printOwn():window.print())">🖨 Print</button>`, loaded ? `<span>${E(MODEL.STATUS[r.m.status])}</span><span>${r.sc.done} / ${r.sc.total} days passed</span>` : "")}
     <div class="card gs-card scx-card">
     ${mineTop}${loaded ? `<div class="bs-pts">${cardHtml(r, true)}</div>${mineFb}` : `<p class="bs-none scx-pad">Collecting your grades…</p>`}${mineBatch}</div></div>`;
 }
