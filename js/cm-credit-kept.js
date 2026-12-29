@@ -48,7 +48,13 @@ const nsBest = k => [k, k && k.last].filter(x => x && x.total).sort((a, b) => ra
 /* ---------- 🔎 case exercises: the answer key the work was done against ---------- */
 const KEY_HISTORY = {
   // the records screening for the amendment requests (CM_CF_EXHIBITS.amendments[block].screen): before RS97 and RS98 were added
-  screen: {"d2m4-a1": [{until: "2026-11-18T22:26:58Z", docs: ["RS14", "RS16", "RS18", "RS21", "RS22", "RS23", "RS24", "RS25", "RS26", "RS31", "RS43"]}]}
+  // (the first entry whose `until` is after the hand-in is its key); then before the set was cut to five records and bills
+  // and the wage letter. The set was worked on d2m4-a1 and moved to d3m1-a1.
+  screen: {
+    "d2m4-a1": [{until: "2026-11-18T22:26:58Z", docs: ["RS14", "RS16", "RS18", "RS21", "RS22", "RS23", "RS24", "RS25", "RS26", "RS31", "RS43"]},
+      {until: "2026-12-29T21:00:00Z", docs: ["RS14", "RS16", "RS18", "RS21", "RS22", "RS98", "RS97", "RS23", "RS24", "RS25", "RS26", "RS31", "RS43"]}],
+    "d3m1-a1": [{until: "2026-12-29T21:00:00Z", docs: ["RS14", "RS16", "RS18", "RS21", "RS22", "RS98", "RS97", "RS23", "RS24", "RS25", "RS26", "RS31", "RS43"]}]
+  }
 };
 const EX = () => window.CM_CF_EXHIBITS || {};
 const kept = r => r && r.kept && typeof r.kept.of === "number" && r.kept.of > 0 ? {right: r.kept.right, of: r.kept.of, at: r.kept.at, kept: true} : null;

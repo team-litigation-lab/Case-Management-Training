@@ -50,11 +50,11 @@ const GUIDES = {
   // Day 2: fewer
   "d3m1-a1": [
     {at: "The Specials audit",
-      text: "💡 Case Manager's guide: line up each billed charge against a visit note, and each claimed shift against an off-work note and the employer's record. A charge no note supports comes off; a shift with no note isn't yours to drop: keep it and flag it to Atty. Thorne.",
+      text: "💡 Case Manager's guide: match each line of the therapy ledger to a visit note; use the audited figures given for the other bills. A charge no note supports comes off. A missed shift with no off-work note stays: flag it to Atty. Thorne.",
       withholds: "The duplicate line, the audited medical total, the wage figure, which shifts lack a note and the Total Specials"},
     {at: "Answering the gap",
-      text: "💡 Case Manager's guide: work from the call and interview notes already filed, not your memory of them. Give each reason its own dated document; where none exists, say so rather than stretching another one to fit.",
-      withholds: "The reasons, which documents back them, the interruptions' dates and which reason stays “account only”"},
+      text: "💡 Case Manager's guide: two of your five records answer it: one explains the wait before the first visit, the other the break in the middle of care. Use their exact dates and words, and add nothing they don't say.",
+      withholds: "The reasons, which two records they are, the interruptions' dates and lengths"},
     {at: "Docketing the acceptance deadline",
       text: "💡 Case Manager's guide: the clock starts on an event the demand's own terms name. Find that event's proof in the file before you count. It isn't a document you sent.",
       withholds: "The triggering acknowledgement, its date and the deadline it produces"}
