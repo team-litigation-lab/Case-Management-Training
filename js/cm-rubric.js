@@ -157,7 +157,7 @@ function pageHtml(opts){
   const back = opts.back ? `<button type="button" onclick="${opts.back}">← Back to My Scorecard</button>` : "";
   return `<div class="scx-page scx-wide rbp-page"><div class="ft-banner scx-banner"><div><p class="ft-banner-k">Legal Support Help · Case Management Training</p><h2>📐 Feedback Rubric</h2>
       <p class="ft-banner-sub">One rubric for every graded piece of work: four dimensions, four tiers, the safety gate${trainer() ? " · the trainer's feedback composer scores with it" : ""}</p></div>
-      <div class="ft-banner-ctl"><span class="gs-menu">${back}<button type="button" onclick="window.print()">🖨 Print</button></span></div></div>
+      <div class="ft-banner-ctl"><span class="gs-menu">${back}<button type="button" class="rbp-print" onclick="window.print()">🖨 Print</button></span></div></div>
     <div class="card rbp-card">
       <section class="rbp-sec"><h3>📏 The four dimensions and their tiers</h3><p class="rbp-note">Points out of 100: each tier's band in each dimension, and what work at that tier looks like.</p>${grid}</section>
       <section class="rbp-sec"><h3>⛔ The safety gate: critical items</h3><p class="rbp-note">100% is required: one breach is <b>Needs Improvement · safety gate</b> whatever the score.</p>${crit}</section>
@@ -175,6 +175,8 @@ window.cmRubric = {TIERS, DIMS, CRIT, tierOf, band, total, counts, composerHtml,
 const css = document.createElement("style"); css.id = "cm-rubric";
 css.textContent = `
 .rbp-card{padding:6px 18px 18px;background:#fff;border:1px solid #DDE1EC;border-radius:12px;}
+/* 🛡 the rubric is course material: a signed-in trainee (lsh-no-copy.js on) has no 🖨 Print; a trainer keeps it */
+html.lsh-no-copy .rbp-print{display:none;}
 .rbp-sec{padding:14px 0 6px;border-top:1px solid #E1E3E1;} .rbp-sec:first-child{border-top:0;}
 .rbp-sec h3{margin:0 0 4px;font:800 21px 'Poppins','Inter',Arial,sans-serif;color:#1E2340;}
 .rbp-note{margin:0 0 10px;font:600 15px 'Inter',Arial,sans-serif;color:#2E3450;}
