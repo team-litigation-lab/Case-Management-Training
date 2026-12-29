@@ -31,7 +31,7 @@ const { fail, check, done } = reporter();
     check(res.status === 200 && got && got.snapshot && got.snapshot.rows.length === 2, `the link should read with no sign-in: ${res.status} ${JSON.stringify(got).slice(0, 200)}`);
     check(/no-store/.test(res.headers.get('Cache-Control') || ''), `served no-store: ${res.headers.get('Cache-Control')}`);
     check(/noindex/.test(res.headers.get('X-Robots-Tag') || ''), `served noindex: ${res.headers.get('X-Robots-Tag')}`);
-    const ROW = ['rank', 'name', 'overall', 'result', 'strength', 'challenges', 'attrs', 'redflag', 'endorsement', 'tier', 'progress', 'passed'];
+    const ROW = ['rank', 'name', 'overall', 'result', 'strength', 'challenges', 'feedback', 'feedbackBy', 'attrs', 'redflag', 'endorsement', 'tier', 'progress', 'passed'];
     const s = got && got.snapshot;
     if (s) {
         check(JSON.stringify(Object.keys(s)) === JSON.stringify(['title', 'batch', 'date', 'rows']), `the snapshot: only title, batch, date, rows: ${Object.keys(s)}`);

@@ -5,9 +5,10 @@
    share:<token>  {v, createdAt, updatedAt, by, expiresAt (null: no expiry), revoked, batch, snapshot}
      token: 128 random bits as 32 hex characters, made here (never by the page), so a link can't be guessed.
      snapshot: a frozen copy of exactly what the table shows, and nothing else: its title, batch and date and, per row,
-     the rank, name, Overall, result, the four text cells (the trainer's edits included), the three attribute ratings and
-     the progress. clean() keeps only those fields, as strings of a bounded length, whatever the page sent: no trainee
-     id, record or score that the table doesn't print can be stored or served.
+     the rank, name, Overall, result, the four text cells (the trainer's edits included), the 💬 Trainer's Feedback cell
+     (its words and its "— <trainer>, <date>"), the three attribute ratings and the progress. clean() keeps only those
+     fields, as strings of a bounded length, whatever the page sent: no trainee id, record or score that the table doesn't
+     print can be stored or served.
 
    POST /api/share/get {token}        no sign-in: the one link's snapshot, or 404 for an unknown, expired or revoked link.
                                       Answered no-store and noindex. One token per request; share: is never listed
@@ -35,7 +36,7 @@ function clean(s) {
     r = r && typeof r === "object" ? r : {};
     return {
       rank: str(r.rank, 8), name: str(r.name, 120), overall: str(r.overall, 12), result: str(r.result, 60),
-      strength: str(r.strength, 2000), challenges: str(r.challenges, 2000),
+      strength: str(r.strength, 2000), challenges: str(r.challenges, 2000), feedback: str(r.feedback, 1000), feedbackBy: str(r.feedbackBy, 160),
       attrs: (Array.isArray(r.attrs) ? r.attrs : []).slice(0, 3).map((a) => ({ label: str(a && a.label, 80), stars: str(a && a.stars, 40) })),
       redflag: str(r.redflag, 1000), endorsement: str(r.endorsement, 1000), tier: str(r.tier, 16),
       progress: str(r.progress, 40), passed: str(r.passed, 40)

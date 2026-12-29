@@ -44,7 +44,7 @@ const KV_PREFIX = "cm:";
      trainee:<id>   approval, rejection, archive, unlocks, assignments, and who they are (name and batch)
      feedback:<id>  a trainer's review of a day (and its read mark stays the trainee's), a trainer's note on an auto-review,
                     the trainer's 40% per Case Flow module (caseFlow)
-                    a trainer's note on each graded activity (activities)
+                    a trainer's note on each graded activity (activities), the trainer's summary feedback (summary)
      focus:<id>     the focus items themselves (seen and done stay the trainee's)
      actsub:<id>    a trainer's feedback on an activity, for the submission it was written for: a new submission
                     retires it to prevFeedback, as the trainee's own save does */
@@ -67,6 +67,7 @@ const OWNED = {
       // graded activities (js/cm-trainer-notes.js)
       const own = Object.assign({ days, caseFlow: (rec && rec.caseFlow && typeof rec.caseFlow === "object") ? rec.caseFlow : {} }, typeof (rec && rec.caseFlowAt) === "string" ? { caseFlowAt: rec.caseFlowAt } : {}, Array.isArray(rec && rec.reports) ? { reports: rec.reports } : {});
       if (rec && rec.activities && typeof rec.activities === "object" && !Array.isArray(rec.activities)) own.activities = rec.activities;
+      if (rec && rec.summary && typeof rec.summary === "object" && !Array.isArray(rec.summary)) own.summary = rec.summary;   // 💬 the trainer's summary feedback (js/cm-summary-feedback.js)
       return own;
     },
     overlay: (rec, own) => {
@@ -80,6 +81,7 @@ const OWNED = {
       if (typeof own.caseFlowAt === "string") rec.caseFlowAt = own.caseFlowAt; else delete rec.caseFlowAt;
       if (Array.isArray(own.reports)) rec.reports = own.reports;
       if (own.activities && typeof own.activities === "object") rec.activities = own.activities;
+      if (own.summary && typeof own.summary === "object") rec.summary = own.summary;
     }
   },
   focus: {
