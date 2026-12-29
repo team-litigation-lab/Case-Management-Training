@@ -2070,6 +2070,8 @@ function amReq(blockId, docId){ const r = amRec(blockId); return (r.req[docId] =
 /* A corrected copy opens only once the trainer unlocks it for this trainee; every other document is as it was. */
 function docAvail(d){
   if(!d || !d.unlock || isTrainer()) return true;
+  // (the self-paced staff edition, js/lsh-staff.js: nobody unlocks it, so it opens with the provider's answer)
+  if(window.lshStaff && window.lshStaff.on()) return Object.values(REC.amend || {}).some(r => r && r.req && r.req[d.amends] && r.req[d.amends].sent);
   const open = (typeof state !== "undefined" && Array.isArray(state.adminUnlockedCopies)) ? state.adminUnlockedCopies : [];
   return open.includes(d.id);
 }

@@ -202,10 +202,40 @@ function secretOf(env) { return env.SESSION_SECRET || adminPass(env); }
    🚪 Log out and a revoked access end it at once, as before. */
 const SESSION_IDLE_HOURS = 8;
 const TRAINEE_SESSION_HOURS = 30 * 24;
+/* ---------- 🧑‍💼 the staff edition: the same course, self-paced, for LSH staff ----------
+   Staff open it from the course's Staff card on the LSH Training Portal, whose ticket names STAFF_TOPIC. Their records are kept
+   apart from the trainees' under STAFF_PREFIX, and so are the admin's lists when an admin opens that card: the whole request runs
+   on a storage that reads and writes there. A staff session's token is signed with its own key and its signature starts "staff-",
+   so a trainee's token never opens a staff record nor the other way round. The page takes out what a trainer runs
+   (js/lsh-staff.js). A request that is neither goes through exactly as before. */
+const STAFF_PREFIX = "cmstaff:", STAFF_TOPIC = "STAFF CM TRAINING", STAFF_SIG = "staff-";
+const SHARED_KEYS = ["settings:tools", "settings:cms", "settings:certificate", "settings:feedback-style"];   // the course's own links and certificate: one set for both
+function staffStore(kv) {
+  if (!kv) return kv;
+  const own = KV_PREFIX, at = (k) => (SHARED_KEYS.includes(String(k).slice(own.length)) ? String(k) : String(k).startsWith(own) ? STAFF_PREFIX + String(k).slice(own.length) : STAFF_PREFIX + "other:" + k);
+  // no trainer opens days or videos here: they read as open
+  const OPEN = JSON.stringify({ all: Array.from({ length: 31 }, (_, i) => i), batches: {} }), open = [own + "settings:openvideos", own + "settings:opendays"];
+  return { get: async (k, o) => (open.includes(k) ? OPEN : kv.get(at(k), o)), put: (k, v, o) => kv.put(at(k), v, o), delete: (k) => kv.delete(at(k)),
+    list: async (o = {}) => { const l = await kv.list(Object.assign({}, o, { prefix: at(o.prefix || own) }));
+      return Object.assign({}, l, { keys: l.keys.map((x) => Object.assign({}, x, { name: own + x.name.slice(STAFF_PREFIX.length) })) }); } };
+}
+async function editionEnv(request, env) {
+  const asStaff = () => Object.assign({}, env, { LSH_STAFF: true, LSH_KV: staffStore(env.LSH_KV) });
+  const parts = (request.headers.get("Authorization") || "").replace(/^Bearer /, "").split(".");
+  if (parts.length === 4) return parts[3].startsWith(STAFF_SIG) ? asStaff() : env;
+  if (request.method === "POST" && new URL(request.url).pathname === "/api/auth/portal") {
+    // only which edition the ticket asks for: readPortalTicket checks its signature
+    try { const { ticket } = await request.clone().json();
+      const t = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(String(ticket).split(".")[0].replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0))));
+      if (t && t.p === STAFF_TOPIC) return asStaff(); } catch (e) {}
+  }
+  return env;
+}
+async function signToken(env, body) { return env.LSH_STAFF ? STAFF_SIG + await hmac("staff:" + secretOf(env), body) : hmac(secretOf(env), body); }
 async function makeToken(env, role, subject, hours) {
   const exp = Date.now() + hours * 3600 * 1000;
   const body = `${role}.${encodeURIComponent(subject)}.${exp}`;
-  return `${body}.${await hmac(secretOf(env), body)}`;
+  return `${body}.${await signToken(env, body)}`;
 }
 async function readToken(env, request) {
   const h = request.headers.get("Authorization") || "";
@@ -214,7 +244,7 @@ async function readToken(env, request) {
   if (parts.length !== 4) return null;
   const [role, subj, exp, sig] = parts;
   if (Date.now() > Number(exp)) return null;
-  const good = await hmac(secretOf(env), `${role}.${subj}.${exp}`);
+  const good = await signToken(env, `${role}.${subj}.${exp}`);
   if (!safeEqual(good, sig)) return null;
   return { role, id: decodeURIComponent(subj) };
 }
@@ -293,7 +323,7 @@ export class TicketLedger {
 const PORTAL_TOPIC = "CM TRAINING";
 function ticketAudienceOk(env, t) {
   if (!t || t.p == null) return String((env && env.SSO_REQUIRE_AUDIENCE) || "").trim() !== "1";
-  return String(t.p) === PORTAL_TOPIC;
+  return String(t.p) === (env && env.LSH_STAFF ? STAFF_TOPIC : PORTAL_TOPIC);
 }
 async function readPortalTicket(env, ticket, why = {}) {
   if (!portalSecret(env)) { why.r = "format"; return null; }
@@ -326,7 +356,7 @@ async function readTraineeTokenGrace(env, request) {
   if (parts.length !== 4 || parts[0] !== "t") return null;
   const [role, subj, exp, sig] = parts;
   if (Date.now() > Number(exp) + TOKEN_GRACE_MS) return null;
-  if (!safeEqual(await hmac(secretOf(env), `${role}.${subj}.${exp}`), sig)) return null;
+  if (!safeEqual(await signToken(env, `${role}.${subj}.${exp}`), sig)) return null;
   return { role, id: decodeURIComponent(subj) };
 }
 
@@ -582,7 +612,9 @@ async function traineeWrite(env, tok, key, value) {
     if (!existing) { merged.approved = false; merged.registeredAt = new Date().toISOString(); }
     // ✍️ a Knowledge Check attempt is scored here, from its own picks (worker-kc-key.js; a trainer's published extra questions)
     const extras = await kcExtras(kv, [existing && existing.dayProgress, merged.dayProgress]);
-    if (existing) keepKcAttempts(existing, merged, extras);
+    // 🧑‍💼 staff may take a Knowledge Check again: every day reads as reopened by a trainer, so the best score stands
+    const kcOpen = env.LSH_STAFF && existing ? Object.assign({}, existing, { kcReset: Object.fromEntries(Object.entries(existing.dayProgress || {}).map(([d, p]) => [d, { n: kcAttempts(p) }])) }) : existing;
+    if (existing) keepKcAttempts(kcOpen, merged, extras);
     const kcRejected = dateFirstAttempts(existing, merged, new Date(), extras);   // (a day's first attempt: dated and scored by the Worker; [days] it couldn't score)
     const fold = await afterMerge(kv, id, existing, merged, incoming);   // 👥 a device that hasn't restored a merge yet can't drop what it folded in
     // 🏅 caseFlow.days[n].kc / passed from the record's own dayProgress, never the device's; each module's {a, t, c} worked
@@ -874,15 +906,15 @@ async function listAll(env, prefix) {
    The same code is in every LSH course, and every new course keeps it: the contract is COURSE-PROGRAMS.md in the Training-Portal repo. */
 const BLOCK_KEY = "access:blocked";
 const BLOCK_MSG = "Your access to this program has been revoked. Contact your trainer if you believe this is a mistake.";
-let BLOCKED = { at: 0, ids: {} };
+const BLOCKED_IN = { course: { at: 0, ids: {} }, staff: { at: 0, ids: {} } };
 async function blockedIds(env, fresh) {
-  const kv = kvOf(env);
+  const kv = kvOf(env), of = env.LSH_STAFF ? "staff" : "course";
   if (!kv) return {};
-  if (fresh || Date.now() - BLOCKED.at > 60000) {
+  if (fresh || Date.now() - BLOCKED_IN[of].at > 60000) {
     let v = null; try { v = JSON.parse((await kv.get(BLOCK_KEY)) || "null"); } catch (e) { v = null; }
-    BLOCKED = { at: Date.now(), ids: (v && v.ids && typeof v.ids === "object") ? v.ids : {} };
+    BLOCKED_IN[of] = { at: Date.now(), ids: (v && v.ids && typeof v.ids === "object") ? v.ids : {} };
   }
-  return BLOCKED.ids;
+  return BLOCKED_IN[of].ids;
 }
 // the trainee id a key belongs to (trainee:<id>, progress:<id>, checkin:<day>:<id>…): its last part; but where more follows
 // the id (actup:<id>:<file>, an activity upload; orphan:<id>:<ms>, a device's unsaved work; backup:<id>:<ts>[:redirects|:fresh],
@@ -997,7 +1029,7 @@ function unb64url(str) {
    GDRIVE_SA_KEY, however it was pasted into Cloudflare: the PEM itself (with real line breaks or "\n"), the private_key
    value copied from the JSON file with its quotes, the "private_key": "…" line, or the whole JSON key file (whose
    client_email then signs in). Returns {der, email} or {why}: why it isn't a key, said plainly. */
-const driveConfigured = (env) => !!(env && env.GDRIVE_SA_EMAIL && env.GDRIVE_SA_KEY);
+const driveConfigured = (env) => !!(env && !env.LSH_STAFF && env.GDRIVE_SA_EMAIL && env.GDRIVE_SA_KEY);
 /* For /version: whether trainees can link their Drive, and if not which half is missing. Names only, never a value. */
 const driveConfigNote = (env) => driveConfigured(env)
   ? `ON (GDRIVE_SA_EMAIL and GDRIVE_SA_KEY are set${env.GDRIVE_SA_SUBJECT ? "; GDRIVE_SA_SUBJECT is set" : "; GDRIVE_SA_SUBJECT not set: folders only on a personal My Drive, no copies"}${trainerEmails(env).length ? `; GDRIVE_TRAINER_EMAILS: ${trainerEmails(env).length} trainer address(es) added to each folder` : "; GDRIVE_TRAINER_EMAILS not set: trainers can't open a trainee's folder"})`
@@ -2075,7 +2107,8 @@ async function aiCheckLatest(env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env0) {
+    const env = await editionEnv(request, env0);
     const kv = kvOf(env);
     try {
       const url = new URL(request.url);
@@ -2503,6 +2536,7 @@ export default {
       }
 
       if (path === "/api/checkin") {
+        if (env.LSH_STAFF) return json({ ok: false, error: "No attendance on the staff edition" });
         const b = await bodyOf(request);
         const id = tok.role === "t" ? tok.id : (!secure && typeof b.id === "string" ? b.id.slice(0, 100) : "");
         if (!id) return json({ ok: false, error: "Trainees only" }, 403);

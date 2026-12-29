@@ -612,3 +612,7 @@ with every glyph transparent — and scores each text run against the pixels
 actually behind its own lettering.
 
 **Roadmaps and plain English (Case Flow slides).** A complex lesson opens with **🗺 The Roadmap**, before The Theory: its steps, in order, before any of them is taught or tested (`roadmap` in `build/case-flow/slides/dN.json`, 3–6 steps, checked by the slides assembler; its spoken script is the `map` slide in `build/case-flow/scripts/dN.json`). Eleven lessons carry one, from Opening the File to From Release to $0.00. Every legal term and abbreviation in `CF.plain` (`js/cm-case-flow-data.js`) is explained in plain English, in a **📖 In plain English** box, on the first block that uses it in the order the course teaches: on a lesson's Rules slide, or on an activity's Your Task slide, so no task asks for a term before it has been explained.
+
+## 🧑‍💼 Staff edition (self-paced)
+
+LSH staff take this same course from its Staff card on the LSH Training Portal: same site, nothing a trainer runs. The Portal's ticket names the topic `STAFF CM TRAINING`; `worker.js` (`editionEnv`) then keeps their records under `cmstaff:`, apart from the trainees', and `js/lsh-staff.js` opens every video, hides rankings, Batch Sheet, Presenter view and trainer feedback, and says staff / admin instead of trainee / trainer. Nothing changes for trainees and trainers. Checked by `.github/scripts/staff-records.mjs` and `staff-walk.cjs`.

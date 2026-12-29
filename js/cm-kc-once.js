@@ -21,7 +21,7 @@ const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;
 const ONCE = "One attempt only — your score is recorded.";
 const say = m => { if(typeof toast === "function") toast(m); };
 const dayOf = id => (typeof DAYS !== "undefined" ? DAYS : []).find(d => d.id === Number(id)) || null;
-const trainer = () => !!state.isAdmin && !state.adminPreview;
+const trainer = () => (!!state.isAdmin && !state.adminPreview) || !!(window.lshStaff && window.lshStaff.on());   // (and the staff edition, js/lsh-staff.js: retakes, the best score stands)
 const progOf = id => ((state.progress || {})[id]) || null;
 // how many attempts the record holds: its history, or a score kept from before history was recorded
 const attemptsIn = p => !p ? 0 : Array.isArray(p.history) && p.history.length ? p.history.length : typeof p.score === "number" ? 1 : 0;
