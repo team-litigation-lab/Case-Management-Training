@@ -265,7 +265,7 @@ const dayOfItem = x => x.day != null ? +x.day : (m => m ? +m[1] : null)(/^Day (\
 function dayItems(c, d){
   const n = d.cf.n, of = id => srcItems(c, id).filter(x => dayOfItem(x) === n);
   const bd = of("bd").filter(x => !x.unconfirmed);
-  if(!bd.length && kcPassed(c, d)) bd.push({name: `Day ${n}: ${n === 1 ? "the firm's folders" : "Backup File Maintenance"}`, day: n, pct: 0, missing: true, note: "Not done: the Backup Drive is required every day"});
+  if(!(window.lshStaff && window.lshStaff.on()) && !bd.length && kcPassed(c, d)) bd.push({name: `Day ${n}: ${n === 1 ? "the firm's folders" : "Backup File Maintenance"}`, day: n, pct: 0, missing: true, note: "Not done: the Backup Drive is required every day"});
   const latest = {}; ((c.data || {})["work-log"] || []).forEach(w => { if(!w || w.kind !== "roleplay" || !fin(w.score) || Number(w.dayId) !== Number(d.id)) return;
     const k = w.label || w.toolId || "Call"; if(!latest[k] || String(w.at || "") > String(latest[k].at || "")) latest[k] = w; });
   const call = Object.values(latest).map(w => ({name: String(w.label || "Call").replace(/^Roleplay — /, ""), day: n, pct: num(w.score), at: w.at || "", tier: w.tier || "", subs: w.subs || null,
@@ -374,7 +374,7 @@ const MODEL = (function(){
     const bdItems = backupItems(c);
     bdItems.forEach(x => add("pc", "📂 Backup Drive", x.day, x.name.replace(/^Day \d+: /, ""), x.pct, x.note));
     cfDays().forEach(d => { const n = d.cf.n;
-      if(kcPassed(c, d) && !bdItems.some(x => x.day === n)) add("pc", "📂 Backup Drive", n, n === 1 ? "The firm's folders" : "Backup File Maintenance", 0, "Not done: the Backup Drive is required every day"); });
+      if(!(window.lshStaff && window.lshStaff.on()) && kcPassed(c, d) && !bdItems.some(x => x.day === n)) add("pc", "📂 Backup Drive", n, n === 1 ? "The firm's folders" : "Backup File Maintenance", 0, "Not done: the Backup Drive is required every day"); });
     Object.entries(data["doc-filing"] || {}).forEach(([id, r]) => { if(!r || !(r.attempts > 0)) return; const doc = DOCS.find(x => x.id === id) || {};
       add("pc", "🗂 CMS filing", doc.day, doc.title || r.name || id, r.filed ? 100 / r.attempts : 0, r.filed ? (r.attempts === 1 ? "Filed first time right" : `Filed in ${r.attempts} attempts`) : "Not filed yet"); });
     // (🎲 random tasks are not in the model: their log and the Recent progress rows stay, unscored here)

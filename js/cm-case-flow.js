@@ -379,6 +379,7 @@ function composite(m){
   const auto = [m.quiz && m.quiz.pct, m.ai && m.ai.score].filter(v => typeof v === "number");
   const a = auto.length ? Math.round(auto.reduce((x, y) => x + y, 0) / auto.length) : null;
   const t = m.trainer && typeof m.trainer.score === "number" ? m.trainer.score : null;
+  if(window.lshStaff && window.lshStaff.on()) return {a, t, c: t == null ? a : Math.round(a == null ? t : a * 0.6 + t * 0.4)};   // (the staff edition: nobody adds a trainer's 40%)
   return {a, t, c: (a != null && t != null) ? Math.round(a * 0.6 + t * 0.4) : null};
 }
 function scoreHtml(modId){
@@ -390,9 +391,9 @@ function scoreHtml(modId){
       ${(m.ai.gaps || []).length ? `<ul class="cf-ai-gaps">${(m.ai.gaps || []).map(g => `<li>${typeof feedbackItemHtml === "function" ? feedbackItemHtml(g) : E(g)}</li>`).join("")}</ul>` : ""}
       ${(m.ai.better || []).length ? `<p class="cf-ai-coach">💡 What you could have done better</p><ul class="cf-ai-gaps">${m.ai.better.map(x => `<li>${E(x)}</li>`).join("")}</ul>` : ""}</div>` : "";
   return `<div class="cf-scores">
-      ${pill("Automated (60%)", s.a, m.quiz ? `Quiz ${m.quiz.correct}/${m.quiz.total}${m.ai ? " · written answers" : ""}` : (m.ai ? "Written answers" : "Pass the day's Knowledge Check and submit below"))}
+      ${window.lshStaff && window.lshStaff.on() ? pill("Your score", s.a, m.quiz ? `Quiz ${m.quiz.correct}/${m.quiz.total}${m.ai ? " · written answers" : ""}` : (m.ai ? "Written answers" : "Pass the day's Knowledge Check and submit below")) : `${pill("Automated (60%)", s.a, m.quiz ? `Quiz ${m.quiz.correct}/${m.quiz.total}${m.ai ? " · written answers" : ""}` : (m.ai ? "Written answers" : "Pass the day's Knowledge Check and submit below"))}
       ${pill("Trainer (40%)", s.t, s.t == null ? "Pending your trainer's review" : (m.trainer.comment || ""))}
-      ${pill("Composite", s.c, s.c == null ? "Shown once both channels are in" : "Automated × 0.60 + Trainer × 0.40")}
+      ${pill("Composite", s.c, s.c == null ? "Shown once both channels are in" : "Automated × 0.60 + Trainer × 0.40")}`}
     </div>${ai}`;
 }
 
@@ -2750,6 +2751,10 @@ function buildSteps(d){
 function buildMins(d){ try{ return daySchedule(d).build || 150; }catch(e){ return 150; } }
 function companionBuild(d, page){
   page = page || 1;
+  if(window.lshStaff && window.lshStaff.on() && !state.assignedCase && window.CM_COMPANION_CASES){ // (the staff edition: nobody assigns one, so each person's is given here, the same one every time)
+    const ids = Object.keys(window.CM_COMPANION_CASES), id = ids[[...String(state.traineeId || "")].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % ids.length];
+    state.assignedCase = {id, title: window.CM_COMPANION_CASES[id].title};
+  }
   const mins = buildMins(d), me = !trainerOnly() && state.assignedCase, cc = me && (window.CM_COMPANION_CASES || {})[state.assignedCase.id];
   let t = 0;
   const all = buildSteps(d).map(([m, h, what, why], i) => { const from = t; t += m;
@@ -4249,7 +4254,7 @@ function objectivesOf(text){
     const c = t[i];
     if(c === "(" || c === "[") depth++;
     else if((c === ")" || c === "]") && depth) depth--;
-    if(!depth && (c === ";" || (c === "," && /\s/.test(t[i + 1] || "")) || (c === "." && /\s/.test(t[i + 1] || "")))){ out.push(cur); cur = ""; continue; }
+    if(!depth && (c === ";" || (c === "," && /\s/.test(t[i + 1] || "")) || (c === "." && /\s/.test(t[i + 1] || "") && !/\b(?:Atty|Mr|Mrs|Ms|Dr|No|St|vs)$/.test(cur)))){ out.push(cur); cur = ""; continue; }
     cur += c;
   }
   out.push(cur);
