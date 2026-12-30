@@ -135,14 +135,14 @@
     "image": "checklist-qa",
     "hook": "The firm can't act against its own client: **clear every name first**.",
     "points": [
-      "Search **every party's full legal name** and carrier, both ways round",
+      "Search **every party's full legal name** and carrier, both ways",
       "Results: clear, not a match, hit, unsure; **unsure counts as a hit**",
-      "Hit: **open nothing**, escalate to Atty. Thorne; all clear opens the matter",
+      "Hit: **open nothing**, tell Atty. Thorne; clear: open the matter",
       "Then log **every name and result** as the file's first Case Note"
     ],
     "ruleEx": {
-      "rule": "A carrier is clear when it shows **only as the insurer** on other files: the firm faces carriers every day",
-      "exception": "It is a hit only if a file has **the firm acting for that carrier**",
+      "rule": "A carrier is clear if it's **only the insurer** on a file",
+      "exception": "A hit only if **the firm acts for that carrier**",
       "onFile": "Keystone Mutual and Harbor Point: only insurers on other files, so clear; Cardinal State Mutual: no files",
       "confirm": "A carrier hit goes to Atty. Thorne"
     },

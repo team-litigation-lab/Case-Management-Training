@@ -42,6 +42,13 @@ function scan(){ document.querySelectorAll(".cfx.cfx-deck").forEach(fix); }
 let queued = false;
 new MutationObserver(() => { if(queued) return; queued = true; Promise.resolve().then(() => { queued = false; scan(); }); })
   .observe(document.documentElement, {childList: true, subtree: true});
+// The slide is fitted to its screen as it is drawn (js/cm-updates.js fitSlideZoom), before the observer above runs: the
+// UPL bar and the plain-English bar still on it then made a slide that fits open scaled down. So they go first.
+const __fitPop = window.fitSlideZoom;
+if(typeof __fitPop === "function") window.fitSlideZoom = function(wrap){
+  if(wrap) try{ wrap.querySelectorAll(".cfx.cfx-deck").forEach(fix); }catch(e){}
+  return __fitPop.apply(this, arguments);
+};
 
 /* the pop-up */
 function open(plain){
