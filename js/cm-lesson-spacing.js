@@ -56,7 +56,20 @@ ${R} .cfx-lab-q{margin-top:16px !important;padding-top:14px;border-top:1.5px das
 ${R} .cfx-lab-q > span{display:block;text-align:center;}
 ${R} .cfx-lab-q .o{display:flex !important;flex-wrap:wrap;justify-content:center !important;gap:10px 12px !important;margin-top:10px !important;}
 ${R} .cfx-lab-q .r{text-align:center;}
-@media (max-height:900px){ ${R} .cfx-lab-gate{padding:8px 16px !important;} ${R} .cfx-lab-q{margin-top:8px !important;padding-top:8px;} ${R} .cfx-lab-q .o{gap:6px 10px !important;margin-top:6px !important;} }
+/* the question stands out from its answers: white on a navy band, over its answers as dark-edged white buttons on grey */
+${R} .cfx-lab-gate:not(.passed){background:#FFFFFF !important;border-color:#1E2340 !important;}
+${R} .cfx-lab-q{padding:0 0 8px !important;border:1.5px solid #C3CADB !important;border-radius:12px;background:#E9EDF5;overflow:hidden;}
+${R} .cfx-lab-q > span{background:#1E2340 !important;color:#FFFFFF !important;padding:5px 14px !important;}
+${R} .cfx-lab-q .o{padding:0 10px;}
+${R} .cfx-lab-q .o button{background:#FFFFFF !important;color:#12172B !important;border-color:#4A5472 !important;}
+${R} .cfx-lab-q .o button:not(:disabled):is(:hover, :focus-visible){background:#FFF1E1 !important;border-color:#DB8437 !important;outline:none;box-shadow:0 0 0 2px #DB8437;}
+${R} .cfx-lab-q.done .o button:not(.ok){color:#4A5472 !important;border-color:#A9B2C8 !important;}
+${R} .cfx-lab-q .o button.ok{background:#1F6B42 !important;color:#FFFFFF !important;border-color:#1F6B42 !important;opacity:1 !important;}
+${R} .cfx-lab-q .o button.no{background:#FBE9E4 !important;color:#7A2418 !important;border-color:#A63A2A !important;}
+${R} .cfx-lab-q .r{color:#12172B !important;padding:0 14px;}
+/* an answer's explanation makes the list longer than the sheet, which hides what runs over: it scrolls then, or the last question is cut off */
+${R}:has(.cfx-lab-q .r:not([hidden])){overflow-y:auto !important;}
+@media (max-height:900px){ ${R} .cfx-lab-gate{padding:8px 16px !important;} ${R} .cfx-lab-q{margin-top:8px !important;} ${R} .cfx-lab-q .o{gap:6px 10px !important;margin-top:6px !important;} }
 `;
 const add = () => { if(document.getElementById("cm-lesson-spacing")) return;
   const st = document.createElement("style"); st.id = "cm-lesson-spacing"; st.textContent = css; document.head.appendChild(st); };
