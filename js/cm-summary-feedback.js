@@ -18,7 +18,7 @@
          card's boxes as they stand), so it is written once.
        – ⬇ Download: a "💬 Trainer feedback" table lists every item (🏅 Scores stays the table on the page).
        – 🏆 Rankings & Progress Report (js/cm-rankings.js): its 💬 Trainer's Feedback column is this summary, condensed (else
-         the latest 📤 Send progress note), and an edit of that cell saves the summary here (cellOf, saveText): one copy.
+         the newest feedback the trainee can see, wherever it was given, never a private note), and an edit of that cell saves the summary here (cellOf, saveText): one copy.
    • Stored in the trainee's feedback:<id> as summary: {text, strengths, work, next, by, at}: the trainer's part of the
      record (worker.js OWNED.feedback keeps it in feedback-admin:<id>), so a trainee's save can never write, change or drop it.
    • The trainee: 🏅 My Performance opens with 💬 Summary from your trainer (above ✅ the passing score) and every note
@@ -230,8 +230,11 @@ function cellOf(fb){
   const s = summaryOf(fb);
   if(s){ const full = [flat(s.text)].concat(FIELDS.filter(([f]) => s[f]).map(([f]) => `${LABELS[f]}: ${flat(s[f])}`)).filter(Boolean).join(" ");
     return {full, by: byLine(s.by, s.at), src: "summary"}; }
-  const r = (Array.isArray(fb && fb.reports) ? fb.reports : []).filter(x => x && String(x.note || "").trim()).sort((a, b) => String(a.at || "").localeCompare(String(b.at || ""))).pop();
-  if(r) return {full: String(r.note).replace(/\s+/g, " ").trim(), by: byLine(r.by, r.at) + " · 📤 Send progress", src: "report"};
+  // no summary: the newest feedback the trainee can see, wherever the trainer gave it (📤 Send progress or one of its day
+  // notes, a day review, a note on a graded activity, a call, a simulator, a Skill Builder, a graded piece or a Learning
+  // Check), with where it came from. Never a private trainer note: the report can be shared.
+  const n = items(fb, {forTrainee: true}).find(x => x.src !== "summary" && !x.priv);
+  if(n) return {full: flat(n.text), by: byLine(n.by, n.at) + " · " + (n.src === "report" ? "📤 " + n.where.replace(/ · Trainer's feedback$/, "") : n.icon + " " + n.where), src: n.src};
   return {full: "", by: "", src: ""};
 }
 function parse(text){

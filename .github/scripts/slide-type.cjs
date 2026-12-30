@@ -38,7 +38,7 @@ const MIN_PX = 16, MIN_WEIGHT = 600, MAX_BUTTONS = 3;
     const why = (wrap) => { const h = n => Math.round(n.getBoundingClientRect().height), box = wrap.querySelector('.cfx-deck > .cfx-body > .cfx-sheet') || wrap.querySelector('.cfx-deck > .cfx-body');
       const around = wrap.parentElement ? [...wrap.parentElement.children].filter(n => n !== wrap && n.getClientRects().length).map(n => `${n.id || String(n.className).split(' ')[0]}:${h(n)}`).join(' ') : '';
       return ` [frame ${wrap.style.height} at top ${Math.round(wrap.getBoundingClientRect().top)}; ${box ? `card ${box.clientHeight}/${box.scrollHeight}: ${[...box.children].map(n => `${String(n.className).split(' ')[0]}:${h(n)}`).join(' ')}` : ''}; beside: ${around}; fonts ${document.fonts.status}; window ${innerWidth}x${innerHeight}]`; };
-    const measure = (where, act) => {
+    const scan = (where, act) => {
       const wrap = document.getElementById('lessonSlideWrap'); if (!wrap) return;
       for (const el of wrap.querySelectorAll('*')) {
         if (el.closest('svg') || el.closest('.cm-lt-pop') || ![...el.childNodes].some(x => x.nodeType === 3 && x.textContent.trim()) || !shown(el)) continue;
@@ -54,6 +54,9 @@ const MIN_PX = 16, MIN_WEIGHT = 600, MAX_BUTTONS = 3;
         if (bs.length > MAX_BUTTONS) out.push(`${where}: ${bs.length} buttons in view (at most ${MAX_BUTTONS}): ${bs.map(b => b.textContent.trim().replace(/\s+/g, ' ').slice(0, 18)).join(' | ')}`);
       }
     };
+    // a slide scaled down while something on it was briefly taller is fitted again a moment later (js/cm-slide-refit.js), and on
+    // a busy machine the walk can get here first: a problem counts only if it is still there once the slide has settled
+    const measure = async (where, act) => { const n = out.length, t = count.texts; scan(where, act); if (out.length > n) { out.length = n; count.texts = t; await sleep(400); scan(where, act); } };
     for (const d of DAYS) {
       if (!d.lessons || !d.lessons.some(l => l.cf)) continue;
       goto('day', d.id); state.dayViewMode = 'slides'; state.lessonSlide = 0; render(); await sleep(40);
@@ -62,7 +65,7 @@ const MIN_PX = 16, MIN_WEIGHT = 600, MAX_BUTTONS = 3;
         const s = slides[i], l = s.type === 'topic' ? d.lessons[s.lessonIndex] : null, b = l && l.cf ? l.cf.block : null;
         const at = `Day ${d.id} slide ${i + 1} (${b ? b.id + ' ' + cmCaseFlow.viewsOf(b)[s.part - 1] : s.type})`;
         cmCaseFlow.clearModes(); state.lessonSlide = i; state.slidePage = 0; render(); await sleep(30);
-        count.slides++; measure(at, b && b.kind === 'activity'); if (b && b.kind === 'activity') count.acts++;
+        count.slides++; await measure(at, b && b.kind === 'activity'); if (b && b.kind === 'activity') count.acts++;
         // a Skill Activity, in the 🧪 Practice Lab: each of its pages; on its Your Task, its Submit (the AI Grader) and a side
         // exercise's audit open on the same page
         if (b && b.kind === 'activity') {
@@ -72,10 +75,10 @@ const MIN_PX = 16, MIN_WEIGHT = 600, MAX_BUTTONS = 3;
             if (!cmTaskLab.openView(b.id, v)) { out.push(`${lat}: the page does not open`); continue; }
             await sleep(30);
             if (!document.querySelector('.ctl-page #lessonSlideWrap')) { out.push(`${lat}: the lab page is not drawn`); continue; }
-            count.labs++; measure(lat, true);
+            count.labs++; await measure(lat, true);
             if (v !== 'task') continue;
             const modes = ['check'].concat((window.CM_CF_EXHIBITS || {}).audits && CM_CF_EXHIBITS.audits[b.id] && !views.includes('audit') ? ['audit'] : []);
-            for (const m of modes) { cmCaseFlow.mode(b.id, m); await sleep(30); count.modes++; measure(`${lat} → ${m}`, true); }
+            for (const m of modes) { cmCaseFlow.mode(b.id, m); await sleep(30); count.modes++; await measure(`${lat} → ${m}`, true); }
             // …and the AI Grader's result, once a grade comes back: as the trainee sees it after an attempt (the score, what went
             // well, what to work on, ↻ Check again and 🔑 I'm done), then the final one with the answer key beside it
             const G = window.CMAIGrader && CMAIGrader.all ? CMAIGrader.all() : null;
@@ -88,7 +91,7 @@ const MIN_PX = 16, MIN_WEIGHT = 600, MAX_BUTTONS = 3;
                 const was = state.isAdmin, du = window.dayUnlocked, mx = state.maxSlideReached; state.isAdmin = false; window.dayUnlocked = () => true; state.maxSlideReached = 9999;
                 cmCaseFlow.clearModes(); cmCaseFlow.mode(b.id, 'check'); await sleep(30); count.modes++; count.results++;
                 if (!document.querySelector(`.ctl-page #lessonSlideWrap [data-aig-result="${b.id}"]`)) out.push(`${lat} → the AI Grader's ${k} result did not show`);
-                measure(`${lat} → AI Grader result (${k})`, true);
+                await measure(`${lat} → AI Grader result (${k})`, true);
                 state.isAdmin = was; window.dayUnlocked = du; state.maxSlideReached = mx; cmCaseFlow.clearModes();
               }
               delete G.blocks[b.id];

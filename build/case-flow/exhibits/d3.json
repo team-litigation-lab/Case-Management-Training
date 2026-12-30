@@ -1087,7 +1087,7 @@
       "was": "d2m4-a1",
       "title": "Amendment Requests of 07/06/2026: records wrong at their source",
       "kicker": "The 07/06/2026 requests: screen, ask each provider in writing, then see what came back.",
-      "intro": "Worked as of 07/06/2026, the step behind the corrected copies the 07/20 audit relies on: every bill is in, MMI is declared, no demand drafted. Screen the records and bills for anything wrong at source. You never fix a provider's record: Atty. Thorne approves the request, the provider corrects its own, and the original stays.",
+      "intro": "Worked as of 07/06/2026: MMI is declared, no demand drafted. Screen the five records and bills, and the wage letter, for anything wrong at source. You never fix a provider's record: Atty. Thorne approves the request, the provider corrects its own, and the original stays.",
       "screen": [
         {
           "doc": "RS14",
@@ -1097,42 +1097,14 @@
           "doc": "RS16"
         },
         {
-          "doc": "RS18",
-          "why": "MMI declared 06/12/2026 with possible repeat injections as future care. Fit to use as written."
-        },
-        {
-          "doc": "RS21",
-          "why": "Receipts from 02/07/2026 totalling $312.40 that corroborate symptoms the day after the collision."
-        },
-        {
-          "doc": "RS22",
-          "why": "$685.00, paid in full by Harbor Point MedPay. Nothing owed and nothing wrong."
-        },
-        {
-          "doc": "RS98",
-          "why": "The ER and EMS bills of 02/20–02/21/2026, $26,582.60, paid by PIP at the fee schedule, $10,000.00, the rest written off. Nothing owed and nothing wrong."
-        },
-        {
-          "doc": "RS97",
-          "why": "Dr. Sarah Spine's emergency department record with her EMC determination: the reason PIP paid its full $10,000.00. Fit to use as written."
+          "doc": "RS19",
+          "why": "Dr. Reyes ties the herniation to 02/06/2026, explains the delay and separates the 2021 low-back visits. Signed, dated and fit to use as written."
         },
         {
           "doc": "RS23"
         },
         {
-          "doc": "RS24",
-          "why": "Three visits at $640.00, all paid by MedPay. It ties to the MedPay rows of the PIP Log."
-        },
-        {
-          "doc": "RS25",
-          "why": "$2,395.00 paid by MedPay. The invoice is right; it is the MRI report's history line that is wrong."
-        },
-        {
           "doc": "RS26"
-        },
-        {
-          "doc": "RS31",
-          "why": "PIP's two payments matched to the ER and EMS bills, $10,000.00, and MedPay's five to five bills, $5,000.00, both limits exhausted. It reconciles."
         },
         {
           "doc": "RS43",

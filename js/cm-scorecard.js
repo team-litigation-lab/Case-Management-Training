@@ -469,9 +469,11 @@ const MODEL = (function(){
   }
   // a day reached: each of its required pieces of work still to do counts 0, so a day never reads 100% with its work undone
   // (the owner: "it should not show 100% if the work is incomplete"):
-  // a Skill Activity taught that day not handed in to the grader (one handed in whose grading didn't come back is not undone),
-  // an Action Plan not handed in and a document no attempt was made to file (an entry of the CMS read still to do counts 0
-  // in the 🗂 CMS case file above)
+  // a Skill Activity taught that day not handed in to the grader (one handed in whose grade hasn't come back yet, handIn, or
+  // whose grading didn't come back, failed, is not undone), an Action Plan not handed in and a document no attempt was made
+  // to file (an entry of the CMS read still to do counts 0 in the 🗂 CMS case file above).
+  // A Skill Activity's 0 is the AI Grader's grade of the whole activity, never its 📝 Action Plan's: an activity whose plan is
+  // handed in says so, with the plan's own grade (the steps it holds), so a trainer never reads the 0 as the plan's grade.
   function undone(c, items, sa){
     const out = [], CF = window.CM_CASE_FLOW || {}, N = ((window.CM_CF_EXHIBITS || {}).notes) || {}, R = (c.data || {})["case-flow"] || {};
     const aig = (((c.data || {})["cf-ai-grades"]) || {}).blocks || {}, filing = (c.data || {})["doc-filing"] || {};
@@ -484,10 +486,10 @@ const MODEL = (function(){
       if(!(kcPassed(c, d) || fin(kcBest(dp[d.id] || {}, cfDay(c, d))) || dp[d.id] || sa.some(y => y.day === n) || (x && x.reached))) return;
       const sd = (CF.sequence || []).find(s => s.n === n) || {}, ids = [].concat(...(sd.phases || []).map(ph => ph.blocks || []));
       ids.forEach(id => { const b = blocks[id]; if(!b || b.kind !== "activity" || /-drive$/.test(id)) return;
-        const t = String(b.title || id).trim(), g = aig[id];
-        if(!(gradedIds.has(id) || gradedKeys.has(titleKey(t)) || (g && g.failed))) out.push({dim: "cp", group: "🧪 Work quality", day: n, name: t, note: "Not done: not handed in to the grader yet"});
-        const req = ((N[id] || {}).plan || {}).required || [];
-        if(req.length && !((R.notes || {})[id] || {}).planAt) out.push({dim: "cp", group: "📝 Action Plan", day: n, name: String((N[id] || {}).title || "Action Plan").replace(/^Notes & Action Plan — /, ""), note: "Not done: the Action Plan isn't handed in yet"}); });
+        const t = String(b.title || id).trim(), g = aig[id], req = ((N[id] || {}).plan || {}).required || [], np = (R.notes || {})[id] || {};
+        const got = (np.planGot || []).filter(Boolean).length, plan = req.length && np.planAt ? `. Its 📝 Action Plan is handed in: ${got} of ${req.length} required steps (${Math.round(100 * got / req.length)}%)` : "";
+        if(!(gradedIds.has(id) || gradedKeys.has(titleKey(t)) || (g && (g.failed || g.handIn)))) out.push({dim: "cp", group: "🧪 Work quality", day: n, name: t, note: "Not handed in to the AI Grader yet: the activity counts 0 until it is submitted for grading" + plan});
+        if(req.length && !np.planAt) out.push({dim: "cp", group: "📝 Action Plan", day: n, name: String((N[id] || {}).title || "Action Plan").replace(/^Notes & Action Plan — /, ""), note: "Not done: the Action Plan isn't handed in yet"}); });
       if(x) x.areas.forEach(a => a.items.forEach(i => {
         const r = filing[i.doc]; if(a.a.id === "docs" && i.doc && !(r && r.attempts > 0) && (i.pending || i.pct === 0)) out.push({dim: "pc", group: "🗂 CMS filing", day: n, name: i.name || i.doc, note: "Not filed yet"}); })); });
     return out;
@@ -643,15 +645,19 @@ function gateWhy(x, k){
 function focusHtml(m){
   const P = MODEL.PASS, clip = (t, n) => (t = String(t || "").replace(/\s+/g, " ").trim()).length > n ? t.slice(0, n - 1) + "…" : t;
   const dimOf = id => MODEL.DIMS.find(k => k.id === id);
+  // the Area: the grade it is (🧪 a Skill Activity's AI Grader grade, 📝 an Action Plan's steps, …) over the dimension it
+  // counts in (the dimension alone, "Care/Action Plan Quality", read a Skill Activity not handed in as an Action Plan at 0%)
+  const KIND = {"🧪 Work quality": "🧪 Skill Activity (AI Grader)"};
+  const areaOf = x => `<b class="bs-fo-k">${E(KIND[x.group] || x.group || "")}</b><span class="bs-fo-dim">${E(dimOf(x.dim).label)}</span>`;
   const row = (cls, item, day, area, score, tone, detail) => `<tr class="${cls}"><th scope="row" class="bs-fo-i">${item}</th><td class="bs-fo-d">${day}</td><td class="bs-fo-a">${area}</td><td class="bs-fo-s"><b class="bs-sbox ${tone}">${score}</b></td><td class="bs-fo-x">${detail}</td></tr>`;
-  const li = x => row("bs-fo-lo", E(clip(x.name, 90)), `Day ${x.day}`, E(dimOf(x.dim).label), `${x.pct}%`, "gs-lo", x.note ? E(clip(x.note, 180)) : "<i>—</i>");
+  const li = x => row("bs-fo-lo", E(clip(x.name, 90)), `Day ${x.day}`, areaOf(x), `${x.pct}%`, "gs-lo", x.note ? E(clip(x.note, 180)) : "<i>—</i>");
   const gate = m.gate.breaches.map(x => { const k = MODEL.CRIT.find(c => c.id === x.id) || {};
     return row("bs-fo-gate", `⛔ ${E(clip(x.name, 110))}`, `Day ${x.day}`, `Safety gate · ${E(k.label || "")}`, "Breach", "gs-lo", gateWhy(x, k)); });
   if(!m.items.length && !gate.length) return "";
   const low = m.items.filter(x => x.pct < P).sort((a, b) => a.pct - b.pct), up = m.items.filter(x => x.pct >= P && x.pct < 90).sort((a, b) => a.pct - b.pct);
   const table = (rows, more) => `<div class="bs-fo-wrap"><table class="bs-fo-t"><thead><tr><th>Item</th><th>Day</th><th>Area</th><th>Score</th><th>What happened · what to do</th></tr></thead><tbody>${rows}</tbody></table></div>${more ? `<small>${more}</small>` : ""}`;
   if(gate.length || low.length) return `<div class="bs-in bs-in-lo"><b>🎯 Focus on</b> (below the pass mark of ${P}%${gate.length ? ", and every safety-gate breach" : ""}):${table(gate.slice(0, 4).join("") + low.slice(0, 4).map(li).join(""), low.length > 4 ? `and ${low.length - 4} more below ${P}% in the Day scores.` : "")}</div>`;
-  if(up.length) return `<div class="bs-in bs-in-ok"><b>✓ Above the pass mark on every score.</b> To move up to Exemplary (90%+):${table(up.slice(0, 3).map(x => row("", E(clip(x.name, 90)), `Day ${x.day}`, E(dimOf(x.dim).label), `${x.pct}%`, "gs-mid", x.note ? E(clip(x.note, 180)) : "<i>—</i>")).join(""), "")}</div>`;
+  if(up.length) return `<div class="bs-in bs-in-ok"><b>✓ Above the pass mark on every score.</b> To move up to Exemplary (90%+):${table(up.slice(0, 3).map(x => row("", E(clip(x.name, 90)), `Day ${x.day}`, areaOf(x), `${x.pct}%`, "gs-mid", x.note ? E(clip(x.note, 180)) : "<i>—</i>")).join(""), "")}</div>`;
   return `<div class="bs-in bs-in-hi"><b>🎉 Exemplary:</b> every score so far is 90% or more (${m.items.length} scored). Keep it up!</div>`;
 }
 function modelTable(m){
@@ -798,7 +804,7 @@ function renderMine(){
   const mineTop = loaded ? passHtml(r) + myScoresHtml(r) : "";
   const mineFb = loaded && window.cmBatchSheet && cmBatchSheet.feedbackHtml ? `<div class="scx-pad">${cmBatchSheet.feedbackHtml(r)}</div>` : "";
   const mineBatch = loaded && window.cmRankShare ? cmRankShare.traineeHtml() : "";
-  return `<div class="scx-page scx-wide">${sheetTop("My Scorecard", `${E(name)}${state.traineeBatch ? ` · Batch <b>${E(batchOf(state.traineeBatch))}</b>` : ""}`, `${window.cmRubric ? `<button onclick="state.scxRubric=true;render()">📐 Feedback Rubric</button>` : ""}<button onclick="window.print()">🖨 Print</button>`, loaded ? `<span>${E(MODEL.STATUS[r.m.status])}</span><span>${r.sc.done} / ${r.sc.total} days passed</span>` : "")}
+  return `<div class="scx-page scx-wide">${sheetTop("My Scorecard", `${E(name)}${state.traineeBatch ? ` · Batch <b>${E(batchOf(state.traineeBatch))}</b>` : ""}`, `${window.cmRubric ? `<button onclick="state.scxRubric=true;render()">📐 Feedback Rubric</button>` : ""}<button onclick="(window.lshNoCopy&&lshNoCopy.printOwn?lshNoCopy.printOwn():window.print())">🖨 Print</button>`, loaded ? `<span>${E(MODEL.STATUS[r.m.status])}</span><span>${r.sc.done} / ${r.sc.total} days passed</span>` : "")}
     <div class="card gs-card scx-card">
     ${mineTop}${loaded ? `<div class="bs-pts">${cardHtml(r, true)}</div>${mineFb}` : `<p class="bs-none scx-pad">Collecting your grades…</p>`}${mineBatch}</div></div>`;
 }
@@ -959,6 +965,7 @@ window.cmScorecard = {
   // a row of 🏅 Scores: that trainee's card (shown if only another one was), scrolled to
   pick(id){ ALL.pick = id; ALL.only = id; render();
     setTimeout(() => { const d = document.getElementById("bs-pt-" + domId(id)); if(d) d.scrollIntoView({behavior: "smooth", block: "start"}); }, 30); },
+  focus: focusHtml,   // the 🎯 Focus on box of a computed model (.github/scripts/focus-action-plan.cjs)
   csv, compute, sources: SOURCES, model: MODEL, simKind, kcBest, kcPassed, kcDevice, cfDay, lcMods, dayItems, skillActs, actionPlans,
   // ⭐ THE overall score, the one shared function: every surface that shows a trainee's Overall or a day's score calls it
   // (the trainee card, 🏅 Scores, the Batch Sheet's Scores, Score Card, Day by Day and cards, the trainee's My Scores)
@@ -1064,7 +1071,8 @@ css.textContent = `
 .bs-fo-t thead th{background:#262B45;color:#fff;font:800 14px Arial,sans-serif;text-align:left;padding:7px 10px;border-bottom:2px solid #DB8437;white-space:nowrap;}
 .bs-fo-t td,.bs-fo-t tbody th{padding:7px 10px;border-top:1px solid #EEE3E3;vertical-align:top;text-align:left;}
 .bs-fo-t .bs-fo-i{font:800 15px Arial,sans-serif;color:#141A2E;min-width:200px;max-width:320px;} .bs-fo-t .bs-fo-d,.bs-fo-t .bs-fo-s{white-space:nowrap;}
-.bs-fo-t .bs-fo-a{min-width:140px;color:#475569;font-weight:700;} .bs-fo-t .bs-fo-x{min-width:280px;}
+.bs-fo-t .bs-fo-a{min-width:190px;color:#475569;font-weight:700;} .bs-fo-t .bs-fo-x{min-width:280px;}
+.bs-fo-t .bs-fo-a .bs-fo-k{display:block;color:#1E2340;font-weight:800;white-space:nowrap;} .bs-fo-t .bs-fo-a .bs-fo-dim{display:block;color:#5B6478;font-weight:600;}
 .bs-fo-t tr.bs-fo-gate th,.bs-fo-t tr.bs-fo-gate td{background:#FFF4F4;} .bs-fo-t .bs-gate-why{margin:0;}
 .bs-fb > .bs-in{margin:6px 0 10px;}
 .bs-in-lo{background:#FDECEC;border:1px solid #F5B5B5;} .bs-in-ok{background:#FFF7E6;border:1px solid #F5D49A;} .bs-in-hi{background:#E8F6EC;border:1px solid #A7DDB6;}
