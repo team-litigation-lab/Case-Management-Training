@@ -11,7 +11,10 @@ const { chromium } = require('playwright');
 const signIn = require('./sign-in.cjs');
 const BASE = process.argv[2] || 'http://localhost:8787/', SHOT = process.env.ALOG_SHOT || '';
 const failures = []; const fail = m => failures.push(m), ok = (c, m, v) => { if (!c) fail(m + (v === undefined ? '' : ': ' + JSON.stringify(v))); };
-const tag = String(Date.now()).slice(-6).replace(/\d/g, d => 'abcdefghij'[d]), H = 3600000, ago = h => new Date(Date.now() - h * H).toISOString();
+const tag = String(Date.now()).slice(-6).replace(/\d/g, d => 'abcdefghij'[d]), H = 3600000;
+// The sample session (5.2 to 3 hours ago) stays inside one calendar day: run in the first hours after midnight, it is put on
+// the evening before, or its sign-out falls on the next day and the feed rightly leaves it out.
+const NOW = Date.now() - (new Date().getHours() < 6 ? 6 * H : 0), ago = h => new Date(NOW - h * H).toISOString();
 const ID = `ina-log-${tag}--x`, ID2 = `ben-log-${tag}--x`, BATCH = 'AL' + tag.toUpperCase();
 const DATA = {
     'activity-log': [{ at: ago(5.2), k: 'in' }, { at: ago(5), to: ago(4.5), k: 'act', b: 'd4m2-arbcal' }, { at: ago(4.4), k: 'act', b: 'd4m2-a1' }, { at: ago(4), k: 'hand', b: 'd4m2-a1' }, { at: ago(3.99), k: 'fail', b: 'd4m2-a1', x: 'the grader took too long to answer' }, { at: ago(3), k: 'out' }, { at: ago(30), k: 'act', b: 'd1m1-open' }],
