@@ -25,7 +25,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     if (!late) bad.push(`try ${n}: no request was refused before the sign-in, so nothing was tested`);
     if (!(await p.evaluate(() => !!state.isAdmin && !!state.adminToken))) bad.push(`try ${n}: the admin was signed out by the refusal of an earlier request`);
     else if (n === 3) {
-      await p.evaluate(async () => { setAdminToken('a.admin.1.bad'); await authFetch('/api/storage/get', { key: 'content:x' }); });
+      // (its expiry ahead, its signature wrong: one already run out makes the page's own renewal, 5 seconds in, reload it mid-check)
+      await p.evaluate(async () => { setAdminToken(`a.admin.${Date.now() + 36e5}.bad`); await authFetch('/api/storage/get', { key: 'content:x' }); });
       if (await p.evaluate(() => state.isAdmin)) bad.push('an admin session the server refuses no longer signs out');
     }
     await c.close();
