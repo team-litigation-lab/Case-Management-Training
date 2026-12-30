@@ -11,6 +11,9 @@
   const link = document.createElement("link");
   link.rel = "stylesheet"; link.id = "cmFontStdLink";
   link.href = "https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800;900&display=swap";
+  // The slides' two weights are fetched now, not when the first written slide is drawn: drawn in the fallback font (it is
+  // wider), that slide was measured too tall and opened scaled down (js/cm-updates.js fitSlideZoom).
+  link.addEventListener("load", () => { if(document.fonts && document.fonts.load) [700, 800].forEach(w => document.fonts.load(`${w} 16px "League Spartan"`).catch(() => {})); });
   document.head.appendChild(link);
   const css = document.createElement("style");
   css.id = "cmFontStd";
