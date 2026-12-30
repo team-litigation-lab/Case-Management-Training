@@ -180,7 +180,7 @@ function rowHtml(x, ncol){
   const flags = `${r.flaggedInvalidInput ? `<span class="at-flag bad">⚠ invalid input removed</span>` : ""}${r.unusualInput ? `<span class="at-flag bad" title="The name or Batch ID has characters the sign-in form wouldn't take. Nothing was changed.">⚠ unusual name or batch</span>` : ""}${alertsN ? `<button type="button" class="at-flag bad at-alerts" onclick="cmCaseAlerts.open()" title="Open the case-file alerts list">🚨 ${alertsN} case-file alert${alertsN === 1 ? "" : "s"}</button>` : ""}`;
   return `<tr class="at-row${open ? " open" : ""} st-${x.status}" data-id="${E(id)}">
     <th scope="row" class="at-c-name"><div class="at-who"><button type="button" class="at-name" aria-expanded="${open}" onclick="cmAudit.toggle('${J(id)}')" title="${E(nameOf(r).slice(0, 200))}: ${open ? "close" : "open"} their detail (feedback, certificate, scorecard)">${open ? "▾" : "▸"} ${E(nameOf(r).slice(0, 60))}${nameOf(r).length > 60 ? "…" : ""}</button>${reset}</div>
-      <div class="at-id">${E(String(id).slice(0, 48))}</div>${flags}</th>
+      <div class="at-id">${E(String(id).slice(0, 48))}</div>${window.cmActivityLog ? `<button type="button" class="btn btn-sm btn-ghost at-log" title="What ${E(nameOf(r))} opened, submitted and had graded, with times" onclick="cmActivityLog.open('${J(id)}')">🧾 Activity log</button>` : ""}${flags}</th>
     <td class="at-nw">${r.batch ? E(cleanBatch(r.batch) || r.batch) : `<span class="at-dim">—</span>`}</td>
     <td class="at-c-st">${status}</td>
     <td>${a.loaded ? `<div class="at-now">${E(relabel(a.where))}</div>` : loading}<div class="at-dim" title="${E(r.lastActive ? new Date(r.lastActive).toLocaleString() : "")}">${r.lastActive ? E(ago(r.lastActive)) : "never active"}</div></td>
@@ -285,6 +285,7 @@ function headHtml(){
   return `<div class="audit-page-head at-head">
       <div><p class="eyebrow">Admin Master Control</p><h1>Trainee Audit</h1>${cohortChips()}</div>
       <div class="at-head-acts">
+        ${window.cmActivityLog ? `<button class="btn btn-sm btn-navy" onclick="cmActivityLog.open()">🧾 Activity log</button>` : ""}
         <button class="btn btn-sm btn-navy" onclick="cmAudit.csv()" title="The table as shown, as a spreadsheet">⬇ Download CSV</button>
         <button class="btn btn-sm btn-ghost" onclick="downloadCohortPdf()" title="Days, average and practice runs for every trainee, as a PDF">⬇ Cohort PDF</button>
         <button class="btn btn-sm btn-ghost" onclick="refreshAdminData()">↻ Refresh</button>
