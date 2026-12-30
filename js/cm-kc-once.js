@@ -176,7 +176,7 @@ const STRIP = [
   [/ A retake is optional\./g, " Your score is recorded."],
   [/title="Your best score is kept; you can retake it any time">✓ Passed · best /g, `title="${E(ONCE)}">✓ Passed · `]
 ];
-const clean = (html, d) => STRIP.reduce((h, [re, to]) => h.replace(re, to), String(html).replace(RETAKE, d && !trainer() && reopened(d.id) ? AGAIN : LOCKED));
+const clean = (html, d) => (window.lshStaff && window.lshStaff.on()) ? String(html) : STRIP.reduce((h, [re, to]) => h.replace(re, to), String(html).replace(RETAKE, d && !trainer() && reopened(d.id) ? AGAIN : LOCKED));
 if(typeof window.renderQuiz === "function"){
   const __quiz = window.renderQuiz;
   const quiz = function(d){
